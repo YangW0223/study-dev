@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../back"
+		},
+		{
+			"path": "../weapp"
+		},
+		{
+			"path": "../study"
+		}
+	],
+	"settings": {}
+}

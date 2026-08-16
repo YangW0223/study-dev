@@ -1,0 +1,69 @@
+# 工作区项目规则
+
+本文件位于 `study-dev/`（小程序接口联调开发目录），工作区根目录为其上一级 `../`，即 `emba.code-workspace` 所管理的多项目工作区，包含三端代码。下文中所有项目路径均相对于工作区根目录：
+
+| 目录 | 说明 | 技术栈 |
+| --- | --- | --- |
+| `../back/` | 管理后台（同研人-后台管理系统） | Vue 3.5 + Vite 5 + TypeScript + Element Plus + Pinia + Tailwind CSS + axios |
+| `../weapp/` | 微信小程序 | Taro 4 + React 18 + TypeScript + Sass + zustand + echarts@5（按需引入） |
+| `../study/` | 后端服务 | Java 21 + Spring Boot 3.2 + Maven 多模块（`study-api` / `study-biz` / `study-common`） |
+
+另外两个目录是文档/资料，不是应用工程：
+
+- `../front/`：前端相关文档（如 `PLAN.md`）
+- `../backend/`：后端相关文档与笔记
+
+本目录（`study-dev/`）：小程序接口联调的开发工作区，存放联调文档（如 `小程序联调差距分析.md`）与工作区配置。
+
+## 通用约定
+
+- 各子项目是独立 git 仓库（`back/`、`weapp/`、`study/` 各自有 `.git`），提交、分支操作要进入对应目录，不要在根目录执行 git 操作。
+- 各项目包管理器不同，不要混用：
+  - `back/`：npm（`package-lock.json`，Node >= 18）
+  - `weapp/`：pnpm（`pnpm-lock.yaml`）
+  - `study/`：Maven（Java 21）
+- 密码、密钥、环境配置只写进各项目的本地环境文件（如 `back/.env`），禁止提交真实密钥到仓库。
+- 接口联调时先确认后端环境：`study/` 默认激活 `dev` profile（Maven profile `-Pdev` / `-Pprod`）。
+
+## back/（管理后台）
+
+常用命令（在 `back/` 下执行）：
+
+- 开发：`npm run dev`
+- 构建：`npm run build`
+- 检查：`npm run check`（ESLint --fix + Prettier）
+
+目录结构（`back/src/`）：
+
+- `api/` 接口请求层；`views/` 页面；`components/` 通用组件
+- `router/`、`stores/`（Pinia）、`layout/`、`hooks/`、`directive/`、`utils/`
+- `auto-imports.d.ts`、`components.d.ts` 由 unplugin 自动生成，不要手工编辑
+
+## weapp/（微信小程序）
+
+详细约定见 `weapp/AGENTS.md`，修改该目录前必须先阅读。要点：
+
+- 开发 `pnpm dev:weapp`，构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck`
+- 提交前 husky 自动跑 lint-staged + commitlint（Conventional Commits）
+- 图表走 `src/components/EChart/` 封装，禁止全量 import echarts
+
+## study/（后端）
+
+模块划分：
+
+- `study-api/`：对外接口层
+- `study-biz/`：业务逻辑层
+- `study-common/`：公共模块（`study-common-core`、`study-common-security`、`study-common-mybatis`、`study-common-ai` 等，版本统一由 `study-common-bom` 管理）
+
+约定：
+
+- 统一使用 Lombok + MapStruct（注解处理已在父 POM 配置）；版本号用 `${revision}`（CI Friendly Versions），不要手改各模块 version
+- 数据库脚本在 `study/sql/`，部署相关在 `study/docker/` 和 `study/docker-compose.yml`
+- 环境搭建与项目结构说明见 `study/docs/`
+- **题目数据存在 Milvus**（库 `question`、集合 `question_info`），**不在 MySQL**（MySQL 没有题目表）；建库建集合、Excel 导入题目的详细方法见 `study/docs/环境搭建.md` 的「初始化 Milvus 题库」和「导入题目（Excel → Milvus）」两节
+- 接口文档由 springdoc-openapi 自动生成（`study-biz` 引入 `springdoc-openapi-starter-webmvc-ui`），启动后访问 `/v3/api-docs`（JSON）和 `/swagger-ui.html`（可视化）。文档端点**仅 dev 环境可用**：`application.yml` 默认 `springdoc.api-docs.enabled=false` / `springdoc.swagger-ui.enabled=false`，由 `application-dev.yml` 开启；白名单放行在 `OpenApiConfiguration`（`@Profile("dev")`）中注入，生产环境无文档端点
+- `study/docs/api-docs.json` 是 `/v3/api-docs` 的导出快照，供 weapp 的 `pnpm gen:api` 生成接口使用；接口变更后需重启后端、重新导出覆盖该文件（weapp 侧的 `pnpm gen:api` 会优先尝试直连后端 `/v3/api-docs` 自动拉取，拉不到才回退其本地快照）
+
+## 变更要求
+
+修改本文档涉及的目录职责、技术栈、命令或约定时，必须同步更新本文档；修改 `weapp/` 内部约定时同步更新 `weapp/AGENTS.md`。
