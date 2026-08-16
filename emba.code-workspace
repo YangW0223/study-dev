@@ -1,9 +1,6 @@
 {
 	"folders": [
 		{
-			"path": "."
-		},
-		{
 			"path": "../back"
 		},
 		{
@@ -11,6 +8,9 @@
 		},
 		{
 			"path": "../study"
+		},
+		{
+			"path": "."
 		}
 	],
 	"settings": {}
