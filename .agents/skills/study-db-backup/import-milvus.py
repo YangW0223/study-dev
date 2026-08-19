@@ -31,7 +31,12 @@ def main() -> None:
     if args:
         backup = Path(args[0])
     else:
-        candidates = sorted(BACKUP_DIR.glob(f"{COLLECTION}.*.jsonl.gz"), reverse=True)
+        # 递归找最新备份（兼容时间戳子目录和旧的平铺文件），按修改时间取最新
+        candidates = sorted(
+            BACKUP_DIR.rglob(f"{COLLECTION}.*.jsonl.gz"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
         if not candidates:
             sys.exit(f"ERROR: {BACKUP_DIR} 下没有 {COLLECTION}.*.jsonl.gz 备份文件")
         backup = candidates[0]

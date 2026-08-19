@@ -13,7 +13,8 @@ BACKUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/sql-backup"
 if [ $# -gt 0 ]; then
   FILE="$1"
 else
-  FILE="$(ls -t "$BACKUP_DIR"/study_system.full.*.sql.gz 2>/dev/null | head -1 || true)"
+  # 递归找最新备份（兼容时间戳子目录和旧的平铺文件），按修改时间取最新
+  FILE="$(find "$BACKUP_DIR" -name 'study_system.full.*.sql.gz' -type f -print0 2>/dev/null | xargs -0 ls -t 2>/dev/null | head -1 || true)"
   [ -n "$FILE" ] || { echo "ERROR: $BACKUP_DIR 下没有 study_system.full.*.sql.gz 备份文件" >&2; exit 1; }
 fi
 [ -f "$FILE" ] || { echo "ERROR: 文件不存在: $FILE" >&2; exit 1; }

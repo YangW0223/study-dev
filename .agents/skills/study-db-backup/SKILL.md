@@ -13,9 +13,17 @@ study 后端的数据分两部分，**备份缺一不可**：
 | 业务数据（用户、做题记录、菜单等 30 张表） | MySQL 容器 `study-mysql`，库 `study_system` | `${KIMI_SKILL_DIR}/backup-mysql.sh` |
 | 题目数据 | Milvus（`localhost:19530`，库 `question`，集合 `question_info`），**不在 MySQL** | `${KIMI_SKILL_DIR}/export-milvus.py` |
 
-备份产物统一输出到 `study-dev/sql-backup/`（当前项目下），文件名带时间戳，可多次执行互不覆盖。
+备份产物统一输出到 `study-dev/sql-backup/<时间戳>/`（当前项目下），**每次备份新建一个以执行时间命名的目录**，MySQL dump 和 Milvus 导出两个文件放在同一目录里，可多次执行互不覆盖。
 
 ## 执行备份
+
+一条命令完成两部分备份（推荐）：
+
+```bash
+bash ${KIMI_SKILL_DIR}/backup-all.sh
+```
+
+也可以分开执行（各自仍会新建自己的时间戳目录）：
 
 ```bash
 # 1. MySQL（必做）
@@ -29,12 +37,12 @@ bash ${KIMI_SKILL_DIR}/py.sh export-milvus.py
 
 ## 恢复 / 导入
 
-恢复脚本与备份脚本一一对应，**不指定文件时默认用 sql-backup/ 里最新的备份**：
+恢复脚本与备份脚本一一对应，**不指定文件时默认递归找 sql-backup/ 里修改时间最新的备份**（兼容时间戳子目录和旧的平铺文件）：
 
 ```bash
 # 1. MySQL：恢复会覆盖现有数据，脚本会先列出备份文件并要求输入 y 确认
 bash ${KIMI_SKILL_DIR}/restore-mysql.sh                  # 最新备份
-bash ${KIMI_SKILL_DIR}/restore-mysql.sh sql-backup/study_system.full.<时间戳>.sql.gz  # 指定备份
+bash ${KIMI_SKILL_DIR}/restore-mysql.sh sql-backup/<时间戳>/study_system.full.*.sql.gz  # 指定备份
 
 # 2. Milvus 题库
 #    前提：question 库和 question_info 集合已建好并 load。
