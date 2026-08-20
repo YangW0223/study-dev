@@ -14,10 +14,10 @@ if [ $# -lt 1 ]; then
   exit 1
 fi
 
-if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c 'import pymilvus' 2>/dev/null; then
-  echo "首次运行，正在创建 $VENV 并安装 pymilvus ..." >&2
+if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c 'import pymilvus, minio' 2>/dev/null; then
+  echo "首次运行，正在创建 $VENV 并安装 pymilvus、minio ..." >&2
   python3 -m venv "$VENV"
-  "$VENV/bin/pip" install -q pymilvus
+  "$VENV/bin/pip" install -q pymilvus minio
 fi
 
 exec "$VENV/bin/python" "$DIR/$1" "${@:2}"
