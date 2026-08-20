@@ -40,7 +40,7 @@
   - `back/`：npm（`package-lock.json`，Node >= 18）
   - `weapp/`：pnpm（`pnpm-lock.yaml`）
   - `study/`：Maven（Java 21）
-- 密码、密钥、环境配置只写进各项目的本地环境文件（如 `back/.env`），禁止提交真实密钥到仓库。
+- 密码、密钥、环境配置只写进各项目的本地环境文件（如 `back/.env`），禁止提交真实密钥到仓库。**例外**：`study/` 的微信小程序 AppSecret 经用户确认直接写在 `application-dev.yml` / `application-prod.yml` 并随仓库提交（团队私有 GitLab）。
 - 接口联调时先确认后端环境：`study/` 默认激活 `dev` profile（Maven profile `-Pdev` / `-Pprod`）。
 
 ## back/（管理后台）
