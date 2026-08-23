@@ -30,11 +30,11 @@
 
 `study` 是 Maven 多模块，前端不需要背后端目录树，但需要知道它们分别在干什么：
 
-| 模块 | 前端视角 |
+| 模块 | 前端视角定位 |
 | --- | --- |
-| `study-api` | DTO、VO、枚举、统一返回结构、接口契约的定义处 |
-| `study-biz` | 具体业务实现，Controller、Service、Mapper、领域逻辑都在这里 |
-| `study-common` | 公共能力，包含鉴权、异常、MyBatis、工具类、AI 等复用模块 |
+| `study-api` | DTO、VO、枚举、统一返回结构、接口契约定义 |
+| `study-biz` | 业务实现层，Controller、Service、Mapper、领域逻辑都在这里 |
+| `study-common` | 公共能力层，鉴权、异常、MyBatis、工具类、AI 等复用模块 |
 
 前端最常见的联动场景是：
 
@@ -68,9 +68,9 @@
 
 | 页面区域 | 主要接口 | 前端理解 |
 | --- | --- | --- |
-| 登录 | `/sms/send_wx_code`、`/student/mobile_login`、`/student/current_info` | 身份校验、token 获取、登录态恢复 |
+| 登录 | `/sms/send_wx_code`、`/student/mobile_login`、`/student/current_info` | 校验身份，恢复登录态 |
 | 首页 | `/content/wx/page`、`/content/wx/{id}`、`/course/wx/list`、`/course/wx/{id}` | 首页内容、课程入口、详情页 |
-| 知识图谱 | `/course/list`、`/knowledge/graph` | 课程维度的知识结构图 |
+| 知识图谱 | `/course/list`、`/knowledge/graph` | 课程维度知识结构图 |
 | 学习主链路 | `/student/knowledge_tree/{courseCode}`、`/student/study_knowledge_point/{kpId}`、`/student/study_details/{knowledgeId}`、`/video/urls/{knowledgePointId}` | 章节树、知识点详情、视频播放 |
 | 练习与报告 | `/knowledge_point_question/{kpId}`、`/specialty_question/*`、`/real_question/*`、`/simulation_question/*`、`/module_question/*`、`/do_question`、`/do_question_result/*` | 题目、提交、统计、测评报告 |
 | 我的 | `/student/current_info`、`/student/avatar`、`/student/nickname`、`/student/password`、`/student/error_book` | 个人资料、错题本、学习统计 |
