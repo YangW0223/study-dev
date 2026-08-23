@@ -49,6 +49,35 @@
 - 哪些改动会影响后台
 - 哪些改动会同时影响两端
 
+### 2.1 Java 后端体系怎么理解
+
+如果你的目标是“从前端切入，最后理解 Java 后端体系”，那就不能只停在接口层。  
+`study` 这套后端本质上是一个典型的 Spring Boot 业务系统，前端至少要知道这些层各自做什么：
+
+| 后端层次 | 你在前端侧应该理解成什么 |
+| --- | --- |
+| `Controller` | 接口入口，负责接收参数、返回结果、定义路径和权限 |
+| `Service` | 业务规则中心，决定“能不能做、先做什么、后做什么” |
+| `Mapper` / `Repository` | 数据访问层，负责读写 MySQL 等持久化数据 |
+| `DTO` / `VO` / `Query` | 前后端交换的数据结构，决定页面能拿到什么字段 |
+| `Security` / 登录态 | 鉴权与权限控制，决定谁能访问哪个接口 |
+| `Exception` / 返回码 | 统一错误处理，决定前端该提示什么、跳什么状态 |
+| `Transaction` | 事务边界，决定一组写操作是否要一起成功或失败 |
+| `Common` 模块 | 公共能力复用，通常放工具类、统一返回、配置、鉴权、日志等 |
+| 配置与 Profile | 不同环境的开关、端口、数据库、文档、白名单配置 |
+| 外部存储 | MySQL、MinIO、Milvus 这些并不是“附件”，而是业务数据的一部分 |
+
+前端读 `study` 时，不要把接口当作一个黑盒请求，而要把它看成一条完整链路：
+
+`页面事件 -> 接口请求 -> Controller -> Service -> Mapper/外部系统 -> 返回契约 -> 前端状态更新`
+
+这条链路里，前端最关心的不是每一层怎么写，而是：
+
+- 哪一层出了问题，应该去哪里查
+- 哪个字段是契约字段，不能随便猜
+- 哪些能力在后端统一控制，前端不能自己兜底
+- 哪些数据不是 MySQL 直接读出来的，而是来自 Milvus、MinIO、缓存或组合查询
+
 ## 3. 前端应该先从哪条主线理解 `study`
 
 最好的理解路径不是“先看后端包结构”，而是先看这条链路：
@@ -66,30 +95,126 @@
 
 ### 4.1 小程序 C 端对应哪些接口
 
-| 页面区域 | 主要接口 | 前端理解 |
-| --- | --- | --- |
-| 登录 | `/sms/send_wx_code`、`/student/mobile_login`、`/student/current_info` | 校验身份，恢复登录态 |
-| 首页 | `/content/wx/page`、`/content/wx/{id}`、`/course/wx/list`、`/course/wx/{id}` | 首页内容、课程入口、详情页 |
-| 知识图谱 | `/course/list`、`/knowledge/graph` | 课程维度知识结构图 |
-| 学习主链路 | `/student/knowledge_tree/{courseCode}`、`/student/study_knowledge_point/{kpId}`、`/student/study_details/{knowledgeId}`、`/video/urls/{knowledgePointId}` | 章节树、知识点详情、视频播放 |
-| 练习与报告 | `/knowledge_point_question/{kpId}`、`/specialty_question/*`、`/real_question/*`、`/simulation_question/*`、`/module_question/*`、`/do_question`、`/do_question_result/*` | 题目、提交、统计、测评报告 |
-| 我的 | `/student/current_info`、`/student/avatar`、`/student/nickname`、`/student/password`、`/student/error_book` | 个人资料、错题本、学习统计 |
+<table style="width: 100%; table-layout: fixed;">
+  <colgroup>
+    <col style="width: 16%;">
+    <col style="width: 52%;">
+    <col style="width: 32%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th style="text-align: left;">页面区域</th>
+      <th style="text-align: left;">主要接口</th>
+      <th style="text-align: left;">前端理解</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="white-space: nowrap;">登录</td>
+      <td><code>/sms/send_wx_code</code>、<code>/student/mobile_login</code>、<code>/student/current_info</code></td>
+      <td>校验身份，恢复登录态</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">首页</td>
+      <td><code>/content/wx/page</code>、<code>/content/wx/{id}</code>、<code>/course/wx/list</code>、<code>/course/wx/{id}</code></td>
+      <td>首页内容、课程入口、详情页</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">知识图谱</td>
+      <td><code>/course/list</code>、<code>/knowledge/graph</code></td>
+      <td>课程维度知识结构图</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">学习主链路</td>
+      <td><code>/student/knowledge_tree/{courseCode}</code>、<code>/student/study_knowledge_point/{kpId}</code>、<code>/student/study_details/{knowledgeId}</code>、<code>/video/urls/{knowledgePointId}</code></td>
+      <td>章节树、知识点详情、视频播放</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">练习与报告</td>
+      <td><code>/knowledge_point_question/{kpId}</code>、<code>/specialty_question/*</code>、<code>/real_question/*</code>、<code>/simulation_question/*</code>、<code>/module_question/*</code>、<code>/do_question</code>、<code>/do_question_result/*</code></td>
+      <td>题目、提交、统计、测评报告</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">我的</td>
+      <td><code>/student/current_info</code>、<code>/student/avatar</code>、<code>/student/nickname</code>、<code>/student/password</code>、<code>/student/error_book</code></td>
+      <td>个人资料、错题本、学习统计</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 4.2 后台管理 B 端对应哪些接口
 
-| 页面区域 | 主要接口 | 前端理解 |
-| --- | --- | --- |
-| 登录 | `/sys_user/username_login`、`/sys_user/current_info` | 后台登录、当前用户信息 |
-| 系统用户 | `/sys_user/page`、`/sys_user/{id}`、`/sys_user/reset_pwd/{id}` | 用户列表、编辑、重置密码 |
-| 角色与菜单 | `/sys_role/**`、`/sys_menu/**`、`/sys_menu/user_tree` | 角色权限、菜单树、动态路由来源 |
-| 字典与配置 | `/sys_dict/**`、`/sys_dict_item/**`、`/sys_config_nav/**`、`/sys_param/**` | 下拉选项、树形配置、导航配置 |
-| 文件管理 | `/sys_file/page`、`/sys_file/upload`、`/sys_file/urls/{ids}` | 文件列表、上传、URL 映射 |
-| 学生管理 | `/student/page`、`/student/{id}`、`/student/access_validity_period`、`/student/exam_date` | 学生列表、有效期、考试日期 |
-| 内容管理 | `/content/page`、`/content/{id}`、`/content/publish` | 内容列表、发布、封面图 |
-| 课程管理 | `/course/**`、`/course/navs`、`/course/select` | 课程运营、课程封面、Banner、课程选择 |
-| 知识管理 | `/knowledge/tree/**`、`/knowledge/graph`、`/knowledge/select/**` | 知识树、图谱、关联选择 |
-| 视频管理 | `/video/page`、`/video/upload/init`、`/video/upload/complete`、`/video/publish` | 分片上传、进度、发布 |
-| 题库管理 | `/question/page`、`/question/{id}`、`/question/publish`、`/specialty_question/names`、`/real_question/years` | 题目、专项、真题、发布状态 |
+<table style="width: 100%; table-layout: fixed;">
+  <colgroup>
+    <col style="width: 16%;">
+    <col style="width: 52%;">
+    <col style="width: 32%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th style="text-align: left;">页面区域</th>
+      <th style="text-align: left;">主要接口</th>
+      <th style="text-align: left;">前端理解</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="white-space: nowrap;">登录</td>
+      <td><code>/sys_user/username_login</code>、<code>/sys_user/current_info</code></td>
+      <td>后台登录、当前用户信息</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">系统用户</td>
+      <td><code>/sys_user/page</code>、<code>/sys_user/{id}</code>、<code>/sys_user/reset_pwd/{id}</code></td>
+      <td>用户列表、编辑、重置密码</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">角色与菜单</td>
+      <td><code>/sys_role/**</code>、<code>/sys_menu/**</code>、<code>/sys_menu/user_tree</code></td>
+      <td>角色权限、菜单树、动态路由来源</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">字典与配置</td>
+      <td><code>/sys_dict/**</code>、<code>/sys_dict_item/**</code>、<code>/sys_config_nav/**</code>、<code>/sys_param/**</code></td>
+      <td>下拉选项、树形配置、导航配置</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">文件管理</td>
+      <td><code>/sys_file/page</code>、<code>/sys_file/upload</code>、<code>/sys_file/urls/{ids}</code></td>
+      <td>文件列表、上传、URL 映射</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">学生管理</td>
+      <td><code>/student/page</code>、<code>/student/{id}</code>、<code>/student/access_validity_period</code>、<code>/student/exam_date</code></td>
+      <td>学生列表、有效期、考试日期</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">内容管理</td>
+      <td><code>/content/page</code>、<code>/content/{id}</code>、<code>/content/publish</code></td>
+      <td>内容列表、发布、封面图</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">课程管理</td>
+      <td><code>/course/**</code>、<code>/course/navs</code>、<code>/course/select</code></td>
+      <td>课程运营、课程封面、Banner、课程选择</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">知识管理</td>
+      <td><code>/knowledge/tree/**</code>、<code>/knowledge/graph</code>、<code>/knowledge/select/**</code></td>
+      <td>知识树、图谱、关联选择</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">视频管理</td>
+      <td><code>/video/page</code>、<code>/video/upload/init</code>、<code>/video/upload/complete</code>、<code>/video/publish</code></td>
+      <td>分片上传、进度、发布</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">题库管理</td>
+      <td><code>/question/page</code>、<code>/question/{id}</code>、<code>/question/publish</code>、<code>/specialty_question/names</code>、<code>/real_question/years</code></td>
+      <td>题目、专项、真题、发布状态</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 5. 前端学习 `study` 时，应该先看哪些文件
 
@@ -278,14 +403,44 @@ Authorization: Bearer <token>
 
 ### 常见问题类型
 
-| 问题现象 | 优先排查点 |
-| --- | --- |
-| 页面空白 | 接口没调成功、路由没挂上、状态没更新 |
-| 有按钮但点不了 | 权限指令 `v-auth`、路由权限、按钮状态 |
-| 有列表但没数据 | 参数不对、字典不对、分页接口不对 |
-| 登录后又跳回登录页 | token 没存住、拦截器没带、401 处理逻辑有问题 |
-| 选项框只有少量选项 | 字典项没配、字典缓存没刷新 |
-| 上传成功但页面没图 | 文件 URL 没回填、字段没映射、接口返回值没处理 |
+<table style="width: 100%; table-layout: fixed;">
+  <colgroup>
+    <col style="width: 24%;">
+    <col style="width: 76%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th style="text-align: left;">问题现象</th>
+      <th style="text-align: left;">优先排查点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="white-space: nowrap;">页面空白</td>
+      <td>接口没调成功、路由没挂上、状态没更新</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">有按钮但点不了</td>
+      <td>权限指令 <code>v-auth</code>、路由权限、按钮状态</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">有列表但没数据</td>
+      <td>参数不对、字典不对、分页接口不对</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">登录后又跳回登录页</td>
+      <td>token 没存住、拦截器没带、401 处理逻辑有问题</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">选项框只有少量选项</td>
+      <td>字典项没配、字典缓存没刷新</td>
+    </tr>
+    <tr>
+      <td style="white-space: nowrap;">上传成功但页面没图</td>
+      <td>文件 URL 没回填、字段没映射、接口返回值没处理</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 9. 前端开发时的典型页面模式
 
