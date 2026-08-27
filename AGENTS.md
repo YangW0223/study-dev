@@ -69,7 +69,7 @@
 
 详细约定见 `weapp/AGENTS.md`，修改该目录前必须先阅读。要点：
 
-- 开发 `pnpm dev:weapp`，构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck`
+- 开发 `pnpm dev:weapp`，构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck` / `pnpm test`（新增或修改纯逻辑时必须同步新增/更新 `tests/` 下的测试用例，详见 `weapp/AGENTS.md`「测试要求」）
 - 提交前 husky 自动跑 lint-staged + commitlint（Conventional Commits）
 - 图表走 `src/components/EChart/` 封装，禁止全量 import echarts
 
