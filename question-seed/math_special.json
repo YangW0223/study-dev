@@ -1,0 +1,402 @@
+[
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "代数专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "已知 x + 1/x = 3，则 x² + 1/x² 的值为：",
+    "question_options": [
+      {"label": "A", "value": "5"},
+      {"label": "B", "value": "7"},
+      {"label": "C", "value": "9"},
+      {"label": "D", "value": "11"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "x² + 1/x² = (x + 1/x)² - 2 = 3² - 2 = 7。",
+    "knowledge_point_ids": [54],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "代数专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "已知 a + b = 5，ab = 3，则 a² + b² 的值为：",
+    "question_options": [
+      {"label": "A", "value": "16"},
+      {"label": "B", "value": "19"},
+      {"label": "C", "value": "22"},
+      {"label": "D", "value": "25"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "a² + b² = (a + b)² - 2ab = 25 - 6 = 19。",
+    "knowledge_point_ids": [54],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "代数专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "若 2^x = 3，2^y = 5，则 2^(2x + y) 的值为：",
+    "question_options": [
+      {"label": "A", "value": "15"},
+      {"label": "B", "value": "30"},
+      {"label": "C", "value": "45"},
+      {"label": "D", "value": "90"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "2^(2x + y) = (2^x)² · 2^y = 3² × 5 = 45。",
+    "knowledge_point_ids": [55],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "代数专项",
+    "question_type": "1",
+    "question_difficulty": "3",
+    "question_content": "已知实数 a 满足 a² - 3a + 1 = 0，则 a² + 1/a² 的值为：",
+    "question_options": [
+      {"label": "A", "value": "5"},
+      {"label": "B", "value": "6"},
+      {"label": "C", "value": "7"},
+      {"label": "D", "value": "9"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "由 a² - 3a + 1 = 0 且 a ≠ 0，两边除以 a 得 a + 1/a = 3，故 a² + 1/a² = 3² - 2 = 7。",
+    "knowledge_point_ids": [54],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "概率专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "袋中有 3 个红球、2 个白球，从中不放回地摸出 2 个球，两个都是红球的概率为：",
+    "question_options": [
+      {"label": "A", "value": "1/10"},
+      {"label": "B", "value": "3/10"},
+      {"label": "C", "value": "2/5"},
+      {"label": "D", "value": "3/5"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "P = C(3,2)/C(5,2) = 3/10。",
+    "knowledge_point_ids": [60],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "概率专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "同时掷两枚质地均匀的骰子，点数之和为 7 的概率为：",
+    "question_options": [
+      {"label": "A", "value": "1/12"},
+      {"label": "B", "value": "1/9"},
+      {"label": "C", "value": "1/6"},
+      {"label": "D", "value": "5/36"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "点数和为 7 的情况有 (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) 共 6 种，P = 6/36 = 1/6。",
+    "knowledge_point_ids": [60],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "概率专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "甲、乙两人独立射击，命中率分别为 0.8 和 0.7，两人各射击一次，至少有一人命中的概率为：",
+    "question_options": [
+      {"label": "A", "value": "0.56"},
+      {"label": "B", "value": "0.75"},
+      {"label": "C", "value": "0.94"},
+      {"label": "D", "value": "0.96"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "P(至少一人命中) = 1 - P(两人都未命中) = 1 - 0.2 × 0.3 = 0.94。",
+    "knowledge_point_ids": [61],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "概率专项",
+    "question_type": "1",
+    "question_difficulty": "3",
+    "question_content": "从 1，2，3，4，5 中任取 3 个不同的数，取到的三个数能构成三角形三边长的概率为：",
+    "question_options": [
+      {"label": "A", "value": "3/10"},
+      {"label": "B", "value": "1/5"},
+      {"label": "C", "value": "2/5"},
+      {"label": "D", "value": "1/2"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "任取 3 个数共 C(5,3)=10 种；能构成三角形（两边之和大于第三边）的有 (2,3,4)(2,4,5)(3,4,5) 共 3 种，P = 3/10。",
+    "knowledge_point_ids": [61],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "数列专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "等差数列 {aₙ} 中，a₁ = 2，公差 d = 3，则 a₁₀ 的值为：",
+    "question_options": [
+      {"label": "A", "value": "27"},
+      {"label": "B", "value": "29"},
+      {"label": "C", "value": "30"},
+      {"label": "D", "value": "32"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "a₁₀ = a₁ + 9d = 2 + 9 × 3 = 29。",
+    "knowledge_point_ids": [62],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "数列专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "等比数列 {aₙ} 中，a₁ = 3，公比 q = 2，则 a₅ 的值为：",
+    "question_options": [
+      {"label": "A", "value": "24"},
+      {"label": "B", "value": "36"},
+      {"label": "C", "value": "48"},
+      {"label": "D", "value": "96"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "a₅ = a₁ · q⁴ = 3 × 2⁴ = 48。",
+    "knowledge_point_ids": [62],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "数列专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "等差数列 {aₙ} 中，a₁ = 1，公差 d = 2，则前 10 项和 S₁₀ 的值为：",
+    "question_options": [
+      {"label": "A", "value": "90"},
+      {"label": "B", "value": "100"},
+      {"label": "C", "value": "110"},
+      {"label": "D", "value": "120"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "S₁₀ = 10a₁ + 10×9/2 × d = 10 + 45 × 2 = 100。",
+    "knowledge_point_ids": [63],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "数列专项",
+    "question_type": "1",
+    "question_difficulty": "3",
+    "question_content": "等差数列 {aₙ} 中，a₃ = 7，a₇ = 15，则 a₁ 与公差 d 分别为：",
+    "question_options": [
+      {"label": "A", "value": "a₁ = 3，d = 2"},
+      {"label": "B", "value": "a₁ = 1，d = 3"},
+      {"label": "C", "value": "a₁ = 5，d = 1"},
+      {"label": "D", "value": "a₁ = 2，d = 3"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "a₇ - a₃ = 4d = 8，得 d = 2；a₁ = a₃ - 2d = 7 - 4 = 3。",
+    "knowledge_point_ids": [63],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "函数专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "已知 f(x) = 2x + 1，则 f(f(1)) 的值为：",
+    "question_options": [
+      {"label": "A", "value": "5"},
+      {"label": "B", "value": "6"},
+      {"label": "C", "value": "7"},
+      {"label": "D", "value": "9"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "f(1) = 3，f(f(1)) = f(3) = 2 × 3 + 1 = 7。",
+    "knowledge_point_ids": [56],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "函数专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "二次函数 y = x² - 4x + 3 的最小值为：",
+    "question_options": [
+      {"label": "A", "value": "-2"},
+      {"label": "B", "value": "-1"},
+      {"label": "C", "value": "0"},
+      {"label": "D", "value": "1"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "y = (x - 2)² - 1，当 x = 2 时取最小值 -1。",
+    "knowledge_point_ids": [56],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "函数专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "函数 f(x) = x² - 2x + 5 的图象的对称轴为：",
+    "question_options": [
+      {"label": "A", "value": "直线 x = -1"},
+      {"label": "B", "value": "直线 x = 1"},
+      {"label": "C", "value": "直线 x = 2"},
+      {"label": "D", "value": "直线 x = 5"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "对称轴 x = -b/2a = 2/2 = 1。",
+    "knowledge_point_ids": [57],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "函数专项",
+    "question_type": "1",
+    "question_difficulty": "3",
+    "question_content": "已知 f(x) = 3x - 2，则其反函数 f⁻¹(7) 的值为：",
+    "question_options": [
+      {"label": "A", "value": "2"},
+      {"label": "B", "value": "3"},
+      {"label": "C", "value": "5"},
+      {"label": "D", "value": "19"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "令 3x - 2 = 7，解得 x = 3，即 f⁻¹(7) = 3。",
+    "knowledge_point_ids": [57],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "方程与不等式专项",
+    "question_type": "1",
+    "question_difficulty": "1",
+    "question_content": "方程 x² - 5x + 6 = 0 的两根之和为：",
+    "question_options": [
+      {"label": "A", "value": "-5"},
+      {"label": "B", "value": "5"},
+      {"label": "C", "value": "6"},
+      {"label": "D", "value": "-6"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "由韦达定理，两根之和等于 -(-5)/1 = 5。",
+    "knowledge_point_ids": [58],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "方程与不等式专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "不等式 |x - 2| < 3 的解集为：",
+    "question_options": [
+      {"label": "A", "value": "-1 < x < 5"},
+      {"label": "B", "value": "-3 < x < 3"},
+      {"label": "C", "value": "2 < x < 5"},
+      {"label": "D", "value": "x < -1 或 x > 5"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "|x - 2| < 3 ⇔ -3 < x - 2 < 3 ⇔ -1 < x < 5。",
+    "knowledge_point_ids": [58],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "方程与不等式专项",
+    "question_type": "1",
+    "question_difficulty": "2",
+    "question_content": "方程组 2x + 3y = 12，x - y = 1 的解为：",
+    "question_options": [
+      {"label": "A", "value": "x = 2，y = 3"},
+      {"label": "B", "value": "x = 3，y = 2"},
+      {"label": "C", "value": "x = 4，y = 1"},
+      {"label": "D", "value": "x = 1，y = 4"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "由 x - y = 1 得 x = y + 1，代入 2(y + 1) + 3y = 12，解得 y = 2，x = 3。",
+    "knowledge_point_ids": [59],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "special",
+    "specialty_name": "方程与不等式专项",
+    "question_type": "1",
+    "question_difficulty": "3",
+    "question_content": "当 x > 0 时，x + 4/x 的最小值为：",
+    "question_options": [
+      {"label": "A", "value": "2"},
+      {"label": "B", "value": "4"},
+      {"label": "C", "value": "6"},
+      {"label": "D", "value": "8"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "由均值不等式 x + 4/x ≥ 2√(x · 4/x) = 4，当且仅当 x = 2 时取等号。",
+    "knowledge_point_ids": [59],
+    "chapter_name": null,
+    "node_name": null,
+    "source": "联调补录"
+  }
+]
