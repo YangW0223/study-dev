@@ -18,13 +18,25 @@ Bugfix
   - 页面回归：2026-09-02，用户确认微信开发者工具页面回归通过；具体设备和账号别名未记录
 - [ ] BF-003 [待回归] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
   - 环境：后端 dev profile、端口 2097；Milvus `question.question_info`；微信开发者工具页面待用同一数据回归
-  - 测试数据：当前 dev 题库数学第 1 章对应知识点 53～63；已有测试记录显示学员 33 在 2026-09-02 14:47:03 出现“两组共 10 题、第一组 1 错、第二组 4 错”的复现轨迹；不记录账号手机号、token
+  - 测试数据：当前 dev 题库数学第 1 章对应知识点 53～63；已有测试记录显示学员 33（知识水平 `study_center`）在 2026-09-02 14:47:03 出现“两组共 10 题、第一组 1 错、第二组 4 错”的复现轨迹；本次在“算术/整数”（知识点 53、54）补充 20 道已发布模块联调题；不记录账号手机号、token
   - 前置条件：模块练习首组正常加载；第一组 5 题全部答对，跳过紧邻的第二组后进入下一组；下一组完成部分正确、部分错误
   - 操作步骤：1. 进入数学课程详情的模块练习；2. 第一组 5 题全部答对；3. 在跳过一组后显示的下一组中作答为部分正确；4. 点击组末“继续”并观察 SSE 事件和页面题目数
   - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题；题库不足时提示提前结束，最后一题下方显示“查看报告”
-  - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；当前版本已进入第 4 组取题逻辑，但当前数学第 1 章按策略和已做题过滤后不足 5 题，会收到 `no_find_question`，因此不会追加题目；此前前端对该事件静默处理且最后一题仍显示“继续”
-  - 证据：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错；当前 Milvus 第 1 章题量按难度 4/5/6/7/8 为 4/4/3/3/3，且这些难度的已发布题为 0；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
+  - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；修复组状态后曾因题库策略库存不足收到 `no_find_question`，不会追加题目；补充题目后，按 `study_center` 的“第一组全对、跳过第二组、第三组部分作答”路径可连续取满第 3 个显示分组，并继续尝试第 4 组。题量不足分支仍保留，用于验证提示和报告入口
+  - 证据：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错；补题前 Milvus 第 1 章匹配题按难度 L4/L5/L6/L7/L8 为 4/4/3/3/3，补题后（知识点 53、54）为 L4/L5/L6/L7/L8/L9 = 8/9/8/6/5/1；策略模拟显示 `study_center` 首组、跳组后的下一组及部分作答后的后续组均为 5 题；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
   - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
-  - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及
-  - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待补足并发布目标章节题库后执行
-  - 回归结果：代码回归通过；当前数据不足场景按既有规则正常发送 `no_find_question` 并结束，题库补足后的微信开发者工具回归待执行
+  - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。查看报告保存后未跳转的问题另记 BF-004。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及；补题前快照见 `sql-backup/20260902-192438/`
+  - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；Milvus 补题后策略库存校验通过；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待执行
+  - 回归结果：代码与题库数据校验通过；补题后的微信开发者工具完整回归待执行
+- [ ] BF-004 [待回归] weapp / 课程详情(数学)/模块练习：题量不足提前结束时点击“查看报告”切回第一题且报告未打开
+  - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
+  - 测试数据：沿用 BF-003 的数学第 1 章题库不足场景；账号、学员 id、章节 id 不写入敏感信息
+  - 前置条件：模块练习已加载至少一组题；后端因 `no_find_question` 正常结束；当前最后一题已作答并显示解析
+  - 操作步骤：1. 在题量不足提示后观察最后一题下方按钮；2. 点击“查看报告”；3. 观察题目位置和页面跳转
+  - 预期结果：结果保存完成后直接进入本次练习报告，报告使用本次提交快照；不应先切到第 1 题，也不需要再次点击按钮
+  - 实际结果：此前点击按钮仍走通用交卷逻辑，保存后把 `currentIndex` 重置为 0，但没有继续调用报告跳转，页面停在第 1 题
+  - 证据：代码链路为 `handleEndAction` → `handleSubmitPaper(true)`；`handleSubmitPaper` 普通交卷分支固定 `setCurrentIndex(0)`，且没有保存完成回调连接 `handleFinish`
+  - 定位与影响：weapp 练习页保存完成与报告导航的状态竞态；结果已保存但用户无法查看本次报告；P1
+  - 修复记录：2026-09-02，`ExerciseContainer` 增加保存完成回调和回调等待 ref；“查看报告”保存完成后直接调用报告导航，保存中点击也会排队到保存完成后执行，并在该路径保留当前最后一题下标。无接口契约变化，study/back 不涉及
+  - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；微信开发者工具页面回归待执行
+  - 回归结果：待使用 BF-003 同一账号、题库和操作步骤验证“一次点击直接进入报告”
