@@ -21,10 +21,10 @@ Bugfix
   - 测试数据：当前 dev 题库数学第 1 章对应知识点 53～63；已有测试记录显示学员 33 在 2026-09-02 14:47:03 出现“两组共 10 题、第一组 1 错、第二组 4 错”的复现轨迹；不记录账号手机号、token
   - 前置条件：模块练习首组正常加载；第一组 5 题全部答对，跳过紧邻的第二组后进入下一组；下一组完成部分正确、部分错误
   - 操作步骤：1. 进入数学课程详情的模块练习；2. 第一组 5 题全部答对；3. 在跳过一组后显示的下一组中作答为部分正确；4. 点击组末“继续”并观察 SSE 事件和页面题目数
-  - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题
-  - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；当前版本已进入第 4 组取题逻辑，但当前数学第 1 章按策略和已做题过滤后不足 5 题，会收到 `no_find_question`，因此仍不会追加题目；修复前前端对该事件静默处理，用户不知道练习为何提前结束
+  - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题；题库不足时提示提前结束，最后一题下方显示“查看报告”
+  - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；当前版本已进入第 4 组取题逻辑，但当前数学第 1 章按策略和已做题过滤后不足 5 题，会收到 `no_find_question`，因此不会追加题目；此前前端对该事件静默处理且最后一题仍显示“继续”
   - 证据：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错；当前 Milvus 第 1 章题量按难度 4/5/6/7/8 为 4/4/3/3/3，且这些难度的已发布题为 0；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
   - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
-  - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及
+  - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及
   - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待补足并发布目标章节题库后执行
   - 回归结果：代码回归通过；当前数据不足场景按既有规则正常发送 `no_find_question` 并结束，题库补足后的微信开发者工具回归待执行
