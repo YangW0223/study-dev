@@ -543,6 +543,138 @@ Authorization: Bearer <token>
 
 不会一上来就陷入具体业务细节里。
 
+### 11.1 可直接执行的学习计划
+
+如果你是前端，不需要先把完整 Java 教材学完。建议遵循“先能跑、再能读、最后能改”的顺序，始终从一个真实页面动作开始追踪：
+
+`页面操作 -> 前端请求层 -> HTTP 接口 -> Controller -> Service -> Mapper/外部服务 -> 数据存储 -> 响应 -> 页面状态`
+
+#### 第 0 步：准备本地环境
+
+先阅读 [`study/docs/环境搭建.md`](../study/docs/环境搭建.md)，确认：
+
+1. `mvn -v` 显示 Java 21。
+2. MySQL、Redis、MinIO、Milvus 容器已启动，数据库表结构和基础数据已导入。
+3. Milvus 已创建 `question` 数据库和 `question_info` 集合；题目数据不在 MySQL。
+4. 在 `study/` 目录先执行 `mvn clean install`，再启动唯一可运行的 `study-biz` 模块：
+
+   ```bash
+   mvn spring-boot:run -pl study-biz
+   ```
+
+5. 后端默认使用 `dev` profile，端口是 `2097`；启动后检查 `/v3/api-docs` 和 `/swagger-ui.html`。
+
+#### 第 1 课：完整追踪登录链路
+
+建议先学习管理后台登录，因为它不依赖短信和微信授权：
+
+```text
+back 登录页
+  -> POST /sys_user/username_login
+  -> 保存 token
+  -> GET /sys_user/current_info
+  -> GET /sys_user/page
+```
+
+前端入口：
+
+- `back/src/views/login/`
+- `back/src/api/login/index.ts`
+- `back/src/utils/request.ts`
+
+后端入口：
+
+- `study-biz/.../sys/user/controller/SysUserInfoController.java`
+- `study-biz/.../sys/user/service/SysUserInfoServiceImpl.java`
+- `study-common/.../security/service/TokenService.java`
+- `study-common/.../security/filter/TokenAuthenticationFilter.java`
+- `study-common/.../security/config/ResourceServerConfiguration.java`
+
+需要回答这些问题：
+
+- 登录接口为什么可以匿名访问？
+- token 保存在哪里，后续请求怎样携带？
+- 后端如何从 token 找到用户？
+- `current_info` 返回的用户信息从哪里来？
+- `/sys_user/page` 为什么会返回 401 或 403？
+
+小程序侧再用同样方法追踪：
+
+```text
+weapp 登录页
+  -> POST /student/mobile_login 或 /student/wx_mobile_login
+  -> GET /student/current_info
+```
+
+对应文件是 `weapp/src/services/auth.ts`、`weapp/src/services/user.ts`、`weapp/src/services/request.ts` 和 `weapp/src/store/user.ts`。
+
+#### 第 2 课：普通 CRUD 和接口契约
+
+按“系统用户 -> 字典 -> 内容 -> 课程 -> 学生”的顺序阅读。每个接口都要同时看：
+
+- `study-api` 中的 DTO、VO、Query、枚举；
+- `study-biz` 中的 Controller、Service、Mapper 和 XML；
+- `study-common` 中的统一响应、异常、分页和 MyBatis 公共配置；
+- `back/src/api/` 或 `weapp/src/services/` 的实际消费方式。
+
+重点理解：参数如何绑定到 DTO、校验何时发生、VO 如何组装、分页参数如何转换、SQL 读写哪些表，以及异常如何变成前端能识别的 `code/msg/data`。
+
+#### 第 3 课：权限、数据库和外部服务
+
+先学习 `@PreAuthorize("hasAuthority('xxx')")`、角色、菜单和权限标识，再学习：
+
+- MySQL：用户、课程、知识点、学习记录等关系型数据；
+- Redis：token、验证码和缓存；
+- MinIO：图片、视频和文件对象；
+- Milvus：题目数据和题库检索；
+- 事务：一组写操作为什么必须一起成功或失败；
+- `dev`/`prod` 配置、日志和 Docker 服务之间的关系。
+
+注意：前端的 `v-auth` 只负责按钮显隐，真正的权限边界在后端鉴权；题目页面没有数据时，不能只检查 MySQL，还要检查 Milvus 集合、发布状态和查询参数。
+
+#### 第 4 课：学习业务和题库
+
+最后再学习这条业务链：
+
+`课程 -> 知识树 -> 知识点详情 -> 视频 -> 练习 -> 做题记录 -> 学习报告/错题本`
+
+重点阅读 `knowledge`、`video`、`question`、`doquestion`、`student` 模块，以及小程序的 `weapp/src/services/learn.ts`。模块练习还要理解 `POST /module_question`、SSE 分组下题、重复提交、断网和 `no_find_question` 等状态。
+
+#### 建议的四周节奏
+
+| 时间 | 学习主题 | 完成标准 |
+|---|---|---|
+| 第 1 周 | HTTP、Maven、Spring Boot、登录、统一响应 | 能画出登录到 `current_info` 的请求链路 |
+| 第 2 周 | DTO/VO、参数校验、CRUD、MyBatis、分页 | 能独立解释一个列表页的 SQL 和响应字段来源 |
+| 第 3 周 | Spring Security、角色菜单、Redis、MinIO、课程知识树 | 能判断 401/403、缓存和文件 URL 问题的排查方向 |
+| 第 4 周 | Milvus、做题记录、统计、SSE 模块练习 | 能说明一题提交后如何保存、统计并更新页面 |
+
+#### 每个接口都用同一张学习卡片
+
+```text
+页面和用户动作：
+请求方法、路径和请求头：
+查询参数 / 请求体：
+响应 code、msg、data：
+Controller：
+Service 业务规则：
+Mapper 或外部服务：
+数据最终落点：
+失败状态及页面表现：
+```
+
+#### 接口变更后的学习和联动
+
+真正修改后端接口时，按下面顺序验证：
+
+1. 重启后端，确认 `http://localhost:2097/v3/api-docs` 已更新。
+2. 在 `weapp/` 执行 `pnpm gen:api`，再按影响范围修改 services 和页面。
+3. 检查 `back/src/api/` 及页面引用；后台接口是手写 axios，需要手动同步。
+4. 按受影响端执行 `pnpm test`、`pnpm lint`、`pnpm typecheck` 或 `npm run check`。
+5. 用 Swagger/curl 和微信开发者工具分别验证请求、响应和页面状态。
+
+学习过程中始终记住：后端 Long ID 在前端通常按字符串处理；枚举要区分 label 和 value；`{ code: 0, data, msg }` 才是项目的成功响应；直接 SQL 修改带缓存的数据后，可能需要清理 Redis。
+
 ## 12. 前端学习 `study` 的核心结论
 
 你最终要形成的心智模型是：
