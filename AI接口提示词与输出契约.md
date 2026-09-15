@@ -2,17 +2,18 @@
 
 > 状态：当前实现
 > 最后更新：2026-09-15
-> 适用范围：学习报告建议、课程学习路径通知、本节测评复盘
+> 适用范围：学习报告建议、课程学习路径通知、本节测评复盘、错题本 AI 复盘
 > 相关文档：[`小程序AI功能接入规则与规划.md`](./小程序AI功能接入规则与规划.md)、[`后端AI框架前端理解.md`](./后端AI框架前端理解.md)
 
-本文档记录三个面向小程序的 AI 接口当前实际使用的 Prompt、动态数据和输出约束。Prompt 由后端在请求时根据业务统计动态拼接，不是数据库中的固定文本。
+本文档记录面向小程序的 AI 接口 Prompt、动态数据和输出约束。当前已实现接口的 Prompt 由后端在请求时根据业务统计动态拼接，不是数据库中的固定文本；规划中接口会明确标注“待接入”，不能当成已上线能力。
 
 ## 1. 通用规则
 
-- 三个服务当前的 `PROMPT_VERSION` 均为 `v1`。Prompt 语义发生变化时，必须同步提升对应服务的版本，否则已有 AI 结果可能继续被复用。
-- 三个接口都通过 `AiChatService` 将完整 Prompt 作为 user message 发送；当前没有额外的业务 system prompt。
+- 当前已接入的四个服务 `PROMPT_VERSION` 均为 `v1`。Prompt 语义发生变化时，必须同步提升对应服务的版本，否则已有 AI 结果可能继续被复用。
+- 当前已接入的四个接口都通过 `AiChatService` 将完整 Prompt 作为 user message 发送；当前没有额外的业务 system prompt。
 - 学习报告建议和课程阶段通知只把系统已计算的学习统计交给 AI，不传手机号、昵称或 token。
 - 本节测评复盘只接收本次报告统计摘要，不接收题干、选项、正确答案、用户答案或解析。
+- 错题本 AI 复盘只传错题统计、知识点聚合和错题来源，不传完整题干、选项、正确答案、用户答案或解析。
 - AI 只能生成文案，不能决定正确率、掌握度、学习阶段、Tab、跳转路径或统计口径。
 - 生成失败、输出不符合约束或保存失败时，不使用固定假文案伪装成 AI 结果；前端展示对应的不可用状态和重试入口。
 
@@ -120,7 +121,102 @@
 - 当前后端校验还兼容 `{"advice": {...}}` 包装形式；所有文本仍必须是包含中文的合法内容。
 - 结果保存到 `do_question_result_ai_advice`，按“学员 + 报告统计指纹 + 模型 + Prompt 版本”复用。
 
-## 5. 变更规则
+## 5. `GET /student/error_book_ai_advice`：错题本 AI 复盘
+
+实现：[ErrorBookAiAdviceService.java](../study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/ErrorBookAiAdviceService.java) 的 `buildPrompt`。
+
+> 状态：当前实现
+> 后端 Service：`ErrorBookAiAdviceService`
+> `PROMPT_VERSION`：`v1`
+
+错题本 AI 复盘当前做“基于统计的课程级复盘”，不做“题目级逐题讲解”。原因是逐题讲解需要把题干、选项、正确答案、用户答案或解析传给 AI，成本、隐私和准确性风险更高。
+
+### 5.1 Prompt 固定部分
+
+```text
+你是学习助手。请根据以下系统已经计算好的错题本数据，生成错题复盘建议。
+要求：
+1. 只输出 JSON，不要输出 Markdown、解释或额外文本。
+2. JSON 格式必须是对象，字段为 summary、mistakeTypes、weakPoints、nextActions。
+3. summary 不超过80个汉字，用一句话总结当前错题风险和复习重点。
+4. mistakeTypes 是数组，长度 1~3，每项不超过24个汉字，用于概括可能的错误类型，例如“概念理解不稳”“计算过程易错”“审题不够细致”“方法选择不熟”。
+5. weakPoints 是数组，长度 1~5，每项不超过24个汉字，只能使用输入数据中出现的知识点名称，不得虚构知识点。
+6. nextActions 是数组，长度 1~4，每项不超过36个汉字，必须具体、可执行。
+7. 不得虚构题目、知识点、成绩、日期或学习记录。
+8. 不得改变错题数量、订正状态、掌握度、排序或错题移除规则。
+9. 语气鼓励但直接，避免空泛口号。
+```
+
+### 5.2 动态数据
+
+固定部分之后追加以下数据：
+
+```text
+课程：{courseName}，课程编码={courseCode}
+错题总览：错题总数={totalWrongCount}，未订正={unfixedWrongCount}，已订正={fixedWrongCount}，今日新增={todayNewWrongCount}
+错题来源：知识点练习={knowledgeWrongCount}，模块练习={moduleWrongCount}，专项练习={specialWrongCount}，模拟题={mockWrongCount}，真题={realWrongCount}
+重复出错知识点Top5：{knowledgePointName}(错题数={wrongCount}，未订正={unfixedCount});
+最近新增错题知识点Top5：{knowledgePointName}(近7天新增={recentWrongCount});
+```
+
+没有错题来源或知识点聚合数据时，对应值使用 `0` 或 `无`。重复出错知识点 Top5 和最近新增错题知识点 Top5 由后端统计排序后传入，AI 只能解释，不负责重新排序。
+
+### 5.3 建议输出示例
+
+```json
+{
+  "summary": "当前错题主要集中在函数与数列相关知识点，建议先处理未订正高频错题。",
+  "mistakeTypes": ["概念理解不稳", "方法选择不熟"],
+  "weakPoints": ["函数单调性", "数列求和"],
+  "nextActions": ["先订正未完成错题", "优先复习高频错题知识点", "完成一组同类模块练习"]
+}
+```
+
+### 5.4 输出与保存
+
+后端返回 VO：
+
+```ts
+{
+  aiGenerated: boolean
+  reused: boolean
+  generatedAt: string
+  summary: string
+  mistakeTypes: string[]
+  weakPoints: string[]
+  nextActions: string[]
+}
+```
+
+后端校验：
+
+- `aiGenerated` 由后端设置，不允许模型生成；
+- `summary` 必须非空、包含中文、不超过 80 个汉字；
+- `mistakeTypes` 长度 1～3，每项不超过 24 个汉字；
+- `weakPoints` 长度 1～5，每项不超过 24 个汉字，且必须来自输入知识点列表；
+- `nextActions` 长度 1～4，每项不超过 36 个汉字；
+- 返回 Markdown、额外解释、非法 JSON、空内容、超长内容或虚构知识点时，视为 AI 输出无效；
+- AI 输出无效时不入库，接口返回业务失败，由前端展示不可用和重试。
+
+保存表：
+
+```text
+student_error_book_ai_advice
+```
+
+复用维度：
+
+```text
+学员
++ 课程
++ 错题本统计指纹
++ 模型名称
++ Prompt 版本
+```
+
+错题数量、未订正数量、订正表现、知识点聚合、模型或 Prompt 版本变化时重新生成；统计上下文不变时复用已有结果。
+
+## 6. 变更规则
 
 修改任一 Prompt 的角色、业务目标、输入字段、输出格式、长度限制或语气要求时：
 

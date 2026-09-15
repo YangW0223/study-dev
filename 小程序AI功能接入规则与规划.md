@@ -24,9 +24,10 @@
   - [5.1 课程详情 AI 通知](#51-课程详情-ai-通知)
   - [5.2 学习报告 AI 建议](#52-学习报告-ai-建议)
   - [5.3 本节测评报告 AI 复盘](#53-本节测评报告-ai-复盘)
+  - [5.4 错题本 AI 复盘](#54-错题本-ai-复盘)
 - [6. 当前待完善但不阻塞使用的 AI 工程项](#6-当前待完善但不阻塞使用的-ai-工程项)
+  - [6.1 Prompt 配置策略](#61-prompt-配置策略)
 - [7. 后续建议接入的 AI 功能](#7-后续建议接入的-ai-功能)
-  - [P1：错题本 AI 复盘](#p1错题本-ai-复盘)
   - [P1/P2：知识点学习页 AI 讲解 / 易错提醒](#p1p2知识点学习页-ai-讲解--易错提醒)
   - [P2：待提升知识点个性化学习计划](#p2待提升知识点个性化学习计划)
   - [P2：近 7 天趋势 AI 总结](#p2近-7-天趋势-ai-总结)
@@ -92,6 +93,7 @@ AI 不应该生成或改写：
 | 课程详情 AI 通知 | 课程详情顶部学习路径卡片 | 页面显示、练习返回、手动重试 | `GET /student/study_stage_notice/{courseCode}` | `StudyStageNoticeService` | `student_study_stage_notice` | ✅ 已接入 |
 | 学习报告 AI 建议 | 我的 → 学习报告 → 学习建议 | 报告统计加载成功后、手动重试 | `GET /student/study_report_ai_advice` | `StudyReportAdviceService` | `student_study_report_advice` | ✅ 已接入 |
 | 本节测评报告 AI 复盘 | 练习结束 → 本节测评报告 | 本次快照存在时自动请求、手动重试 | `POST /do_question_result/ai_advice` | `DoQuestionResultAiAdviceService` | `do_question_result_ai_advice` | ✅ 已接入 |
+| 错题本 AI 复盘 | 课程详情 → 错题本 Tab | 进入课程、练习返回、手动重试 | `GET /student/error_book_ai_advice?courseCode={courseCode}` | `ErrorBookAiAdviceService` | `student_error_book_ai_advice` | ✅ 已接入 |
 
 ## 3. 通用调用链
 
@@ -425,6 +427,114 @@ do_question_result_ai_advice
 
 同一份本次报告重复打开时复用已有 AI 复盘；报告统计、知识点表现、模型或 Prompt 版本变化时重新生成。
 
+### 5.4 错题本 AI 复盘
+
+#### 功能目标
+
+课程详情「错题本」Tab 新增课程级 AI 复盘，用来解释当前错题本的主要风险、重复出错知识点、可能错误类型，并给出下一步订正和复习建议。
+
+AI 只生成：
+
+- `summary`：错题本整体复盘；
+- `mistakeTypes`：主要错误类型；
+- `weakPoints`：优先复习知识点；
+- `nextActions`：下一步行动建议。
+
+AI 不参与：
+
+- 错题数量统计；
+- 未订正/已订正判断；
+- 今日新增错题数；
+- 错题移除方式；
+- 错题列表排序；
+- 题目对错判定；
+- 知识点分组树。
+
+#### 前端调用时机
+
+小程序错题本面板在以下场景请求 AI 复盘：
+
+- 进入课程详情并显示错题本面板；
+- 从练习页返回课程详情，页面 `useDidShow` 递增 `refreshKey` 后；
+- AI 复盘失败后用户点击“重试”。
+
+筛选条变更只重新请求错题列表，不触发 AI 复盘。原因是 AI 复盘按“整门课当前错题本”生成，筛选只是前端查看当前列表的方式。
+
+#### 调用链
+
+```text
+课程详情 → 错题本 Tab
+→ ErrorBookPanel
+→ fetchErrorBookAiAdvice(courseCode)
+→ GET /student/error_book_ai_advice?courseCode={courseCode}
+→ StudentInfoController
+→ ErrorBookAiAdviceService
+→ StudentInfoServiceImpl.getStudentErrorQuestionBook(courseCode)
+→ ErrorBookAiAdviceService.buildPrompt()
+→ AiChatService.chat(prompt)
+→ student_error_book_ai_advice
+```
+
+#### 后端传给 AI 的数据
+
+后端只把错题统计摘要传给 AI：
+
+- 课程编码和课程名称；
+- 当前错题总数；
+- 未订正错题数；
+- 已订正错题数；
+- 今日新增错题数；
+- 错题来源统计：知识点练习、模块练习、专项、模拟、真题；
+- 重复出错知识点 Top5；
+- 最近新增错题知识点 Top5。
+
+不传：
+
+- 题干；
+- 选项；
+- 正确答案；
+- 用户答案；
+- 解析；
+- 手机号、昵称或 token。
+
+#### 前端展示规则
+
+- 有错题时展示“AI错题复盘”卡片；
+- 加载中展示骨架屏；
+- 成功后默认折叠，只展示最多两行 summary 和“展开”入口，避免长建议把错题列表顶得过低；
+- 展开后展示 summary、错误类型、薄弱知识点和下一步行动，再次点击标题栏“收起”可折回；
+- 只展示 `aiGenerated=true` 且结构合法的结果；
+- 接口失败、返回非法、超长或 `aiGenerated` 非 true 时展示“AI错题复盘暂不可用，请稍后重试”和重试入口；
+- 不展示前端固定假建议；
+- 无错题时不展示 AI 复盘卡。
+
+#### 后端复用规则
+
+结果存储在 MySQL 表：
+
+```text
+student_error_book_ai_advice
+```
+
+复用维度：
+
+```text
+学员
++ 课程
++ 错题本统计指纹
++ 模型名称
++ Prompt 版本
+```
+
+相同学员、课程、错题本统计指纹、模型和 Prompt 版本时复用已有结果；错题总数、未订正数、今日新增、错题来源、知识点聚合、模型或 Prompt 版本变化时重新生成。
+
+#### 已知边界
+
+- 当前只做课程级错题复盘，不做题目级逐题讲解；
+- MySQL 唯一键保证每个学员每门课程只保留一条当前有效结果；
+- 极端并发下仍可能重复调用模型，生成任务去重/处理中状态见 D40/E13；
+- 新增表需要执行 `study/sql/20260915_d43_student_error_book_ai_advice.sql`。
+
 ## 6. 当前待完善但不阻塞使用的 AI 工程项
 
 | 编号 | 问题 | 当前状态 | 后续方向 |
@@ -433,70 +543,58 @@ do_question_result_ai_advice
 | 运维观测 | AI 调用成功率、耗时、错误原因、成本不可视 | 当前主要依赖后端日志 | 增加 AI 调用日志表或监控指标 |
 | 人工审核 | AI 文案无法在后台查看、审核、重试 | 当前无后台入口 | 视运营需求在 back 增加 AI 结果查看和重试 |
 | Prompt 评估 | Prompt v1 已可用，但缺真实样本评估集 | 当前靠接口联调和人工观察 | 收集典型学生数据，建立文案质量检查表 |
+| Prompt 后台配置 | Prompt 当前固定写在后端代码中 | 当前阶段保持后端固定更稳 | 后续运营需要频繁调整时，再做 back 版本化配置 |
+
+### 6.1 Prompt 配置策略
+
+当前四个已接入 AI 功能的 Prompt 均固定写在后端 Service 中，具体 Prompt 和输出契约维护在 [`AI接口提示词与输出契约.md`](./AI接口提示词与输出契约.md)。
+
+当前阶段建议继续保持“后端固定 Prompt”：
+
+- 规则稳定，方便和代码、测试、`PROMPT_VERSION` 一起管理；
+- 出现问题时容易回滚；
+- 不会因为后台临时改 Prompt，导致模型输出格式变化、前端解析失败；
+- 当前 AI 文案仍处于真实数据效果验证阶段，不宜同时引入过多变量。
+
+back 管理后台可配置 Prompt 属于后续 P2 能力，不是当前 AI 接入的必需项。只有当运营确实需要频繁调文案风格、提示策略或测试不同 Prompt 时，再考虑建设。
+
+如果后续要做 back 可配置，不能只做一个文本框，至少需要补齐：
+
+- Prompt 配置表；
+- 功能类型，例如 `study_stage_notice`、`study_report_advice`、`exercise_report_ai_advice`、`error_book_ai_advice`；
+- Prompt 版本；
+- 草稿、已发布、停用状态；
+- 变量占位符校验；
+- 输出格式说明和校验规则；
+- 测试生成入口；
+- 发布确认；
+- 修改记录；
+- 回滚能力；
+- 权限控制；
+- 后端默认 Prompt 兜底。
+
+推荐的后续形态：
+
+```text
+back 管理后台
+→ 编辑 Prompt 草稿
+→ 后端校验变量和输出约束
+→ 测试生成
+→ 发布为新版本
+→ weapp 下次请求 AI 接口
+→ 后端读取已发布 Prompt
+→ 根据 Prompt 版本生成或复用 AI 结果
+```
+
+关键约束：
+
+- 后台发布 Prompt 时必须生成新版本；
+- Prompt 版本变化后，已有 AI 结果不能继续按旧版本复用；
+- 后端必须保留代码内默认 Prompt，避免数据库配置缺失导致 AI 功能不可用；
+- 只有具备权限的管理员或运营负责人可以发布；
+- 后台编辑不能破坏前端依赖的输出结构。
 
 ## 7. 后续建议接入的 AI 功能
-
-### P1：错题本 AI 复盘
-
-#### 为什么值得做
-
-错题本天然适合 AI，因为用户关心的不是“我错了几道”，而是：
-
-- 最近主要错在哪里；
-- 哪些知识点反复错；
-- 应该先复习哪个；
-- 是概念不清、计算失误、审题问题，还是方法不熟；
-- 接下来怎么练。
-
-#### 当前非 AI 链路
-
-```text
-课程详情
-→ 错题本 Tab
-→ ErrorBookPanel
-→ fetchErrorBook(courseCode, filters)
-→ GET /student/error_book
-→ 前端展示错题统计、筛选、知识点分组
-```
-
-#### 建议后端接口
-
-```text
-GET /student/error_book_ai_advice?courseCode={courseCode}
-```
-
-建议响应：
-
-```ts
-{
-  aiGenerated: boolean
-  reused: boolean
-  generatedAt: string
-  summary: string
-  mistakeTypes: string[]
-  weakPoints: string[]
-  nextActions: string[]
-}
-```
-
-#### 建议 Prompt 输入
-
-- 课程编码和课程名称；
-- 当前错题总数；
-- 近 7 天新增错题数；
-- 未订正错题数；
-- 已订正错题数；
-- 按知识点聚合的错题数量；
-- 重复出错知识点 TopN；
-- 最近订正正确率；
-- 错题来源：知识点练习、模块练习、专项、模拟、真题。
-
-#### 注意边界
-
-- AI 不重新判定题目对错；
-- AI 不改变错题移除规则；
-- AI 不决定错题列表排序；
-- 不建议把完整题干、答案、解析传给 AI，除非后续明确需要“题目级诊断”并做好脱敏和成本控制。
 
 ### P1/P2：知识点学习页 AI 讲解 / 易错提醒
 
@@ -764,3 +862,5 @@ GET /knowledge/graph_ai_guide?courseCode={courseCode}
 - 2026-09-11：补充三个 AI 接口的当前 Prompt 与输出契约；课程详情通知、学习报告建议、本节测评复盘加载期间统一使用骨架屏，不展示固定业务结论文案。
 - 2026-09-15：按“后端时间不变”原则统一 AI 同步请求端到端超时预算：weapp 三个 AI 接口等待 200 秒，覆盖后端模型连接/读取超时 10 秒/180 秒，并预留约 10 秒给后端清洗、入库和响应；生成任务去重/处理中状态仍登记在 D40/E13。
 - 2026-09-15：本文档由《课程详情 AI 通知生成规则》升级为《小程序 AI 功能接入规则与规划》，补齐学习报告 AI 建议、本节测评 AI 复盘规则，并新增错题本 AI 复盘、知识点 AI 讲解、弱点学习计划、趋势总结、全错提示和知识图谱解读的后续规划。
+- 2026-09-15：补充 Prompt 配置策略：当前阶段继续保持后端固定 Prompt；back 管理后台可配置作为后续 P2 能力，必须具备版本化、发布、回滚、变量校验、测试生成和默认 Prompt 兜底，不能只做可编辑文本框。
+- 2026-09-15：接入课程详情「错题本」AI 复盘，当前小程序已接入 AI 同步接口增加为四个；新增接口、Prompt 契约、MySQL 复用规则和前端骨架/失败态规则。
