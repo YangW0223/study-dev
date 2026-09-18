@@ -1,8 +1,8 @@
 # AI 接口提示词与输出契约
 
 > 状态：当前实现
-> 最后更新：2026-09-16
-> 适用范围：学习报告建议、课程学习路径通知、本节测评复盘、错题本 AI 复盘
+> 最后更新：2026-09-17
+> 适用范围：学习报告建议、课程学习路径通知、本节测评复盘、错题本 AI 复盘、知识点学习建议
 > 相关文档：[`小程序AI功能接入规则与规划.md`](./小程序AI功能接入规则与规划.md)、[`后端AI框架前端理解.md`](./后端AI框架前端理解.md)
 
 本文档记录面向小程序的 AI 接口 Prompt、动态数据和输出约束。当前已实现接口的 Prompt 由后端在请求时根据业务统计动态拼接，不是数据库中的固定文本；规划中接口会明确标注“待接入”，不能当成已上线能力。
@@ -10,7 +10,7 @@
 ## 1. 通用规则
 
 - 当前已接入的学习报告建议、课程阶段通知和本节测评复盘服务 `PROMPT_VERSION` 为 `v1`；错题本 AI 复盘因本次白名单规则变化已升级为 `v2`。Prompt 语义发生变化时，必须同步提升对应服务的版本，否则已有 AI 结果可能继续被复用。
-- 当前已接入的四个接口都通过 `AiChatService` 将完整 Prompt 作为 user message 发送；当前没有额外的业务 system prompt。
+- 当前已接入的五个接口都通过 `AiChatService` 将完整 Prompt 作为 user message 发送；当前没有额外的业务 system prompt。
 - 学习报告建议和课程阶段通知只把系统已计算的学习统计交给 AI，不传手机号、昵称或 token。
 - 本节测评复盘只接收本次报告统计摘要，不接收题干、选项、正确答案、用户答案或解析。
 - 错题本 AI 复盘只传错题统计、知识点聚合和错题来源，不传完整题干、选项、正确答案、用户答案或解析。
@@ -220,7 +220,85 @@ student_error_book_ai_advice
 
 错题数量、未订正数量、订正表现、知识点聚合、模型或 Prompt 版本变化时重新生成；统计上下文不变时复用已有结果。
 
-## 6. 变更规则
+## 6. `GET /student/knowledge_point_ai_advice/{knowledgePointId}`：知识点学习建议
+
+实现：[KnowledgePointAiAdviceService.java](../study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/KnowledgePointAiAdviceService.java) 的 `buildPrompt`。
+
+> 状态：当前实现
+> `PROMPT_VERSION`：`v1`
+
+该接口服务知识点学习页的“AI学习建议”卡片，生成知识点解释、常见易错点、学习建议和下一步行动。知识点是否存在、知识点类型、难度、掌握度、考频和练习统计均由后端确定性逻辑负责，AI 不能改写这些结果。
+
+### 6.1 Prompt 固定部分
+
+```text
+你是学习助手。请根据以下系统已经计算好的知识点元信息和学习统计，生成知识点学习建议。
+要求：
+1. 只输出 JSON 对象，不要输出 Markdown、解释或额外文本。
+2. JSON 字段必须为 summary、explanation、commonMistakes、studyTips、nextActions。
+3. summary 不超过80个汉字；explanation 不超过120个汉字。
+4. commonMistakes、studyTips、nextActions 都是数组，长度为1~3，每项不超过36个汉字。
+5. 所有展示文本必须是中文，必须基于输入数据，不得虚构知识点或学习记录。
+6. AI 只负责解释和建议，不改变系统统计、掌握度、难度或练习规则。
+```
+
+### 6.2 动态输入
+
+固定部分之后追加以下后端已计算的元信息和统计：
+
+```text
+课程编码：{courseCode}
+章节：{chapterName}
+小节：{nodeName}
+知识点：{knowledgePointName}
+知识点编码：{knowledgePointCode}
+难度：{difficultyDesc}（{difficulty}）
+历史做题次数：{doQuestionCount}
+最近三次练习批次数：{recentPracticeCount}
+最近三次绿色结果数：{recentGreenCount}
+最近掌握度：{recentMasteryDegree}%
+最近掌握状态：{recentMasteryColor}
+真题考频年份：{realYears}
+```
+
+输入来源为 `KnowledgeInfo`、`StudentInfoServiceImpl.getStudentStudyKnowledgePointInfo(knowledgePointId)` 和 `getStudentStudyDetails(knowledgePointId)`。只传课程/章节/知识点名称、难度、做题统计、最近掌握统计和真题考频年份；不传题干、选项、正确答案、用户答案、解析、手机号、昵称或 token。统计值缺失时使用 `0`，文本或考频缺失时使用 `无`。
+
+### 6.3 输出契约
+
+模型应返回 JSON 对象，也兼容外层包装为 `{"advice": {...}}`：
+
+```json
+{
+  "summary": "先理解当前知识点的核心概念和适用场景。",
+  "explanation": "用简短、易懂的话说明知识点之间的关系，并提醒学习重点。",
+  "commonMistakes": ["混淆概念边界", "套用公式前未确认条件"],
+  "studyTips": ["先看例题，再整理核心条件"],
+  "nextActions": ["完成一组同类练习并订正错题"]
+}
+```
+
+后端会清理 Markdown 标记、引号边界和换行，并校验：`summary` 为 1～80 个汉字且包含中文；`explanation` 为 1～120 个汉字且包含中文；`commonMistakes`、`studyTips`、`nextActions` 均为 1～3 项，每项为 1～36 个汉字且包含中文。非法 JSON、数组/文本根节点、缺字段、空内容、超长内容或不含中文均视为失败；校验失败只在日志记录最多 500 个字符的截断原始结果，不落库，不返回固定假建议。
+
+### 6.4 保存与复用
+
+有效结果保存到 MySQL 表：
+
+```text
+student_knowledge_point_ai_advice
+```
+
+每个 `studentId + knowledgePointId` 只保留当前有效记录。复用维度为：
+
+```text
+学员
++ 知识点学习上下文 SHA-256 指纹
++ 模型名称
++ Prompt 版本
+```
+
+指纹至少包含知识点 id、知识点名、课程编码、章节/小节名、知识点编码、难度、历史做题次数、最近三次练习批次数、最近三次绿色结果数、最近掌握度、最近掌握状态、真题考频年份和 Prompt 版本相关上下文。上下文、模型和 Prompt 版本均未变化时直接复用；统计/元信息、模型或 Prompt 版本变化时调用 AI 并覆盖当前记录。当前不使用 Redis TTL，也不因学习时间经过或重复进入页面强制生成新内容。
+
+## 7. 变更规则
 
 修改任一 Prompt 的角色、业务目标、输入字段、输出格式、长度限制或语气要求时：
 

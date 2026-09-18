@@ -1,13 +1,13 @@
 # 后端 AI 框架前端理解
 
 > 状态：当前实现
-> 最后更新：2026-09-15
+> 最后更新：2026-09-17
 > 适用对象：前端同学学习 `study/` 后端 AI 能力
 > 相关文档：[`前端视角理解study.md`](./前端视角理解study.md)、[`小程序AI功能接入规则与规划.md`](./小程序AI功能接入规则与规划.md)、[`AI接口提示词与输出契约.md`](./AI接口提示词与输出契约.md)
 
 本文档回答一个核心问题：
 
-> 在我们给小程序接入课程通知、学习报告建议、本节测评复盘这些 AI 功能之前，后端是不是已经有 AI 框架？
+> 在我们给小程序接入课程通知、学习报告建议、本节测评复盘、错题复盘和知识点学习建议这些 AI 功能之前，后端是不是已经有 AI 框架？
 
 结论是：**有。**
 
@@ -241,8 +241,10 @@ QuestionController.test()
 | 课程详情 AI 通知 | 课程详情顶部学习路径 | `GET /student/study_stage_notice/{courseCode}` | `StudyStageNoticeService` | `student_study_stage_notice` |
 | 我的 → 学习报告 AI 建议 | 我的 → 学习报告 → 学习建议 | `GET /student/study_report_ai_advice` | `StudyReportAdviceService` | `student_study_report_advice` |
 | 本节测评报告 AI 复盘 | 练习结束后的本节测评报告 | `POST /do_question_result/ai_advice` | `DoQuestionResultAiAdviceService` | `do_question_result_ai_advice` |
+| 错题本 AI 复盘 | 课程详情 → 错题本 Tab | `GET /student/error_book_ai_advice?courseCode={courseCode}` | `ErrorBookAiAdviceService` | `student_error_book_ai_advice` |
+| 知识点学习页 AI 学习建议 | 知识点学习页 | `GET /student/knowledge_point_ai_advice/{knowledgePointId}` | `KnowledgePointAiAdviceService` | `student_knowledge_point_ai_advice` |
 
-这三个接口的共同点：
+这五个接口的共同点：
 
 - 前端不直接调用模型；
 - 前端只请求后端业务接口；
@@ -254,7 +256,7 @@ QuestionController.test()
 - 前端只展示 `aiGenerated=true` 且结构合法的结果；
 - 失败时显示不可用和重试，不展示固定假建议。
 
-## 6. 三个 AI 接口分别解决什么问题
+## 6. 五个 AI 接口分别解决什么问题
 
 ### 6.1 课程详情 AI 通知
 
@@ -340,6 +342,52 @@ LearnReportPage
 - AI 只生成 summary、亮点、薄弱点和下一步建议；
 - 本次正确率、错题数、知识点表现仍以本地交卷快照为准。
 
+### 6.4 错题本 AI 复盘
+
+前端入口：
+
+```text
+课程详情 -> 错题本 Tab -> AI错题复盘
+```
+
+调用链：
+
+```text
+ErrorBookPanel
+  -> fetchErrorBookAiAdvice(courseCode)
+  -> GET /student/error_book_ai_advice?courseCode={courseCode}
+  -> StudentInfoController
+  -> ErrorBookAiAdviceService
+  -> AiChatService.chat(prompt)
+  -> student_error_book_ai_advice
+```
+
+AI 接收课程级错题统计和真实薄弱知识点白名单，不接收题干、选项、答案或解析；后端校验通过后才保存，统计指纹、模型或 Prompt 版本变化才重新生成。
+
+### 6.5 知识点学习页 AI 学习建议
+
+前端入口：
+
+```text
+课程详情/知识图谱 -> 知识点学习页 -> AI学习建议
+```
+
+调用链：
+
+```text
+PointPage
+  -> fetchKnowledgePointAiAdvice(knowledgePointId)
+  -> GET /student/knowledge_point_ai_advice/{knowledgePointId}
+  -> StudentInfoController
+  -> KnowledgePointAiAdviceService
+  -> StudentInfoServiceImpl.getStudentStudyKnowledgePointInfo()
+  -> StudentInfoServiceImpl.getStudentStudyDetails()
+  -> AiChatService.chat(prompt)
+  -> student_knowledge_point_ai_advice
+```
+
+后端只把知识点名称、课程/章节/小节、难度、做题次数、最近三次练习掌握统计和真题考频年份交给 AI。AI 仅生成解释、常见易错点、学习建议和下一步行动，不参与掌握度、难度、考频、判分或跳转；有效结果按学员 + 知识点上下文指纹 + 模型 + Prompt 版本长期复用。
+
 ## 7. 前端最需要分清的边界
 
 ### 7.1 AI 不负责确定性数据
@@ -377,7 +425,7 @@ AI 不应该生成或改写：
 
 ### 7.3 结果复用放在后端数据库
 
-三个 AI 功能都不是每次打开页面都必然重新生成。
+五个 AI 功能都不是每次打开页面都必然重新生成。
 
 后端会用类似这样的维度判断是否复用：
 
@@ -398,13 +446,15 @@ AI 不应该生成或改写：
 
 小程序普通接口默认 15 秒超时。
 
-AI 首次生成可能更慢，因此当前三个 AI 接口都单独放宽到 200 秒：
+AI 首次生成可能更慢，因此当前五个 AI 接口都单独放宽到 200 秒：
 
 | AI 功能 | 前端请求 | timeout |
 | --- | --- | --- |
 | 课程详情 AI 通知 | `fetchStudyStageNotice()` | 200 秒 |
 | 我的 → 学习报告 AI 建议 | `fetchStudyReportAdvice()` | 200 秒 |
 | 本节测评报告 AI 复盘 | `fetchExerciseReportAiAdvice()` | 200 秒 |
+| 错题本 AI 复盘 | `fetchErrorBookAiAdvice()` | 200 秒 |
+| 知识点学习页 AI 学习建议 | `fetchKnowledgePointAiAdvice()` | 200 秒 |
 
 如果微信开发者工具 Network 里看到：
 
@@ -469,6 +519,8 @@ QuestionController
 StudyStageNoticeService
 StudyReportAdviceService
 DoQuestionResultAiAdviceService
+ErrorBookAiAdviceService
+KnowledgePointAiAdviceService
 QuestionServiceImpl.test()
 ```
 
