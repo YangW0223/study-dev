@@ -16,6 +16,7 @@
 本目录（`study-dev/`）：小程序接口联调的开发工作区，存放联调文档（如 `小程序联调差距分析.md`）、产品业务规则文档（`产品业务逻辑与规则.md`）与工作区配置。
 
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
+- 小程序 AI 功能的两份文档《小程序AI功能接入规则与规划》《AI接口提示词与输出契约》已于 2026-09-20 迁移至 `../study/docs/`（Prompt 集中在 study 后端的 `com.zongdiao.study.biz.common.ai.AiPrompts`，维护规则见 `../study/AGENTS.md`「AI 功能文档与 Prompt 管理」一节），本目录文档中的相关链接均已指向新位置
 
 ### 联调文档维护规则（`小程序联调差距分析.md`）
 

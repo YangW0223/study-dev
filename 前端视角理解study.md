@@ -36,7 +36,7 @@
 | `study-biz` | 业务实现层，Controller、Service、Mapper、领域逻辑都在这里 |
 | `study-common` | 公共能力层，鉴权、异常、MyBatis、工具类、AI 等复用模块 |
 
-如果你正在学习本项目的 AI 能力，建议先读 [`后端AI框架前端理解.md`](./后端AI框架前端理解.md)，理解后端原本已有的 `study-common-ai`、Spring AI、`AiChatService` 和模型配置；再读 [`小程序AI功能接入规则与规划.md`](./小程序AI功能接入规则与规划.md)，看课程详情通知、学习报告建议、本节测评复盘这些已接入业务 AI，以及错题本复盘、知识点讲解等后续规划。
+如果你正在学习本项目的 AI 能力，建议先读 [`后端AI框架前端理解.md`](./后端AI框架前端理解.md)，理解后端原本已有的 `study-common-ai`、Spring AI、`AiChatService` 和模型配置；再读 [`小程序AI功能接入规则与规划.md`](../study/docs/小程序AI功能接入规则与规划.md)，看课程详情通知、学习报告建议、本节测评复盘这些已接入业务 AI，以及错题本复盘、知识点讲解等后续规划。
 
 前端最常见的联动场景是：
 
