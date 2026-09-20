@@ -63,7 +63,7 @@
 
 2. **先跑受影响端的自动化检查**
    - `weapp/`：涉及纯逻辑、接口映射、状态计算时必须同步测试；至少执行 `pnpm test`、`pnpm lint`、`pnpm typecheck`。涉及打包配置或发布产物时再执行 `pnpm build:weapp`；构建被本机工具链/系统依赖阻断时，要记录完整错误和环境，不把构建失败伪装成测试通过。
-   - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案与新增 AI 接口的测试要求见 `../study/AGENTS.md`「AI 接口测试方案」。
+   - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案与新增 AI 接口的测试要求见 `../study/AGENTS.md`「AI 接口测试方案」。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
    - `back/`：接口或页面有影响时执行 `npm run check`，涉及构建链路时补充 `npm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
    - 自动化检查只证明代码和接口的某一层没有明显问题，不能替代微信开发者工具中的真实页面回归。
 
