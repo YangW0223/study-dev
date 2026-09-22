@@ -22,8 +22,8 @@
 | --- | --- | --- | --- | --- |
 | 静态检查 | `pnpm lint`、`pnpm typecheck` | 必跑 | 类型、未使用代码、导入和规范 | 业务行为 |
 | 单元/服务层 | Vitest，`tests/` | 改逻辑必跑 | 状态机、参数映射、边界与降级 | Taro 页面渲染、真实后端 |
-| API/SSE 冒烟 | 后续 `scripts/test-api-smoke.mjs` | 主链路变更/每日 | 登录、请求契约、落库、题库与事件顺序 | UI 和真机能力 |
-| 小程序 E2E | 后续微信开发者工具自动化 | 合并前/每日 | 点击、路由、页面状态和关键闭环 | 精细视觉、弱网和机型差异 |
+| API/SSE 冒烟 | `study/scripts/api-smoke.sh`、`ai-smoke.sh` | 主链路变更/每日 | 登录、请求契约、落库、题库与事件顺序 | UI 和真机能力 |
+| 小程序 E2E | 微信开发者工具自动化，`weapp/scripts/e2e/` | 合并前/每日 | 点击、路由、页面状态和关键闭环 | 精细视觉、弱网和机型差异 |
 | 人工真机 | 固定回归矩阵 | 发布前/原生能力变更 | 授权、上传、图片、视频、弱网、兼容性 | 重复逻辑验证 |
 
 ## 3. 分阶段实施
@@ -53,20 +53,36 @@
 
 验收：同一组数据可重复运行；请求错误、权限错误、题库不足、状态事件错序可被分别识别。
 
-### P2：小程序 E2E（核心 8 条）
+### P2：小程序 E2E（已实施，落在 `weapp/scripts/e2e/`）
 
-使用微信开发者工具自动化能力驱动 `../weapp-dist`，测试环境与人工开发环境分开；不将真实生产账号投入脚本。
+`pnpm e2e` 驱动 `../weapp-dist` 的真实微信运行时（开发者工具 + 基础库），测试环境与人工开发环境共用 dev 后端；只用开发环境的脱敏测试账号别名，手机号经 `STUDENT_MOBILE` 环境变量传入，不写入仓库。
 
-1. 401 → 登录 → 返回原入口。
-2. 首页 → 免费课程 → 学习详情 → 知识点学习。
-3. 知识点练习：作答、交卷、本次报告、返回课程后的数据刷新。
-4. 专项/真题/模拟：正常取题、空态和交卷。
-5. 模块：全对后保留第五题解析；点击继续后再进入下一实际组。
-6. 模块：未答题的“去作答”与“继续提交”。
-7. 模块：题库不足后从末题一次点击进入本次报告。
-8. 错题/收藏：筛选、进入答题、订正移除或取消收藏后列表刷新。
+结构：`env.mjs`（配置 + `--check` 环境自检）、`selectors.mjs`（BEM selector 单一来源）、`context.mjs`（定位/点击/等待/截图/断言）、`observe.mjs`（原生弹窗 + 请求 + SSE + 未捕获异常观测）、`login.mjs`（登录/退出登录）、`entry.mjs`（多场景共用的入口链路）、`run.mjs`（runner + 汇总）、`scenarios/*.mjs`（一场景一文件）。
 
-验收：每条有稳定 selector、超时诊断和失败截图；不因普通文案/样式微调而频繁失效。
+原计划的 8 条核心链路落地为 8 个场景：
+
+| 场景 | 覆盖 |
+| --- | --- |
+| `01-auth-guard` | JS 守卫前置拦截 + 真实 401 → 登录页 → 提示 → 登录态清理（对应 1） |
+| `02-course-navigation` | 首页 → 免费课程 → 学习详情 → 章节展开 → 知识点掌握度 → 知识点练习（对应 2、3 的取题段） |
+| `03-module-practice` | 模块闭环：SSE 分组、报告跳转、`attempt` 路由参数与快照落库（对应 5、7） |
+| `04-mistake-book` | 错题筛选、进入答题、订正提交、返回后列表刷新（对应 8 前半） |
+| `05-favorites` | 收藏、从收藏进答题、取消收藏、返回后列表项减少（对应 8 后半） |
+| `06-practice-modes` | 专项/真题/模拟：取题、答题卡、交卷确认、交卷请求（对应 4） |
+| `07-mastery-regression` | 知识点掌握度五档渲染回归 + API/DOM 对账（对应 3 的数据刷新） |
+| `08-module-unanswered` | 模块未答题：跳过入口、组末弹窗、「去作答」回跳、「继续提交」补报（对应 6，同时是 BF-005 的回归） |
+
+实施中确认的三条环境约束，已写进 `weapp/AGENTS.md`：
+
+1. **官方 automator 的 DOM 协议在这套组合下不可用**（IDE `2.01.2510290` + 基础库 `3.17.3`，`automator` 已是 npm 最新版），`page.$`/`element.tap`/`page.data()` 全部永久挂起。定位与交互改用 App 层原语：`wx.createSelectorQuery().in(page)` 取 `dataset.sid`，再调 Taro 的事件入口 `page.eh(合成事件)`。
+2. **不读节点文本**：SelectorQuery 取不到 `text`/`class`，断言改用 BEM modifier（如 `.exercise-container__action.is-favorited`）+ 路由/请求/弹窗/storage/SSE 信号；只靠文案区分的目标用 `tapUntil` 逐个试探。因此普通文案与样式微调不会让场景失效。
+3. **`navigateBack` 间歇不生效**（已登记 BF-007）：调用返回了但服务层页面栈不弹，之后任何跳转都抛 `Uncaught [object Object]`，把同一会话里后面的场景一起带崩。`ctx.back()` 因此是「发一次 + 等栈顶变化 + 等不到就按上一页的路由参数 reLaunch 回退」，绝不补发（积压的调用会一次退好几级）；页面卸载阶段抛的异常由 `wx.onError` 兜底记录（`ctx.errors()`），否则外部只剩一句 `[object Object]`。
+
+结果分三态：PASS / FAIL（前端回归，退出码 1）/ DATA（测试数据不足，明确不算前端回归）。原生弹窗被拦截后不再真实渲染，所以弹窗内的视觉表现仍归人工/真机。
+
+验收：`pnpm e2e -- --check` 可自检环境；失败场景保存截图并打印当前页面、页面栈、未捕获异常、弹窗与请求序列；同一组数据可重复运行。
+
+状态：2026-09-22 全量 8 个场景在开发者工具模拟环境一次跑通（8 通过 / 0 失败 / 0 数据不足），`pnpm test`（27 文件 244 用例，含 harness 自身逻辑）、`pnpm lint`（已把 `scripts/e2e` 纳入）、`pnpm typecheck` 全绿。跑出来的前端缺陷登记为 BF-007；BF-005 由 `08-module-unanswered` 完成自动化回归。真机矩阵（P3）仍未执行。
 
 ### P3：真机与发布回归
 
@@ -78,7 +94,7 @@
 | --- | --- |
 | 修改纯逻辑/服务映射后 | 相关 Vitest + `lint` + `typecheck` |
 | 合并学习主链路前 | 全量 Vitest + 静态检查 + 对应 API/SSE 冒烟 |
-| 每日集成或合并前 | 8 条核心 E2E |
+| 每日集成或合并前 | `pnpm e2e`（7 个场景） |
 | 发布前/原生能力变更 | 完整真机矩阵 + `pnpm build:weapp` |
 
 ## 5. 缺陷闭环与证据
@@ -90,4 +106,7 @@
 
 ## 6. 当前迭代交付
 
-本迭代只实施 P0：模块练习纯状态逻辑和 Vitest 覆盖，并独立复核三道本地门禁。通过后再按 P1 实施 API/SSE 冒烟，避免同时引入脚本、真实数据和 UI 自动化而难以定位失败来源。
+- **P0 已完成**：模块练习纯状态逻辑提取到 `src/utils/`，`tests/` 镜像用例覆盖，三道本地门禁（`pnpm test` / `pnpm lint` / `pnpm typecheck`）全绿。
+- **P1 已落地，但不在本仓库**：接口/SSE 冒烟以 `../study/scripts/api-smoke.sh`（非 AI 的 C 端只读查询 + 鉴权/参数负面）和 `../study/scripts/ai-smoke.sh` 的形态实现，用例按 validator 登记（如 `content_wx_subjects`）。本文件原计划的 `weapp/scripts/test-api-smoke.mjs` 不再单独补——冒烟脚本跟着接口所在的一端更合理。
+- **P2 已完成**：`weapp/scripts/e2e/` 落地 8 个场景，命令 `pnpm e2e`，详见上文 P2 小节与 `weapp/AGENTS.md`。原 `scripts/e2e-mastery-regression.mjs` 已迁成 `07-mastery-regression` 并删除。harness 自身的纯逻辑也纳入了 `pnpm test`（`tests/scripts/e2e/`，22 个用例），`pnpm lint` 的检查范围也扩到了 `scripts/e2e`。
+- P3 真机矩阵保持人工。

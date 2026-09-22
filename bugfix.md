@@ -52,7 +52,7 @@ Bugfix
   - 修复记录：2026-09-02，`ExerciseContainer` 增加保存完成回调和回调等待 ref；“查看报告”保存完成后直接调用报告导航，保存中点击也会排队到保存完成后执行，并在该路径保留当前最后一题下标。无接口契约变化，study/back 不涉及
   - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；微信开发者工具页面回归待执行
   - 回归结果：待使用 BF-003 同一账号、题库和操作步骤验证“一次点击直接进入报告”
-- [ ] BF-005 [待回归] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
+- [ ] BF-005 [E2E 回归通过，真机待验] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
   - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
   - 测试数据：沿用 BF-003 的数学第 1 章模块练习题库和测试账号别名，不记录手机号、token
   - 前置条件：模块练习首组正常加载；即时解析已开启；SSE 会话正常
@@ -63,4 +63,16 @@ Bugfix
   - 定位与影响：weapp 前端跳题入口和模块 SSE 状态补齐；后端接口契约不变，P1
   - 修复记录：2026-09-02，模块未答题允许显示“下一题”；仅在当前组最后一题点击“继续”或左滑下一组时检查本组未答题，弹窗提供“去作答”（跳到本组第一道未答题）和“继续提交”（按组内顺序通过既有接口向 `/module_question` 补报 `error`）两个分支；最终交卷仍不生成未答单题记录、不纳入成绩。同步更新产品规则 3.3，study/back 不改
   - 自动化验证：weapp `pnpm test`（154 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；`git diff --check` 通过；构建仅有既有 `vendors.js` 体积和未拆分异步 chunk 警告
-  - 回归结果：待使用同一账号、题库和步骤验证“跳过一题后可进入下一组”，并检查 SSE 事件顺序和报告统计
+  - 回归结果：2026-09-22 由 weapp E2E `pnpm e2e -- --only=08`（场景 `08-module-unanswered`）自动化回归通过：未作答时底部推进按钮可见并可跳过、组末点击才弹「本组还有未答题」、「去作答」跳回本组第一道未答题（该题解析面板为空）、「继续提交」按题目顺序补报未答题（POST /module_question 由 4 次增至 5 次）并收到下一组 SSE 推送。开发者工具模拟环境通过，真机回归仍待执行
+- [ ] BF-007 [待定位] weapp / 知识点练习：取题为空时离开练习页，服务层页面栈不弹且后续跳转抛未捕获异常
+  - 环境：2026-09-22 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
+  - 测试数据：数学课程（`courseCode=math`）第一个小节内未配题的知识点（实测 `study_knowledge_point` 3101、3102：`GET /knowledge_point_question/{id}` 返回 200 且列表为空）；测试账号别名，不记录手机号、token
+  - 前置条件：已登录；该知识点进入练习页后落到「暂无题目」空态（`.exercise-page__tip-text`）
+  - 操作步骤：1. 课程详情展开章节/小节；2. 进入无题知识点，点「开始知识点练习」落到空态；3. 返回上一页；4. 再 reLaunch 到其它页面
+  - 预期结果：正常离开，渲染层与服务层页面栈一致，不产生未捕获异常
+  - 实际结果：间歇复现（同一数据当天两次跑到都出现，第三次通过）。步骤 3 之后截图已是上一页，但服务层 `getCurrentPages()` 仍把练习页留在栈顶 8 秒以上，`navigateBack` 像是只完成了一半；步骤 4 的 reLaunch 在自动化通道上抛 `Uncaught [object Object]`，并且把同一 IDE 会话里后续场景的首次跳转一起带崩
+  - 证据：E2E 场景 `02-course-navigation` 失败日志与现场截图（`.e2e-shots/02-course-navigation--FAILED-assert.png`：渲染层为知识点页、页面栈仍含 `learn/pages/exercise`）；`weapp/src/subpackages/learn/pages/exercise/index.tsx` 的 `useDidHide` 只断开 SSE，非模块链路下 `disconnectRef` 为空，不足以解释该异常，具体抛出点待定位
+  - 定位与影响：weapp 前端，练习页空态的离开路径；用户侧表现待确认（自动化里表现为返回后页面栈不一致、后续跳转失败），P2
+  - 修复记录：待修复。E2E 侧已做的规避仅用于保住回归链路，不是修复：`02-course-navigation` 换下一个知识点时改用 reLaunch 重进详情而不是连按返回，并容忍这一次抛错、以落地路由判定是否真的离开
+  - 自动化验证：待修复后跑 `STUDENT_MOBILE=... pnpm e2e -- --only=02`，并要求 `ctx.errors()` 无新增未捕获异常
+  - 回归结果：未回归
