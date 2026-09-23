@@ -19,7 +19,18 @@ Bugfix
   - 修复记录：2026-09-10，`LearningPathCard/index.tsx` 与 `index.scss` 增加独立路径图容器，通知进入正常文档流并完整换行；同时按已确认规则取消固定兜底，加入加载、失败重试，见产品规则 3.5、《[小程序AI功能接入规则与规划.md](../study/docs/小程序AI功能接入规则与规划.md)》5.1/6 节和联调 E12。后端接口/back 不涉及，超时联动待完善项另见 D40/E13
   - 自动化验证：`pnpm test`（180 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；正文边界及请求顺序、防重复、失败重试、旧响应丢弃均有纯逻辑测试。构建有 Sass @import 弃用和 bundle 大小/分包建议警告，无编译错误
   - 回归结果：待微信开发者工具/真机验证截图同文案、短文案、80 字正文及小屏下无覆盖；补充加载→成功、失败→重试、通知点击/节点点击及离开页面返回场景。自动化检查不等于视觉回归通过
-- [x] BF-001 weapp: 课程详情(数学)/模块练习, 前面5题全对的情况下, 在第五题时, 会自动切换下一题
+- [x] BF-001 [回归记录待补] weapp / 课程详情(数学)/模块练习：前面 5 题全对的情况下，第五题自动切换到下一题
+  - 环境：待补（原始报告未记录开发者工具与基础库版本、后端 profile；同批 BF-002/BF-003 记的是 dev profile、端口 2097、微信开发者工具）
+  - 测试数据：数学课程（`courseCode=math`）模块练习，本组 5 题全部答对；账号、学员 id、章节 id 待补充，不记录手机号、token
+  - 前置条件：已登录并进入模块练习，`GET /module_question/{chapterId}/{level}` SSE 建流成功，本组 5 题均已作答
+  - 操作步骤：1. 进入课程详情的模块练习；2. 依次作答本组 5 题且全部答对；3. 在第 5 题（组末）作答后不点「继续」，观察页面
+  - 预期结果：停留在第 5 题解析页，显示「正在加载下一组题目」并锁定操作，由用户点击「继续」才推进；全对跳组不 toast。依据 `产品业务逻辑与规则.md` 的「模块练习的分组与答题流程（当前实现，2026-09-02 修订）」一节
+  - 实际结果：答完第 5 题后页面自动切到下一题，用户未点击任何推进入口
+  - 证据：组末推进决策现集中在 `../weapp/src/utils/modulePractice.ts` 的 `resolveModulePendingProgress`（其注释写明「pending 题后已有新题时，无论上一组全对还是部分正确，都继续尝试下一组；只有没有新题且流明确结束时才结束」），页面侧消费在 `../weapp/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx`。原始缺陷的复现截图/录屏未留存
+  - 定位与影响：weapp 前端模块练习组末状态机；P2
+  - 修复记录：引入该状态机与决策用例的是 weapp 提交 `ace9511`（2026-09-03，`test(模块练习): 增加状态机决策测试`，抽取模块分组/SSE 推进/交卷防重决策，新增 `src/utils/modulePractice.ts` 176 行与 `tests/utils/modulePractice.test.ts` 162 行，同时改写 `ExerciseContainer/index.tsx`）。**该提交信息未点名 BF-001，是否即本条的针对性修复待确认**
+  - 自动化验证：`../weapp/tests/utils/modulePractice.test.ts:53`「完整组末进入等待，SSE 即使已预取下一组也不会自动跳题」直接锁住本条行为；相邻的 `:96`「跳过第二组后的下一实际组到达时仍推进，不会提前结束」与 `:107`「没有下一题且流未结束时继续等待；题库不足正常收卷」覆盖跳组与收卷分支
+  - 回归结果：**未找到页面回归记录**。本条已勾选完成，但不像 BF-002 那样留有开发者工具回归说明；按工作区约定「仅代码已修改或单元测试通过，不等于缺陷关闭」，勾选状态需确认——要么补一次页面回归并记日期，要么退回 `[待回归]`
 - [x] BF-002 [回归通过] weapp: 课程详情(数学)/模块练习，第一组选项全部错误，结束后停留在最后一题
   - 环境：小程序源码当前工作区；微信开发者工具页面已回归
   - 测试数据：数学课程模块练习；账号、学员 id、章节 id 待补充
@@ -89,3 +100,16 @@ Bugfix
   - 修复记录：2026-09-22 新增包内可见的 `sendEventQuietly(studentId, emitter, event)`：catch `IOException | IllegalStateException` → `log.debug` + `clearSessionInfoIfCurrent(studentId, emitter)`，返回是否写成功；`sendOneGroup` 去掉 `@SneakyThrows`，跳组提示写失败时提前返回、不再继续改组状态。同源的第二处 `VideoInfoServiceImpl.sendEvent`（后台视频上传进度推送）一并按同一方式收口：去掉 `@SneakyThrows`，catch `IOException | IllegalStateException` → `log.debug` + `emitterMap.remove(userId, emitter)`（两参删除，只摘这个已断开的连接）。该类另有两处 `@SneakyThrows` 在 `saveVideoInfo`/`updateVideoInfo` 上，与 SSE 无关，本次未动。接口路径/字段/权限无变化，weapp `pnpm gen:api` 与 back 均不涉及（按工作区联动规则在此说明原因）
   - 自动化验证：`mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 3, Failures: 0, Errors: 0`，BUILD SUCCESS。新增 `ModuleQuestionServiceImplTest` 三条：连接正常返回 true、断流不抛异常且清掉本次会话、旧连接写失败不得清掉已被替换的新会话；新增 `VideoInfoServiceImplTest` 两条（连接正常推送成功、断流不抛且摘掉该连接）。合并执行 `mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest,VideoInfoServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 5, Failures: 0, Errors: 0`，BUILD SUCCESS。模块全量 `mvn -pl study-biz -am test` → `Tests run: 88, Failures: 0, Errors: 0, Skipped: 0`，11 个 Reactor 模块全部 SUCCESS、BUILD SUCCESS，无既有用例被本次改动打红。两处均做过变异验证：删掉 `clearSessionInfoIfCurrent` / `emitterMap.remove(userId, emitter)` 后对应「清会话」「摘连接」用例红（`expected: <null> but was: <Mock for SseEmitter…>`），还原后恢复绿
   - 回归结果：2026-09-22 回归通过（模块练习这一处）。重启 dev 后端（进程 21:49:49 起，晚于两处 class 的 21:42:55，确认跑的是修复后代码）后，用同一测试账号、数学课程同一模块章节实跑：`STUDENT_MOBILE=… pnpm e2e -- --only=03,08` → 两条通过；全量 `pnpm e2e` 第三轮 8/8 通过、0 失败、0 数据不足、153 条断言，SSE 事件序列仍是 `one_group` 正常推组、报告只统计本次快照。为把「断流不得冒成业务接口异常」变成可回归的证据，新增 `../weapp/scripts/e2e/entry.mjs` 的 `expectModuleSubmissionsOk`，在 03/08 收尾回查本轮每一次 `POST /module_question` 的 HTTP 状态：03 实测 20 次全 2xx、08 补报 5 次全 2xx（配套 6 条 harness 单测与 4 个变异验证，见 `../weapp/doc/test-cases.md` 2.2 节）。后端侧再跑 `scripts/api-smoke.sh` → 通过 15、失败 0、跳过 1（SSE 首事件未设 `CHAPTER_ID`）。未覆盖范围：① 视频上传进度那一处（back 管理端链路）只有单测与编译验证，没有后台手工回归，不作为本条关闭依据；② 真机「练习中途退出」仍属人工回归范围；③ Undertow 在异步交换收尾时打印的 `Broken pipe` 无法由业务代码消除（要静音需调 `io.undertow.servlet.spec` 日志级别），不作为本条关闭条件
+- [ ] BF-009 [已复现] weapp / 学习报告 → 知识点学习页：`navigateTo` 压栈的知识点页在被 07 访问过后无法离开，服务层页面栈不动且后续跳转抛未捕获异常
+  - 环境：2026-09-23 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `../weapp-dist` dev 产物
+  - 测试数据：数学课程（`courseCode=math`）、知识点 55（`E2E_POINT_STABLE_PASS`）；学习报告与 AI 建议响应由 E2E 请求 mock 提供，不依赖真实报告/AI 数据；测试账号别名，不记录手机号、token
+  - 前置条件：已登录；**同一 IDE 会话内先跑过 `07-mastery-regression`**（它会 reLaunch 打开知识点 55 并展开整章）
+  - 操作步骤：1. 跑 `07`；2. 跑 `09-report-advice`：从「我的」tab 点「学习报告」入口进报告页；3. 点带 `review_point` action 的建议条目，`navigateTo` 落到知识点 55，页面栈为 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`；4. 执行任意外出导航（`reLaunch` 回报告页，或 `switchTab` 回「我的」tab）
+  - 预期结果：正常离开知识点页，服务层页面栈与渲染层一致，不产生未捕获异常
+  - 实际结果：**稳定复现**。步骤 4 无论 `reLaunch` 还是 `switchTab` 都不生效——页面栈仍停在知识点页（栈深 3 不变），automator 侧抛 `Uncaught [object Object]`，场景固定以 17.4s 失败。同一场景单独跑（`--only=09`）或与 `02`、`08` 组合跑均通过，**只有前置 `07` 时必现**
+  - 证据：三轮全量与 `--only=07,09` 的失败日志（诊断行「当前页面 subpackages/learn/pages/point/index」「页面栈 pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index」「最近请求 GET /student/study_report → 200 | GET /student/study_report_ai_advice → 200 | GET /student/study_knowledge_point/55 → 200 | GET /video/urls/55 → 200」）；现场截图 `.e2e-shots/09-report-advice--FAILED-assert.png`；`ctx.errors()` 里没有应用侧未捕获异常记录，说明异常出自自动化通道而不是页面 JS
+  - 附带观察（是否同一根因待确认）：失败诊断里同时记录到一次 `showToast(跳转失败，请重试)`，而「落地知识点学习页」断言是绿的 —— 基础库在跳转**已成功之后**又回调了一次 `fail`，weapp 的导航锁（`../weapp/src/subpackages/user/pages/report/index.tsx:445`）照实提示。锁自身行为正确（`failed` 去重、迟到回调不误释放已由 `tests/utils/navigationLock.test.ts` 覆盖），但用户会看到一次误报提示
+  - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**。用户侧真机是否可复现待确认；P2
+  - 修复记录：待定位。E2E 侧已做的规避**不是修复**：`09-report-advice` 调整了两个子场景的顺序（失败重试在前、跳转在后并结束在知识点页），不再执行"离开该知识点页"这一步；因此该问题在当前回归里不再暴露，后续任何需要从 `navigateTo` 压栈的知识点页离开的场景都会踩到
+  - 自动化验证：复现需在子场景 2 落地知识点页之后再执行一次 `switchTab`/`reLaunch`（当前场景已按规避排布，正常跑不触发）；`pnpm test` / `lint` / `typecheck` 与场景本身无异常
+  - 回归结果：未回归
