@@ -49,7 +49,7 @@ Bugfix
   - 操作步骤：1. 进入数学课程详情的模块练习；2. 第一组 5 题全部答对；3. 在跳过一组后显示的下一组中作答为部分正确；4. 点击组末“继续”并观察 SSE 事件和页面题目数
   - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题；题库不足时提示提前结束，最后一题下方显示“查看报告”
   - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；修复组状态后曾因题库策略库存不足收到 `no_find_question`，不会追加题目；补充题目后，按 `study_center` 的“第一组全对、跳过第二组、第三组部分作答”路径可连续取满第 3 个显示分组，并继续尝试第 4 组。题量不足分支仍保留，用于验证提示和报告入口
-  - 证据：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错；补题前 Milvus 第 1 章匹配题按难度 L4/L5/L6/L7/L8 为 4/4/3/3/3，补题后（知识点 53、54）为 L4/L5/L6/L7/L8/L9 = 8/9/8/6/5/1；策略模拟显示 `study_center` 首组、跳组后的下一组及部分作答后的后续组均为 5 题；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
+  - 证据（注意证据与前提的匹配）：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错 —— 这条**不满足本条"第一组全对才会跳组"的前提**，只能算相邻现象（题库不足分支），不作为本条的复现证据；真正对上前提的是下面"补题后按 `study_center` 的第一组全对、跳过第二组、第三组部分作答可连续取满 3 组"那条；补题前 Milvus 第 1 章匹配题按难度 L4/L5/L6/L7/L8 为 4/4/3/3/3，补题后（知识点 53、54）为 L4/L5/L6/L7/L8/L9 = 8/9/8/6/5/1；策略模拟显示 `study_center` 首组、跳组后的下一组及部分作答后的后续组均为 5 题；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
   - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
   - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。查看报告保存后未跳转的问题另记 BF-004。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及；补题前快照见 `sql-backup/20260902-192438/`
   - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；Milvus 补题后策略库存校验通过；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待执行
@@ -126,7 +126,7 @@ Bugfix
   - E2E 侧不再被它拖住：`ctx.open()` 现在走两条路 —— 先 automator，页面栈没动就改用服务层自己的 `wx[action]`（实测这条路能换页），两条都不通才归 `E2eNavigationStuck` 交给 runner 关窗重开；`ctx.shot()` 取不到截图只记一条 `ctx.warn`，不再把走完的场景判成失败。观测层新增 `state.navigations`（每次导航调用 + 回调结果），失败诊断里直接显示 `reLaunch(…→fail:reLaunch:fail timeout)`。
   - 仍未修也未定责：现象在开发者工具 `2.01.2510290` + 基础库 `3.17.3` 的自动化环境下稳定复现，但责任层（IDE 自动化协议 / 基础库路由回调 / Taro API 桥 / 我们自己的注入代码）尚未排除干净，见上面「证据局限」；**真机是否复现待确认**。本条不按「IDE 的锅、与本仓库无关」结案，也不按「已修复」关闭。新线索：注入实验证明「成功之后再来一次 fail」这条链路业务侧收得到（导航锁传的 `fail` 被回调了），所以守卫要防的形态是真实可达的，不是观测假象。
   - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**。用户侧真机是否可复现待确认；P2
-  - 修复记录：weapp 侧的误报提示已修（见上面「已修」），E2E 侧已能自愈；**根因在开发者工具/基础库，本仓库修不了**，故本条不关闭。历史上记的「E2E 侧规避」三步都已作废并被替换：09 重排子场景、09 强制排最后、「一个会话只容一个中毒场景」。
+  - 修复记录：weapp 侧的误报提示已修（见上面「已修」），E2E 侧已能自愈；**根因仍未定**（见上面「证据局限」与「定责实验」：已排除"我们的注入是充分条件"，但工具链、基础库、Taro 桥与会话状态之间还没分开），本条不按"IDE 的锅、与本仓库无关"结案，也不按已修复关闭。历史上记的「E2E 侧规避」三步都已作废并被替换：09 重排子场景、09 强制排最后、「一个会话只容一个中毒场景」。
   - 自动化验证：归因探针（automator 跳转 vs 页面内 `wx.reLaunch` vs 事后再试一次）已入库为
     `../weapp/scripts/e2e/probes/bf009-navigate-attribution.mjs`，**不登记进常规套件**；用法是把它复制进
     `scripts/e2e/scenarios/` 并在 `index.mjs` 里 import + 追加到数组末尾，先跑 `13` 把会话钉住再跑它
@@ -135,15 +135,15 @@ Bugfix
     常规回归里 BF-009 的证据由三处承担：09 的「跳转已成功、只是回调迟到时不该提示失败」断言、
     失败诊断里的 `页面内导航 …→fail:…:timeout` 行、以及被 `ctx.open()` 兜底/会话恢复消化的恢复计数。
   - 回归结果：weapp 侧那半**已有页面级证据**（受控注入，不是等自然故障）：`09` 在点击建议条目前用 `setNavigationFaults` 注入一次 `navigateTo:fail timeout`，落地知识点页后断言不弹「跳转失败，请重试」—— 守卫在位时通过（6 条断言、11.2s），把 `navigationLock` 的栈指纹判断临时改哑后同一轮立刻红在那条断言上（诊断里 `success:navigateTo:ok` 之后跟着迟到的 `fail:navigateTo:fail timeout`），还原后复绿。**自然发生**的迟到回调仍只观测过一次（`我的 → 学习报告`），后续几轮 `09` 那次跳转回调都是干净的，所以"自然故障是否已消失"不在结论里；根因侧不判回归。
-- [ ] BF-010 [已复现，待修复] weapp / 课程详情(数学)/模块练习：底部「继续」没有防抖，连点会跳过未作答的题并计入成绩
+- [ ] BF-010 [已复现，待确认口径] weapp / 课程详情(数学)/模块练习：底部「继续」没有防抖，连点会跳过未作答的题，且被跳过的题不留任何统计痕迹
   - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，本条复现不写共享 dev 库）
   - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-end-a1..a5`，正确项都是 A）
   - 前置条件：已登录；即时反馈模式；SSE 推完首组后下发 `no_find_question`（流明确结束）
   - 操作步骤：1. 进入模块练习；2. 答第 1 题（解析面板出现）；3. 以约 180ms 间隔连点底部「继续」三次；4. 看页面停在哪一题
   - 预期结果：一次点击推进一题；重复点击应被去抖或忽略，不跳过未作答的题
-  - 实际结果：三次点击推进三题，第 2、3 题从未作答就被跳过；末题收卷时报告路由参数是 `total=5&correct=3&answered=3`，被跳过的两题按未答计入（模块提前交卷走 `unansweredAsError`）
+  - 实际结果：三次点击推进三题，第 2、3 题从未作答就被跳过；末题收卷时报告路由参数是 `total=5&correct=3&answered=3`，被跳过的两题**完全不进统计**：模块练习传的是 `unansweredAsError={false}`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:312`，注释写明"已取消提前交卷，流程结束时只汇总实际完成的题目"），`../weapp/src/utils/exerciseResult.ts:44` 的"未答追加为 error"分支根本不会进，于是 `questionCount` 只算已答的 3 题、正确率按 3/3 出 100%
   - 证据：`STUDENT_MOBILE=… pnpm e2e -- --only=14` 的日志（`第 1 题连点继续#1..#3` 之后直接出现「第 4 题就绪」）与该场景的报告路由断言；代码侧 `handleImmediateContinue` 把决策交给纯函数 `resolveModuleContinue`（`src/utils/modulePractice.ts`），该函数只看 `currentIndex < total - 1` 就返回 `advance`，输入里没有任何「本帧已推进」标记，`savingResult` / `waitingForNextGroup` 两个 blocker 在逐题作答期间都是 false
-  - 定位与影响：weapp 前端交互。真机双击即可触发，后果是成绩里凭空多两道错题（用户不会被告知），但不产生脏数据、不重复提交，P2（补充：模拟环境已把这条实测出来 —— 14 场景连点三次「继续」稳定推进三题且不产生额外提交，所以真机只是同一结论的重复确认，不必作为本条的定性前置）
+  - 定位与影响：weapp 前端交互。真机双击即可触发。后果（2026-09-24 按源码更正）：用户被误触带着连跳，**跳过的题不产生提交、不进报告分母，本次正确率因此虚高**（原登记"成绩里凭空多两道错题"是错的 —— `unansweredAsError=false` 下未答根本不计入，错题本也不会多出条目，已由 `exerciseResult.ts` 与 14 场景的逐题提交对账共同证实）。不产生脏数据、不重复提交。定级由 P2 降为 P3（补充：模拟环境已把这条实测出来 —— 14 场景连点三次「继续」稳定推进三题且不产生额外提交，所以真机只是同一结论的重复确认，不必作为本条的定性前置）
   - 修复记录：待修复。方向是给推进加 in-flight 幂等（按 `currentIndex` 去重，或与 `waitingForNextGroup` 同级加一个推进中标记）；`resolveModuleContinue` 已是纯函数，改动能直接补进 `tests/utils/modulePractice.test.ts`
   - 自动化验证：`weapp/scripts/e2e/scenarios/14-module-stream-end.mjs` 目前把既成事实写进走位（`ADVANCE_PER_TAP = 1`）并打 `⚠` 自曝「只验到不重复提交那一半」。修复后要把 `ADVANCE_PER_TAP` 改成 0、该段断言换成「连点三次只推进一题」、删掉那条 `⚠`，并给 `resolveModuleContinue` 补一条「重复点击不重复推进」的单测
   - 回归结果：未回归。缺陷侧已由 E2E 稳定复现（属"已复现待修复"），修复侧待回归
@@ -156,6 +156,7 @@ Bugfix
   - 实际结果：静默与不重复提交两条成立，但组末进入「正在加载下一组题目」后**永不解除**；等待态把底部按钮隐藏（`!waitingForNextGroup` 才渲染），而即时反馈模式又不渲染答题卡入口，「更多」面板里只有收藏和字号 —— 用户没有任何交卷出口，`POST /do_question_result` 始终 0 次，本次练习产不出报告
   - 证据：`weapp/scripts/e2e/scenarios/16-module-session-replaced.mjs`（35 条断言、22.1s 绿，其中 4 条就是在断这个既成死局）；代码侧 `exercise/index.tsx:134-136` 的 `onEvent` 对 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`，而 `services/learn.ts` 收到该事件时把 `closed` 置真，导致随后的 `success` 也不再触发 `onClose` —— 两条"流已结束"的信号都到不了页面
   - **真后端证据（2026-09-24，不依赖 mock）**：`STUDENT_MOBILE=… pnpm e2e -- --only=08,10` 里 10 的**真实** SSE 事件序列是 `session_replaced、one_group、one_group_question_all_success、one_group` —— 开头那条是 08 留下的模块流被 10 重新建流顶掉时后端真发出来的，并被页面的分块回调收到。⇒ 「后端会发这条事件、前端收得到」这一前提不需要真机即已成立；仍然只有 mock 能覆盖的是「**正被使用的那条连接**被顶替后页面怎么收场」（即本条的死等），因为这要求旧连接仍然活着且仍在交互，只有双端/真机能自然造出来。
+  - **死路三段（2026-09-24 逐段核对源码，不靠推断）**：① 页面 `onEvent` 收到 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:134`）；② 服务层对该事件把连接标记 `closed`，随后的 `success` 不再触发 `onClose`（`../weapp/src/services/learn.ts:693`）；③ 状态机在「已到最后一题且流未结束」时返回 `wait-for-stream`（`../weapp/src/utils/modulePractice.ts:156`）。三段合起来是死路，且后端确实会发这条事件并关旧连接（`ModuleQuestionServiceImpl.closeQuietly`）⇒ 本条不是测试造出来的假问题。**措辞边界**：缺的是**交卷／查看报告入口**，用户仍可返回上一页 —— 不写成"没有任何退出入口"。
   - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
   - 修复记录：待修复。方向是 `session_replaced` 也按"流已结束"处理（置 `moduleStreamEnded`，收卷理由给一个区别于 `normal`/`network` 的形态），或在等待态保留交卷入口
   - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`；注入侧反向对照已做（去掉 `session_replaced` 包后场景 33.6s 红在「没送达观测层」那条上，不会把注入失效算成页面通过）
@@ -205,7 +206,7 @@ Bugfix
     在小屏机型上不溢出。
 - [ ] **RV-4 BF-010 真机手指连点**（模拟环境已实测「连点三次推进三题」，本条只是同一结论在真机确认）
   - 操作：模块练习即时反馈下，答完一题用拇指快速连点底部「继续」2-3 次。
-  - 判据：跳过多题且报告把跳过的题按未答计入＝复现；只推进一题＝记录差异（说明触摸事件在真机被合并，
+  - 判据：跳过多题、且报告里被跳过的题不留任何痕迹（不进 `answered` 也不进分母、正确率虚高）＝复现；只推进一题＝记录差异（说明触摸事件在真机被合并，
     缺陷仍在但触发率不同）。
 - [ ] **RV-5 BF-011 双端顶替的真实收场**
   - 操作：手机上进入模块练习并答若干题，**不退出**；另用开发者工具或第二台设备以同账号再进一次模块练习
