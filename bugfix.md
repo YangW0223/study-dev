@@ -145,3 +145,15 @@ Bugfix
   - 修复记录：待修复。方向是给推进加 in-flight 幂等（按 `currentIndex` 去重，或与 `waitingForNextGroup` 同级加一个推进中标记）；`resolveModuleContinue` 已是纯函数，改动能直接补进 `tests/utils/modulePractice.test.ts`
   - 自动化验证：`weapp/scripts/e2e/scenarios/14-module-stream-end.mjs` 目前把既成事实写进走位（`ADVANCE_PER_TAP = 1`）并打 `⚠` 自曝「只验到不重复提交那一半」。修复后要把 `ADVANCE_PER_TAP` 改成 0、该段断言换成「连点三次只推进一题」、删掉那条 `⚠`，并给 `resolveModuleContinue` 补一条「重复点击不重复推进」的单测
   - 回归结果：未回归。缺陷侧已由 E2E 稳定复现（属"已复现待修复"），修复侧待回归
+- [ ] BF-011 [已复现，待定位] weapp / 课程详情(数学)/模块练习：收到 `session_replaced` 后组末永远停在「正在加载下一组题目」，且没有任何交卷入口
+  - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，复现不写共享 dev 库）
+  - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-replaced-a1..a5`，正确项都是 A）
+  - 前置条件：已登录；即时反馈模式；页面正在跑一条模块取题流
+  - 操作步骤：1. 进入模块练习；2. 依次下发 `one_group`（5 题）与 `session_replaced`，随后服务端关闭连接；3. 把 5 题答完；4. 在组末点「继续」
+  - 预期结果：顶替是会话管理消息，静默不弹提示可以接受，但流既然已经结束，页面就该按"没有下一组"收卷（或至少保留一个交卷/退出入口），已作答的题要能出本次报告
+  - 实际结果：静默与不重复提交两条成立，但组末进入「正在加载下一组题目」后**永不解除**；等待态把底部按钮隐藏（`!waitingForNextGroup` 才渲染），而即时反馈模式又不渲染答题卡入口，「更多」面板里只有收藏和字号 —— 用户没有任何交卷出口，`POST /do_question_result` 始终 0 次，本次练习产不出报告
+  - 证据：`weapp/scripts/e2e/scenarios/16-module-session-replaced.mjs`（35 条断言、22.1s 绿，其中 4 条就是在断这个既成死局）；代码侧 `exercise/index.tsx:134-136` 的 `onEvent` 对 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`，而 `services/learn.ts` 收到该事件时把 `closed` 置真，导致随后的 `success` 也不再触发 `onClose` —— 两条"流已结束"的信号都到不了页面
+  - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
+  - 修复记录：待修复。方向是 `session_replaced` 也按"流已结束"处理（置 `moduleStreamEnded`，收卷理由给一个区别于 `normal`/`network` 的形态），或在等待态保留交卷入口
+  - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`；注入侧反向对照已做（去掉 `session_replaced` 包后场景 33.6s 红在「没送达观测层」那条上，不会把注入失效算成页面通过）
+  - 回归结果：未回归。修复后要把 16 里两处「既成事实」断言改成期望行为（等待态应解除、应保留收卷入口），并删掉那条 `⚠`
