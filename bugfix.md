@@ -118,6 +118,8 @@ Bugfix
   - E2E 侧的兜底（2026-09-23，规避升级，仍不是修复）：`ctx.open()` 与 `ctx.back()` 的兜底 reLaunch 现在把「调用抛错」和「调用返回但页面栈没换」两种形态统一归成 `E2eNavigationStuck`，runner 收到后关掉项目窗口重开会话、按该场景所属 phase 重走登录/退出前置、把场景重跑一次，并记一条降级执行（`--strict` 下仍算不干净）。因此「一个会话只容得下最后一个中毒场景」的排布约束已放开：13 个场景可以常驻全量（实测 13/13 绿、恢复 2 次），但恢复一次要 25s 左右，所以 09 与其后的 13 仍保持现在这个次序，不拿恢复当常态。
   - **探针实测到的现象（2026-09-23，初步归因：路由完成回调未结算）**：从被 `navigateTo` 压栈的页面离开时，服务层 `getCurrentPages()` 显示页面**已经换到目标页**，但这次跳转的回调没有以成功收场，观测到的是 `reLaunch:fail timeout` / `navigateTo:fail timeout`；automator 那条依赖同一回调，报 `Uncaught [object Object]` 且那一次页面栈确实没动；一旦有一条导航走完，automator 通道自行恢复。`我的 → 学习报告`（前面没有任何自动化导航）也记录到 `navigateTo:fail timeout` 而页面正常落地，所以现象不限于自动化触发。
   - **证据局限（为什么还不能定责）**：① 只排除了「路由层没换页」，没排除 Taro 的 API 桥、页面生命周期或自动化注入自身 —— 本项目已经实锤过一次「观测代码改变导航行为」（给 `wx.navigateTo` 补调用方没传的回调后，基础库改走回调式返回、`mp.screenshot` 被拖死），所以不能默认注入侧是无辜的；② 观测面只看得见调用方自己传给 `wx.*` 的回调：报告页的建议跳转带了 `fail`（导航锁传的），所以那次的回调序列是可观测的；但完全不传回调的 Taro promisified 调用仍在观测面之外 —— 因此「某次跳转没记到 fail」不能反推「回调正常」；③ 全部证据都取自开发者工具模拟环境，真机未验。仍需做的定责动作：在真机或别的工具链（不挂我们的注入代码）下复现同一序列。
+  - **定责实验（2026-09-24，零注入对照；一次性脚本跑完已删）**：用独立 automator 脚本 —— **完全不安装 `observe.mjs`**、业务侧导航一律用原生 `wx[action]` —— 跑同一条序列：`reLaunch` 到课程详情 → 原生 `navigateTo` 把知识点页压栈 → `automator.reLaunch` 离开 → 页面内 `wx.reLaunch` → 再 `automator.reLaunch`。结果**三步全部正常**（离开压栈页 5.7s 换页成功、页面内那条回 `success:reLaunch:ok`、之后再 automator 也可用）。再把 `installObservation()` 原样装上跑同一条序列，**同样全部正常**。⇒ 上面「证据局限」第①条在这条最小序列上被排除：**干净会话里挂满我们的注入也不会让"离开被压栈页"钉死**，注入不是充分条件；BF-009 的必要条件指向**会话状态**（07 重度展开 + 同一知识点被访问过那一类前置）。仍未排除的一项：实验里压栈用的是我从服务层直接调 `wx.navigateTo`，不是 Taro 页面自己的跳转，两者差异没吃到。
+  - **同批补到的独立证据（把"通道卡死"从我们身上摘走）**：想零注入复刻 07 前置时，automator 自带的 DOM 查询通道 `page.$$('.chapter-accordion__chapter-header')` 在课程详情页 **210 秒不返回**，而此时进程里没有任何我们的代码。⇒ 「DOM 查询通道会卡住」是 automator 通道自身的既有故障面，不是注入引入的；weapp E2E 改用服务层 `SelectorQuery` + `page.eh` 走位的决定继续成立，本条「丢失回调钉住渲染层通道」与它是同一族表现。
   - 影响面（比原登记更大一条）：丢失的回调还会钉住渲染层通道 —— `mp.screenshot()` 30s 不返回。实测 03 全流程断言 54 条走完后只红在 `ctx.shot('report')`，被误判成前端回归。
   - 影响面（2026-09-24 全量补证，持续而非一次性）：那一轮 14 个场景里，**从 07 打开知识点页开始，截图通道连续卡到 10 结束**（07 的 4 张、08 的 1 张、10 的 2 张全部 `screenshot 超时 30000ms`），到 11/12/14 才恢复正常。也就是说一次中毒可以带走**其后整个区段**的证据采集，而不只是紧接的那一次跳转 —— 现在 `ctx.shot()` 只记 `⚠` 不判红，所以这 7 处表现为「场景全绿但没留下图」。同一轮里 14 的开局 automator 不生效、改走页面内 `wx.reLaunch`（12 结束在被压栈的报告页上），也是本条的既有形态。
   - 已修（weapp 侧，用户可见的那一半）：`src/utils/navigationLock.ts` 的 `run()` 新增 `stackSnapshot`，弹「跳转失败，请重试」之前先比一次页面栈指纹（`pageStackSignature` = 深度 + 栈顶 route）——**页面已经换了就不提示，但锁照常释放**；学习报告的建议条目跳转已接线。这样基础库补发迟到 fail 时，用户不会在已经到达的页面上看到失败提示。单测 4 条（迟到 fail / 真失败仍提示 / 不传指纹时行为不变 / 指纹纯函数）。
@@ -141,7 +143,7 @@ Bugfix
   - 预期结果：一次点击推进一题；重复点击应被去抖或忽略，不跳过未作答的题
   - 实际结果：三次点击推进三题，第 2、3 题从未作答就被跳过；末题收卷时报告路由参数是 `total=5&correct=3&answered=3`，被跳过的两题按未答计入（模块提前交卷走 `unansweredAsError`）
   - 证据：`STUDENT_MOBILE=… pnpm e2e -- --only=14` 的日志（`第 1 题连点继续#1..#3` 之后直接出现「第 4 题就绪」）与该场景的报告路由断言；代码侧 `handleImmediateContinue` 把决策交给纯函数 `resolveModuleContinue`（`src/utils/modulePractice.ts`），该函数只看 `currentIndex < total - 1` 就返回 `advance`，输入里没有任何「本帧已推进」标记，`savingResult` / `waitingForNextGroup` 两个 blocker 在逐题作答期间都是 false
-  - 定位与影响：weapp 前端交互。真机双击即可触发，后果是成绩里凭空多两道错题（用户不会被告知），但不产生脏数据、不重复提交，P2
+  - 定位与影响：weapp 前端交互。真机双击即可触发，后果是成绩里凭空多两道错题（用户不会被告知），但不产生脏数据、不重复提交，P2（补充：模拟环境已把这条实测出来 —— 14 场景连点三次「继续」稳定推进三题且不产生额外提交，所以真机只是同一结论的重复确认，不必作为本条的定性前置）
   - 修复记录：待修复。方向是给推进加 in-flight 幂等（按 `currentIndex` 去重，或与 `waitingForNextGroup` 同级加一个推进中标记）；`resolveModuleContinue` 已是纯函数，改动能直接补进 `tests/utils/modulePractice.test.ts`
   - 自动化验证：`weapp/scripts/e2e/scenarios/14-module-stream-end.mjs` 目前把既成事实写进走位（`ADVANCE_PER_TAP = 1`）并打 `⚠` 自曝「只验到不重复提交那一半」。修复后要把 `ADVANCE_PER_TAP` 改成 0、该段断言换成「连点三次只推进一题」、删掉那条 `⚠`，并给 `resolveModuleContinue` 补一条「重复点击不重复推进」的单测
   - 回归结果：未回归。缺陷侧已由 E2E 稳定复现（属"已复现待修复"），修复侧待回归
@@ -153,6 +155,7 @@ Bugfix
   - 预期结果：顶替是会话管理消息，静默不弹提示可以接受，但流既然已经结束，页面就该按"没有下一组"收卷（或至少保留一个交卷/退出入口），已作答的题要能出本次报告
   - 实际结果：静默与不重复提交两条成立，但组末进入「正在加载下一组题目」后**永不解除**；等待态把底部按钮隐藏（`!waitingForNextGroup` 才渲染），而即时反馈模式又不渲染答题卡入口，「更多」面板里只有收藏和字号 —— 用户没有任何交卷出口，`POST /do_question_result` 始终 0 次，本次练习产不出报告
   - 证据：`weapp/scripts/e2e/scenarios/16-module-session-replaced.mjs`（35 条断言、22.1s 绿，其中 4 条就是在断这个既成死局）；代码侧 `exercise/index.tsx:134-136` 的 `onEvent` 对 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`，而 `services/learn.ts` 收到该事件时把 `closed` 置真，导致随后的 `success` 也不再触发 `onClose` —— 两条"流已结束"的信号都到不了页面
+  - **真后端证据（2026-09-24，不依赖 mock）**：`STUDENT_MOBILE=… pnpm e2e -- --only=08,10` 里 10 的**真实** SSE 事件序列是 `session_replaced、one_group、one_group_question_all_success、one_group` —— 开头那条是 08 留下的模块流被 10 重新建流顶掉时后端真发出来的，并被页面的分块回调收到。⇒ 「后端会发这条事件、前端收得到」这一前提不需要真机即已成立；仍然只有 mock 能覆盖的是「**正被使用的那条连接**被顶替后页面怎么收场」（即本条的死等），因为这要求旧连接仍然活着且仍在交互，只有双端/真机能自然造出来。
   - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
   - 修复记录：待修复。方向是 `session_replaced` 也按"流已结束"处理（置 `moduleStreamEnded`，收卷理由给一个区别于 `normal`/`network` 的形态），或在等待态保留交卷入口
   - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`；注入侧反向对照已做（去掉 `session_replaced` 包后场景 33.6s 红在「没送达观测层」那条上，不会把注入失效算成页面通过）
