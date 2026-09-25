@@ -284,6 +284,19 @@ Bugfix
   - 自动化验证：三条特征断言 + 两次判别探针（先怀疑本项目 stub，后用最小表排除；结论是最小表同样坏，故与 form.vue 无关）
   - 回归结果：不涉及页面（本条是测试环境的性质）。已按《三端自动化测试实施方案》记为 A-2 的覆盖缺口，不算通过项
 
+- [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
+  - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
+  - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
+  - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"，且它是 weapp `pnpm gen:api` 的离线回退源
+  - 操作步骤：1. `node study-dev/scripts/contract-diff.mjs --base ../study/docs/api-docs.json --head ../weapp/api-docs.json --weapp ../weapp --back ../back`；2. 用 python 分别读两份快照的 `paths` 计数并查 `/content/wx/subjects`
+  - 预期结果：两份快照一致，或差异能明确判出"哪份更新"
+  - 实际结果：报 `兼容（1）｜operation 新增｜GET /content/wx/subjects`。**方向不能自动判定** —— 工具按 `--base → --head` 出结论，把哪份当 base 是人给的；结合 mtime 与"weapp 生成客户端里已有该函数"看，落后方是 study 仓库那份
+  - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。风险在于：新同学照 `AGENTS.md` 从 `study/docs/api-docs.json` 起 `pnpm gen:api`（后端没起时就用它），会静默少掉 `GET /content/wx/subjects` 这类接口，表现为"生成了但缺方法"，与 BF 无关的排障会绕远路
+  - 证据：`mutation-evidence/C/20260925T234514+0800-field-removal-not-breaking/logs/tool-run-real-snapshot.log`（本次实跑报告原文）
+  - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，且需与并行会话协调）；② 认定 weapp 那份为准并把导出流程写进提交前检查。本轮只登记，不改任一仓库快照
+  - 自动化验证：契约工具跑通两份真实快照并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
+  - 回归结果：不涉及页面
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 

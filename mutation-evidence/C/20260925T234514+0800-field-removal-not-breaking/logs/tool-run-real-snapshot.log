@@ -1,0 +1,22 @@
+# 契约三栏报告
+
+- base：study/docs/api-docs.json
+- head：weapp/api-docs.json
+- 首版语义判定范围：operation 增删、参数位置/必填、字段类型/可空、枚举扩缩；oneOf/anyOf/allOf、判别式多态、回调/webhook、非 JSON 媒体类型 —— 首版一律标需人工确认，不猜兼容性
+
+## ① OpenAPI 语义变化
+### 兼容（1）
+- operation 新增｜GET /content/wx/subjects
+
+## ② 生成物是否落后于指定快照
+- 隔离生成比对：**未执行**
+  需要 --generated-drift（隔离生成，禁网）
+- weapp 自带快照 vs head 快照（结构摘要）：**一致**
+- 提醒：**生成成功 ≠ 跟上后端** —— `pnpm gen:api` 拉不到后端时会静默回退旧快照，本报告只在给定两份快照之间下结论。
+
+## ③ 可能受影响的消费点
+- `/content/wx/subjects` → weapp/src/services/content.ts：61: * 拉取名师学科列表（免鉴权，/content/wx/subjects）。 / 65: const data = await request<unknown>(`/content/wx/subjects`, { silent: true })
+- `/content/wx/subjects` → weapp/src/services/gen/wxContentInfoController.ts：47: /** 此处后端没有提供注释 GET /content/wx/subjects */ / 53: return request<API.RListString>('/content/wx/subjects', {
+- `/content/wx/subjects` → back/src/api/course/content.ts：39: url: "/content/wx/subjects",
+
+统计：破坏性 0｜需人工确认 0｜兼容 1｜涉及路径 1

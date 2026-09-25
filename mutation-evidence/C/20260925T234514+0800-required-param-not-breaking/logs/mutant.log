@@ -1,0 +1,48 @@
+✔ ① 响应字段删除 = 破坏性 (0.629292ms)
+✔ ① 字段类型变化与可空性变化 = 破坏性 (0.091708ms)
+✖ ① 请求参数新增必填 = 破坏性；新增可选 = 兼容 (0.715ms)
+✔ ① 枚举扩展进"需人工确认"，收缩算破坏性 (0.1145ms)
+✔ ① operation 删除 = 破坏性，新增 = 兼容 (0.073708ms)
+✔ ① 组合 schema 与未解析引用一律交人工，不乱判兼容 (0.133083ms)
+✔ ① 只有顺序变化不算差异 (0.069708ms)
+✔ ② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移" (1.7995ms)
+✔ ② 缺目录时按空树比，不抛异常 (0.284833ms)
+✔ ③ 搜不到引用时明确写"不等于无影响" (0.162583ms)
+﹣ ③ 能按路径字面量与生成函数名定位消费点 (0.121625ms) # 本副本找不到 /private/tmp/weapp/（隔离副本属正常情况），不算通过也不算失败
+✔ 工具自身声明能力边界 (0.037208ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 35.684916
+
+✖ failing tests:
+
+test at scripts/tests/contract-diff.test.mjs:79:1
+✖ ① 请求参数新增必填 = 破坏性；新增可选 = 兼容 (0.715ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'query:page=兼容',
+  +   'query:strict=兼容'
+  -   'query:strict=破坏性'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/sd-mut-m3-required-param/scripts/tests/contract-diff.test.mjs:119:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'query:page=兼容', 'query:strict=兼容' ],
+    expected: [ 'query:page=兼容', 'query:strict=破坏性' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

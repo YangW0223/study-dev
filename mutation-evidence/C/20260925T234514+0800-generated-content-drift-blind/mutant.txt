@@ -1,0 +1,20 @@
+变异后（副本 /private/tmp/sd-mut-m4-generated-content-blind，命令 `node --test scripts/tests/contract-diff.test.mjs`，exit=1）：
+ℹ tests 12 / pass 11 / fail 0 / skipped 1  →  ℹ tests 12 / pass 10 / fail 1 / skipped 1
+② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移"
+✖ failing tests:
+✖ ② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移" (1.191791ms)
+  AssertionError [ERR_ASSERTION]: 三类漂移应各报一条，实际：["head 快照会新生成、仓库里还没有：svc/new.ts","仓库里有、head 快照不再生成：svc/dropped.ts"]
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///private/tmp/sd-mut-m4-generated-content-blind/scripts/tests/contract-diff.test.mjs:207:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      ← 第 207 行 assert.equal(diffs.length, 3)：变异只报出"新生成/不再生成"两类，"内容不同"整条消失 —— 即对着过期生成物平静报"一致"。
+      （完整堆栈见 logs/mutant.log；本文件的行号口径以副本内测试文件为准）
+
+恢复后（同副本、同命令，cp 回原字节 + cmp RESTORE-OK，exit=0）：
+ℹ tests 12 / pass 11 / fail 0 / skipped 1

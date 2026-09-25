@@ -1,0 +1,12 @@
+# C 批次输入散列（20260925T234514+0800-required-param-not-breaking）
+# 在 /Users/yang/Desktop/Projects/emab/study-dev 下执行：shasum -a 256 <相对路径>
+3f7d1b1d0703acf61a581baa50ed11125d1ed07fa218da91086157a01ae9b0b5  scripts/contract-diff.mjs
+c2211c8e17442e25b0cd8454f550b7cc0e841e6a9b3734765949818871477065  scripts/tests/contract-diff.test.mjs
+b97b8c23970e7928e630c07d79b3711ef675c8f4a8db17dddcbb2fe14ef1b591  三端自动化测试实施方案.md
+
+# 隔离副本：/private/tmp/sd-mut-m3-required-param（只放 scripts/ 两个文件；起始与工作树逐字节一致）
+$ cmp /private/tmp/sd-mut-m3-required-param/scripts/contract-diff.mjs /Users/yang/Desktop/Projects/emab/study-dev/scripts/contract-diff.mjs
+→ 见同目录 start-cmp.txt / restore-cmp.txt（START-SAME-SOURCE / START-SAME-TEST / RESTORE-OK）
+
+# 共享工作树未被施加变异：本批次四条变异只在 /private/tmp/sd-mut-m{1,2,3,4}-* 内执行
+# 工作树基线（只读，未变异）见 20260925T234514+0800-field-removal-not-breaking/logs/baseline-worktree.log：12 tests / 12 pass / 0 fail / 0 skip
