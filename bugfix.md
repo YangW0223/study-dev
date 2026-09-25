@@ -233,7 +233,7 @@ Bugfix
   - 实际结果：`Handler dispatch failed: java.lang.NoSuchMethodError: 'boolean com.zongdiao.study.common.core.service.RedisService.compareAndDelete(String, Object)'`，被 `GlobalExceptionHandler` 收成 500；`mvn test` 却全绿
   - 证据：`../study/study-biz/logs/error.log` 按小时统计 —— 06 点 1 次、07 点 5、08 点 24、11 点 3、12 点 13、13 点 9、14 点 4，2026-09-25 16:59 我重启后又 4 次（17 点）；即**在我动手之前它就在发生**，我只是忠实复现
   - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
-  - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已经写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含"不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class"）
+  - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含「不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class」）。**该段目前只在工作树里**：那个文件同时有别人未提交的改动，我没有把别人的 WIP 一起提交，等他们那笔落库时一并带走
   - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
