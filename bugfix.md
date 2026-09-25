@@ -147,7 +147,7 @@ Bugfix
   - 修复记录：待修复。方向是给推进加 in-flight 幂等（按 `currentIndex` 去重，或与 `waitingForNextGroup` 同级加一个推进中标记）；`resolveModuleContinue` 已是纯函数，改动能直接补进 `tests/utils/modulePractice.test.ts`
   - 自动化验证：`weapp/scripts/e2e/scenarios/14-module-stream-end.mjs` 目前把既成事实写进走位（`ADVANCE_PER_TAP = 1`）并打 `⚠` 自曝「只验到不重复提交那一半」。修复后要把 `ADVANCE_PER_TAP` 改成 0、该段断言换成「连点三次只推进一题」、删掉那条 `⚠`，并给 `resolveModuleContinue` 补一条「重复点击不重复推进」的单测
   - 回归结果：未回归。缺陷侧已由 E2E 稳定复现（属"已复现待修复"），修复侧待回归
-- [ ] BF-011 [已复现，待定位] weapp / 课程详情(数学)/模块练习：收到 `session_replaced` 后组末永远停在「正在加载下一组题目」，且没有任何交卷入口
+- [ ] BF-011 [已修复，待真机回归] weapp / 课程详情(数学)/模块练习：收到 `session_replaced` 后组末永远停在「正在加载下一组题目」，且没有任何交卷入口
   - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，复现不写共享 dev 库）
   - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-replaced-a1..a5`，正确项都是 A）
   - 前置条件：已登录；即时反馈模式；页面正在跑一条模块取题流
@@ -158,9 +158,9 @@ Bugfix
   - **真后端证据（2026-09-24，不依赖 mock）**：`STUDENT_MOBILE=… pnpm e2e -- --only=08,10` 里 10 的**真实** SSE 事件序列是 `session_replaced、one_group、one_group_question_all_success、one_group` —— 开头那条是 08 留下的模块流被 10 重新建流顶掉时后端真发出来的，并被页面的分块回调收到。⇒ 「后端会发这条事件、前端收得到」这一前提不需要真机即已成立；仍然只有 mock 能覆盖的是「**正被使用的那条连接**被顶替后页面怎么收场」（即本条的死等），因为这要求旧连接仍然活着且仍在交互，只有双端/真机能自然造出来。
   - **死路三段（2026-09-24 逐段核对源码，不靠推断）**：① 页面 `onEvent` 收到 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:134`）；② 服务层对该事件把连接标记 `closed`，随后的 `success` 不再触发 `onClose`（`../weapp/src/services/learn.ts:693`）；③ 状态机在「已到最后一题且流未结束」时返回 `wait-for-stream`（`../weapp/src/utils/modulePractice.ts:156`）。三段合起来是死路，且后端确实会发这条事件并关旧连接（`ModuleQuestionServiceImpl.closeQuietly`）⇒ 本条不是测试造出来的假问题。**措辞边界**：缺的是**交卷／查看报告入口**，用户仍可返回上一页 —— 不写成"没有任何退出入口"。
   - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
-  - 修复记录：待修复。方向是 `session_replaced` 也按"流已结束"处理（置 `moduleStreamEnded`，收卷理由给一个区别于 `normal`/`network` 的形态），或在等待态保留交卷入口
-  - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`；注入侧反向对照已做（去掉 `session_replaced` 包后场景 33.6s 红在「没送达观测层」那条上，不会把注入失效算成页面通过）
-  - 回归结果：未回归。修复后要把 16 里两处「既成事实」断言改成期望行为（等待态应解除、应保留收卷入口），并删掉那条 `⚠`
+  - 修复记录：已修（2026-09-25）。① 「哪条事件算流结束」从页面的 if 串联收成纯函数 `getModuleStreamEventEffect`（`../weapp/src/utils/modulePractice.ts`），`session_replaced` 归为「流已结束 + 按 normal 收卷 + 停止逐题补报」，`onEvent` 只按映射置 `moduleStreamEnded`/`moduleStreamEndReason`；② 新增 `moduleReplacedRef`，顶替后 `handleModuleQuestionChecked` 直接返回，不再 POST `/module_question`。②是验收里「旧页面不继续向新会话补报答案」那半条 —— 后端按**学员**而不是按连接存进度（`questionModuleMap`），旧页面再报会写进另一端那一轮新会话；只做「设置流结束」会把它漏掉。顶替仍然静默（不弹提示），保持矩阵原要求
+  - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`（41 条断言）。场景已从「确认卡死存在」改写成断期望行为：静默、题面保留、**顶替后答完整组 `/module_question` 新增 0 次**、组末点「继续」能收卷（汇总恰好一次，第二下落在「查看报告」上）、等待态自行解除、落地报告且 `total=5 / answered=5`、`/do_question` 单题记录按题目 id 每题恰好一次。纯函数侧另有 5 条单测与 4 个变异（把 `session_replaced` 改回"不结束"、改回"允许补报"、全错按 normal 收、未知事件算结束）全部被杀；注入侧反向对照保留（去掉 `session_replaced` 包必红在「没送达观测层」）
+  - 回归结果：E2E（开发者工具模拟环境）回归通过 —— `--only=16` 41 条全绿，且在同一轮全量里也绿。**不关闭**：① 真机双端顶替未验（见 RV-5）；② 「顶替后不再补报」只在 mock 流下验过，后端真收到迟到 POST 时到底会写坏谁的那一轮，没有服务端侧证据；③ 顶替发生在**组中**（而非组末）时的收场路径未单独造样本，当前只覆盖了「首组推完即被顶替」
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
