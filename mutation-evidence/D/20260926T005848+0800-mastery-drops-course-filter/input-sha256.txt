@@ -4,7 +4,7 @@
 0464e90cc480edde8574083f9e335c7b76342beff54e1ee99a47e705a43e8e53  study/study-biz/src/test/java/com/zongdiao/study/biz/it/report/ModuleReportMysqlIT.java
 1b9c8ca88cb3b232254154b29c8e2d68e81e110a96573be71ddf4df47de6e367  study/study-biz/src/test/java/com/zongdiao/study/biz/it/report/ReportItApplication.java
 57af5aa01689b569e170c2bfdc69491eb0ad7c954b9140b23b16e1af95cf69cf  study/study-biz/src/test/java/com/zongdiao/study/biz/it/report/ReportItEnv.java
-92490cebe64d996179fd768f6607bd36feb854f7f1847c6df3388bd96a673e98  study/study-biz/src/test/resources/it/report/module-report-attempt-v1.json
+8c17907369567fea096b6b9a5410bbcbbe79682a0812e3ca4507640ef6692553  study/study-biz/src/test/resources/it/report/module-report-attempt-v1.json
 2e15fe7b880fc48a9749e60383b3853619600f4e62e0c7f6b2c7364a0dff3ee3  study/scripts/test-report-mysql.sh
 
 # 被变异文件（变异只在隔离副本 /tmp/study-mut-d 施加，此处是恢复后的散列）
@@ -12,7 +12,14 @@
 bd6b53bd49213c2d88ea4ade2e2dfb2610686f0c49ecd369f2aa1a298e887cec  study/study-biz/src/main/resources/mapper/duquestion/DoQuestionResultInfoMapper.xml
 
 # 共用的 weapp 夹具副本（字节必须相同）
-92490cebe64d996179fd768f6607bd36feb854f7f1847c6df3388bd96a673e98  weapp/tests/fixtures/module-report-attempt-v1.json
+8c17907369567fea096b6b9a5410bbcbbe79682a0812e3ca4507640ef6692553  weapp/tests/fixtures/module-report-attempt-v1.json
 
 # 恢复核对：见 restore-cmp.txt（RESTORE-OK = cmp 退出码 0）
 # 交付版绿跑：logs/delivery-green-worktree.log（共享工作树，未施加任何变异，6/6）
+
+# 夹具散列的两次记录（不要合并成一条）
+# 0051-0059 三条变异运行用的是夹具 92490cebe64d996179fd768f6607bd36feb854f7f1847c6df3388bd96a673e98（study 侧原始排版）。
+# 提交 weapp 副本时 lint-staged 的 prettier 把副本重排成 8c17907369567fea096b6b9a5410bbcbbe79682a0812e3ca4507640ef6692553，
+# "两侧字节相同"的断言当场把那次漂移测出来（下面这条红测就是证据），处理办法是让 study 侧
+# 也采用 prettier 规范化后的同一份字节，再把两侧常量重钉为新值、并重跑交付版绿跑
+# （logs/delivery-green-worktree.log 已是规范化后的这次）。

@@ -1,5 +1,5 @@
 waiting for isolated mysql (mysql:8) ...
-isolated mysql 127.0.0.1:53197 container b948f30f7f7900b32b33daecf0b5280cc2237d638d011fad865b54e7bbf73044（退出即删除，不挂 dev 数据卷）
+isolated mysql 127.0.0.1:54623 container 11a4321c0031feb7ef2807e1c5db565f2ab9a73e88f1e18c17672b11d2643d4d（退出即删除，不挂 dev 数据卷）
 独立库表数量：36
 [INFO] Scanning for projects...
 [INFO] ------------------------------------------------------------------------
@@ -245,110 +245,110 @@ isolated mysql 127.0.0.1:53197 container b948f30f7f7900b32b33daecf0b5280cc2237d6
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running D｜模块练习提交后的 MySQL 对账
-01:01:54,489 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
-01:01:54,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Here is a list of configurators discovered as a service, by rank: 
-01:01:54,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
-01:01:54,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
-01:01:54,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
-01:01:54,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
-01:01:54,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
-01:01:54,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
-01:01:54,493 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
-01:01:54,493 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
-01:01:54,493 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
-01:01:54,493 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
-01:01:54,494 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
-01:01:54,494 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
-01:01:54,494 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
-01:01:54,494 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
-01:01:54,494 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
-01:01:54,494 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
-01:01:54,494 |-INFO in ch.qos.logback.classic.BasicConfigurator@55e3d6c3 - Setting up default configuration.
-01:01:54,499 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 5 milliseconds. ExecutionStatus=NEUTRAL
-01:01:54,728 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
-01:01:54,728 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
-01:01:54,728 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
-01:01:54,740 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1790355714739)
-01:01:54,740 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Will scan for changes in [file:/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/logback-spring.xml] 
-01:01:54,740 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Setting ReconfigureOnChangeTask scanning period to 30 seconds
-01:01:54,741 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
-01:01:54,741 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
-01:01:54,742 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-01:01:54,747 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [INFO_FILE]
-01:01:54,747 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
-01:01:54,749 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - setting totalSizeCap to 5 GB
-01:01:54,750 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Archive files will be limited to [50 MB] each.
-01:01:54,750 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Will use gz compression
-01:01:54,750 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Will use the pattern logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log for the active file
-01:01:54,752 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log.gz'.
-01:01:54,752 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - Rollover at start of every month.
-01:01:54,752 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - Setting initial period to 2026-09-25T16:49:59.793Z
-01:01:54,753 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-01:01:54,755 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Active log file name: logs/info.log
-01:01:54,755 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - File property is set to [logs/info.log]
-01:01:54,756 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DEBUG_FILE]
-01:01:54,756 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
-01:01:54,756 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - setting totalSizeCap to 2 GB
-01:01:54,756 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Archive files will be limited to [50 MB] each.
-01:01:54,756 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Will use gz compression
-01:01:54,756 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Will use the pattern logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log for the active file
-01:01:54,756 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log.gz'.
-01:01:54,756 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - Rollover at start of every month.
-01:01:54,756 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - Setting initial period to 2026-09-25T17:01:41.414Z
-01:01:54,756 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-01:01:54,757 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMin] in [ch.qos.logback.classic.filter.LevelFilter]
-01:01:54,757 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMax] in [ch.qos.logback.classic.filter.LevelFilter]
-01:01:54,757 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - Active log file name: logs/debug.log
-01:01:54,757 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - File property is set to [logs/debug.log]
-01:01:54,757 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
-01:01:54,757 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
-01:01:54,757 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - setting totalSizeCap to 5 GB
-01:01:54,757 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Archive files will be limited to [50 MB] each.
-01:01:54,757 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Will use gz compression
-01:01:54,757 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Will use the pattern logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log for the active file
-01:01:54,757 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log.gz'.
-01:01:54,757 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - Rollover at start of every month.
-01:01:54,757 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - Setting initial period to 2026-09-25T15:17:49.626Z
-01:01:54,757 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-01:01:54,758 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/error.log
-01:01:54,758 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/error.log]
-01:01:54,758 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_CONSOLE]
-01:01:54,758 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE]
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Attaching appender named [CONSOLE] to AsyncAppender.
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Setting discardingThreshold to 0
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_INFO]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [INFO_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_INFO]
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Attaching appender named [INFO_FILE] to AsyncAppender.
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Setting discardingThreshold to 80
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_DEBUG]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DEBUG_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG]
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Attaching appender named [DEBUG_FILE] to AsyncAppender.
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Setting discardingThreshold to 0
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_ERROR]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR]
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Attaching appender named [ERROR_FILE] to AsyncAppender.
-01:01:54,759 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Setting discardingThreshold to 0
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to INFO
-01:01:54,759 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating INFO level on Logger[org.springframework] onto the JUL framework
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.autoconfigure] to WARN
-01:01:54,759 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[org.springframework.boot.autoconfigure] onto the JUL framework
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to WARN
-01:01:54,759 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[org.hibernate] onto the JUL framework
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.zaxxer.hikari] to INFO
-01:01:54,759 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating INFO level on Logger[com.zaxxer.hikari] onto the JUL framework
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.netty] to WARN
-01:01:54,759 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[io.netty] onto the JUL framework
-01:01:54,759 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to DEBUG
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_CONSOLE] to Logger[ROOT]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_DEBUG] to Logger[ROOT]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_INFO] to Logger[ROOT]
-01:01:54,759 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_ERROR] to Logger[ROOT]
-01:01:54,760 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@9d7ccfe - End of configuration.
-01:01:54,760 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@670ce331 - Registering current configuration as safe fallback point
+01:12:54,196 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
+01:12:54,197 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Here is a list of configurators discovered as a service, by rank: 
+01:12:54,197 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+01:12:54,197 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+01:12:54,197 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+01:12:54,200 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+01:12:54,200 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+01:12:54,200 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+01:12:54,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+01:12:54,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:12:54,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+01:12:54,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+01:12:54,201 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+01:12:54,201 |-INFO in ch.qos.logback.classic.BasicConfigurator@55e3d6c3 - Setting up default configuration.
+01:12:54,207 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ae0b770 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 6 milliseconds. ExecutionStatus=NEUTRAL
+01:12:54,430 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+01:12:54,430 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+01:12:54,430 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+01:12:54,440 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1790356374440)
+01:12:54,440 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Will scan for changes in [file:/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/logback-spring.xml] 
+01:12:54,440 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Setting ReconfigureOnChangeTask scanning period to 30 seconds
+01:12:54,441 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+01:12:54,441 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+01:12:54,442 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:12:54,447 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [INFO_FILE]
+01:12:54,447 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+01:12:54,449 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - setting totalSizeCap to 5 GB
+01:12:54,450 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Archive files will be limited to [50 MB] each.
+01:12:54,450 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Will use gz compression
+01:12:54,451 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@820422499 - Will use the pattern logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log for the active file
+01:12:54,453 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log.gz'.
+01:12:54,453 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - Rollover at start of every month.
+01:12:54,453 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4c48fe92 - Setting initial period to 2026-09-25T17:11:37.891Z
+01:12:54,453 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:12:54,456 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Active log file name: logs/info.log
+01:12:54,456 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - File property is set to [logs/info.log]
+01:12:54,456 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DEBUG_FILE]
+01:12:54,456 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+01:12:54,456 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - setting totalSizeCap to 2 GB
+01:12:54,456 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Archive files will be limited to [50 MB] each.
+01:12:54,456 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Will use gz compression
+01:12:54,456 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1932303196 - Will use the pattern logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log for the active file
+01:12:54,456 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log.gz'.
+01:12:54,456 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - Rollover at start of every month.
+01:12:54,456 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38320e34 - Setting initial period to 2026-09-25T17:12:41.451Z
+01:12:54,456 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:12:54,457 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMin] in [ch.qos.logback.classic.filter.LevelFilter]
+01:12:54,457 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMax] in [ch.qos.logback.classic.filter.LevelFilter]
+01:12:54,457 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - Active log file name: logs/debug.log
+01:12:54,457 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - File property is set to [logs/debug.log]
+01:12:54,457 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+01:12:54,457 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+01:12:54,457 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - setting totalSizeCap to 5 GB
+01:12:54,457 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Archive files will be limited to [50 MB] each.
+01:12:54,457 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Will use gz compression
+01:12:54,457 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1030384622 - Will use the pattern logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log for the active file
+01:12:54,457 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log.gz'.
+01:12:54,457 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - Rollover at start of every month.
+01:12:54,457 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@36ddaebf - Setting initial period to 2026-09-25T15:17:49.626Z
+01:12:54,457 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:12:54,458 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/error.log
+01:12:54,458 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/error.log]
+01:12:54,458 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_CONSOLE]
+01:12:54,458 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE]
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Attaching appender named [CONSOLE] to AsyncAppender.
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Setting discardingThreshold to 0
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_INFO]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [INFO_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_INFO]
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Attaching appender named [INFO_FILE] to AsyncAppender.
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Setting discardingThreshold to 80
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_DEBUG]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DEBUG_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG]
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Attaching appender named [DEBUG_FILE] to AsyncAppender.
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Setting discardingThreshold to 0
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_ERROR]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR]
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Attaching appender named [ERROR_FILE] to AsyncAppender.
+01:12:54,459 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Setting discardingThreshold to 0
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to INFO
+01:12:54,459 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating INFO level on Logger[org.springframework] onto the JUL framework
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.autoconfigure] to WARN
+01:12:54,459 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[org.springframework.boot.autoconfigure] onto the JUL framework
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to WARN
+01:12:54,459 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[org.hibernate] onto the JUL framework
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.zaxxer.hikari] to INFO
+01:12:54,459 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating INFO level on Logger[com.zaxxer.hikari] onto the JUL framework
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.netty] to WARN
+01:12:54,459 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@213c3543 - Propagating WARN level on Logger[io.netty] onto the JUL framework
+01:12:54,459 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to DEBUG
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_CONSOLE] to Logger[ROOT]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_DEBUG] to Logger[ROOT]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_INFO] to Logger[ROOT]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_ERROR] to Logger[ROOT]
+01:12:54,459 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@9d7ccfe - End of configuration.
+01:12:54,460 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@670ce331 - Registering current configuration as safe fallback point
 
 
   .   ____          _            __ _ _
@@ -359,79 +359,79 @@ isolated mysql 127.0.0.1:53197 container b948f30f7f7900b32b33daecf0b5280cc2237d6
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.2.4)
 
-2026-09-26 01:01:54.774 DEBUG [kground-preinit] org.jboss.logging                        : Logging Provider: org.jboss.logging.Slf4jLoggerProvider found via system property
-2026-09-26 01:01:54.792  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Starting ModuleReportMysqlIT using Java 21.0.12 with PID 14725 (started by yang in /Users/yang/Desktop/Projects/emab/study/study-biz)
-2026-09-26 01:01:54.792 DEBUG [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Running with Spring Boot v3.2.4, Spring v6.1.5
-2026-09-26 01:01:54.792  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : The following 1 profile is active: "dev"
-2026-09-26 01:01:54.891 DEBUG [           main] org.apache.ibatis.logging.LogFactory     : Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
-2026-09-26 01:01:54.895 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionCorrectionInfoMapper.class]
-2026-09-26 01:01:54.895 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionInfoMapper.class]
-2026-09-26 01:01:54.895 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionKnowledgePointMapper.class]
-2026-09-26 01:01:54.896 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultAiAdviceInfoMapper.class]
-2026-09-26 01:01:54.896 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultInfoMapper.class]
-2026-09-26 01:01:54.896 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultKnowledgePointMapper.class]
-2026-09-26 01:01:54.896 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultMapper.class]
-2026-09-26 01:01:54.897 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentErrorBookAiAdviceInfoMapper.class]
-2026-09-26 01:01:54.897 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentInfoMapper.class]
-2026-09-26 01:01:54.897 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentKnowledgePointAiAdviceInfoMapper.class]
-2026-09-26 01:01:54.897 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentStudyReportAdviceInfoMapper.class]
-2026-09-26 01:01:54.897 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentStudyStageNoticeInfoMapper.class]
-2026-09-26 01:01:54.898 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgeInfoMapper.class]
-2026-09-26 01:01:54.898 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgeNodeMapper.class]
-2026-09-26 01:01:54.898 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgePointMapper.class]
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionCorrectionInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionCorrectionInfoMapper' mapperInterface
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionCorrectionInfoMapper'.
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionInfoMapper' mapperInterface
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionInfoMapper'.
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionKnowledgePointMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionKnowledgePointMapper' mapperInterface
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionKnowledgePointMapper'.
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultAiAdviceInfoMapper' mapperInterface
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultAiAdviceInfoMapper'.
-2026-09-26 01:01:54.899 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultKnowledgePointMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultKnowledgePointMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultKnowledgePointMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentErrorBookAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentErrorBookAiAdviceInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentErrorBookAiAdviceInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentKnowledgePointAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentKnowledgePointAiAdviceInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentKnowledgePointAiAdviceInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentStudyReportAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentStudyReportAdviceInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentStudyReportAdviceInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentStudyStageNoticeInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentStudyStageNoticeInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentStudyStageNoticeInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgeInfoMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgeInfoMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgeInfoMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgeNodeMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgeNodeMapper' mapperInterface
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgeNodeMapper'.
-2026-09-26 01:01:54.900 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgePointMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgePointMapper' mapperInterface
-2026-09-26 01:01:54.901 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgePointMapper'.
-2026-09-26 01:01:55.029 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@1859ffda'
-2026-09-26 01:01:55.089 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/content/ContentInfoMapper.xml]'
-2026-09-26 01:01:55.100 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/course/CourseInfoMapper.xml]'
-2026-09-26 01:01:55.113 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/duquestion/DoQuestionInfoMapper.xml]'
-2026-09-26 01:01:55.122 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/duquestion/DoQuestionResultInfoMapper.xml]'
-2026-09-26 01:01:55.130 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/knowledge/KnowledgeInfoMapper.xml]'
-2026-09-26 01:01:55.139 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysConfigInfoMapper.xml]'
-2026-09-26 01:01:55.148 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysMenuInfoMapper.xml]'
-2026-09-26 01:01:55.157 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysUserInfoMapper.xml]'
-2026-09-26 01:01:55.164 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/video/VideoInfoMapper.xml]'
-2026-09-26 01:01:55.169 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/video/VideoKnowledgePointMapper.xml]'
-2026-09-26 01:01:55.294  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Started ModuleReportMysqlIT in 0.645 seconds (process running for 1.03)
-2026-09-26 01:01:55.295 DEBUG [           main] c.b.m.a.DdlApplicationRunner             :   ...  DDL start create  ...  
-2026-09-26 01:01:55.295 DEBUG [           main] c.b.m.a.DdlApplicationRunner             :   ...  DDL end create  ...  
-OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-09-26 01:12:54.475 DEBUG [kground-preinit] org.jboss.logging                        : Logging Provider: org.jboss.logging.Slf4jLoggerProvider found via system property
+2026-09-26 01:12:54.491  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Starting ModuleReportMysqlIT using Java 21.0.12 with PID 16672 (started by yang in /Users/yang/Desktop/Projects/emab/study/study-biz)
+2026-09-26 01:12:54.491 DEBUG [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-09-26 01:12:54.492  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : The following 1 profile is active: "dev"
+2026-09-26 01:12:54.587 DEBUG [           main] org.apache.ibatis.logging.LogFactory     : Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2026-09-26 01:12:54.590 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionCorrectionInfoMapper.class]
+2026-09-26 01:12:54.590 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionInfoMapper.class]
+2026-09-26 01:12:54.591 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionKnowledgePointMapper.class]
+2026-09-26 01:12:54.591 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultAiAdviceInfoMapper.class]
+2026-09-26 01:12:54.592 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultInfoMapper.class]
+2026-09-26 01:12:54.592 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultKnowledgePointMapper.class]
+2026-09-26 01:12:54.592 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/doquestion/mapper/DoQuestionResultMapper.class]
+2026-09-26 01:12:54.592 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentErrorBookAiAdviceInfoMapper.class]
+2026-09-26 01:12:54.593 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentInfoMapper.class]
+2026-09-26 01:12:54.593 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentKnowledgePointAiAdviceInfoMapper.class]
+2026-09-26 01:12:54.593 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentStudyReportAdviceInfoMapper.class]
+2026-09-26 01:12:54.593 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/student/mapper/StudentStudyStageNoticeInfoMapper.class]
+2026-09-26 01:12:54.594 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgeInfoMapper.class]
+2026-09-26 01:12:54.594 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgeNodeMapper.class]
+2026-09-26 01:12:54.594 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Identified candidate component class: file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/com/zongdiao/study/biz/study/knowledge/mapper/KnowledgePointMapper.class]
+2026-09-26 01:12:54.594 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionCorrectionInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionCorrectionInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionCorrectionInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionKnowledgePointMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionKnowledgePointMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionKnowledgePointMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultAiAdviceInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultAiAdviceInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultInfoMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultKnowledgePointMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultKnowledgePointMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultKnowledgePointMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'doQuestionResultMapper' and 'com.zongdiao.study.biz.study.doquestion.mapper.DoQuestionResultMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'doQuestionResultMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentErrorBookAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentErrorBookAiAdviceInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentErrorBookAiAdviceInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentInfoMapper'.
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentKnowledgePointAiAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentKnowledgePointAiAdviceInfoMapper' mapperInterface
+2026-09-26 01:12:54.595 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentKnowledgePointAiAdviceInfoMapper'.
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentStudyReportAdviceInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentStudyReportAdviceInfoMapper' mapperInterface
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentStudyReportAdviceInfoMapper'.
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'studentStudyStageNoticeInfoMapper' and 'com.zongdiao.study.biz.study.student.mapper.StudentStudyStageNoticeInfoMapper' mapperInterface
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'studentStudyStageNoticeInfoMapper'.
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgeInfoMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgeInfoMapper' mapperInterface
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgeInfoMapper'.
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgeNodeMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgeNodeMapper' mapperInterface
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgeNodeMapper'.
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Creating MapperFactoryBean with name 'knowledgePointMapper' and 'com.zongdiao.study.biz.study.knowledge.mapper.KnowledgePointMapper' mapperInterface
+2026-09-26 01:12:54.596 DEBUG [           main] o.m.s.mapper.ClassPathMapperScanner      : Enabling autowire by type for MapperFactoryBean with name 'knowledgePointMapper'.
+2026-09-26 01:12:54.727 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@1859ffda'
+2026-09-26 01:12:54.780 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/content/ContentInfoMapper.xml]'
+2026-09-26 01:12:54.791 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/course/CourseInfoMapper.xml]'
+2026-09-26 01:12:54.805 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/duquestion/DoQuestionInfoMapper.xml]'
+2026-09-26 01:12:54.814 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/duquestion/DoQuestionResultInfoMapper.xml]'
+2026-09-26 01:12:54.822 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/knowledge/KnowledgeInfoMapper.xml]'
+2026-09-26 01:12:54.831 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysConfigInfoMapper.xml]'
+2026-09-26 01:12:54.841 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysMenuInfoMapper.xml]'
+2026-09-26 01:12:54.850 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/sys/SysUserInfoMapper.xml]'
+2026-09-26 01:12:54.857 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/video/VideoInfoMapper.xml]'
+2026-09-26 01:12:54.862 DEBUG [           main] c.b.m.e.s.MybatisSqlSessionFactoryBean   : Parsed mapper file: 'file [/Users/yang/Desktop/Projects/emab/study/study-biz/target/classes/mapper/video/VideoKnowledgePointMapper.xml]'
+2026-09-26 01:12:54.987  INFO [           main] c.z.s.biz.it.report.ModuleReportMysqlIT  : Started ModuleReportMysqlIT in 0.634 seconds (process running for 1.008)
+2026-09-26 01:12:54.988 DEBUG [           main] c.b.m.a.DdlApplicationRunner             :   ...  DDL start create  ...  
+2026-09-26 01:12:54.988 DEBUG [           main] c.b.m.a.DdlApplicationRunner             :   ...  DDL end create  ...  
 WARNING: A Java agent has been loaded dynamically (/Users/yang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.12/byte-buddy-agent-1.14.12.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-2026-09-26 01:01:55.762  INFO [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-09-26 01:01:55.767  INFO [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4213bc3e
-2026-09-26 01:01:55.768  INFO [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.757 s -- in D｜模块练习提交后的 MySQL 对账
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-09-26 01:12:55.441  INFO [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-09-26 01:12:55.447  INFO [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4213bc3e
+2026-09-26 01:12:55.447  INFO [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.731 s -- in D｜模块练习提交后的 MySQL 对账
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -441,20 +441,20 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 [INFO] Reactor Summary for study 1.0.0:
 [INFO] 
 [INFO] study .............................................. SUCCESS [  0.080 s]
-[INFO] study-common ....................................... SUCCESS [  0.026 s]
-[INFO] study-common-core .................................. SUCCESS [  0.236 s]
-[INFO] study-common-mybatis ............................... SUCCESS [  0.059 s]
-[INFO] study-common-security .............................. SUCCESS [  0.042 s]
-[INFO] study-api .......................................... SUCCESS [  0.088 s]
-[INFO] study-common-xss ................................... SUCCESS [  0.026 s]
-[INFO] study-common-captcha ............................... SUCCESS [  0.044 s]
-[INFO] study-common-ai .................................... SUCCESS [  0.045 s]
-[INFO] study-common-service ............................... SUCCESS [  0.061 s]
-[INFO] study-biz .......................................... SUCCESS [  2.201 s]
+[INFO] study-common ....................................... SUCCESS [  0.027 s]
+[INFO] study-common-core .................................. SUCCESS [  0.249 s]
+[INFO] study-common-mybatis ............................... SUCCESS [  0.056 s]
+[INFO] study-common-security .............................. SUCCESS [  0.041 s]
+[INFO] study-api .......................................... SUCCESS [  0.072 s]
+[INFO] study-common-xss ................................... SUCCESS [  0.025 s]
+[INFO] study-common-captcha ............................... SUCCESS [  0.043 s]
+[INFO] study-common-ai .................................... SUCCESS [  0.035 s]
+[INFO] study-common-service ............................... SUCCESS [  0.060 s]
+[INFO] study-biz .......................................... SUCCESS [  2.138 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.012 s
-[INFO] Finished at: 2026-09-26T01:01:56+08:00
+[INFO] Total time:  2.937 s
+[INFO] Finished at: 2026-09-26T01:12:55+08:00
 [INFO] ------------------------------------------------------------------------
 D 项 IT 完成；本次数据由 IT 自己按命名空间清理，容器随脚本退出删除。
