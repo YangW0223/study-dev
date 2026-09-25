@@ -1,0 +1,11 @@
+--- a/src/utils/request.ts	2026-09-25 22:50:06
++++ b/src/utils/request.ts	2026-09-25 22:50:07
+@@ -20,7 +20,7 @@
+   (config: InternalAxiosRequestConfig) => {
+     // 统一增加Authorization请求头
+     const token = Session.getToken();
+-    if (token && !config.headers?.skipToken) {
++    if (false) {
+       config.headers![CommonHeaderEnum.AUTHORIZATION] = `Bearer ${token}`;
+     }
+ 

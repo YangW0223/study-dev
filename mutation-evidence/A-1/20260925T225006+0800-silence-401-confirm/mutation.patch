@@ -1,0 +1,11 @@
+--- a/src/utils/request.ts	2026-09-25 22:50:11
++++ b/src/utils/request.ts	2026-09-25 22:50:11
+@@ -62,7 +62,7 @@
+ // 响应拦截器，用于全局响应结果处理
+ service.interceptors.response.use(handleResponse, (error) => {
+   const status = Number(error.response.status) || 200;
+-  if (status === 401) {
++  if (false) {
+     useMessageBox()
+       .confirm("登录状态已过期，请点击重新登录")
+       .then(() => {
