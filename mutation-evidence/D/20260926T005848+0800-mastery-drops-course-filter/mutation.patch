@@ -1,0 +1,11 @@
+--- /tmp/d-controls/orig-m2.txt	2026-09-26 00:58:48
++++ /tmp/study-mut-d/study-biz/src/main/resources/mapper/duquestion/DoQuestionResultInfoMapper.xml	2026-09-26 00:58:48
+@@ -29,7 +29,7 @@
+ 	  inner join do_question_result_knowledge_point p
+ 			     on r.do_question_result_id = p.do_question_result_id
+ 							 where r.student_id = #{studentId}
+-				  and r.course_code = #{courseCode}
++	
+ 	   group by p.knowledge_point_id
+ 	</select>
+ 

@@ -297,6 +297,19 @@ Bugfix
   - 自动化验证：契约工具跑通两份真实快照并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
   - 回归结果：不涉及页面
 
+- [ ] BF-020 [已复现（真实 MySQL IT），待拍板] 三端 / 模块练习答题报告：未答只进汇总、不进单题记录，导致报告/错题本/掌握度三处口径互相看不见
+  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `2c7c952`；独立 `mysql:8` 容器（不连 dev 库），JDK 21 + Maven 离线
+  - 测试数据：版本化夹具 `study/study-biz/src/test/resources/it/report/module-report-attempt-v1.json`（与 `weapp/tests/fixtures/` 同一字节）：6 题模块练习，3 对 / 2 答错 / 1 未答
+  - 前置条件：《三端自动化测试实施方案》第一批 D 的落库对账 IT 实跑时暴露；前端行为见 `../weapp/.../ExerciseContainer/index.tsx:388-444` 的注释「未答题目只计入汇总（按错误），不生成单题记录」
+  - 操作步骤：1. 用真实 `saveDoQuestionInfo` 逐题提交（跳过未答那题）；2. 用真实 `saveDoQuestionResultInfo` 提交汇总（`questionCount=6`、`doQuestionResults` 6 条含 1 条 error 来自未答、`doQuestionIds` 只有 5 条）；3. 提交后开新事务读回错题本、掌握度窗口、当天汇总
+  - 预期结果：三处口径能互相解释 —— 报告里说"3 错"，错题本与知识点掌握明细就该看得见那 3 条（或明确不看见并且产品认可）
+  - 实际结果：报告 `do_question_count=6`、汇总里 3 条 error，但 `do_question_info` 只有 5 条记录、错题本只多出 **2** 条（Q2、Q4），未答的 Q6 在任何按单题记录的查询里都不存在；同时掌握度"最近 3 批"窗口的 SQL 不按 `question_classify` 过滤，模块批次与知识点练习批次混在一个窗口里数；而当天汇总 `study_analysis` 又把 `question_classify` 硬编成 `knowledge_point`，模块练习完全不进当天汇总
+  - 定位与影响：三处都是"当前实现即如此"，不是崩溃缺陷，P2：用户看到的本次报告说错 3 道，去错题本只找到 2 道，会以为是丢数据。且"未答"在落库与答错完全同值（`do_question_result='error'`、答案为空串），事后无法区分
+  - 证据：`mutation-evidence/D/20260926T005139+0800-drop-one-result-link/`（含夹具、6/6 绿跑与三条反向对照）、`../study/study-biz/src/test/java/com/zongdiao/study/biz/it/report/ModuleReportMysqlIT.java`；IT 断言就是按现状钉死的，改口径会让对应用例红
+  - 修复记录：待拍板，三条候选 —— ① 未答也生成单题记录（用 `outTimeFlag`/新增字段区分未答，让错题本看得见，并明确是否进掌握度）；② 保持不落库，但报告页与错题本都说明"未答不计入错题本"；③ 给 `do_question_info` 增加"未答"结果枚举，同步三处查询。本轮只登记 + 用 IT 固定现状，未改任何产品代码
+  - 自动化验证：`bash ../study/scripts/test-report-mysql.sh -o` 6 条全绿；`pnpm test`（weapp）5 条夹具断言全绿；反向对照三条各红 1 条目标断言、`cmp` 还原后回到 6/6
+  - 回归结果：**待页面回归**（报告页与错题本页面的实际呈现需要人工确认；IT 只证明落库与查询口径）
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 
