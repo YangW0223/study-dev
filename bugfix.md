@@ -123,49 +123,49 @@ Bugfix
     而且压栈是从服务层直调 `wx.navigateTo`，两个必要条件都没吃到，所以它证明的东西比当时写的少。
     今天把"排除注入"变成一条命令能问的问题，并当场量了四组：
     ① `observe.mjs` 的注入拆成六个可单独关掉的观测项（`modal`/`dialog`/`nav`/`request`/`chunk`/`error`，
-      `E2E_OBSERVE=…`），关掉的那一项必须保持**原函数身份**而不是"包一层什么都不做"；
-      另有 `ctx.observer.uninstall()` 逐项还原、`--probe=probes/x.mjs` 把一次性探针挂在所选场景之后
-      （不用 `cp` 文件、不用改 `scenarios/index.mjs` 再记得撤）。名字写错在进小程序之前就抛，不静默按全开跑。
-      10 条用例钉语义，8 个变异（`facetOn` 恒真、两处 `keep()` 缺失、未知项不拦、`uninstall` 不清 scope、
-      撤销后重装走 `already`、chunk/request 开关失效）全部被杀。
+    `E2E_OBSERVE=…`），关掉的那一项必须保持**原函数身份**而不是"包一层什么都不做"；
+    另有 `ctx.observer.uninstall()` 逐项还原、`--probe=probes/x.mjs` 把一次性探针挂在所选场景之后
+    （不用 `cp` 文件、不用改 `scenarios/index.mjs` 再记得撤）。名字写错在进小程序之前就抛，不静默按全开跑。
+    10 条用例钉语义，8 个变异（`facetOn` 恒真、两处 `keep()` 缺失、未知项不拦、`uninstall` 不清 scope、
+    撤销后重装走 `already`、chunk/request 开关失效）全部被杀。
     ② 探针 `scripts/e2e/probes/bf009-poisoned-attribution.mjs` 开局必须钉住现场（栈里没有页面自己
-      `navigateTo` 压上来的页就抛错），A 组带注入量、B 组进门先撤销注入再量同样的动作。
+    `navigateTo` 压上来的页就抛错），A 组带注入量、B 组进门先撤销注入再量同样的动作。
     ③ **四组实测结果：全部没复现**。`--only=07,09`（09 结束在 `my > report > point`，知识点页由页面自己的
-      `Taro.navigateTo` 压栈、且就是 07 访问过的那个 55）A、B 两组各三次 automator 跳转都正常；
-      `--only=02`（结束在 `detail > point > exercise`）A、B 两组同样正常（日志
-      `/tmp/e2e-bf009-A.log`、`/tmp/e2e-bf009-B09.log`、`/tmp/e2e-bf009-A2.log`、`/tmp/e2e-bf009-B.log`）。
-      ⇒ 上面「只有前置 07 时**必现**」这句话在当前代码 + 同一套 IDE（`2.01.2510290` / 基础库 `3.17.3`）上
-      **站不住**，改记为**间歇复现**：2026-09-25 早上那轮全量里它仍然发生了两次（03 开局与 14 开局各一次
-      `降级执行 automator 导航未生效（BF-009 路由回调丢失）`，两条诊断都是"上一个场景结束在被 navigateTo
-      压栈的页面上"），但同样的现场单跑两组都不出现。责任层仍未定，本条不关闭。
+    `Taro.navigateTo` 压栈、且就是 07 访问过的那个 55）A、B 两组各三次 automator 跳转都正常；
+    `--only=02`（结束在 `detail > point > exercise`）A、B 两组同样正常（日志
+    `/tmp/e2e-bf009-A.log`、`/tmp/e2e-bf009-B09.log`、`/tmp/e2e-bf009-A2.log`、`/tmp/e2e-bf009-B.log`）。
+    ⇒ 上面「只有前置 07 时**必现**」这句话在当前代码 + 同一套 IDE（`2.01.2510290` / 基础库 `3.17.3`）上
+    **站不住**，改记为**间歇复现**：2026-09-25 早上那轮全量里它仍然发生了两次（03 开局与 14 开局各一次
+    `降级执行 automator 导航未生效（BF-009 路由回调丢失）`，两条诊断都是"上一个场景结束在被 navigateTo
+    压栈的页面上"），但同样的现场单跑两组都不出现。责任层仍未定，本条不关闭。
     ④ 兜底被走到的那一刻现在**自带证据**：`ctx.open()` / `ctx.back()` 的 BF-009 降级记录里写上「页面内那条
-      导航的回调序列 + 当轮装了哪几项观测」（3 条用例钉住，含"读证据失败也不许把兜底搞炸"）。
-      下次全量再撞上，日志本身就能定性，不用事先准备控制实验 —— 间歇故障没法挑时间发生。
+    导航的回调序列 + 当轮装了哪几项观测」（3 条用例钉住，含"读证据失败也不许把兜底搞炸"）。
+    下次全量再撞上，日志本身就能定性，不用事先准备控制实验 —— 间歇故障没法挑时间发生。
     ⑤ **再补一次负结果，"长会话"这个假设也被削弱**：把不写共享库的场景串成 7 个的长会话
-      （`--only=02,07,09,11,14,15,16`，183 条断言全绿，日志 `/tmp/e2e-longsession.log`），
-      **一次降级都没有** —— 包括早上出过事的 14 开局那一步。所以"7 个场景够长就能撞上"也不成立：
-      目前它只在**完整的一轮全量**里出现过（早上三轮各 1–2 次），差别可能在 guest 阶段的逐张试点、
-      03/04/05/06 的真实答题页，或者纯粹是按轮概率发生。没有全量授权就不造这个样本，本条按
-      "等自然发生 + 降级行自带证据"处理。
+    （`--only=02,07,09,11,14,15,16`，183 条断言全绿，日志 `/tmp/e2e-longsession.log`），
+    **一次降级都没有** —— 包括早上出过事的 14 开局那一步。所以"7 个场景够长就能撞上"也不成立：
+    目前它只在**完整的一轮全量**里出现过（早上三轮各 1–2 次），差别可能在 guest 阶段的逐张试点、
+    03/04/05/06 的真实答题页，或者纯粹是按轮概率发生。没有全量授权就不造这个样本，本条按
+    "等自然发生 + 降级行自带证据"处理。
     ⑦ **全量抓到两次现行（2026-09-25 深夜，用户授权后跑的那一轮）**，并且现场把这条拆成了两种形态：
-      14 开局第一步 `reLaunch` 回课程详情 —— automator 那条**调用返回了但页面栈没换**，走页面内兜底后
-      立刻换页通过（该场景随后 36 条断言全绿）；同一轮 13 之后又出现一次同签名。关键证据是诊断行：
-      `页面内导航 1 次：reLaunch(/subpackages/learn/pages/detail/index?…→success:reLaunch:ok)`
-      —— **应用自己的 `wx.reLaunch` 既换页又正常回了 success**。
-      ⇒ 所以这一支不是"路由完成回调丢失"（那是原来记的形态：页面已换、回调迟到 `fail timeout`，
-      用户侧会看到「跳转失败，请重试」），而是 **automator 的跳转指令无声无效**、应用内同一跳完全健康。
-      两种形态共用一个兜底路径，但责任层不同：前者还可能在基础库/Taro 桥，后者只剩 automator/开发者工具
-      协议这一侧（注入当时是全开的六项，且回调链路被证明正常）。本条标题里的"回调丢失"因此要限定到形态一。
+    14 开局第一步 `reLaunch` 回课程详情 —— automator 那条**调用返回了但页面栈没换**，走页面内兜底后
+    立刻换页通过（该场景随后 36 条断言全绿）；同一轮 13 之后又出现一次同签名。关键证据是诊断行：
+    `页面内导航 1 次：reLaunch(/subpackages/learn/pages/detail/index?…→success:reLaunch:ok)`
+    —— **应用自己的 `wx.reLaunch` 既换页又正常回了 success**。
+    ⇒ 所以这一支不是"路由完成回调丢失"（那是原来记的形态：页面已换、回调迟到 `fail timeout`，
+    用户侧会看到「跳转失败，请重试」），而是 **automator 的跳转指令无声无效**、应用内同一跳完全健康。
+    两种形态共用一个兜底路径，但责任层不同：前者还可能在基础库/Taro 桥，后者只剩 automator/开发者工具
+    协议这一侧（注入当时是全开的六项，且回调链路被证明正常）。本条标题里的"回调丢失"因此要限定到形态一。
     ⑧ 顺着⑦把自己刚加的证据文案修了（weapp `8be3873`）：它在兜底瞬间读 `navigations`，那一刻回调
-      还没回，于是写成「无回调记录（调用方没传）」—— 可这条的 `success/fail` 是我们自己传的，
-      实际几秒后就落了 `success:ok`。现在 `state.navigate` 的条目带 `dispatched` 标记，两种"空"分开说，
-      并且先等 ≤4s（上限取 `min(4s, callTimeoutMs)`）再下结论；两条用例分别钉"迟到回写实际序列"与
-      "等满仍空才说没回"。**这是我自己写下的错误归因，抓到现场才暴露。**
+    还没回，于是写成「无回调记录（调用方没传）」—— 可这条的 `success/fail` 是我们自己传的，
+    实际几秒后就落了 `success:ok`。现在 `state.navigate` 的条目带 `dispatched` 标记，两种"空"分开说，
+    并且先等 ≤4s（上限取 `min(4s, callTimeoutMs)`）再下结论；两条用例分别钉"迟到回写实际序列"与
+    "等满仍空才说没回"。**这是我自己写下的错误归因，抓到现场才暴露。**
     ⑨ 那一轮全量的 5 处红是**共享后端抖动不是回归**：07/08/11 开局 0 条断言 + `study_stage`/`knowledge_tree`
-      → `request:fail timeout`，10 是 `/module_question` 没等到，06 是真题面板取不到选项；
-      容器降到 <5% CPU 后定向重跑 06/07/08/10 = 27/14/27/35 条全绿，11 单独再跑 28 条全绿。
-      与今天早上的三轮同因（另有会话在同一套 MySQL/Redis/Milvus 上跑测试）。
-      这一轮之后 17 个场景的绿记录并集 = **429 条断言**，与 `../weapp/doc/test-cases.md` 的口径完全对上。
+    → `request:fail timeout`，10 是 `/module_question` 没等到，06 是真题面板取不到选项；
+    容器降到 <5% CPU 后定向重跑 06/07/08/10 = 27/14/27/35 条全绿，11 单独再跑 28 条全绿。
+    与今天早上的三轮同因（另有会话在同一套 MySQL/Redis/Milvus 上跑测试）。
+    这一轮之后 17 个场景的绿记录并集 = **429 条断言**，与 `../weapp/doc/test-cases.md` 的口径完全对上。
     ⑥ 顺手修了一处措辞 bug：降级文本里「改用改用页面内 wx.reLaunch」重复了一遍"改用"。
   - **同批补到的独立证据（把"通道卡死"从我们身上摘走）**：想零注入复刻 07 前置时，automator 自带的 DOM 查询通道 `page.$$('.chapter-accordion__chapter-header')` 在课程详情页 **210 秒不返回**，而此时进程里没有任何我们的代码。⇒ 「DOM 查询通道会卡住」是 automator 通道自身的既有故障面，不是注入引入的；weapp E2E 改用服务层 `SelectorQuery` + `page.eh` 走位的决定继续成立，本条「丢失回调钉住渲染层通道」与它是同一族表现。
   - 影响面（比原登记更大一条）：丢失的回调还会钉住渲染层通道 —— `mp.screenshot()` 30s 不返回。实测 03 全流程断言 54 条走完后只红在 `ctx.shot('report')`，被误判成前端回归。
@@ -232,7 +232,6 @@ Bugfix
   - 自动化验证：`pnpm test` 455 条（新增 `../weapp/tests/scripts/e2e/login.test.ts` 18 条：分类器逐分支、注入侧函数体自包含与两种响应体、`apiBase` 与 dev 构建的防漂移、guest 前置三条）。变异 8 个：7 个被杀（去掉 `settled` 判定、401 写成 400、去掉业务码缺失判定、非 2xx 一律判重登、业务码非 0 也放行、去掉 guest 短路、短路换文案），1 个等价变异（`statusCode === 0` 单写与不写同解，保留是它为观测层的约定）。E2E 侧新增常驻场景 `17-preflight-session`（11 条断言）：真实会话复用不重登 → 探测被 mock 成 500 必报前置失败且零登录请求 → 一次性 401 走真实登录页重登并钉在那条被劫持的探测上、随后真实探测回 200
   - 回归结果：2026-09-25 通过 —— `--only=17`（11 条、11.7s）与 `--only=01,02,17`（3/3、41 条）两轮，后者在同一轮里跑出五条前置路径：guest 真实退出、无 token 首次登录、有效会话复用、500 报前置失败、401 重登。另做一次真故障对照：`E2E_API_BASE=http://localhost:59999 pnpm e2e -- --only=17` 在真实 `request:fail` 上于前置即中止整轮（诊断行 `HTTP 0、errMsg request:fail`），一条场景都没跑、也没有偷偷重登。`--only=17,14`（47 条全绿、14 开局没有降级）另证了一件事：本场景中途真重登一次，紧跟其后的场景不受影响。**两处仍未覆盖**：① 真·token 过期（Redis key 自己到期）没造样本 —— 那要删共享 dev 后端的会话 key，会顺手废掉别人正在跑的账号，改用替身 ctx 在单测里钉分支；② 本条只动前置，无页面交互，故不占真机清单
 
-
 - [ ] BF-013 [待处理，属他人 WIP] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
   - 环境：2026-09-25 本机 dev 后端（在 `study/` 根跑 `mvn spring-boot:run -pl study-biz`，默认 dev profile、端口 2097）；MySQL/Redis/Milvus 为本机 docker 容器
   - 测试数据：错题本与学习报告的 AI 建议接口（`/student/error_book_ai_advice`、`/student/study_report_ai_advice`），走学员登录态（账号用别名，不记手机号与 token）
@@ -244,6 +243,33 @@ Bugfix
   - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
   - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含「不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class」）。**该段目前只在工作树里**：那个文件同时有别人未提交的改动，我没有把别人的 WIP 一起提交，等他们那笔落库时一并带走
   - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
+
+- [ ] BF-016 [已复现（单测），待修复] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
+  - 编号说明：本应叫 BF-014/015，但 2026-09-25 有若干条「文件已被修改」通知里贴出的 `bugfix.md` 内容声称 014/015 已被占用，而磁盘上的真实文件只到 BF-013（`grep -c BF-014 bugfix.md` = 0）。为避免与并行编辑者撞号，这里从 016 起，留出 014/015 给那位编辑者。
+  - 环境：2026-09-25 macOS；back HEAD `77f12cc`（工作树仅本次改动）；Vitest 2.1.9 + jsdom 26，跑真实 `src/utils/request.ts`，只把 axios 适配层换成可控实现
+  - 测试数据：任意 GET（`/whoami`）；构造 axios 网络错误形状 `{ isAxiosError: true, code: 'ERR_NETWORK', message: 'Network Error' }`，**没有** `response`
+  - 前置条件：纯前端错误分支，不需要后端在线
+  - 操作步骤：1. 让请求以网络层错误收场（断网 / 超时 / DNS 失败 / 请求被取消）；2. 看调用方 `catch` 到的对象
+  - 预期结果：拿到原始网络错误（可判 `code === 'ERR_NETWORK'`），页面能提示「网络异常，请稍后重试」
+  - 实际结果：`src/utils/request.ts:64` 直接读 `error.response.status`，而网络层失败的错误对象没有 `response` → 抛 `TypeError: Cannot read properties of undefined (reading 'status')`；业务码、网络码全丢，调用方无从区分"断网"和"后端返回了奇怪的东西"
+  - 证据：`../back/tests/utils/request.spec.ts` 的「网络层失败（无 error.response）当前以二次 TypeError 收场 —— 已知缺陷」一条 —— 它**按当前坏着的样子**断言，修复者必须显式改掉这条期望，不能改测试迁就
+  - 定位与影响：back 前端，P2。影响面是所有走 `request()` 的调用方（列表查询、表单保存、上传）在弱网或后端不可达时的提示与重试逻辑；不影响数据正确性
+  - 修复记录：未修。最小改法：`const status = Number(error.response?.status) || 200;` 并在没有 `response` 时 `Promise.reject(error)`（透传网络错误）而不是 `error.response.data`；401 的确认框分支保持不变
+  - 自动化验证：已由上述用例钉住现状；修复时把该用例改成断「网络错误可识别」，并补一条「401 与断网互不污染」
+  - 回归结果：待修复后回归。back 没有页面自动化，需人工在浏览器 devtools 里切离线复测一次
+
+- [ ] BF-017 [已复现（单测），死分支待拍板] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
+  - 环境：同 BF-016
+  - 测试数据：`VITE_PWD_ENC_KEY`（值不复制进本文档，取自 `../back/.env` 与 `../study/study-api/.../AesUtil.java`，两处已一致）
+  - 前置条件：`back/src/utils/request.ts` 的 `Enc-Flag` 请求分支与 `data.encryption` 响应分支
+  - 操作步骤：1. 给请求加 `Enc-Flag` 头；2. 让后端返回 `{ data: { encryption: '<用 back 自己的 encryption 产出的密文>' } }`
+  - 预期结果：请求体按约定加密上传；响应密文能解回对象
+  - 实际结果：三条分开说。① **请求侧加密是对的**：`other.encryption` 产出的密文能用后端 `AesUtil.decode` 的同一约定解回（UTF-8 密钥右侧补零到 32 字节、取前 16 字节作 iv、AES/CFB/NoPadding）—— 已用测试把这条跨端约定钉住；② 但**两端都没有调用点**：`Enc-Flag` 在 back 的 `src/` 里除 `request.ts` 自身外 0 处引用，后端 Java 侧读该头的代码 0 命中；③ **响应侧解密是坏的**：`src/utils/other.ts` 的 `decryption` 把「密钥字面量的 UTF-8 字节（13 字节）同时当 key 和 iv」，与 `encryption`/后端不是同一把钥匙，`decryption(encryption(x))` 抛 `Malformed UTF-8 data`；后端也从不产出 `{data.encryption}`（Java 侧 0 命中）
+  - 证据：`../back/tests/utils/request.spec.ts` 三条 ——「Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住）」「登录用的 encryption() 与 Enc-Flag 走的是同一个约定」「响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场」
+  - 定位与影响：back + study 的死代码/陷阱，P3 —— 当前无生产故障。真正在用的加密只有一处：登录显式调 `other.encryption`（`../back/src/api/login/index.ts:8`），它走的是 ① 那条对的路径。风险在将来有人按 `request.ts` 的注释启用 `Enc-Flag`：请求侧会静默改变 body 形状（后端不认识该头，等于把 `{encryption: ...}` 当普通字段收下），响应侧直接抛
+  - 修复记录：未定，两个选项待拍板。① 删掉 `Enc-Flag` 与 `data.encryption` 两个分支及 `decryption`，登录保持显式加密；② 把 `decryption` 修成与 `encryption` 互逆（按 ① 的钥匙约定），为将来整包加密留路。选 ① 还是 ② 取决于是否打算把传输加密从"只包密码字段"扩到整包
+  - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
+  - 回归结果：不涉及页面
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
@@ -261,7 +287,7 @@ Bugfix
   `AssetImage` 规则改写成 `http://192.168.31.116:9001/….png` 后同样 200、字节数一致；
   本机 macOS 防火墙为关闭状态，后端监听 `*:2097`。**手机与 Mac 必须在同一 Wi-Fi。**
 - 出码：`/Applications/wechatwebdevtools.app/Contents/MacOS/cli preview --project <weapp 绝对路径>
-  --qr-format image --qr-output <路径>.png`（IDE 已登录，`cli islogin` 为 true）。
+--qr-format image --qr-output <路径>.png`（IDE 已登录，`cli islogin` 为 true）。
   **预览包约 25 分钟过期**，过期重跑即可；扫码的微信号须是该小程序的体验成员。
 - 登录：真机走真实短信。后端 `SendSmsMsgStrategyServiceImpl` **只在短信发送成功后才把验证码写进
   Redis**，收不到短信时验证码拿不到。兜底与 E2E 同一招（直写 Redis，值必须是 JDK 序列化后的
@@ -307,5 +333,5 @@ Bugfix
 我自己还没验完、但**不需要设备**的一条（别记在人工清单里丢）：
 
 - [ ] 给 `observe.mjs` 加「部分安装」开关（可只关导航包装），用 07 的会话状态跑 A/B，
-  把 BF-009 的必要条件在「会话状态」与「注入的导航包装」之间彻底分开。当前状态见 BF-009
-  「定责实验」与「证据局限」两条：干净会话里挂满注入不复现，还没测的是 07 状态 + 注入的组合。
+      把 BF-009 的必要条件在「会话状态」与「注入的导航包装」之间彻底分开。当前状态见 BF-009
+      「定责实验」与「证据局限」两条：干净会话里挂满注入不复现，还没测的是 07 状态 + 注入的组合。
