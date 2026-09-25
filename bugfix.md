@@ -223,6 +223,19 @@ Bugfix
   - 自动化验证：`pnpm test` 455 条（新增 `../weapp/tests/scripts/e2e/login.test.ts` 18 条：分类器逐分支、注入侧函数体自包含与两种响应体、`apiBase` 与 dev 构建的防漂移、guest 前置三条）。变异 8 个：7 个被杀（去掉 `settled` 判定、401 写成 400、去掉业务码缺失判定、非 2xx 一律判重登、业务码非 0 也放行、去掉 guest 短路、短路换文案），1 个等价变异（`statusCode === 0` 单写与不写同解，保留是它为观测层的约定）。E2E 侧新增常驻场景 `17-preflight-session`（11 条断言）：真实会话复用不重登 → 探测被 mock 成 500 必报前置失败且零登录请求 → 一次性 401 走真实登录页重登并钉在那条被劫持的探测上、随后真实探测回 200
   - 回归结果：2026-09-25 通过 —— `--only=17`（11 条、11.7s）与 `--only=01,02,17`（3/3、41 条）两轮，后者在同一轮里跑出五条前置路径：guest 真实退出、无 token 首次登录、有效会话复用、500 报前置失败、401 重登。另做一次真故障对照：`E2E_API_BASE=http://localhost:59999 pnpm e2e -- --only=17` 在真实 `request:fail` 上于前置即中止整轮（诊断行 `HTTP 0、errMsg request:fail`），一条场景都没跑、也没有偷偷重登。`--only=17,14`（47 条全绿、14 开局没有降级）另证了一件事：本场景中途真重登一次，紧跟其后的场景不受影响。**两处仍未覆盖**：① 真·token 过期（Redis key 自己到期）没造样本 —— 那要删共享 dev 后端的会话 key，会顺手废掉别人正在跑的账号，改用替身 ctx 在单测里钉分支；② 本条只动前置，无页面交互，故不占真机清单
 
+
+- [ ] BF-013 [待处理，属他人 WIP] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
+  - 环境：2026-09-25 本机 dev 后端（在 `study/` 根跑 `mvn spring-boot:run -pl study-biz`，默认 dev profile、端口 2097）；MySQL/Redis/Milvus 为本机 docker 容器
+  - 测试数据：错题本与学习报告的 AI 建议接口（`/student/error_book_ai_advice`、`/student/study_report_ai_advice`），走学员登录态（账号用别名，不记手机号与 token）
+  - 前置条件：工作树里 `AiGenerationLockService` 已改成调 `RedisService.compareAndDelete(...)`，但 `~/.m2` 里那份 `study-common-core-1.0.0.jar` 还没有这个方法（实测 `unzip -p <jar> .../RedisService.class | strings | grep -c compareAndDelete` = 0）
+  - 操作步骤：1. 跑 `mvn -pl study-biz -am test`（只把依赖模块编到各自 `target/classes`，不会 install）；2. 按单模块方式重启 dev 后端；3. 进任意 AI 建议入口
+  - 预期结果：AI 建议正常返回，或按既有规则命中指纹缓存复用
+  - 实际结果：`Handler dispatch failed: java.lang.NoSuchMethodError: 'boolean com.zongdiao.study.common.core.service.RedisService.compareAndDelete(String, Object)'`，被 `GlobalExceptionHandler` 收成 500；`mvn test` 却全绿
+  - 证据：`../study/study-biz/logs/error.log` 按小时统计 —— 06 点 1 次、07 点 5、08 点 24、11 点 3、12 点 13、13 点 9、14 点 4，2026-09-25 16:59 我重启后又 4 次（17 点）；即**在我动手之前它就在发生**，我只是忠实复现
+  - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
+  - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已经写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含"不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class"）
+  - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 
