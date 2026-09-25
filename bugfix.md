@@ -109,7 +109,7 @@ Bugfix
   - 前置条件：已登录；**同一 IDE 会话内先跑过 `07-mastery-regression`**（它会 reLaunch 打开知识点 55 并展开整章）
   - 操作步骤：1. 跑 `07`；2. 跑 `09-report-advice`：从「我的」tab 点「学习报告」入口进报告页；3. 点带 `review_point` action 的建议条目，`navigateTo` 落到知识点 55，页面栈为 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`；4. 执行任意外出导航（`reLaunch` 回报告页，或 `switchTab` 回「我的」tab）
   - 预期结果：正常离开知识点页，服务层页面栈与渲染层一致，不产生未捕获异常
-  - 实际结果：**稳定复现**。步骤 4 无论 `reLaunch` 还是 `switchTab` 都不生效——页面栈仍停在知识点页（栈深 3 不变），automator 侧抛 `Uncaught [object Object]`，场景固定以 17.4s 失败。同一场景单独跑（`--only=09`）或与 `02`、`08` 组合跑均通过，**只有前置 `07` 时必现**
+  - 实际结果：**稳定复现**（2026-09-25 下修为**间歇复现**，见下面「复现性下修 + 定责工具箱」条）。步骤 4 无论 `reLaunch` 还是 `switchTab` 都不生效——页面栈仍停在知识点页（栈深 3 不变），automator 侧抛 `Uncaught [object Object]`，场景固定以 17.4s 失败。同一场景单独跑（`--only=09`）或与 `02`、`08` 组合跑均通过，**只有前置 `07` 时必现**
   - 证据：三轮全量与 `--only=07,09` 的失败日志（诊断行「当前页面 subpackages/learn/pages/point/index」「页面栈 pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index」「最近请求 GET /student/study_report → 200 | GET /student/study_report_ai_advice → 200 | GET /student/study_knowledge_point/55 → 200 | GET /video/urls/55 → 200」）；现场截图 `.e2e-shots/09-report-advice--FAILED-assert.png`；`ctx.errors()` 里没有应用侧未捕获异常记录，说明异常出自自动化通道而不是页面 JS
   - 附带观察（是否同一根因待确认）：失败诊断里同时记录到一次 `showToast(跳转失败，请重试)`，而「落地知识点学习页」断言是绿的 —— 基础库在跳转**已成功之后**又回调了一次 `fail`，weapp 的导航锁（`../weapp/src/subpackages/user/pages/report/index.tsx:445`）照实提示。锁自身行为正确（`failed` 去重、迟到回调不误释放已由 `tests/utils/navigationLock.test.ts` 覆盖），但用户会看到一次误报提示
   - 影响面（2026-09-23 全量补证）：**不止卡住本场景**。新增场景 `10-module-group-end` 排在 09 之后时，开局第一步 `reLaunch` 回课程详情即不生效，10.1s 抛 `Uncaught [object Object]`、0 条断言，诊断里页面栈仍停在 09 结束时的 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`，并同样带一次 `showToast(跳转失败，请重试)`。也就是说该知识点页会把同一会话里**其后所有场景**带崩，因此回归顺序被约束成「09 必须排最后」（见 `../weapp/scripts/e2e/scenarios/index.mjs` 的注释）；这是排布约束，不是修复。**该排布约束已于同日由 runner 的会话恢复放开**（见下面「E2E 侧的兜底」），但缺陷本身仍在，恢复一次要 25s 且记为降级执行
@@ -119,13 +119,36 @@ Bugfix
   - **探针实测到的现象（2026-09-23，初步归因：路由完成回调未结算）**：从被 `navigateTo` 压栈的页面离开时，服务层 `getCurrentPages()` 显示页面**已经换到目标页**，但这次跳转的回调没有以成功收场，观测到的是 `reLaunch:fail timeout` / `navigateTo:fail timeout`；automator 那条依赖同一回调，报 `Uncaught [object Object]` 且那一次页面栈确实没动；一旦有一条导航走完，automator 通道自行恢复。`我的 → 学习报告`（前面没有任何自动化导航）也记录到 `navigateTo:fail timeout` 而页面正常落地，所以现象不限于自动化触发。
   - **证据局限（为什么还不能定责）**：① 只排除了「路由层没换页」，没排除 Taro 的 API 桥、页面生命周期或自动化注入自身 —— 本项目已经实锤过一次「观测代码改变导航行为」（给 `wx.navigateTo` 补调用方没传的回调后，基础库改走回调式返回、`mp.screenshot` 被拖死），所以不能默认注入侧是无辜的；② 观测面只看得见调用方自己传给 `wx.*` 的回调：报告页的建议跳转带了 `fail`（导航锁传的），所以那次的回调序列是可观测的；但完全不传回调的 Taro promisified 调用仍在观测面之外 —— 因此「某次跳转没记到 fail」不能反推「回调正常」；③ 全部证据都取自开发者工具模拟环境，真机未验。仍需做的定责动作：在真机或别的工具链（不挂我们的注入代码）下复现同一序列。
   - **定责实验（2026-09-24，零注入对照；一次性脚本跑完已删）**：用独立 automator 脚本 —— **完全不安装 `observe.mjs`**、业务侧导航一律用原生 `wx[action]` —— 跑同一条序列：`reLaunch` 到课程详情 → 原生 `navigateTo` 把知识点页压栈 → `automator.reLaunch` 离开 → 页面内 `wx.reLaunch` → 再 `automator.reLaunch`。结果**三步全部正常**（离开压栈页 5.7s 换页成功、页面内那条回 `success:reLaunch:ok`、之后再 automator 也可用）。再把 `installObservation()` 原样装上跑同一条序列，**同样全部正常**。⇒ 上面「证据局限」第①条在这条最小序列上被排除：**干净会话里挂满我们的注入也不会让"离开被压栈页"钉死**，注入不是充分条件；BF-009 的必要条件指向**会话状态**（07 重度展开 + 同一知识点被访问过那一类前置）。仍未排除的一项：实验里压栈用的是我从服务层直接调 `wx.navigateTo`，不是 Taro 页面自己的跳转，两者差异没吃到。
+  - **复现性下修 + 定责工具箱（2026-09-25）**：上面 09-24 那次"零注入对照"用的是**干净会话**，
+    而且压栈是从服务层直调 `wx.navigateTo`，两个必要条件都没吃到，所以它证明的东西比当时写的少。
+    今天把"排除注入"变成一条命令能问的问题，并当场量了四组：
+    ① `observe.mjs` 的注入拆成六个可单独关掉的观测项（`modal`/`dialog`/`nav`/`request`/`chunk`/`error`，
+      `E2E_OBSERVE=…`），关掉的那一项必须保持**原函数身份**而不是"包一层什么都不做"；
+      另有 `ctx.observer.uninstall()` 逐项还原、`--probe=probes/x.mjs` 把一次性探针挂在所选场景之后
+      （不用 `cp` 文件、不用改 `scenarios/index.mjs` 再记得撤）。名字写错在进小程序之前就抛，不静默按全开跑。
+      10 条用例钉语义，8 个变异（`facetOn` 恒真、两处 `keep()` 缺失、未知项不拦、`uninstall` 不清 scope、
+      撤销后重装走 `already`、chunk/request 开关失效）全部被杀。
+    ② 探针 `scripts/e2e/probes/bf009-poisoned-attribution.mjs` 开局必须钉住现场（栈里没有页面自己
+      `navigateTo` 压上来的页就抛错），A 组带注入量、B 组进门先撤销注入再量同样的动作。
+    ③ **四组实测结果：全部没复现**。`--only=07,09`（09 结束在 `my > report > point`，知识点页由页面自己的
+      `Taro.navigateTo` 压栈、且就是 07 访问过的那个 55）A、B 两组各三次 automator 跳转都正常；
+      `--only=02`（结束在 `detail > point > exercise`）A、B 两组同样正常（日志
+      `/tmp/e2e-bf009-A.log`、`/tmp/e2e-bf009-B09.log`、`/tmp/e2e-bf009-A2.log`、`/tmp/e2e-bf009-B.log`）。
+      ⇒ 上面「只有前置 07 时**必现**」这句话在当前代码 + 同一套 IDE（`2.01.2510290` / 基础库 `3.17.3`）上
+      **站不住**，改记为**间歇复现**：2026-09-25 早上那轮全量里它仍然发生了两次（03 开局与 14 开局各一次
+      `降级执行 automator 导航未生效（BF-009 路由回调丢失）`，两条诊断都是"上一个场景结束在被 navigateTo
+      压栈的页面上"），但同样的现场单跑两组都不出现。责任层仍未定，本条不关闭。
+    ④ 兜底被走到的那一刻现在**自带证据**：`ctx.open()` / `ctx.back()` 的 BF-009 降级记录里写上「页面内那条
+      导航的回调序列 + 当轮装了哪几项观测」（3 条用例钉住，含"读证据失败也不许把兜底搞炸"）。
+      下次全量再撞上，日志本身就能定性，不用事先准备控制实验 —— 间歇故障没法挑时间发生。
+    ⑤ 顺手修了一处措辞 bug：降级文本里「改用改用页面内 wx.reLaunch」重复了一遍"改用"。
   - **同批补到的独立证据（把"通道卡死"从我们身上摘走）**：想零注入复刻 07 前置时，automator 自带的 DOM 查询通道 `page.$$('.chapter-accordion__chapter-header')` 在课程详情页 **210 秒不返回**，而此时进程里没有任何我们的代码。⇒ 「DOM 查询通道会卡住」是 automator 通道自身的既有故障面，不是注入引入的；weapp E2E 改用服务层 `SelectorQuery` + `page.eh` 走位的决定继续成立，本条「丢失回调钉住渲染层通道」与它是同一族表现。
   - 影响面（比原登记更大一条）：丢失的回调还会钉住渲染层通道 —— `mp.screenshot()` 30s 不返回。实测 03 全流程断言 54 条走完后只红在 `ctx.shot('report')`，被误判成前端回归。
   - 影响面（2026-09-24 全量补证，持续而非一次性）：那一轮 14 个场景里，**从 07 打开知识点页开始，截图通道连续卡到 10 结束**（07 的 4 张、08 的 1 张、10 的 2 张全部 `screenshot 超时 30000ms`），到 11/12/14 才恢复正常。也就是说一次中毒可以带走**其后整个区段**的证据采集，而不只是紧接的那一次跳转 —— 现在 `ctx.shot()` 只记 `⚠` 不判红，所以这 7 处表现为「场景全绿但没留下图」。同一轮里 14 的开局 automator 不生效、改走页面内 `wx.reLaunch`（12 结束在被压栈的报告页上），也是本条的既有形态。
   - 已修（weapp 侧，用户可见的那一半）：`src/utils/navigationLock.ts` 的 `run()` 新增 `stackSnapshot`，弹「跳转失败，请重试」之前先比一次页面栈指纹（`pageStackSignature` = 深度 + 栈顶 route）——**页面已经换了就不提示，但锁照常释放**；学习报告的建议条目跳转已接线。这样基础库补发迟到 fail 时，用户不会在已经到达的页面上看到失败提示。单测 4 条（迟到 fail / 真失败仍提示 / 不传指纹时行为不变 / 指纹纯函数）。
   - E2E 侧不再被它拖住：`ctx.open()` 现在走两条路 —— 先 automator，页面栈没动就改用服务层自己的 `wx[action]`（实测这条路能换页），两条都不通才归 `E2eNavigationStuck` 交给 runner 关窗重开；`ctx.shot()` 取不到截图只记一条 `ctx.warn`，不再把走完的场景判成失败。观测层新增 `state.navigations`（每次导航调用 + 回调结果），失败诊断里直接显示 `reLaunch(…→fail:reLaunch:fail timeout)`。
   - 仍未修也未定责：现象在开发者工具 `2.01.2510290` + 基础库 `3.17.3` 的自动化环境下稳定复现，但责任层（IDE 自动化协议 / 基础库路由回调 / Taro API 桥 / 我们自己的注入代码）尚未排除干净，见上面「证据局限」；**真机是否复现待确认**。本条不按「IDE 的锅、与本仓库无关」结案，也不按「已修复」关闭。新线索：注入实验证明「成功之后再来一次 fail」这条链路业务侧收得到（导航锁传的 `fail` 被回调了），所以守卫要防的形态是真实可达的，不是观测假象。
-  - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**。用户侧真机是否可复现待确认；P2
+  - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**（此判据 2026-09-25 站不住：同样现场 A/B 两组各量一次都没复现，改记间歇）。用户侧真机是否可复现待确认；P2
   - 修复记录：weapp 侧的误报提示已修（见上面「已修」），E2E 侧已能自愈；**根因仍未定**（见上面「证据局限」与「定责实验」：已排除"我们的注入是充分条件"，但工具链、基础库、Taro 桥与会话状态之间还没分开），本条不按"IDE 的锅、与本仓库无关"结案，也不按已修复关闭。历史上记的「E2E 侧规避」三步都已作废并被替换：09 重排子场景、09 强制排最后、「一个会话只容一个中毒场景」。
   - 自动化验证：归因探针（automator 跳转 vs 页面内 `wx.reLaunch` vs 事后再试一次）已入库为
     `../weapp/scripts/e2e/probes/bf009-navigate-attribution.mjs`，**不登记进常规套件**；用法是把它复制进
