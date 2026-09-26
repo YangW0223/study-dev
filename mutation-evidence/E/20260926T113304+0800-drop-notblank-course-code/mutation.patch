@@ -1,0 +1,10 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-api/src/main/java/com/zongdiao/study/api/study/student/dto/StudentErrorQuestionDto.java	2026-08-29 10:01:53
++++ /tmp/study-mut-e/study-api/src/main/java/com/zongdiao/study/api/study/student/dto/StudentErrorQuestionDto.java	2026-09-26 11:33:04
+@@ -20,7 +20,6 @@
+ 	/**
+ 	 * 课程编码
+ 	 */
+-	@NotBlank(message = "课程编码不能为空")
+ 	private String courseCode;
+ 
+ 	/**

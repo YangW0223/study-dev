@@ -1,0 +1,6 @@
+[ERROR] Tests run: 15, Failures: 5, Errors: 0, Skipped: 0
+WebParamAndEnvelopeTest.malformedJsonBody:291 expected: <{"code":1,"data":null,"msg":"JSON parse error: Unexpected end-of-input within/between Object entries"}> but was: <{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}>
+WebParamAndEnvelopeTest.missingBodyLeaksControllerSignature:306 缺请求体时不再回方法签名，收场变了：{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"} ==> expected: <true> but was: <false>
+WebParamAndEnvelopeTest.queryParamTypeMismatch:334 expected: <{"code":1,"data":null,"msg":"Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"abc\""}> but was: <{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}>
+WebParamAndEnvelopeTest.unexpectedExceptionLeaksOriginalMessageIntoMsg:277 这条要钉的现状是「异常原文进了响应体」，现在没进：{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"} ==> expected: <true> but was: <false>
+WebParamAndEnvelopeTest.unknownPathBecomesFiveHundredNotFourOhFour:320 expected: <{"code":1,"data":null,"msg":"No static resource student/nope."}> but was: <{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}>

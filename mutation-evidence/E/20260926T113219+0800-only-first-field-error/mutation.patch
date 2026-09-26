@@ -1,0 +1,11 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-08-18 14:41:21
++++ /tmp/study-mut-e/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-09-26 11:32:19
+@@ -80,7 +80,7 @@
+ 	 */
+ 	private String spliceBindExceptionInfo(BindingResult bindingResult) {
+ 		StrBuilder msgBuilder = StrBuilder.create();
+-		bindingResult.getFieldErrors().forEach(fieldError -> {
++		bindingResult.getFieldErrors().stream().limit(1).forEach(fieldError -> {
+ 			String errorMsg = StrUtil.concat(Boolean.TRUE, fieldError.getDefaultMessage(), StrUtil.COMMA);
+ 			msgBuilder.append(errorMsg);
+ 		});

@@ -348,6 +348,28 @@ Bugfix
     还是同样发出两段，**未起实际服务验证**（要定性需 `study-biz` 起服务 + curl 一个伪造 token）
   - 回归结果：不涉及页面（无 UI）；修复后需重跑 B 项三条反向对照
 
+- [ ] BF-024 [已复现（Web 切片实跑）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+  - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
+  - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
+  - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
+    1. `GET /student/error_book?courseCode=math&startDate=2026-13-45` → **400**，`msg` 是英文原文
+       `Failed to convert property value of type 'java.lang.String' to required type 'java.time.LocalDate' for property 'startDate'; …`
+       —— 同为 400，却拿不到"课程编码不能为空"那种中文提示，前端没法按 msg 做本地化；
+    2. `POST /do_question_result` 带半截 JSON → **500** `{"code":1,"msg":"JSON parse error: Unexpected end-of-input within/between Object entries"}`；
+    3. `POST /do_question_result` 完全不带体 → **500**，`msg` 开头是 `Required request body is missing: public com.zongdiao.study.common.core.util.R<…DoQuestionResultVo> com.zongdiao.study.biz…Controller.saveDoQuestionResultInfo(…Dto)` —— 控制器方法签名、包名、DTO/VO 类名全在外面；
+    4. `GET /student/nope`（路径拼错）→ **500** `No static resource student/nope.`；`GET /do_question_result/check?knowledgePointId=abc` → **500** `Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "abc"`
+  - 定位与影响：后端 `study-common-core/.../handle/GlobalExceptionHandler.java`；表现却在三端。小程序侧 `weapp/src/services/request.ts:63` 把 `statusCode` 非 2xx 一律抛 `网络异常（500）`，
+    所以"参数拼错/JSON 坏了/路径打错"这三类在页面上都长成**后端挂了**：用户看到网络异常、埋点记成网络故障、排查方向被带偏（P1 的定级理由不是崩溃，而是它系统性地误导定位）。
+    第 3 条的签名与类名泄漏属信息安全面（P2），和 BF-023 把 JWT 原文回出去是同一类问题。真实用户能否触发第 4 条：待页面回归时确认（正常点击不会拼错路径，但生成器漂移或旧版本客户端会）。
+  - 修复方向（本轮不改产品代码）：给 `HttpMessageNotReadableException`、`MethodArgumentTypeMismatchException`、`MissingServletRequestParameterException`、
+    `NoResourceFoundException`（及 `HttpRequestMethodNotSupportedException`）各补一个分支，统一 **400/404 + 中文 `msg`**，`handleGlobalException` 里把原文只写进 `log.error`、`msg` 换成固定话术；
+    改动后前端可考虑把"参数类 4xx"与"5xx 网络异常"分开提示
+  - 自动化验证：`mvn -o -pl study-biz -am test` 135/135，其中 `WebParamAndEnvelopeTest` 15/15；上列四条各有一条**逐字节**断言响应体（`malformedDateInQuery`、`malformedJsonBody`、
+    `missingBodyLeaksControllerSignature`、`unknownPathBecomesFiveHundredNotFourOhFour`、`queryParamTypeMismatch`）——它们属"按现状钉住"，修好后必红，届时逐条改成期望形状并关闭本条
+  - 证据局限：切片显式排掉了安全链（`excludeAutoConfiguration = SecurityAutoConfiguration/SecurityFilterAutoConfiguration`），因此这些收场是"鉴权通过之后"的形状；
+    真实请求还要先过 `TokenAuthenticationFilter`，未登录时同类请求收场是 401（见 B 项）。页面/真机：待页面回归
+  - 回归结果：未修复，不涉及回归
+
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------

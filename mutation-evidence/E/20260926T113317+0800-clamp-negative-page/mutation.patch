@@ -1,0 +1,15 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-api/src/main/java/com/zongdiao/study/api/common/dto/PageReqDto.java	2026-08-18 14:41:21
++++ /tmp/study-mut-e/study-api/src/main/java/com/zongdiao/study/api/common/dto/PageReqDto.java	2026-09-26 11:33:17
+@@ -34,10 +34,10 @@
+ 	public IPage<D> toPlusPage() {
+ 		IPage<D> page = new Page<>();
+ 		if (ObjectUtil.isNotNull(current) && ObjectUtil.notEqual(current, DigitalConstant.Lon.ZERO)) {
+-			page.setCurrent(current);
++			page.setCurrent(current < 0 ? 1 : current);
+ 		}
+ 		if (ObjectUtil.isNotNull(size) && ObjectUtil.notEqual(size, DigitalConstant.Lon.ZERO)) {
+-			page.setSize(size);
++			page.setSize(size < 0 ? 10 : size);
+ 		}
+ 		return page;
+ 	}
