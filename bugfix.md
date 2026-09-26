@@ -347,7 +347,7 @@ Bugfix
   - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；用例 `forgedSignatureWritesResponseTwice`（断 2 段）改名并翻成
     `forgedSignatureWritesSingleJsonBody`（断 1 段 + msg=`权限不足` + body 不含 `JWT`）。反向对照：在过滤器里重新制造"两处写"，
     该条立刻红在 `expected: <1> but was: <2>`（`mutation-evidence/FIX-BF023-024/20260926T120255+0800-double-write-401-in-filter/`）。
-  - 回归结果：自动化通过。**待执行** —— dev 后端仍跑旧代码（重启影响其他会话，需授权），`/logout` 新收场与真机表现均未验证。
+  - 回归结果：自动化通过；接口冒烟与**待页面回归** —— dev 后端仍跑旧代码（重启影响其他会话，需授权），`/logout` 新收场与真机表现均未验证。
   - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
     ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
 
