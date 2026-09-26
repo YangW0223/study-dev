@@ -347,7 +347,15 @@ Bugfix
   - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；用例 `forgedSignatureWritesResponseTwice`（断 2 段）改名并翻成
     `forgedSignatureWritesSingleJsonBody`（断 1 段 + msg=`权限不足` + body 不含 `JWT`）。反向对照：在过滤器里重新制造"两处写"，
     该条立刻红在 `expected: <1> but was: <2>`（`mutation-evidence/FIX-BF023-024/20260926T120255+0800-double-write-401-in-filter/`）。
-  - 回归结果：自动化通过；接口冒烟与**待页面回归** —— dev 后端仍跑旧代码（重启影响其他会话，需授权），`/logout` 新收场与真机表现均未验证。
+  - 回归结果（2026-09-26 12:16 重启 dev 后端后补实跑）：
+    ① 自动化：切片 16/16、默认全套 136/136、Redis IT 7/7、MySQL IT 6/6；
+    ② 接口冒烟 `STUDENT_MOBILE=… bash scripts/api-smoke.sh` **16/16**（含 SSE 首事件），其中 `AUTH_NO_TOKEN`/`AUTH_BAD_TOKEN` 仍是 401 + `code=1`，未因本修复回退；
+    ③ 真实容器定向对照（curl，重启前先 `mvn -o install -DskipTests` 刷新 `~/.m2` 的 `study-common-*` jar，否则 `spring-boot:run -pl study-biz` 加载的还是旧 jar）：
+       伪造签名 token 打 `GET /student/current_info` → **401 + `{"code":1,"data":null,"msg":"权限不足"}`，响应体里 JSON 段数 = 1、客户端可整体解析**，不再含 JWT 原文；
+       `POST /logout` 带伪造 token → **401「登录态已失效」**（`LogoutSuccessEventHandler` 新分支在真实服务下确实生效），带真 token → 200 + `code=0`；
+       重启后 `study-biz/logs/error.log` 零新增、无 `NoSuchMethodError`。
+    ④ 仍未闭环：**待页面回归**（小程序侧对 401 只读 `statusCode`，文案不受影响，但退出登录的提示需人工看一眼）；
+       另外"修复前真实 Tomcat 是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
   - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
     ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
 
@@ -377,7 +385,10 @@ Bugfix
   - 证据局限：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；真实请求未登录时同类收场是 401（B 项）。
     前端侧还有一层未做：`weapp/src/services/request.ts` 把非 2xx 一律归成「网络异常」，现在后端把参数类错误归到 400/404/405，
     前端要不要按状态码分开提示属产品取舍（登记在本条待办，不在本轮范围）
-  - 回归结果：**待执行** —— dev 后端仍跑旧代码，需重启后跑 `scripts/api-smoke.sh`（其参数负面三条仍应 400，行为不变）；页面回归待人工。
+  - 回归结果（2026-09-26 12:16 重启后补实跑）：`scripts/api-smoke.sh` 16/16（三条参数负面仍 400，未受新增分支影响）；
+    真实容器 curl 逐项对照：坏 JSON → 400「请求体格式不正确，无法解析」、缺请求体 → 400 同一话术且响应体不含 `com.zongdiao`、
+    未知路径 → 404「接口不存在」、verb 用错 → 405「请求方法不支持」、query 与路径变量类型不匹配 → 400「参数 X 格式不正确」（`knowledgePointId`、`knowledgeId` 各一例），
+    响应体全部是单段可解析 JSON。重启后 `error.log` 无新增异常。
     剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示
 
 
