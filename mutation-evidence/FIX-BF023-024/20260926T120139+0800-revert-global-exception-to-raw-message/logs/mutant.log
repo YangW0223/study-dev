@@ -1,0 +1,892 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] study                                                              [pom]
+[INFO] study-common                                                       [pom]
+[INFO] study-common-core                                                  [jar]
+[INFO] study-common-mybatis                                               [jar]
+[INFO] study-common-security                                              [jar]
+[INFO] study-api                                                          [jar]
+[INFO] study-common-xss                                                   [jar]
+[INFO] study-common-captcha                                               [jar]
+[INFO] study-common-ai                                                    [jar]
+[INFO] study-common-service                                               [jar]
+[INFO] study-biz                                                          [jar]
+[INFO] 
+[INFO] -------------------------< com.zongdiao:study >-------------------------
+[INFO] Building study 1.0.0                                              [1/11]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study ---
+[INFO] Generating flattened POM of project com.zongdiao:study:pom:1.0.0...
+[INFO] 
+[INFO] ---------------------< com.zongdiao:study-common >----------------------
+[INFO] Building study-common 1.0.0                                       [2/11]
+[INFO]   from study-common/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common:pom:1.0.0...
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-core >-------------------
+[INFO] Building study-common-core 1.0.0                                  [3/11]
+[INFO]   from study-common/study-common-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-core ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-core:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-mybatis >------------------
+[INFO] Building study-common-mybatis 1.0.0                               [4/11]
+[INFO]   from study-common/study-common-mybatis/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-mybatis ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-mybatis ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-mybatis:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-mybatis ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-mybatis ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-mybatis/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-mybatis ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-mybatis ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-security >-----------------
+[INFO] Building study-common-security 1.0.0                              [5/11]
+[INFO]   from study-common/study-common-security/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-security ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-security ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-security:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-security ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-security ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-security/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-api >-----------------------
+[INFO] Building study-api 1.0.0                                          [6/11]
+[INFO]   from study-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-api ---
+[INFO] Generating flattened POM of project com.zongdiao:study-api:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 256 source files with javac [debug target 21] to target/classes
+[WARNING] /private/tmp/study-mut-fix/study-api/src/main/java/com/zongdiao/study/api/study/video/mapstruct/VideoMapstruct.java:[23,17] Unmapped target properties: "videoName, knowledgePointIds".
+[WARNING] /private/tmp/study-mut-fix/study-api/src/main/java/com/zongdiao/study/api/study/course/mapstruct/CourseMapstruct.java:[36,25] Unmapped target properties: "practicedKnowledgePointCount, masteredKnowledgePointCount, studyDuration".
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-xss >--------------------
+[INFO] Building study-common-xss 1.0.0                                   [7/11]
+[INFO]   from study-common/study-common-xss/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-xss ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-xss ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-xss:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-xss ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-xss ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-xss/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-xss ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-xss ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-captcha >------------------
+[INFO] Building study-common-captcha 1.0.0                               [8/11]
+[INFO]   from study-common/study-common-captcha/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-captcha ---
+[INFO] Copying 13 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-captcha ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-captcha:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-captcha ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-captcha ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-captcha/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-captcha ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-captcha ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --------------------< com.zongdiao:study-common-ai >--------------------
+[INFO] Building study-common-ai 1.0.0                                    [9/11]
+[INFO]   from study-common/study-common-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-ai ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-ai ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-ai:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-ai ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-ai ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-service >------------------
+[INFO] Building study-common-service 1.0.0                              [10/11]
+[INFO]   from study-common/study-common-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-service ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-service:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-service ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-fix/study-common/study-common-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-biz >-----------------------
+[INFO] Building study-biz 1.0.0                                         [11/11]
+[INFO]   from study-biz/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-biz ---
+[INFO] Copying 14 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-biz ---
+[INFO] Generating flattened POM of project com.zongdiao:study-biz:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 149 source files with javac [debug target 21] to target/classes
+[INFO] /private/tmp/study-mut-fix/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: /private/tmp/study-mut-fix/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/study-mut-fix/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-biz ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug target 21] to target/test-classes
+[INFO] /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java: /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java使用了未经检查或不安全的操作。
+[INFO] /private/tmp/study-mut-fix/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-biz ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zongdiao.study.biz.web.WebParamAndEnvelopeTest
+12:01:45.429 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.zongdiao.study.biz.web.WebParamAndEnvelopeTest]: WebParamAndEnvelopeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:01:45.463 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.zongdiao.study.biz.web.WebSliceApplication for test class com.zongdiao.study.biz.web.WebParamAndEnvelopeTest
+12:01:45,389 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
+12:01:45,390 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Here is a list of configurators discovered as a service, by rank: 
+12:01:45,390 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+12:01:45,390 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+12:01:45,390 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+12:01:45,392 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+12:01:45,392 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+12:01:45,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+12:01:45,393 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+12:01:45,393 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+12:01:45,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+12:01:45,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:01:45,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:01:45,394 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+12:01:45,394 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+12:01:45,394 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+12:01:45,394 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+12:01:45,394 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+12:01:45,394 |-INFO in ch.qos.logback.classic.BasicConfigurator@5411dd90 - Setting up default configuration.
+12:01:45,399 |-INFO in ch.qos.logback.classic.util.ContextInitializer@344426bf - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 5 milliseconds. ExecutionStatus=NEUTRAL
+12:01:45,582 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+12:01:45,582 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+12:01:45,582 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+12:01:45,593 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1790395305593)
+12:01:45,593 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Will scan for changes in [file:/private/tmp/study-mut-fix/study-biz/target/classes/logback-spring.xml] 
+12:01:45,593 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Setting ReconfigureOnChangeTask scanning period to 30 seconds
+12:01:45,594 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+12:01:45,594 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+12:01:45,595 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:01:45,601 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [INFO_FILE]
+12:01:45,601 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+12:01:45,603 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1343835789 - setting totalSizeCap to 5 GB
+12:01:45,604 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1343835789 - Archive files will be limited to [50 MB] each.
+12:01:45,604 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1343835789 - Will use gz compression
+12:01:45,604 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1343835789 - Will use the pattern logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log for the active file
+12:01:45,611 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3cee53dc - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log.gz'.
+12:01:45,611 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3cee53dc - Rollover at start of every month.
+12:01:45,611 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3cee53dc - Setting initial period to 2026-09-26T04:01:38.980Z
+12:01:45,611 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:01:45,614 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Active log file name: logs/info.log
+12:01:45,614 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - File property is set to [logs/info.log]
+12:01:45,614 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DEBUG_FILE]
+12:01:45,614 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+12:01:45,615 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@688581408 - setting totalSizeCap to 2 GB
+12:01:45,615 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@688581408 - Archive files will be limited to [50 MB] each.
+12:01:45,615 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@688581408 - Will use gz compression
+12:01:45,615 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@688581408 - Will use the pattern logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log for the active file
+12:01:45,615 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@73ad4ecc - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log.gz'.
+12:01:45,615 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@73ad4ecc - Rollover at start of every month.
+12:01:45,615 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@73ad4ecc - Setting initial period to 2026-09-26T04:01:39.147Z
+12:01:45,615 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:01:45,616 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMin] in [ch.qos.logback.classic.filter.LevelFilter]
+12:01:45,616 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMax] in [ch.qos.logback.classic.filter.LevelFilter]
+12:01:45,616 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - Active log file name: logs/debug.log
+12:01:45,616 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - File property is set to [logs/debug.log]
+12:01:45,616 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+12:01:45,616 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+12:01:45,616 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1775897362 - setting totalSizeCap to 5 GB
+12:01:45,616 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1775897362 - Archive files will be limited to [50 MB] each.
+12:01:45,616 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1775897362 - Will use gz compression
+12:01:45,616 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1775897362 - Will use the pattern logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log for the active file
+12:01:45,616 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2764c546 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log.gz'.
+12:01:45,616 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2764c546 - Rollover at start of every month.
+12:01:45,616 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2764c546 - Setting initial period to 2026-09-26T04:01:38.986Z
+12:01:45,616 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:01:45,617 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/error.log
+12:01:45,617 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/error.log]
+12:01:45,617 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_CONSOLE]
+12:01:45,617 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE]
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Attaching appender named [CONSOLE] to AsyncAppender.
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Setting discardingThreshold to 0
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_INFO]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [INFO_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_INFO]
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Attaching appender named [INFO_FILE] to AsyncAppender.
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Setting discardingThreshold to 80
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_DEBUG]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DEBUG_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG]
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Attaching appender named [DEBUG_FILE] to AsyncAppender.
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Setting discardingThreshold to 0
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_ERROR]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+12:01:45,618 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR]
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Attaching appender named [ERROR_FILE] to AsyncAppender.
+12:01:45,618 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Setting discardingThreshold to 0
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to INFO
+12:01:45,619 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@59496961 - Propagating INFO level on Logger[org.springframework] onto the JUL framework
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.autoconfigure] to WARN
+12:01:45,619 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@59496961 - Propagating WARN level on Logger[org.springframework.boot.autoconfigure] onto the JUL framework
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to WARN
+12:01:45,619 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@59496961 - Propagating WARN level on Logger[org.hibernate] onto the JUL framework
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.zaxxer.hikari] to INFO
+12:01:45,619 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@59496961 - Propagating INFO level on Logger[com.zaxxer.hikari] onto the JUL framework
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.netty] to WARN
+12:01:45,619 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@59496961 - Propagating WARN level on Logger[io.netty] onto the JUL framework
+12:01:45,619 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to DEBUG
+12:01:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_CONSOLE] to Logger[ROOT]
+12:01:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_DEBUG] to Logger[ROOT]
+12:01:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_INFO] to Logger[ROOT]
+12:01:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_ERROR] to Logger[ROOT]
+12:01:45,619 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@408b87aa - End of configuration.
+12:01:45,619 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@79b08632 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-09-26 12:01:45.630 DEBUG [kground-preinit] org.jboss.logging                        : Logging Provider: org.jboss.logging.Slf4jLoggerProvider found via system property
+2026-09-26 12:01:45.639  INFO [           main] c.z.s.biz.web.WebParamAndEnvelopeTest    : Starting WebParamAndEnvelopeTest using Java 21.0.12 with PID 51471 (started by yang in /private/tmp/study-mut-fix/study-biz)
+2026-09-26 12:01:45.639 DEBUG [           main] c.z.s.biz.web.WebParamAndEnvelopeTest    : Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-09-26 12:01:45.640  INFO [           main] c.z.s.biz.web.WebParamAndEnvelopeTest    : The following 1 profile is active: "dev"
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.12/byte-buddy-agent-1.14.12.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-09-26 12:01:46.515 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	c.z.s.b.s.s.c.StudentInfoController:
+	{POST [/student/mobile_login]}: mobileLogin(StudentMobileLoginDto)
+	{GET [/student/error_book]}: getStudentErrorQuestionBook(StudentErrorQuestionDto)
+	{POST [/student/wx_mobile_login]}: wxMobileLogin(StudentWxMobileLoginDto)
+	{POST [/student/pwd_login]}: pawdLogin(StudentPasswordLoginDto)
+	{GET [/student/{studentId:\d+}]}: getStudentInfo(Long)
+	{GET [/student/check_password]}: checkPassvalue()
+	{GET [/student/check_date]}: checkAccessValidityPeriod()
+	{GET [/student/last_study/{courseCode}]}: getStudentLastStudyInfo(String)
+	{GET [/student/study_graph/{knowledgeId}/{knowledgePointFlag}]}: getStudentStudyGraphInfo(Long,Boolean)
+	{GET [/student/knowledge_point_ai_advice/{knowledgePointId}]}: getKnowledgePointAiAdvice(Long)
+	{GET [/student/study_stage_notice/{courseCode}]}: getStudentStudyStageNotice(String)
+	{GET [/student/error_book_ai_advice]}: getStudentErrorBookAiAdvice(String)
+	{PUT [/student/access_validity_period]}: setStudentAccessValidityPeriod(StudentDateSetDto)
+	{GET [/student/study_report_ai_advice]}: getStudentStudyReportAdvice()
+	{PUT [/student/knowledge_level]}: updateStudentKnowledgeLevel(StudentKnowledgeLevelDto)
+	{PUT [/student/error_remove_mode]}: setStudentErrorAutoRemove(StudentErrorAutoRemoveSetDto)
+	{GET [/student/page]}: getStudentInfoPage(PageReqDto,String)
+	{GET [/student/study_knowledge_point/{knowledgePointId}]}: getStudentStudyKnowledgePointInfo(Long)
+	{GET [/student/current_info]}: getCurrentStudentInfo()
+	{GET [/student/study_details/{knowledgeId}]}: getStudentStudyDetails(Long)
+	{GET [/student/knowledge_tree/{courseCode}]}: geStudentKnowledgeTree(String)
+	{GET [/student/study_stage/{courseCode}]}: getStudentStudyStage(String)
+	{PUT [/student/password]}: setStudentPassword(StudentPasswordSetDto)
+	{PUT [/student/exam_date]}: setStudentExamDate(StudentExamDateSetDto)
+	{GET [/student/study_stats]}: getStudentStudyStats()
+	{GET [/student/study_report]}: getStudentStudyReport()
+	{PUT [/student/nickname]}: setStudentNickname(StudentNicknameSetDto)
+	{POST [/student/avatar]}: uploadStudentAvatar(MultipartFile)
+2026-09-26 12:01:46.520 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	c.z.s.b.s.d.c.DoQuestionResultInfoController:
+	{POST [/do_question_result]}: saveDoQuestionResultInfo(DoQuestionResultDto)
+	{GET [/do_question_result/check]}: checkStudentDoQuestionResult(String,String,Long)
+	{GET [/do_question_result/study_analysis]}: getDoQuestionResultAnalysis(String,String)
+	{POST [/do_question_result/ai_advice]}: getDoQuestionResultAiAdvice(DoQuestionResultAiAdviceDto)
+2026-09-26 12:01:46.521 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+	{ [/error]}: error(HttpServletRequest)
+2026-09-26 12:01:46.524 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 'beanNameHandlerMapping' {}
+2026-09-26 12:01:46.551 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 'resourceHandlerMapping' {/webjars/**=ResourceHttpRequestHandler [classpath [META-INF/resources/webjars/]], /**=ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]}
+2026-09-26 12:01:46.623  INFO [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-09-26 12:01:46.623  INFO [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-09-26 12:01:46.624  INFO [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-09-26 12:01:46.628 DEBUG [           main] reactor.util.Loggers                     : Using Slf4j logging framework
+2026-09-26 12:01:46.656  INFO [           main] c.z.s.biz.web.WebParamAndEnvelopeTest    : Started WebParamAndEnvelopeTest in 1.171 seconds (process running for 1.473)
+2026-09-26 12:01:46.700 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 参数绑定异常信息=课程编码不能为空
+2026-09-26 12:01:46.725 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 12:01:46.726 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['msg']
+2026-09-26 12:01:46.765 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:123456 cleaned up by mica-xss, current value is:123456.
+2026-09-26 12:01:46.778 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 请求体解析失败=Required request body is missing: public com.zongdiao.study.common.core.util.R<com.zongdiao.study.api.study.doquesiton.vo.DoQuestionResultVo> com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController.saveDoQuestionResultInfo(com.zongdiao.study.api.study.doquesiton.dto.DoQuestionResultDto)
+2026-09-26 12:01:46.785 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.787 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:success cleaned up by mica-xss, current value is:success.
+2026-09-26 12:01:46.787 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:error cleaned up by mica-xss, current value is:error.
+2026-09-26 12:01:46.789 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 非法参数异常信息=课程编码不合法
+
+java.lang.IllegalArgumentException: 课程编码不合法
+	at com.zongdiao.study.biz.study.doquestion.service.DoQuestionResultInfoServiceImpl.saveDoQuestionResultInfo(DoQuestionResultInfoServiceImpl.java:289)
+	at com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController.saveDoQuestionResultInfo(DoQuestionResultInfoController.java:74)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:925)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:830)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:547)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.zongdiao.study.biz.web.WebParamAndEnvelopeTest.illegalArgumentIsHttp200WithCodeOne(WebParamAndEnvelopeTest.java:262)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+2026-09-26 12:01:46.789 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 12:01:46.790 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['msg']
+2026-09-26 12:01:46.793 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 参数绑定异常信息=课程编码不能为空,做题总用时不能为空,题目数量不能为空,超时题数不能为空,题目分类不能为空
+2026-09-26 12:01:46.793 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 12:01:46.796 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 请求体解析失败=JSON parse error: Unexpected end-of-input within/between Object entries
+2026-09-26 12:01:46.798 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.798 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:success cleaned up by mica-xss, current value is:success.
+2026-09-26 12:01:46.798 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:error cleaned up by mica-xss, current value is:error.
+2026-09-26 12:01:46.799 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 全局异常信息=doQuestionResults is null
+
+java.lang.NullPointerException: doQuestionResults is null
+	at com.zongdiao.study.biz.study.doquestion.service.DoQuestionResultInfoServiceImpl.saveDoQuestionResultInfo(DoQuestionResultInfoServiceImpl.java:289)
+	at com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController.saveDoQuestionResultInfo(DoQuestionResultInfoController.java:74)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:925)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:830)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:547)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.zongdiao.study.biz.web.WebParamAndEnvelopeTest.unexpectedExceptionKeepsRawMessageOutOfResponse(WebParamAndEnvelopeTest.java:275)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /do_question_result
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"244"]
+             Body = {"courseCode":"math","questionClassify":"knowledge_point","questionCount":5,
+ "outTimeQuestionCount":0,"doQuestionTotalUseTime":"00:02:55",
+ "doQuestionIds":[900001,900002],"doQuestionResults":["success","error"],
+ "knowledgePointIds":[910001]}
+    Session Attrs = {}
+
+Handler:
+             Type = com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController
+           Method = com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController#saveDoQuestionResultInfo(DoQuestionResultDto)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = java.lang.NullPointerException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":1,"data":null,"msg":"doQuestionResults is null"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-09-26 12:01:46.805 DEBUG [           main] .x.c.FormXssClean$StringPropertiesEditor : Request parameter value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.808 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 参数绑定异常信息=Failed to convert property value of type 'java.lang.String' to required type 'java.time.LocalDate' for property 'startDate'; Failed to convert from type [java.lang.String] to type [java.time.LocalDate] for value [2026-13-45]
+2026-09-26 12:01:46.811 DEBUG [           main] .x.c.FormXssClean$StringPropertiesEditor : Request parameter value:13000000000 cleaned up by mica-xss, current value is:13000000000.
+2026-09-26 12:01:46.815 DEBUG [           main] .x.c.FormXssClean$StringPropertiesEditor : Request parameter value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.816 DEBUG [           main] .x.c.FormXssClean$StringPropertiesEditor : Request parameter value:knowledge_point cleaned up by mica-xss, current value is:knowledge_point.
+2026-09-26 12:01:46.816 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 参数类型不匹配 name=knowledgePointId value=abc
+2026-09-26 12:01:46.820 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 接口不存在 path=student/nope
+2026-09-26 12:01:46.823 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 请求方法不支持 method=DELETE
+2026-09-26 12:01:46.834 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.834 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:success cleaned up by mica-xss, current value is:success.
+2026-09-26 12:01:46.834 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:error cleaned up by mica-xss, current value is:error.
+2026-09-26 12:01:46.835 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 12:01:46.835 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['data']['knowledgePointColor']
+2026-09-26 12:01:46.835 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['data']['doQuestionTotalUseTime']
+2026-09-26 12:01:46.838 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.838 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:success cleaned up by mica-xss, current value is:success.
+2026-09-26 12:01:46.838 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:error cleaned up by mica-xss, current value is:error.
+2026-09-26 12:01:46.838 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : api异常错误码=暂无题目
+
+com.zongdiao.study.common.core.exception.ApiException: 暂无题目
+	at com.zongdiao.study.biz.study.doquestion.service.DoQuestionResultInfoServiceImpl.saveDoQuestionResultInfo(DoQuestionResultInfoServiceImpl.java:289)
+	at com.zongdiao.study.biz.study.doquestion.controller.DoQuestionResultInfoController.saveDoQuestionResultInfo(DoQuestionResultInfoController.java:74)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:925)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:830)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:547)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.zongdiao.study.biz.web.WebParamAndEnvelopeTest.businessFailureIsHttp200WithCodeOne(WebParamAndEnvelopeTest.java:248)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+2026-09-26 12:01:46.838 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 12:01:46.838 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['msg']
+2026-09-26 12:01:46.839 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['data']
+2026-09-26 12:01:46.841 DEBUG [           main] c.z.s.common.xss.core.JacksonXssClean    : Json property value:math cleaned up by mica-xss, current value is:math.
+2026-09-26 12:01:46.841 ERROR [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 参数绑定异常信息=题目分类不能为空
+2026-09-26 12:01:46.842 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['msg']
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.474 s <<< FAILURE! -- in com.zongdiao.study.biz.web.WebParamAndEnvelopeTest
+[ERROR] com.zongdiao.study.biz.web.WebParamAndEnvelopeTest.unexpectedExceptionKeepsRawMessageOutOfResponse -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}> but was: <{"code":1,"data":null,"msg":"doQuestionResults is null"}>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.zongdiao.study.biz.web.WebParamAndEnvelopeTest.unexpectedExceptionKeepsRawMessageOutOfResponse(WebParamAndEnvelopeTest.java:279)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   WebParamAndEnvelopeTest.unexpectedExceptionKeepsRawMessageOutOfResponse:279 expected: <{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}> but was: <{"code":1,"data":null,"msg":"doQuestionResults is null"}>
+[INFO] 
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for study 1.0.0:
+[INFO] 
+[INFO] study .............................................. SUCCESS [  0.087 s]
+[INFO] study-common ....................................... SUCCESS [  0.029 s]
+[INFO] study-common-core .................................. SUCCESS [  0.813 s]
+[INFO] study-common-mybatis ............................... SUCCESS [  0.252 s]
+[INFO] study-common-security .............................. SUCCESS [  0.258 s]
+[INFO] study-api .......................................... SUCCESS [  1.449 s]
+[INFO] study-common-xss ................................... SUCCESS [  0.194 s]
+[INFO] study-common-captcha ............................... SUCCESS [  0.153 s]
+[INFO] study-common-ai .................................... SUCCESS [  0.031 s]
+[INFO] study-common-service ............................... SUCCESS [  0.326 s]
+[INFO] study-biz .......................................... FAILURE [  3.209 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.912 s
+[INFO] Finished at: 2026-09-26T12:01:46+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project study-biz: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/study-mut-fix/study-biz/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :study-biz

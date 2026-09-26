@@ -1,0 +1,10 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-09-26 11:55:31
++++ /tmp/study-mut-fix/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-09-26 12:02:24
+@@ -100,7 +100,6 @@
+ 	 * @param e 异常
+ 	 * @return 响应信息主体
+ 	 */
+-	@ExceptionHandler(NoResourceFoundException.class)
+ 	@ResponseStatus(HttpStatus.NOT_FOUND)
+ 	public R<String> handleNoResourceFound(NoResourceFoundException e) {
+ 		log.error("接口不存在 path={}", e.getResourcePath());

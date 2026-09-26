@@ -1,0 +1,10 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-09-26 11:55:31
++++ /tmp/study-mut-fix/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java	2026-09-26 12:01:54
+@@ -64,7 +64,6 @@
+ 	 * @param e 异常
+ 	 * @return 响应信息主体
+ 	 */
+-	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+ 	@ResponseStatus(HttpStatus.BAD_REQUEST)
+ 	public R<String> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+ 		log.error("参数类型不匹配 name={} value={}", e.getName(), e.getValue());

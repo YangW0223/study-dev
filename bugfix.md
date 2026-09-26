@@ -327,7 +327,7 @@ Bugfix
   - 自动化验证：夹具 `expected.dailyAggregate`（当天知识点批次 1、题数 2、答对 1）+ `dailyAggregateStaysSeparateFromThisReport`；反向对照 D-3 把 classify 放宽后该条必红（1 变 2），证明这条硬编码确实是被测点
   - 回归结果：待产品核对 + 待页面回归（汇总页实际展示需人工看）
 
-- [ ] BF-023 [已复现（真实安全链 Redis IT）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
+- [x] BF-023 [已修复（自动化回归通过，待接口冒烟与页面回归）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
   - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
   - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
   - 操作步骤：1. `GET /student/current_info` 带该伪造 token；2. 看状态码与响应体
@@ -340,15 +340,18 @@ Bugfix
   - 定位与影响：`study-common-security/.../service/TokenService.java`（catch 分支）+ `.../handle/AuthenticationEntryPointEventHandler.java`。
     两个问题：① 401 的 body 不是合法 JSON（weapp `src/services/request.ts:57` 只看 `statusCode === 401`、不解析 body，所以小程序侧目前没被打断；
     后台 `back` 与任何按统一结构体判 `code` 的客户端都可能在解析上出问题）；② JWT 库的实现级异常原文外泄给客户端，与"权限不足"这条统一话术不一致
-  - 修复方向（未动产品代码）：解析失败分支不再自己写响应（交给认证入口统一收口），或写之前判 `response.isCommitted()` 并 `resetBuffer()`；
-    `msg` 改为固定话术，原文只进 `log.error`
-  - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；其中 `forgedSignatureWritesResponseTwice` 是**按当前错行为**写的特征断言（断 2 段 + 两段各自前缀），
-    修好后会红 —— 届时把 2 改成 1、删 msg 断言并关闭本条；反向对照 B-3（删掉 catch 里的 `renderString`）已证这条断言真的盯着那次写出
-  - 证据局限：MockMvc 的响应永不真正提交，"两段"是"写了两次"的直接证据；真实 Tomcat 是否因 8KB 缓冲而只把第一段送出、
-    还是同样发出两段，**未起实际服务验证**（要定性需 `study-biz` 起服务 + curl 一个伪造 token）
-  - 回归结果：不涉及页面（无 UI）；修复后需重跑 B 项三条反向对照
+  - 修复记录（2026-09-26，本轮动了生产代码）：按"单一写者"收口，而不是在写之前判 `isCommitted()`（MockMvc 与容器缓冲都不可靠）。
+    ① `TokenService.getUserInfo` 的 catch 不再写响应，只 `log.error`，并把 `response` 参数整个去掉（该方法只被过滤器与退出处理器调用）；
+    ② `TokenAuthenticationFilter` 调用点同步；③ `LogoutSuccessEventHandler` 原来靠 `TokenService` 顺手写出 401，现改为自己回 `401 + 登录态已失效`，
+    否则退出接口对坏 token 会回一个空 body 的 200 —— **这条新分支目前没有测试覆盖**（见下方缺口）。
+  - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；用例 `forgedSignatureWritesResponseTwice`（断 2 段）改名并翻成
+    `forgedSignatureWritesSingleJsonBody`（断 1 段 + msg=`权限不足` + body 不含 `JWT`）。反向对照：在过滤器里重新制造"两处写"，
+    该条立刻红在 `expected: <1> but was: <2>`（`mutation-evidence/FIX-BF023-024/20260926T120255+0800-double-write-401-in-filter/`）。
+  - 回归结果：自动化通过。**待执行** —— dev 后端仍跑旧代码（重启影响其他会话，需授权），`/logout` 新收场与真机表现均未验证。
+  - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
+    ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
 
-- [ ] BF-024 [已复现（Web 切片实跑）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+- [ ] BF-024 [修复中（四类分支已加并回归通过；第 ① 项未改）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
   - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
   - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
   - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
@@ -361,14 +364,21 @@ Bugfix
   - 定位与影响：后端 `study-common-core/.../handle/GlobalExceptionHandler.java`；表现却在三端。小程序侧 `weapp/src/services/request.ts:63` 把 `statusCode` 非 2xx 一律抛 `网络异常（500）`，
     所以"参数拼错/JSON 坏了/路径打错"这三类在页面上都长成**后端挂了**：用户看到网络异常、埋点记成网络故障、排查方向被带偏（P1 的定级理由不是崩溃，而是它系统性地误导定位）。
     第 3 条的签名与类名泄漏属信息安全面（P2），和 BF-023 把 JWT 原文回出去是同一类问题。真实用户能否触发第 4 条：待页面回归时确认（正常点击不会拼错路径，但生成器漂移或旧版本客户端会）。
-  - 修复方向（本轮不改产品代码）：给 `HttpMessageNotReadableException`、`MethodArgumentTypeMismatchException`、`MissingServletRequestParameterException`、
-    `NoResourceFoundException`（及 `HttpRequestMethodNotSupportedException`）各补一个分支，统一 **400/404 + 中文 `msg`**，`handleGlobalException` 里把原文只写进 `log.error`、`msg` 换成固定话术；
-    改动后前端可考虑把"参数类 4xx"与"5xx 网络异常"分开提示
-  - 自动化验证：`mvn -o -pl study-biz -am test` 135/135，其中 `WebParamAndEnvelopeTest` 15/15；上列四条各有一条**逐字节**断言响应体（`malformedDateInQuery`、`malformedJsonBody`、
-    `missingBodyLeaksControllerSignature`、`unknownPathBecomesFiveHundredNotFourOhFour`、`queryParamTypeMismatch`）——它们属"按现状钉住"，修好后必红，届时逐条改成期望形状并关闭本条
-  - 证据局限：切片显式排掉了安全链（`excludeAutoConfiguration = SecurityAutoConfiguration/SecurityFilterAutoConfiguration`），因此这些收场是"鉴权通过之后"的形状；
-    真实请求还要先过 `TokenAuthenticationFilter`，未登录时同类请求收场是 401（见 B 项）。页面/真机：待页面回归
-  - 回归结果：未修复，不涉及回归
+  - 修复记录（2026-09-26，本轮动了生产代码 `GlobalExceptionHandler`）：新增四个分支，异常原文一律只进 `log.error`
+    1. `HttpMessageNotReadableException` → **400** +「请求体格式不正确，无法解析」（覆盖原来的 ②坏 JSON 与 ③缺请求体，签名泄漏随之消失）；
+    2. `MethodArgumentTypeMismatchException` → **400** +「参数 {name} 格式不正确」（只带参数名，不再带 Spring 的类型转换原文）；
+    3. `NoResourceFoundException` → **404** +「接口不存在」；
+    4. `HttpRequestMethodNotSupportedException` → **405** +「请求方法不支持」；
+    另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」（这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例）。
+    第 ① 项（查询串日期格式错回英文原文）**未改**：它走 `BindException` 的字段消息，要动的是消息组装而非新增分支。
+  - 自动化验证：`mvn -o -pl study-biz -am test` 136/136；`WebParamAndEnvelopeTest` 15→16 条（新增 verb 用错那条），
+    五条原"按现状钉住"的断言已逐条翻成期望形状（400/404/405 + 固定话术 + 断响应体**不含** `com.zongdiao`/异常原文）。
+    反向对照 6 条全部杀住在目标断言（`mutation-evidence/FIX-BF023-024/`）：把兜底改回原文、逐个删掉四个新分支的注解行、以及在过滤器里重造"两处写"
+  - 证据局限：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；真实请求未登录时同类收场是 401（B 项）。
+    前端侧还有一层未做：`weapp/src/services/request.ts` 把非 2xx 一律归成「网络异常」，现在后端把参数类错误归到 400/404/405，
+    前端要不要按状态码分开提示属产品取舍（登记在本条待办，不在本轮范围）
+  - 回归结果：**待执行** —— dev 后端仍跑旧代码，需重启后跑 `scripts/api-smoke.sh`（其参数负面三条仍应 400，行为不变）；页面回归待人工。
+    剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示
 
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）

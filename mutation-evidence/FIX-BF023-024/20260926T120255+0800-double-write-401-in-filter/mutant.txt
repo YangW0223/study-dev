@@ -1,0 +1,2 @@
+[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0
+SecurityChainRedisIT.forgedSignatureWritesSingleJsonBody:265 401 响应体被写了 2 段，不是合法 JSON：{"code":1,"data":null,"msg":"解析用户token异常"}{"code":1,"data":null,"msg":"权限不足"} ==> expected: <1> but was: <2>
