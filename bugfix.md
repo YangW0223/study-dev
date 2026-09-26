@@ -281,6 +281,10 @@ Bugfix
       - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
       - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含「不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class」）。**该段目前只在工作树里**：那个文件同时有别人未提交的改动，我没有把别人的 WIP 一起提交，等他们那笔落库时一并带走
       - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
+      - 复跑记录（2026-09-26 17:20）：用户指示下重启 dev 后端，且重启前工作树已干净（`fcc62ca`，只剩一个未跟踪的滚动日志），
+        新进程 `error.log` 里 `NoSuchMethodError/NoSuchFieldError` **零新增**（总数仍 243）。⇒ 触发条件（源码用了新方法而
+        `~/.m2` 里是旧 jar）当前不成立，本条按"未复现"继续挂着等作者判关闭；**上面「该段目前只在工作树里」那句已过时**，
+        那段运维说明现在也在仓库里。
     - [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
       - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
       - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
@@ -397,7 +401,13 @@ Bugfix
         `NonTransientAiException: HTTP 403 AccountOverdueError`（火山方舟账号欠费）；工作树已在 14:51 由 `fcc62ca`
         把 dev 端点切到 DeepSeek，但**运行中的 dev 后端是 12:16 启的、加载的仍是 09-25 的 `target/classes/application-dev.yml`**
         （`src` 那份 14:45 被改过），所以切换尚未生效。这不是本条引入的回归，也不归本条关闭；
-        要页面恢复需重启后端，属那次改动作者的事，本轮没动别人在跑的东西。
+        **2026-09-26 17:20 已按用户指示重启 dev 后端**（原 12:16 的进程由本会话停掉，改从 `study/` 根跑
+        `mvn spring-boot:run -pl study-biz`，新 java PID 1631 / 17:20:42 起）。重启前先核过 `study` 工作树只剩一个未跟踪的
+        滚动日志，所以新进程编的就是 HEAD `fcc62ca`，没有夹带别人的 WIP；`target/classes/application-dev.yml`
+        随之刷到 17:20:41、内容确认是 DeepSeek（方舟块退回注释）。重启后 `api-smoke.sh` **16/16**、
+        `error.log` 里 `NoSuchMethodError/NoSuchFieldError` 计数仍为 243（**零新增**，即 BF-013 那种类不匹配没复发），
+        新增的 145 行全部是冒烟脚本自己的负面用例（坏 token、验证码错误、三条参数绑定异常）。
+        **AI 类接口本轮仍未实跑**（要花额度并写共享库，等用户点头再跑 `ai-smoke.sh`）。
         剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示（未拍板）
     - [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
