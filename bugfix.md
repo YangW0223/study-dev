@@ -177,7 +177,20 @@ Bugfix
         走了 `navigationLock` + `stackSnapshot`；`src/subpackages/user/pages/report/index.tsx:144-147`（点「待提升知识点」）
         与 `src/pages/knowledge/index.tsx:108-118`（知识图谱「立即学习」）都是**裸 `fail: () => toast`**，
         页面已换、回调后到时照样会误弹。真机本轮这两个入口没复现（所以不判成线上事故），
-        但"已修"的范围不能按三处算；补齐这两处守卫属未拍板的前端改动。
+        但"已修"的范围不能按三处算。
+      - **2026-09-26 用户点头后两处都补齐了**：`pages/knowledge/index.tsx` 的「立即学习」两个分支
+        （选中节点→知识点页、未选中→课程详情）与 `subpackages/user/pages/report/index.tsx` 的「待提升知识点」
+        列表项，现在都走 `lock.run({ invoke, onFailure, stackSnapshot })`，与 AI 建议条目那条同构。
+        页面级证据由一次性探针承担：`STUDENT_MOBILE=… pnpm e2e -- --only=02 --probe=probes/bf009-navigation-guard-coverage.mjs`
+        → **通过（7 条断言、15.8s）**：两处入口各自"注入一次迟到 fail → 页面确实换了、且本轮新增 toast 里没有
+        「跳转失败，请重试」"，并各自先断到"注入真的送达业务回调"（`injected` 不是 `undeliverable`；没送达就打 ⚠、
+        不算通过）。**反向对照做过，而且第一次被骗**：把「立即学习」的 `stackSnapshot` 摘掉重建后跑探针，
+        当场红在「不该弹」那条并真弹出「跳转失败，请重试」（过了 2 条即失败）⇒ 拦它的确实只有这道守卫。
+        第一次改哑的是**另一条分支**（选中节点那一支，探针实际走的是未选中那支），照样绿 —— 靶子挑错，已重做。
+        期间还撞上 webpack 持久缓存产出裂开产物（页面包按旧导出名 require 共用模块，症状是
+        `n[e] is not a function` + `Component is not found in path "wx://not-found"`），
+        处置与"变异实验前后都要清缓存"已记进 `../weapp/AGENTS.md`。
+        本条仍**不因真机不复现而关闭**：根因未定，模拟器侧照旧间歇发生。
     - [x] BF-010 [回归通过（模拟环境 + 真机 RV-4）] weapp / 课程详情(数学)/模块练习：底部「继续」没有防抖，连点会一次跳过若干未作答的题
       - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，本条复现不写共享 dev 库）
       - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-end-a1..a5`，正确项都是 A）
@@ -263,7 +276,7 @@ Bugfix
       - 证据：`mutation-evidence/D/20260926T00*/SUPERSEDED.md`（旧口径归档不删不改写，只标失效）；`mutation-evidence/D/20260926T095952+0800-*`（修正后的基线 6/6、三条变异各红 1 条、`cmp` 还原）。weapp `npx vitest run tests/utils/moduleReportFixture.test.ts` 5/5
       - 顺带留下两条**真实存在、但仍需产品核对**的口径，拆到 BF-021 / BF-022，不再混在本条里
       - 教训（写进方案 §6）：夹具的 `wireContract` 必须写「页面实际传的开关值 + 代码行号」，不能写「函数支持的某条分支」；否则测试会把自己的假设当成产品行为
-    - [ ] BF-027 [已复现（真机），待修复] weapp / 我的·设置·首页等所有后端图：加载失败时既无占位也无提示，成功的操作被用户读成"设置无效"
+    - [x] BF-027 [已修复（单测 + 6 个变异验证过；页面分支待真机回归）] weapp / 我的·设置·首页等所有后端图：加载失败时既无占位也无提示，成功的操作被用户读成"设置无效"
       - 环境：2026-09-26 真机微信小程序（iOS/Android 未区分，单台设备）；基础库以真机为准；后端 dev profile、端口 2097，
         走 `pnpm build:weapp:device` 的 prod 产物 + 预览码；`API_BASE=http://192.168.31.116:2097`
       - 测试数据：账号别名（手机号只从 `STUDENT_MOBILE` 传）；「我的」页头像 `student_info.avatar`，桶 `student-avatar`
@@ -284,13 +297,27 @@ Bugfix
         上线后 `localhost` 替换规则不再适用、真机弱网）都会表现成"安静地空白"，且与"数据本来没图"（走人形占位）
         在视觉上是两种状态、在用户理解上都是"没生效"。影响面：首页/学习/课程/内容/我的 六处后端图（见 `AssetImage`/`ImagePlaceholder` 引用清单）。
         P2（可绕过、不脏数据，但会把成功操作显示成失败，排查时极易误判成接口或登录态问题）
-      - 修复记录：未修（本轮未拍板，也不与 `request.ts` 的 4xx 分提示混做）。候选最小改法：`AssetImage` 里
+      - 修复记录：**已修（2026-09-26，用户点头后做）**。判据抽成纯函数 `decideImageRender`
+        （`../weapp/src/utils/assetImage.ts`），组件只报事实：`src/components/AssetImage/index.tsx` 里
+        下载非 200 / `.catch` / `<Image onError>` 三条失败路径一律置 `failed`；`failed` 时渲染
+        `.asset-image-fallback`（新增 `index.scss`，沿用调用方 `className` 以保住尺寸与圆角）并给**一次**点击重试
+        （重试靠换 `<Image key>` 逼基础库重取 —— src 一模一样时它自己不会重拉）。两条刻意保留的边界：
+        ① **没传地址不算失败**（那是"本来没图"，由 `ImagePlaceholder` 出灰底占位；报 failed 会把缺数据说成故障）；
+        ② 下载中也不报失败（免得首帧闪一下错误态）。与 `request.ts` 的 4xx 分提示是两件事，没有合并做。
+        原候选改法：`AssetImage` 里
         ①`downloadFile` 失败/非 200 时把该 URL 记为失败态并回落到一个可辨识的兜底（默认人形或"图片加载失败"块），
         ②组件内 `onerror` 同样走这条兜底；③可选：给一次点击重试。
         属纯逻辑的部分（失败态判定与回落选择）要按 weapp 约定同步进 `tests/`，页面链路则给 E2E 加一条
         "注入图片接口失败 → 页面出现兜底而不是空白"的场景
-      - 自动化验证：无（新登记）
-      - 回归结果：未修复，不涉及回归
+      - 自动化验证：`tests/utils/assetImage.test.ts` 10 条（空地址、下载中、拿到本地路径、ready 却无本地路径、
+        失败可重试、重试用尽、直载渲染远端地址、直载 onError 不被当成"还在下载"、直载重试用尽）；
+        `pnpm test` 484 → **507 条**，`pnpm lint`/`pnpm typecheck` 全绿。
+        **变异 6 个全部被杀**：空地址也报 failed、忽略本地路径直接发远端地址、删掉失败分支、`canRetry` 不看 `retried`、
+        下载中也报 failed、失败时仍返回原 src（每个变异前先还原基线再改，避免叠改；还原用 `diff -q` 核对）
+      - 回归结果：**页面这一半仍待真机回归**，原因不是没做、而是模拟器做不到 —— `isRealDevice` 在开发者工具里是 false，
+        `downloadFile` 分支根本不执行，而模拟器又允许 `<image>` 直载 http、不会给 `onError`。
+        已登记成 RV-2 的子项（做法见下面 RV-2）。按工作区规矩**不拿单测绿当这条关闭**；
+        "上传成功却显示空白"这一层已经消掉，显示效果以真机为准
 
   - study
     - [ ] BF-003 [待回归] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
@@ -456,7 +483,19 @@ Bugfix
         `error.log` 里 `NoSuchMethodError/NoSuchFieldError` 计数仍为 243（**零新增**，即 BF-013 那种类不匹配没复发），
         新增的 145 行全部是冒烟脚本自己的负面用例（坏 token、验证码错误、三条参数绑定异常）。
         **AI 类接口本轮仍未实跑**（要花额度并写共享库，等用户点头再跑 `ai-smoke.sh`）。
-        剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示（未拍板）
+        剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）
+      - 上面「证据局限」里那条**前端侧还有一层未做**（4xx 与 5xx 分开提示）已于 2026-09-26 用户点头后做完，
+        改的是 weapp、`study` 一行未动：判据抽成纯函数 `describeHttpError`（`../weapp/src/utils/httpError.ts`）——
+        4xx 优先透传后端 `msg`，拿不到、或**超过 40 字**时回落「请求失败（状态码）」；5xx 才是
+        「服务暂时不可用（状态码）」；401 分支原样不动。40 字上限不是装饰：后端补分支之前，4xx 的 `msg`
+        里混过 Spring 类型转换原文（就是本条第 ①/③ 项那种），直接透传会把内部细节印在 toast 上。
+        页面实测（微信开发者工具模拟环境）：`--only=17 --probe=probes/bf023-bf024-page-endgame.mjs` → **15 条断言全绿**，
+        400 弹「请求体格式不正确，无法解析」、404 弹「接口不存在」、**「网络异常」字样不再出现**，
+        4xx 仍不清登录态、不踢回登录页。该探针原先断的是"后端话术到不了用户"的现状，现已整体翻成断期望行为。
+        单测：`tests/utils/httpError.test.ts` 11 条（含 40/41 字边界、trim、非字符串 msg、3xx/0 码）+
+        `tests/services/request.test.ts` 原「非 2xx 一律网络异常」一条改判为期望行为并补 4 条（4xx 透传、超长不透传、
+        body 是字符串/null 不崩、401 仍走清态分支）。**变异 7 个全部被杀**：4xx 不透传 msg、去掉长度上限、
+        边界写成 `<`、5xx 也透传、不 trim、`request.ts` 退回固定「网络异常（状态码）」、`pickMsg` 不做类型守卫
     - [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
       - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）
