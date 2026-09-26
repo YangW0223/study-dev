@@ -1,0 +1,633 @@
+isolated redis 127.0.0.1:58675 container fe1e809053a63817476d97576f4845b706837725dbbb6b6f3a88c58b7f6b084c (removed on exit)
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] study                                                              [pom]
+[INFO] study-common                                                       [pom]
+[INFO] study-common-core                                                  [jar]
+[INFO] study-common-mybatis                                               [jar]
+[INFO] study-common-security                                              [jar]
+[INFO] study-api                                                          [jar]
+[INFO] study-common-xss                                                   [jar]
+[INFO] study-common-captcha                                               [jar]
+[INFO] study-common-ai                                                    [jar]
+[INFO] study-common-service                                               [jar]
+[INFO] study-biz                                                          [jar]
+[INFO] 
+[INFO] -------------------------< com.zongdiao:study >-------------------------
+[INFO] Building study 1.0.0                                              [1/11]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study ---
+[INFO] Generating flattened POM of project com.zongdiao:study:pom:1.0.0...
+[INFO] 
+[INFO] ---------------------< com.zongdiao:study-common >----------------------
+[INFO] Building study-common 1.0.0                                       [2/11]
+[INFO]   from study-common/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common:pom:1.0.0...
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-core >-------------------
+[INFO] Building study-common-core 1.0.0                                  [3/11]
+[INFO]   from study-common/study-common-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-core ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-core:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-mybatis >------------------
+[INFO] Building study-common-mybatis 1.0.0                               [4/11]
+[INFO]   from study-common/study-common-mybatis/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-mybatis ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-mybatis ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-mybatis:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-mybatis ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-mybatis ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-mybatis/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-mybatis ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-mybatis ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-security >-----------------
+[INFO] Building study-common-security 1.0.0                              [5/11]
+[INFO]   from study-common/study-common-security/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-security ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-security ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-security:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-security ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 14 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-security ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-security/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-api >-----------------------
+[INFO] Building study-api 1.0.0                                          [6/11]
+[INFO]   from study-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-api ---
+[INFO] Generating flattened POM of project com.zongdiao:study-api:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 256 source files with javac [debug target 21] to target/classes
+[WARNING] /private/tmp/study-mut-b2/study-api/src/main/java/com/zongdiao/study/api/study/course/mapstruct/CourseMapstruct.java:[36,25] Unmapped target properties: "practicedKnowledgePointCount, masteredKnowledgePointCount, studyDuration".
+[WARNING] /private/tmp/study-mut-b2/study-api/src/main/java/com/zongdiao/study/api/study/video/mapstruct/VideoMapstruct.java:[23,17] Unmapped target properties: "videoName, knowledgePointIds".
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-xss >--------------------
+[INFO] Building study-common-xss 1.0.0                                   [7/11]
+[INFO]   from study-common/study-common-xss/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-xss ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-xss ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-xss:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-xss ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-xss ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-xss/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-xss ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-xss ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-captcha >------------------
+[INFO] Building study-common-captcha 1.0.0                               [8/11]
+[INFO]   from study-common/study-common-captcha/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-captcha ---
+[INFO] Copying 13 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-captcha ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-captcha:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-captcha ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-captcha ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-captcha/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-captcha ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-captcha ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --------------------< com.zongdiao:study-common-ai >--------------------
+[INFO] Building study-common-ai 1.0.0                                    [9/11]
+[INFO]   from study-common/study-common-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-ai ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-ai ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-ai:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-ai ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-ai ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-service >------------------
+[INFO] Building study-common-service 1.0.0                              [10/11]
+[INFO]   from study-common/study-common-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-service ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-service:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-service ---
+[INFO] skip non existing resourceDirectory /private/tmp/study-mut-b2/study-common/study-common-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-biz >-----------------------
+[INFO] Building study-biz 1.0.0                                         [11/11]
+[INFO]   from study-biz/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-biz ---
+[INFO] Copying 14 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-biz ---
+[INFO] Generating flattened POM of project com.zongdiao:study-biz:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 149 source files with javac [debug target 21] to target/classes
+[INFO] /private/tmp/study-mut-b2/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: /private/tmp/study-mut-b2/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/study-mut-b2/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-biz ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug target 21] to target/test-classes
+[INFO] /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java: /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java使用了未经检查或不安全的操作。
+[INFO] /private/tmp/study-mut-b2/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-biz ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zongdiao.study.biz.it.security.SecurityChainRedisIT
+10:25:26.304 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.zongdiao.study.biz.it.security.SecurityChainRedisIT]: SecurityChainRedisIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:25:26.340 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.zongdiao.study.biz.it.security.SecurityItApplication for test class com.zongdiao.study.biz.it.security.SecurityChainRedisIT
+10:25:26,265 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
+10:25:26,265 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Here is a list of configurators discovered as a service, by rank: 
+10:25:26,265 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+10:25:26,265 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+10:25:26,265 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+10:25:26,268 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:25:26,268 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+10:25:26,268 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+10:25:26,269 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+10:25:26,269 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:25:26,269 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:25:26,269 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+10:25:26,269 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+10:25:26,269 |-INFO in ch.qos.logback.classic.BasicConfigurator@1f51431 - Setting up default configuration.
+10:25:26,275 |-INFO in ch.qos.logback.classic.util.ContextInitializer@dc7b462 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 6 milliseconds. ExecutionStatus=NEUTRAL
+10:25:26,466 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+10:25:26,466 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+10:25:26,466 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+10:25:26,479 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1790389526478)
+10:25:26,479 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Will scan for changes in [file:/private/tmp/study-mut-b2/study-biz/target/classes/logback-spring.xml] 
+10:25:26,479 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Setting ReconfigureOnChangeTask scanning period to 30 seconds
+10:25:26,479 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+10:25:26,479 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:25:26,480 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:25:26,485 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [INFO_FILE]
+10:25:26,485 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:25:26,488 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@648214521 - setting totalSizeCap to 5 GB
+10:25:26,488 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@648214521 - Archive files will be limited to [50 MB] each.
+10:25:26,489 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@648214521 - Will use gz compression
+10:25:26,489 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@648214521 - Will use the pattern logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log for the active file
+10:25:26,496 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38eb2c50 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/info.%d{yyyy-MM-dd}.%i.log.gz'.
+10:25:26,496 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38eb2c50 - Rollover at start of every month.
+10:25:26,496 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@38eb2c50 - Setting initial period to 2026-09-26T02:25:20.130Z
+10:25:26,497 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:25:26,499 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Active log file name: logs/info.log
+10:25:26,499 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - File property is set to [logs/info.log]
+10:25:26,500 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DEBUG_FILE]
+10:25:26,500 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:25:26,500 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@146799499 - setting totalSizeCap to 2 GB
+10:25:26,500 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@146799499 - Archive files will be limited to [50 MB] each.
+10:25:26,500 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@146799499 - Will use gz compression
+10:25:26,500 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@146799499 - Will use the pattern logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log for the active file
+10:25:26,500 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@21422231 - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/debug.%d{yyyy-MM-dd}.%i.log.gz'.
+10:25:26,500 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@21422231 - Rollover at start of every month.
+10:25:26,500 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@21422231 - Setting initial period to 2026-09-26T02:25:20.292Z
+10:25:26,500 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:25:26,501 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMin] in [ch.qos.logback.classic.filter.LevelFilter]
+10:25:26,501 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [levelMax] in [ch.qos.logback.classic.filter.LevelFilter]
+10:25:26,501 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - Active log file name: logs/debug.log
+10:25:26,501 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[DEBUG_FILE] - File property is set to [logs/debug.log]
+10:25:26,501 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+10:25:26,501 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:25:26,501 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@284034271 - setting totalSizeCap to 5 GB
+10:25:26,501 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@284034271 - Archive files will be limited to [50 MB] each.
+10:25:26,501 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@284034271 - Will use gz compression
+10:25:26,501 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@284034271 - Will use the pattern logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log for the active file
+10:25:26,501 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@7186333e - The date pattern is 'yyyy-MM' from file name pattern 'logs/%d{yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log.gz'.
+10:25:26,501 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@7186333e - Rollover at start of every month.
+10:25:26,501 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@7186333e - Setting initial period to 2026-09-26T02:25:12.308Z
+10:25:26,501 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:25:26,502 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/error.log
+10:25:26,502 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/error.log]
+10:25:26,502 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_CONSOLE]
+10:25:26,502 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:25:26,502 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE]
+10:25:26,502 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Attaching appender named [CONSOLE] to AsyncAppender.
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_CONSOLE] - Setting discardingThreshold to 0
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_INFO]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [INFO_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_INFO]
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Attaching appender named [INFO_FILE] to AsyncAppender.
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_INFO] - Setting discardingThreshold to 80
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_DEBUG]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DEBUG_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG]
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Attaching appender named [DEBUG_FILE] to AsyncAppender.
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_DEBUG] - Setting discardingThreshold to 0
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_ERROR]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR]
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Attaching appender named [ERROR_FILE] to AsyncAppender.
+10:25:26,503 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_ERROR] - Setting discardingThreshold to 0
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to INFO
+10:25:26,503 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@692fd26 - Propagating INFO level on Logger[org.springframework] onto the JUL framework
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.autoconfigure] to WARN
+10:25:26,503 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@692fd26 - Propagating WARN level on Logger[org.springframework.boot.autoconfigure] onto the JUL framework
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to WARN
+10:25:26,503 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@692fd26 - Propagating WARN level on Logger[org.hibernate] onto the JUL framework
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.zaxxer.hikari] to INFO
+10:25:26,503 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@692fd26 - Propagating INFO level on Logger[com.zaxxer.hikari] onto the JUL framework
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.netty] to WARN
+10:25:26,503 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@692fd26 - Propagating WARN level on Logger[io.netty] onto the JUL framework
+10:25:26,503 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to DEBUG
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_CONSOLE] to Logger[ROOT]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_DEBUG] to Logger[ROOT]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_INFO] to Logger[ROOT]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_ERROR] to Logger[ROOT]
+10:25:26,503 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@36f1046f - End of configuration.
+10:25:26,503 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@56d93692 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-09-26 10:25:26.514 DEBUG [kground-preinit] org.jboss.logging                        : Logging Provider: org.jboss.logging.Slf4jLoggerProvider found via system property
+2026-09-26 10:25:26.524  INFO [           main] c.z.s.b.i.security.SecurityChainRedisIT  : Starting SecurityChainRedisIT using Java 21.0.12 with PID 39765 (started by yang in /private/tmp/study-mut-b2/study-biz)
+2026-09-26 10:25:26.524 DEBUG [           main] c.z.s.b.i.security.SecurityChainRedisIT  : Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-09-26 10:25:26.524  INFO [           main] c.z.s.b.i.security.SecurityChainRedisIT  : The following 1 profile is active: "dev"
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.12/byte-buddy-agent-1.14.12.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-09-26 10:25:27.379 DEBUG [           main] i.l.c.r.AddressResolverGroupProvider     : Starting without optional netty's non-blocking DNS resolver library
+2026-09-26 10:25:27.379 DEBUG [           main] i.l.c.resource.DefaultClientResources    : -Dio.netty.eventLoopThreads: 10
+2026-09-26 10:25:27.380 DEBUG [           main] i.l.c.r.DefaultEventLoopGroupProvider    : Creating executor io.netty.util.concurrent.DefaultEventExecutorGroup
+2026-09-26 10:25:27.398 DEBUG [           main] reactor.util.Loggers                     : Using Slf4j logging framework
+2026-09-26 10:25:27.399 DEBUG [           main] i.l.core.event.jfr.EventRecorderHolder   : Starting with JFR support
+2026-09-26 10:25:27.513  WARN [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c005a372-0821-4f97-a021-393e0259ab3e
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-09-26 10:25:27.578 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	c.z.s.b.s.s.c.StudentInfoController:
+	{GET [/student/page]}: getStudentInfoPage(PageReqDto,String)
+	{GET [/student/study_details/{knowledgeId}]}: getStudentStudyDetails(Long)
+	{GET [/student/knowledge_tree/{courseCode}]}: geStudentKnowledgeTree(String)
+	{GET [/student/study_stage/{courseCode}]}: getStudentStudyStage(String)
+	{PUT [/student/password]}: setStudentPassword(StudentPasswordSetDto)
+	{PUT [/student/exam_date]}: setStudentExamDate(StudentExamDateSetDto)
+	{GET [/student/study_stats]}: getStudentStudyStats()
+	{GET [/student/study_report]}: getStudentStudyReport()
+	{PUT [/student/nickname]}: setStudentNickname(StudentNicknameSetDto)
+	{POST [/student/avatar]}: uploadStudentAvatar(MultipartFile)
+	{GET [/student/check_date]}: checkAccessValidityPeriod()
+	{GET [/student/last_study/{courseCode}]}: getStudentLastStudyInfo(String)
+	{GET [/student/study_graph/{knowledgeId}/{knowledgePointFlag}]}: getStudentStudyGraphInfo(Long,Boolean)
+	{GET [/student/knowledge_point_ai_advice/{knowledgePointId}]}: getKnowledgePointAiAdvice(Long)
+	{GET [/student/study_stage_notice/{courseCode}]}: getStudentStudyStageNotice(String)
+	{GET [/student/error_book]}: getStudentErrorQuestionBook(StudentErrorQuestionDto)
+	{GET [/student/error_book_ai_advice]}: getStudentErrorBookAiAdvice(String)
+	{PUT [/student/access_validity_period]}: setStudentAccessValidityPeriod(StudentDateSetDto)
+	{GET [/student/study_report_ai_advice]}: getStudentStudyReportAdvice()
+	{PUT [/student/knowledge_level]}: updateStudentKnowledgeLevel(StudentKnowledgeLevelDto)
+	{PUT [/student/error_remove_mode]}: setStudentErrorAutoRemove(StudentErrorAutoRemoveSetDto)
+	{GET [/student/current_info]}: getCurrentStudentInfo()
+	{POST [/student/mobile_login]}: mobileLogin(StudentMobileLoginDto)
+	{POST [/student/wx_mobile_login]}: wxMobileLogin(StudentWxMobileLoginDto)
+	{POST [/student/pwd_login]}: pawdLogin(StudentPasswordLoginDto)
+	{GET [/student/{studentId:\d+}]}: getStudentInfo(Long)
+	{GET [/student/check_password]}: checkPassvalue()
+	{GET [/student/study_knowledge_point/{knowledgePointId}]}: getStudentStudyKnowledgePointInfo(Long)
+2026-09-26 10:25:27.584 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	c.z.s.b.s.c.c.CourseInfoController:
+	{PUT [/course]}: updateCourseInfo(CourseDto)
+	{PUT [/course/name]}: updateCourseName(CourseNameDto)
+	{DELETE [/course/{courseId}]}: removeCourseInfo(Long)
+	{GET [/course/select]}: getCourseSelect()
+	{GET [/course/list]}: getCourseInfos(String)
+	{GET [/course/navs]}: getCourseNavs()
+	{GET [/course/{courseId}]}: getCourseInfo(Long)
+	{POST [/course]}: saveCourseInfo(CourseDto)
+2026-09-26 10:25:27.586 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+	{ [/error]}: error(HttpServletRequest)
+2026-09-26 10:25:27.592 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 'beanNameHandlerMapping' {}
+2026-09-26 10:25:27.635 DEBUG [           main] _.s.web.servlet.HandlerMapping.Mappings  : 'resourceHandlerMapping' {/webjars/**=ResourceHttpRequestHandler [classpath [META-INF/resources/webjars/]], /**=ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]}
+2026-09-26 10:25:27.645  INFO [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@360d3f47, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1693d505, org.springframework.security.web.context.SecurityContextHolderFilter@2eb9c7ad, org.springframework.security.web.header.HeaderWriterFilter@77aeba9b, org.springframework.web.filter.CorsFilter@3d195d15, org.springframework.security.web.authentication.logout.LogoutFilter@4a977146, com.zongdiao.study.common.security.filter.TokenAuthenticationFilter@17b387ef, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6addfa22, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@74b521c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@489b7559, org.springframework.security.web.session.SessionManagementFilter@64d1f549, org.springframework.security.web.access.ExceptionTranslationFilter@68722de3, org.springframework.security.web.access.intercept.AuthorizationFilter@466cca41]
+2026-09-26 10:25:27.720 DEBUG [           main] i.l.c.r.DefaultEventLoopGroupProvider    : Creating executor io.netty.util.concurrent.DefaultEventExecutorGroup
+2026-09-26 10:25:27.752 DEBUG [           main] c.z.s.c.s.f.TokenAuthenticationFilter    : Filter 'com.zongdiao.study.common.security.filter.TokenAuthenticationFilter' configured for use
+2026-09-26 10:25:27.755  INFO [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-09-26 10:25:27.755  INFO [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-09-26 10:25:27.756  INFO [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-09-26 10:25:27.785  INFO [           main] c.z.s.b.i.security.SecurityChainRedisIT  : Started SecurityChainRedisIT in 1.42 seconds (process running for 1.726)
+2026-09-26 10:25:27.864 DEBUG [           main] io.lettuce.core.RedisClient              : Trying to get a Redis connection for: redis://127.0.0.1:58675
+2026-09-26 10:25:27.929 DEBUG [           main] i.lettuce.core.resource.KqueueProvider   : Starting without optional kqueue library
+2026-09-26 10:25:27.929 DEBUG [           main] i.lettuce.core.resource.IOUringProvider  : Starting without optional io_uring library
+2026-09-26 10:25:27.929 DEBUG [           main] io.lettuce.core.resource.EpollProvider   : Starting without optional epoll library
+2026-09-26 10:25:27.930 DEBUG [           main] i.l.c.r.DefaultEventLoopGroupProvider    : Allocating executor io.netty.channel.nio.NioEventLoopGroup
+2026-09-26 10:25:27.930 DEBUG [           main] i.l.c.r.DefaultEventLoopGroupProvider    : Creating executor io.netty.channel.nio.NioEventLoopGroup
+2026-09-26 10:25:27.935 DEBUG [           main] i.l.c.r.DefaultEventLoopGroupProvider    : Adding reference to io.netty.channel.nio.NioEventLoopGroup@64dc0a5f, existing ref count 0
+2026-09-26 10:25:27.956 DEBUG [           main] i.m.c.u.i.logging.InternalLoggerFactory  : Using SLF4J as the default logging framework
+2026-09-26 10:25:27.956 DEBUG [           main] io.lettuce.core.RedisClient              : Resolved SocketAddress 127.0.0.1/<unresolved>:58675 using redis://127.0.0.1:58675
+2026-09-26 10:25:27.956 DEBUG [           main] io.lettuce.core.AbstractRedisClient      : Connecting to Redis at 127.0.0.1/<unresolved>:58675
+2026-09-26 10:25:27.981 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, [id: 0x37b5c9c2] (inactive), epid=0x1, chid=0x1] channelRegistered()
+2026-09-26 10:25:27.991 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=HELLO, output=GenericMapOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:27.992 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=HELLO, output=GenericMapOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:27.993 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 145 bytes, 1 commands in the stack
+2026-09-26 10:25:27.993 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:27.995 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:27.998 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=HELLO, output=GenericMapOutput [output={server=redis, version=7.4.10, proto=3, id=4, mode=standalone, role=master}, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:27.999 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, [AsyncCommand [type=CLIENT, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], AsyncCommand [type=CLIENT, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]], promise)
+2026-09-26 10:25:27.999 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=CLIENT, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:27.999 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=CLIENT, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 10 bytes, 2 commands in the stack
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 2 commands
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=CLIENT, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=CLIENT, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] channelActive()
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] activateEndpointAndExecuteBufferedCommands 0 command(s) buffered
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] activating endpoint
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] flushCommands()
+2026-09-26 10:25:28.000 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] flushCommands() Flushing 0 commands
+2026-09-26 10:25:28.001 DEBUG [ioEventLoop-6-1] i.l.core.protocol.ConnectionWatchdog     : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, last known addr=/127.0.0.1:58675] channelActive()
+2026-09-26 10:25:28.001 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] channelActive() done
+2026-09-26 10:25:28.001 DEBUG [ioEventLoop-6-1] io.lettuce.core.AbstractRedisClient      : Connecting to Redis at 127.0.0.1/<unresolved>:58675: Success
+2026-09-26 10:25:28.005 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.005 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.005 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.006 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.006 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.006 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.006 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.006 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.007 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.028 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.028 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.028 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.028 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 1024 bytes, 1 commands in the stack
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: false
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 57 bytes, 1 commands in the stack
+2026-09-26 10:25:28.029 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.030 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.030 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=[B@73b09fa2, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.048 ERROR [           main] c.z.s.c.security.service.TokenService    : 解析用户token异常'：JWT signature does not match locally computed signature. JWT validity cannot be asserted and should not be trusted.
+2026-09-26 10:25:28.053 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.053 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.053 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.053 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.054 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.054 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.054 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.054 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.054 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.055 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.055 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.055 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.055 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.056 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.056 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 1081 bytes, 1 commands in the stack
+2026-09-26 10:25:28.056 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.056 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.056 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=[B@4269467d, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.057 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=DEL, output=IntegerOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.057 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=DEL, output=IntegerOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.058 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=DEL, output=IntegerOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=DEL, output=IntegerOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 4 bytes, 1 commands in the stack
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.058 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=DEL, output=IntegerOutput [output=1, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.059 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.059 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.059 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.059 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.059 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.060 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 3 bytes, 1 commands in the stack
+2026-09-26 10:25:28.060 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.060 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.060 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.064 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.064 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.064 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.064 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.065 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.065 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.065 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.065 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.065 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.066 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.066 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.066 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.066 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.066 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.066 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 1081 bytes, 1 commands in the stack
+2026-09-26 10:25:28.067 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.067 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.067 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=[B@39b5f20, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.077  WARN [           main] c.z.s.c.c.handle.GlobalExceptionHandler  : 拒绝访问异常信息=权限不足
+2026-09-26 10:25:28.081 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.081 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.081 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.081 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.082 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.082 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.082 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.082 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.082 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.083 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.083 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.083 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.083 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.083 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.083 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 1081 bytes, 1 commands in the stack
+2026-09-26 10:25:28.083 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.084 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.084 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=[B@25f4a63, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.094 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 10:25:28.101 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.101 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.101 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.101 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.101 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.102 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.102 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.102 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.102 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.103 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.103 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.103 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.103 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.103 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=GET, output=ValueOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.103 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 1017 bytes, 1 commands in the stack
+2026-09-26 10:25:28.103 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.103 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.104 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=GET, output=ValueOutput [output=[B@75658805, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.106 DEBUG [           main] c.j.jsonpath.internal.path.CompiledPath  : Evaluating path: $['code']
+2026-09-26 10:25:28.108 DEBUG [           main] io.lettuce.core.RedisChannelHandler      : dispatching command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.108 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() writeAndFlush command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.108 DEBUG [           main] i.lettuce.core.protocol.DefaultEndpoint  : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1] write() done
+2026-09-26 10:25:28.108 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] write(ctx, AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command], promise)
+2026-09-26 10:25:28.108 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandEncoder   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675] writing command AsyncCommand [type=SETEX, output=StatusOutput [output=null, error='null'], commandType=io.lettuce.core.protocol.Command]
+2026-09-26 10:25:28.109 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Received: 5 bytes, 1 commands in the stack
+2026-09-26 10:25:28.109 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Stack contains: 1 commands
+2026-09-26 10:25:28.109 DEBUG [ioEventLoop-6-1] i.l.core.protocol.RedisStateMachine      : Decode done, empty stack: true
+2026-09-26 10:25:28.109 DEBUG [ioEventLoop-6-1] i.lettuce.core.protocol.CommandHandler   : [channel=0x601a40a7, /127.0.0.1:58695 -> /127.0.0.1:58675, epid=0x1, chid=0x1] Completing command LatencyMeteredCommand [type=SETEX, output=StatusOutput [output=OK, error='null'], commandType=io.lettuce.core.protocol.AsyncCommand]
+2026-09-26 10:25:28.110 ERROR [           main] c.z.s.c.security.service.TokenService    : 解析用户token异常'：JWT signature does not match locally computed signature. JWT validity cannot be asserted and should not be trusted.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.867 s -- in com.zongdiao.study.biz.it.security.SecurityChainRedisIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for study 1.0.0:
+[INFO] 
+[INFO] study .............................................. SUCCESS [  0.086 s]
+[INFO] study-common ....................................... SUCCESS [  0.029 s]
+[INFO] study-common-core .................................. SUCCESS [  0.239 s]
+[INFO] study-common-mybatis ............................... SUCCESS [  0.054 s]
+[INFO] study-common-security .............................. SUCCESS [  0.596 s]
+[INFO] study-api .......................................... SUCCESS [  1.654 s]
+[INFO] study-common-xss ................................... SUCCESS [  0.030 s]
+[INFO] study-common-captcha ............................... SUCCESS [  0.032 s]
+[INFO] study-common-ai .................................... SUCCESS [  0.029 s]
+[INFO] study-common-service ............................... SUCCESS [  0.321 s]
+[INFO] study-biz .......................................... SUCCESS [  3.754 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.932 s
+[INFO] Finished at: 2026-09-26T10:25:28+08:00
+[INFO] ------------------------------------------------------------------------

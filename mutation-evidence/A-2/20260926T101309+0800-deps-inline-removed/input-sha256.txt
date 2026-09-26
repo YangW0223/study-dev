@@ -1,0 +1,8 @@
+# A-2 修订批次输入散列（deps-inline-removed）
+# 归档 20260926T101309+0800；back HEAD 8509db6 之后的未提交修订（本轮改 vitest 配置与两个测试文件）
+# 变异只在隔离副本 /tmp/back-mut-bf18 施加；施加前与共享工作树逐字节 cmp 相同，收尾再 cmp 仍 SAME
+
+1247021f90dec4892bdbf456d7fb356926d4e3902ec34184dbec31373c5d7421  back/vitest.config.mts
+368a063a356765108c3fd282a1839f504cd8fb6b4d499e7d4195ed70f86fa6bb  back/tests/views/course/question/form.spec.ts
+994b8d265f9e0e270e72c8b7536a8b65f2f725c69c3288f6d35694244319b4d0  back/tests/views/form-validation/el-form-validate.spec.ts
+7ea34ef1b88a4ab95129c0ad80eba2e255b1b3165de2f5a683d5784d9dad8fb7  back/src/views/course/question/form.vue

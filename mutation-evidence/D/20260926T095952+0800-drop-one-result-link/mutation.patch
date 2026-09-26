@@ -1,0 +1,11 @@
+--- /tmp/d2-controls/m1-orig.txt	2026-09-26 09:57:34
++++ /tmp/study-mut-d2/study-biz/src/main/java/com/zongdiao/study/biz/study/doquestion/service/DoQuestionResultServiceImpl.java	2026-09-26 09:57:34
+@@ -28,7 +28,7 @@
+ 	@Transactional(rollbackFor = Exception.class)
+ 	public void saveDoQuestionResults(Long doQuestionResultId, List<Long> doQuestionIds) {
+ 		List<DoQuestionResult> list = CollUtil.newArrayList();
+-		doQuestionIds.forEach(doQuestionId -> list.add(new
++		doQuestionIds.stream().limit(Math.max(0, doQuestionIds.size() - 1)).forEach(doQuestionId -> list.add(new
+ 			DoQuestionResult(doQuestionResultId, doQuestionId)));
+ 		saveBatch(list);
+ 	}

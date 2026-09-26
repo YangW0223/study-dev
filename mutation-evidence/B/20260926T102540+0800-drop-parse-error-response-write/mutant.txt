@@ -1,0 +1,2 @@
+[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0
+SecurityChainRedisIT.forgedSignatureWritesResponseTwice:264 伪造签名时响应被写的段数变了（BF-023）：{"code":1,"data":null,"msg":"权限不足"} ==> expected: <2> but was: <1>

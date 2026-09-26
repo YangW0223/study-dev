@@ -271,44 +271,83 @@ Bugfix
   - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
   - 回归结果：不涉及页面
 
-- [ ] BF-018 [已复现（最小表），属测试环境限制] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都不可信，"必填不过不提交"写不出可信断言
-  - 环境：2026-09-25 macOS 26.7 arm64；back HEAD `8509db6`；vitest 2.1.9 + jsdom 26.1.0 + element-plus 2.14.0（**不含任何本项目代码**的最小表复现）
-  - 测试数据：一个 `el-form` + 一个 `el-form-item prop="title"` + 一条 `required` 规则，值为空串／非空串两种
-  - 前置条件：方案第一批 A-2 的表单测试实施过程中发现；不是页面故障
-  - 操作步骤：1. 空必填时调整表 `formRef.validate()`；2. 填上有效值后调同一方法；3. 两种取值下分别调字段级 `fields[0].validate('')`
-  - 预期结果：空必填整表 reject、填值后整表 resolve；字段级同理
-  - 实际结果：空必填整表 **resolve（假绿）**；填值后字段级 **reject（假红）**，填值后整表 resolve 正常。也就是两个方向都可能给出与真实浏览器相反的答案（字段级那条在错误值时"碰巧"也对，所以不能拿它当证据）
-  - 证据：`../back/tests/known-limitations/jsdom-ep-form-validate.spec.ts` 三条特征断言（当前**按观察到的错行为**断言，element-plus 修好后会红，用来提醒补回真实用例）；`../back/tests/views/course/question/form.spec.ts` 里以注释说明为何不写"必填不过不提交"
-  - 定位与影响：测试环境，不是产品缺陷，P3。后果是 back 表单测试目前只能覆盖"回填 / 失败保留输入 / 成功关窗并 refresh / 字段绑定"，**必填拦截与内联红字没有自动化覆盖**；`clickConfirm` 用的正是整表 `validate()`，所以这条限制直接卡住 A-2 的验收范围
-  - 修复记录：不改产品代码。待办：① 人工在浏览器里确认后台必填拦截确实生效（页面回归，若也不生效则是独立的产品缺陷，另开条目）；② 升级 element-plus 或换 happy-dom/真实浏览器 runner 后重试，重跑最小表；③ 最小表变绿后把 A-2 那条断言补回来并删掉特征测试
-  - 自动化验证：三条特征断言 + 两次判别探针（先怀疑本项目 stub，后用最小表排除；结论是最小表同样坏，故与 form.vue 无关）
-  - 回归结果：不涉及页面（本条是测试环境的性质）。已按《三端自动化测试实施方案》记为 A-2 的覆盖缺口，不算通过项
+- [x] BF-018 [已修复（测试依赖加载配置），归因曾写错] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都失真 —— 不是组件库不可信，是 vitest 把 element-plus 当外部依赖 require
+  - 环境：2026-09-25 首记，2026-09-26 复查；back HEAD `8509db6` → 工作树；vitest 2.1.9 + jsdom 26.1.0 + element-plus 2.14.0（版本全程未动）
+  - 原现象（当时的最小表）：空必填整表 `formRef.validate()` 反而 resolve（假绿）；填值后字段级 `fields[0].validate('')` 反而 reject（假红）；填值后整表 resolve 正常
+  - 当时的错误结论：写成了「jsdom 下 element-plus 两个方向都不可信，必填拦截写不出可信断言」，并据此把 A-2 的必填用例**放弃**、留下一份按错行为断言的特征测试
+  - 复查过程（2026-09-26，用户评审指出结论过头后重做）：
+    1. 先把最小表按测试卫生重写 —— 每条用例自己挂载/卸载、按钮按 class 精确取、不再用跨用例共享的 `observed`、不再点"第一个按钮"。结果**仍然** 2 失败 2 通过，说明那三条卫生问题不是根因（但那三条确实存在，已一并修掉）；
+    2. 只改依赖加载方式：`test.server.deps.inline: [/element-plus/]` → **4 条正常断言全部通过**（同一版本、同一 jsdom）；换成 `deps.optimizer.web.include` 无效，`server.deps.inline` 与 optimizer 同时给也通过 —— 判据落在"是否内联 element-plus"这一条上；
+    3. 反向对照：把这一行配置撤掉，同一批用例立刻红 3 条，形态与本条原记录完全一致（`mutation-evidence/A-2/20260926T101309+0800-deps-inline-removed/`）。
+  - 修复内容：① `back/vitest.config.mts` 加 `test.server.deps.inline: [/element-plus/]` 并注明原因；② 删掉"按错行为断言"的 `tests/known-limitations/jsdom-ep-form-validate.spec.ts`，换成 `tests/views/form-validation/el-form-validate.spec.ts`（4 条按浏览器语义断言，逐条挂载/卸载）；③ A-2 缺的那条必填拦截补进 `tests/views/course/question/form.spec.ts`：清空必填题面点确定 → 不发保存、不关窗、不发 refresh、出行内红字，补回有效值后同一路径能提交；④ 两条新控制归档（去掉 `clickConfirm` 守卫 → 该条必红；撤掉内联配置 → 3 条必红）。
+  - 定位与影响：测试基础设施，不改产品代码。`pnpm test` 18 → 20 条；A-2 的"必填拦截无自动化覆盖"这条缺口关闭，页面回归只剩下**红字视觉与真实 focus/blur 时序**的人工确认。
+  - 自动化验证：`cd ../back && npx vitest run` 20/20；`npx eslint ./tests ./vitest.config.mts` 0 error；两条反向对照见 `mutation-evidence/A-2/20260926T101309+0800-*`
+  - 回归结果：不涉及页面（本条是测试环境性质）。教训写进方案 §6：**"我写不出可信断言"要先当成自己的配置问题排查，不要直接升级成环境结论并据此砍掉覆盖**
 
 - [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
   - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
   - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
-  - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"，且它是 weapp `pnpm gen:api` 的离线回退源
+  - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"
   - 操作步骤：1. `node study-dev/scripts/contract-diff.mjs --base ../study/docs/api-docs.json --head ../weapp/api-docs.json --weapp ../weapp --back ../back`；2. 用 python 分别读两份快照的 `paths` 计数并查 `/content/wx/subjects`
   - 预期结果：两份快照一致，或差异能明确判出"哪份更新"
   - 实际结果：报 `兼容（1）｜operation 新增｜GET /content/wx/subjects`。**方向不能自动判定** —— 工具按 `--base → --head` 出结论，把哪份当 base 是人给的；结合 mtime 与"weapp 生成客户端里已有该函数"看，落后方是 study 仓库那份
-  - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。风险在于：新同学照 `AGENTS.md` 从 `study/docs/api-docs.json` 起 `pnpm gen:api`（后端没起时就用它），会静默少掉 `GET /content/wx/subjects` 这类接口，表现为"生成了但缺方法"，与 BF 无关的排障会绕远路
+  - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。**回退来源要纠正**：`pnpm gen:api` 的前置脚本 `weapp/scripts/gen-api.mjs:16,25-30` 拉不到后端时回退的是 **weapp 自己的 `api-docs.json`**，不会去读 `study/docs/api-docs.json`，所以这份落后不会直接生成错代码。真实影响是：`study/docs/项目结构分析.md:81` 与 `study-dev/AGENTS.md:176` 都写着"接口变更后重新导出覆盖该文件"，而它已经落后一截 —— 拿它当"后端当前契约"来读或比对的排障会被带偏（本次契约工具的第一份 base 就是这么挑的，才暴露出差异）
   - 证据：`mutation-evidence/C/20260925T234514+0800-field-removal-not-breaking/logs/tool-run-real-snapshot.log`（本次实跑报告原文）
-  - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，且需与并行会话协调）；② 认定 weapp 那份为准并把导出流程写进提交前检查。本轮只登记，不改任一仓库快照
-  - 自动化验证：契约工具跑通两份真实快照并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
+  - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，需与并行会话协调）；② 在两份快照里指定一份为唯一事实源、另一份由脚本生成，避免靠人记得"重新导出"。本轮只登记，未改任一仓库快照
+  - 自动化验证：契约工具跑通两份真实快照（`--base study/docs/api-docs.json --head weapp/api-docs.json`）并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
   - 回归结果：不涉及页面
 
-- [ ] BF-020 [已复现（真实 MySQL IT），待拍板] 三端 / 模块练习答题报告：未答只进汇总、不进单题记录，导致报告/错题本/掌握度三处口径互相看不见
-  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `2c7c952`；独立 `mysql:8` 容器（不连 dev 库），JDK 21 + Maven 离线
-  - 测试数据：版本化夹具 `study/study-biz/src/test/resources/it/report/module-report-attempt-v1.json`（与 `weapp/tests/fixtures/` 同一字节）：6 题模块练习，3 对 / 2 答错 / 1 未答
-  - 前置条件：《三端自动化测试实施方案》第一批 D 的落库对账 IT 实跑时暴露；前端行为见 `../weapp/.../ExerciseContainer/index.tsx:388-444` 的注释「未答题目只计入汇总（按错误），不生成单题记录」
-  - 操作步骤：1. 用真实 `saveDoQuestionInfo` 逐题提交（跳过未答那题）；2. 用真实 `saveDoQuestionResultInfo` 提交汇总（`questionCount=6`、`doQuestionResults` 6 条含 1 条 error 来自未答、`doQuestionIds` 只有 5 条）；3. 提交后开新事务读回错题本、掌握度窗口、当天汇总
-  - 预期结果：三处口径能互相解释 —— 报告里说"3 错"，错题本与知识点掌握明细就该看得见那 3 条（或明确不看见并且产品认可）
-  - 实际结果：报告 `do_question_count=6`、汇总里 3 条 error，但 `do_question_info` 只有 5 条记录、错题本只多出 **2** 条（Q2、Q4），未答的 Q6 在任何按单题记录的查询里都不存在；同时掌握度"最近 3 批"窗口的 SQL 不按 `question_classify` 过滤，模块批次与知识点练习批次混在一个窗口里数；而当天汇总 `study_analysis` 又把 `question_classify` 硬编成 `knowledge_point`，模块练习完全不进当天汇总
-  - 定位与影响：三处都是"当前实现即如此"，不是崩溃缺陷，P2：用户看到的本次报告说错 3 道，去错题本只找到 2 道，会以为是丢数据。且"未答"在落库与答错完全同值（`do_question_result='error'`、答案为空串），事后无法区分
-  - 证据：`mutation-evidence/D/20260926T005139+0800-drop-one-result-link/`（含夹具、6/6 绿跑与三条反向对照）、`../study/study-biz/src/test/java/com/zongdiao/study/biz/it/report/ModuleReportMysqlIT.java`；IT 断言就是按现状钉死的，改口径会让对应用例红
-  - 修复记录：待拍板，三条候选 —— ① 未答也生成单题记录（用 `outTimeFlag`/新增字段区分未答，让错题本看得见，并明确是否进掌握度）；② 保持不落库，但报告页与错题本都说明"未答不计入错题本"；③ 给 `do_question_info` 增加"未答"结果枚举，同步三处查询。本轮只登记 + 用 IT 固定现状，未改任何产品代码
-  - 自动化验证：`bash ../study/scripts/test-report-mysql.sh -o` 6 条全绿；`pnpm test`（weapp）5 条夹具断言全绿；反向对照三条各红 1 条目标断言、`cmp` 还原后回到 6/6
-  - 回归结果：**待页面回归**（报告页与错题本页面的实际呈现需要人工确认；IT 只证明落库与查询口径）
+- [x] BF-020 [已修正（夹具与页面口径不一致，非产品缺陷）] weapp+study / 测试夹具：模块练习未答题被按「计入汇总、算 error」构造，导出了一整套不成立的结论
+  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb`、`weapp` HEAD `b2281f7`；独立 `mysql:8` 容器
+  - 现象：昨晚落 D 项对账 IT 时，夹具 `module-report-attempt-v1.json` 声明 `unansweredCountsAsErrorInSummary=true`，据推出「6 题 / 3 对 / 50% / 红」，并写下「报告说 3 错、错题本只多 2 条」「未答在单题表里与答错同值、事后分不开」两条产品结论
+  - 核对结果（2026-09-26 上午，用户评审指出后逐条重看源码）：
+    1. `weapp/src/subpackages/learn/pages/exercise/index.tsx:313` 传的是 `unansweredAsError={false}`，`ExerciseContainer/index.tsx:135` 默认值也是 `false`，仓库里没有第二个调用点；
+    2. `src/utils/exerciseResult.ts:36-48`：只有 `unansweredAsError=true` 才为未答产出条目 —— false 时未答**既不进汇总也不提交单题记录**，所以「未答在单题表存成 error」与「未答没有单题记录」两句不可能同时成立，我上一版两条都写了；
+    3. `src/subpackages/learn/pages/report/index.tsx:337-340` 报告页是 答对 / 答错 / 未答 三个指标分开显示，「报告显示 3 错」不成立；
+    4. 模块练习的未答只通过 `POST /module_question` 补报（`ExerciseContainer/index.tsx:286-300` → `handleModuleQuestionChecked`，`index.tsx:220-232`），该接口只驱动后端组末决策，不落 `do_question_info`。
+  - 正确处理：改夹具，不改产品。重建为 `module-report-attempt-v2.json`（5 题计分 / 3 对 / 60% / 黄，`do_question_count=5`），IT 与 weapp 断言同步；两侧 SHA-256 常量重钉，**以 weapp 自己 prettier 输出的字节为准** = `8bc6ef7bb5629e6928aeba949dec5f4cc31ca95dfcdf00cbb41353a20adf8ad8`（先前手工规范化成 `80ffb1f5…`：短数组被展开成多行，weapp 提交时 lint-staged 又按项目配置合并回一行，于是常量自己变红、两仓库 HEAD 字节不再一致 —— 2026-09-26 提交时发现并改钉）。IT 的汇总载荷改为与 `buildQuestionResults(…, false)` 同口径，原先硬编码的 `"red"` 也改成读夹具值。
+  - 证据：`mutation-evidence/D/20260926T00*/SUPERSEDED.md`（旧口径归档不删不改写，只标失效）；`mutation-evidence/D/20260926T095952+0800-*`（修正后的基线 6/6、三条变异各红 1 条、`cmp` 还原）。weapp `npx vitest run tests/utils/moduleReportFixture.test.ts` 5/5
+  - 顺带留下两条**真实存在、但仍需产品核对**的口径，拆到 BF-021 / BF-022，不再混在本条里
+  - 教训（写进方案 §6）：夹具的 `wireContract` 必须写「页面实际传的开关值 + 代码行号」，不能写「函数支持的某条分支」；否则测试会把自己的假设当成产品行为
+
+- [ ] BF-021 [已复现（真实 MySQL IT），待核对产品规则] study / 掌握度与知识水平的两个窗口各自少一个过滤条件
+  - 环境：2026-09-26；独立 `mysql:8` 容器 + 夹具 v2；`study` HEAD `cb620bb`
+  - 现象一（掌握度窗口不分 classify）：`DoQuestionResultInfoMapper.xml` 的 `getStudentKnowledgePointRecentResultStats` 只按 `student_id + course_code` 过滤，**不按 `question_classify`** → 模块练习批次与知识点练习批次混在同一个「最近 3 批」窗口里数（夹具实测 KP-A 的三批是 本次(模块·黄)、X1(知识点·红)、H1(模块·绿)）
+  - 现象二（级别窗口不分课程）：同文件 `getQuestionResultInfosByLimit` 只按 `student_id + question_classify + compute_flag` 过滤，**不带 `course_code`** → 夹具里另一课程（cn）的绿色模块批次被数进数学的降级/升级判定，实测绿色批次数 = 3（H1、H2、X-COURSE），若本次是绿色就直接达「同色满 3 条」阈值升档
+  - 复现方式：`bash study/scripts/test-report-mysql.sh -o`，夹具 v2 的 `expected.knowledgeLevel.moduleBatchesByColor`（green 3 / yellow 1 / red 1）就是按上述真实行为写死的；`knowledgeLevelAndComputeFlagStayUntouched` 逐颜色核对
+  - 待核对：这两条是「有意按学员总体掌握」还是「漏了过滤条件」。本轮**不改产品代码、也不按猜测改断言**，只把现状钉住并在 IT 里注明；判绿不代表规则正确
+  - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
+  - 回归结果：待产品核对；不涉及页面（数据口径）
+
+- [ ] BF-022 [已复现（真实 MySQL IT），待核对产品规则] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
+  - 环境：同上（夹具 v2 + 独立 MySQL）
+  - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
+  - 与产品规则的关系：`../study-dev/产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」是不是有意设计，没有文档依据
+  - 待核对：若属有意，就把口径写进产品文档并在两条 SQL 上加注释；若属遗漏，则要放宽 classify 集合并同步 weapp 的报告页/汇总页展示
+  - 自动化验证：夹具 `expected.dailyAggregate`（当天知识点批次 1、题数 2、答对 1）+ `dailyAggregateStaysSeparateFromThisReport`；反向对照 D-3 把 classify 放宽后该条必红（1 变 2），证明这条硬编码确实是被测点
+  - 回归结果：待产品核对 + 待页面回归（汇总页实际展示需人工看）
+
+- [ ] BF-023 [已复现（真实安全链 Redis IT）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
+  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
+  - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
+  - 操作步骤：1. `GET /student/current_info` 带该伪造 token；2. 看状态码与响应体
+  - 预期结果：401，响应体是一个完整 JSON（统一结构体，客户端可直接解析）
+  - 实际结果：状态码 401 正确，但响应体是两段拼接的 JSON：
+    `{"code":1,"data":null,"msg":"解析用户token异常'：JWT signature does not match locally computed signature. …"}`
+    `{"code":1,"data":null,"msg":"权限不足"}`
+    —— `TokenService.getUserInfo` 的 catch 先 `ResponseUtil.renderString` 写一段，过滤器继续走链，认证入口
+    `AuthenticationEntryPointEventHandler.commence` 又写一段；两处都只 `getWriter().print()`、不 flush 也不判 `isCommitted()`
+  - 定位与影响：`study-common-security/.../service/TokenService.java`（catch 分支）+ `.../handle/AuthenticationEntryPointEventHandler.java`。
+    两个问题：① 401 的 body 不是合法 JSON（weapp `src/services/request.ts:57` 只看 `statusCode === 401`、不解析 body，所以小程序侧目前没被打断；
+    后台 `back` 与任何按统一结构体判 `code` 的客户端都可能在解析上出问题）；② JWT 库的实现级异常原文外泄给客户端，与"权限不足"这条统一话术不一致
+  - 修复方向（未动产品代码）：解析失败分支不再自己写响应（交给认证入口统一收口），或写之前判 `response.isCommitted()` 并 `resetBuffer()`；
+    `msg` 改为固定话术，原文只进 `log.error`
+  - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；其中 `forgedSignatureWritesResponseTwice` 是**按当前错行为**写的特征断言（断 2 段 + 两段各自前缀），
+    修好后会红 —— 届时把 2 改成 1、删 msg 断言并关闭本条；反向对照 B-3（删掉 catch 里的 `renderString`）已证这条断言真的盯着那次写出
+  - 证据局限：MockMvc 的响应永不真正提交，"两段"是"写了两次"的直接证据；真实 Tomcat 是否因 8KB 缓冲而只把第一段送出、
+    还是同样发出两段，**未起实际服务验证**（要定性需 `study-biz` 起服务 + curl 一个伪造 token）
+  - 回归结果：不涉及页面（无 UI）；修复后需重跑 B 项三条反向对照
+
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------

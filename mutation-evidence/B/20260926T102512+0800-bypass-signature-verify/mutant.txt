@@ -1,0 +1,3 @@
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
+SecurityChainRedisIT.forgedSignatureTokenRejectedEvenWithLiveSession:239 Status expected:<401> but was:<200>
+SecurityChainRedisIT.forgedSignatureWritesResponseTwice:253 伪造签名的状态码：{"code":0,"data":null,"msg":null} ==> expected: <401> but was: <200>

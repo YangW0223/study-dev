@@ -1,0 +1,9 @@
+--- /tmp/bf18-controls/mB-orig.txt	2026-09-26 10:12:17
++++ /tmp/back-mut-bf18/vitest.config.mts	2026-09-26 10:12:17
+@@ -45,6 +45,5 @@
+     // （空必填整表 validate 反而 resolve、填值后字段级 validate 反而 reject）。
+     // 症状曾被记为 BF-018「jsdom 下 element-plus 不可信」，实为依赖加载配置问题 —— 同一版本、
+     // 同一 jsdom 下只加这一条，四条正常校验断言全部按浏览器语义通过。
+-    server: { deps: { inline: [/element-plus/] } },
+   },
+ });

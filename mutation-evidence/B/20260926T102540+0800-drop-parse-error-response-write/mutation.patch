@@ -1,0 +1,10 @@
+--- /Users/yang/Desktop/Projects/emab/study/study-common/study-common-security/src/main/java/com/zongdiao/study/common/security/service/TokenService.java	2026-08-18 14:41:21
++++ /tmp/study-mut-b2/study-common/study-common-security/src/main/java/com/zongdiao/study/common/security/service/TokenService.java	2026-09-26 10:25:40
+@@ -124,7 +124,6 @@
+ 			String template = "解析用户token异常'：{}";
+ 			String errorMsg = StrUtil.format(template, e.getMessage());
+ 			log.error(errorMsg);
+-			ResponseUtil.renderString(response, HttpStatus.UNAUTHORIZED, R.failed(errorMsg));
+ 		}
+ 
+ 		return user;
