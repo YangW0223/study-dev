@@ -10,402 +10,394 @@ TODO
 
 Bugfix
 
-- [ ] BF-006 [待回归] weapp / 课程详情 / 学习路径：长 AI 通知向上遮挡路径节点
-  - 环境：2026-09-10 用户提供课程详情截图；具体基础库、设备、后端 profile 待页面回归时补充；本次修复基于 weapp 当前未提交工作区
-  - 测试数据：数学课程（courseCode=math）；截图通知包含已练习 8 个知识点、掌握 1 个；账号/学员 id 未提供，不操作数据库
-  - 前置条件：阶段接口与 AI 通知接口返回成功，正文换行达到 3 行或更多
-  - 操作步骤：1. 进入数学课程详情；2. 等待截图中的长通知出现；3. 观察模拟题训练、真题训练节点下方副标题与通知的交叠
-  - 预期结果：完整显示路径与通知，通知位于路径下方，长正文向下撑高卡片
-  - 实际结果：通知从底部向上扩展，覆盖路径节点副标题（用户截图已复现）
-  - 证据：用户本轮截图；源码原 `.learning-path-card` 固定 `aspect-ratio: 656 / 394`，`&__notice` 绝对定位并 `bottom: 13px`，文字变多不撑高卡片
-  - 定位与影响：前端布局，P2；AI 文案长度增加暴露原固定高度问题
-  - 修复记录：2026-09-10，`LearningPathCard/index.tsx` 与 `index.scss` 增加独立路径图容器，通知进入正常文档流并完整换行；同时按已确认规则取消固定兜底，加入加载、失败重试，见产品规则 3.5、《[小程序AI功能接入规则与规划.md](../study/docs/小程序AI功能接入规则与规划.md)》5.1/6 节和联调 E12。后端接口/back 不涉及，超时联动待完善项另见 D40/E13
-  - 自动化验证：`pnpm test`（180 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；正文边界及请求顺序、防重复、失败重试、旧响应丢弃均有纯逻辑测试。构建有 Sass @import 弃用和 bundle 大小/分包建议警告，无编译错误
-  - 回归结果：待微信开发者工具/真机验证截图同文案、短文案、80 字正文及小屏下无覆盖；补充加载→成功、失败→重试、通知点击/节点点击及离开页面返回场景。自动化检查不等于视觉回归通过
-- [x] BF-001 [回归通过] weapp / 课程详情(数学)/模块练习：前面 5 题全对的情况下，第五题自动切换到下一题
-  - 环境：原始报告未记录开发者工具与基础库版本、后端 profile；本次回归（2026-09-23）用的是微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`、后端 dev profile 端口 2097、`../weapp-dist` dev 产物
-  - 测试数据：数学课程（`courseCode=math`）课程详情 → 模块练习 tab → 第一个模块；本组 5 题全部答对（第 1–4 题正确项 A、第 5 题 C）；账号为测试账号别名，不记录手机号、token
-  - 前置条件：已登录并进入模块练习，`GET /module_question/{chapterId}/{level}` SSE 建流成功，本组 5 题均已作答
-  - 操作步骤：1. 进入课程详情的模块练习；2. 依次作答本组 5 题且全部答对；3. 在第 5 题（组末）作答后不点「继续」，观察页面
-  - 预期结果：停留在第 5 题解析页，不自动推进；由用户点击「继续」才进入等待态「正在加载下一组题目」并锁定操作，下一组到达后再推进；全对跳组不 toast。依据 `产品业务逻辑与规则.md` 的「模块练习的分组与答题流程（当前实现，2026-09-02 修订）」一节（原文：「组末确认继续后，前端显示“正在加载下一组题目”并锁定操作」，等待态在点击之后才出现）
-  - 实际结果：答完第 5 题后页面自动切到下一题，用户未点击任何推进入口
-  - 证据：组末推进决策现集中在 `../weapp/src/utils/modulePractice.ts` 的 `resolveModulePendingProgress`（其注释写明「pending 题后已有新题时，无论上一组全对还是部分正确，都继续尝试下一组；只有没有新题且流明确结束时才结束」），页面侧消费在 `../weapp/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx`。原始缺陷的复现截图/录屏未留存
-  - 定位与影响：weapp 前端模块练习组末状态机；P2
-  - 修复记录：引入该状态机与决策用例的是 weapp 提交 `ace9511`（2026-09-03，`test(模块练习): 增加状态机决策测试`，抽取模块分组/SSE 推进/交卷防重决策，新增 `src/utils/modulePractice.ts` 176 行与 `tests/utils/modulePractice.test.ts` 162 行，同时改写 `ExerciseContainer/index.tsx`）。**该提交信息未点名 BF-001，是否即本条的针对性修复待确认**
-  - 自动化验证：`../weapp/tests/utils/modulePractice.test.ts:53`「完整组末进入等待，SSE 即使已预取下一组也不会自动跳题」直接锁住本条行为；相邻的 `:96`「跳过第二组后的下一实际组到达时仍推进，不会提前结束」与 `:107`「没有下一题且流未结束时继续等待；题库不足正常收卷」覆盖跳组与收卷分支。E2E 侧原先没有能复现本条的场景（`03-module-practice` 每步都自己点底部按钮推进，「没点就跳题」在它自己的流程里看不出来，单靠 03 绿不能关闭本条）；2026-09-23 已把它固化成 `../weapp/scripts/e2e/scenarios/10-module-group-end.mjs`，`--only=10` 与全量均通过 30 条断言（2026-09-23 全量 10/10 绿、187 条），并在静置前先确认下一组已由 SSE 推到，避免「没有下一组所以当然不跳题」的空转
-  - 回归结果：2026-09-23 页面回归通过（微信开发者工具模拟环境）。用一次性探针 `/tmp/bf001-page-regression.mjs` 复用 `../weapp/scripts/e2e/` 运行时执行（当时未进仓库；同一断言已于同日固化成场景 `10-module-group-end`，复跑用 `STUDENT_MOBILE=… pnpm e2e -- --only=10`）：按 SSE 包里的 `questionAnswer` 逐题选到正确项，本组 5 题全对；**第 5 题作答后不做任何点击静置 9s**，期间断言 `.exercise-answer` 仍在（未跳题）且 `.exercise-container__group-loading` 不存在（未点就不进等待态）；随后点「继续」才推进到下一组首题。为避免「下一组没推所以当然不跳题」的空转，静置前先确认 SSE 已推第二组，实测事件序列 `one_group → one_group_question_all_success → one_group`，即**下一组已在页面上、仍未自动跳题**。同时成立的两点：静置期原生弹窗 0 次（全对跳组不 toast）、`POST /module_question` 5 次全 2xx（无 BF-008 复发）。截图 `../weapp/.e2e-shots/bf001--bf001-group-end.png`（停在第 5 题解析页、正确项 C 高亮）与 `bf001--bf001-next-group.png`（点继续后第 6 题）。未覆盖：真机（本条只在开发者工具模拟器验证）；多选题/材料题的全对路径（探针遇到非单选会判 DATA，本次 5 题均为单选）
-- [x] BF-002 [回归通过] weapp: 课程详情(数学)/模块练习，第一组选项全部错误，结束后停留在最后一题
-  - 环境：小程序源码当前工作区；微信开发者工具页面已回归
-  - 测试数据：数学课程模块练习；账号、学员 id、章节 id 待补充
-  - 操作步骤：1. 进入课程详情的模块练习；2. 连续将第一组 5 题全部答错；3. 在全错提示中确认“结束练习”
-  - 预期结果：结果保存完成后停留在第 5 题解析页，可继续点击“查看报告”
-  - 修复记录：2026-09-02，`ExerciseContainer` 全错结束时保留最后题下标，普通交卷仍从第 1 题回顾；关联产品规则 3.3
-  - 自动化验证：`pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过
-  - 页面回归：2026-09-02，用户确认微信开发者工具页面回归通过；具体设备和账号别名未记录
-- [ ] BF-003 [待回归] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
-  - 环境：后端 dev profile、端口 2097；Milvus `question.question_info`；微信开发者工具页面待用同一数据回归
-  - 测试数据：当前 dev 题库数学第 1 章对应知识点 53～63；已有测试记录显示学员 33（知识水平 `study_center`）在 2026-09-02 14:47:03 出现“两组共 10 题、第一组 1 错、第二组 4 错”的复现轨迹；本次在“算术/整数”（知识点 53、54）补充 20 道已发布模块联调题；不记录账号手机号、token
-  - 前置条件：模块练习首组正常加载；第一组 5 题全部答对，跳过紧邻的第二组后进入下一组；下一组完成部分正确、部分错误
-  - 操作步骤：1. 进入数学课程详情的模块练习；2. 第一组 5 题全部答对；3. 在跳过一组后显示的下一组中作答为部分正确；4. 点击组末“继续”并观察 SSE 事件和页面题目数
-  - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题；题库不足时提示提前结束，最后一题下方显示“查看报告”
-  - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；修复组状态后曾因题库策略库存不足收到 `no_find_question`，不会追加题目；补充题目后，按 `study_center` 的“第一组全对、跳过第二组、第三组部分作答”路径可连续取满第 3 个显示分组，并继续尝试第 4 组。题量不足分支仍保留，用于验证提示和报告入口
-  - 证据（注意证据与前提的匹配）：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错 —— 这条**不满足本条"第一组全对才会跳组"的前提**，只能算相邻现象（题库不足分支），不作为本条的复现证据；真正对上前提的是下面"补题后按 `study_center` 的第一组全对、跳过第二组、第三组部分作答可连续取满 3 组"那条；补题前 Milvus 第 1 章匹配题按难度 L4/L5/L6/L7/L8 为 4/4/3/3/3，补题后（知识点 53、54）为 L4/L5/L6/L7/L8/L9 = 8/9/8/6/5/1；策略模拟显示 `study_center` 首组、跳组后的下一组及部分作答后的后续组均为 5 题；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
-  - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
-  - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。查看报告保存后未跳转的问题另记 BF-004。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及；补题前快照见 `sql-backup/20260902-192438/`
-  - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；Milvus 补题后策略库存校验通过；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待执行
-  - 回归结果：代码与题库数据校验通过；补题后的微信开发者工具完整回归待执行
-- [ ] BF-004 [待回归] weapp / 课程详情(数学)/模块练习：题量不足提前结束时点击“查看报告”切回第一题且报告未打开
-  - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
-  - 测试数据：沿用 BF-003 的数学第 1 章题库不足场景；账号、学员 id、章节 id 不写入敏感信息
-  - 前置条件：模块练习已加载至少一组题；后端因 `no_find_question` 正常结束；当前最后一题已作答并显示解析
-  - 操作步骤：1. 在题量不足提示后观察最后一题下方按钮；2. 点击“查看报告”；3. 观察题目位置和页面跳转
-  - 预期结果：结果保存完成后直接进入本次练习报告，报告使用本次提交快照；不应先切到第 1 题，也不需要再次点击按钮
-  - 实际结果：此前点击按钮仍走通用交卷逻辑，保存后把 `currentIndex` 重置为 0，但没有继续调用报告跳转，页面停在第 1 题
-  - 证据：代码链路为 `handleEndAction` → `handleSubmitPaper(true)`；`handleSubmitPaper` 普通交卷分支固定 `setCurrentIndex(0)`，且没有保存完成回调连接 `handleFinish`
-  - 定位与影响：weapp 练习页保存完成与报告导航的状态竞态；结果已保存但用户无法查看本次报告；P1
-  - 修复记录：2026-09-02，`ExerciseContainer` 增加保存完成回调和回调等待 ref；“查看报告”保存完成后直接调用报告导航，保存中点击也会排队到保存完成后执行，并在该路径保留当前最后一题下标。无接口契约变化，study/back 不涉及
-  - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；微信开发者工具页面回归待执行
-  - 回归结果：待使用 BF-003 同一账号、题库和操作步骤验证“一次点击直接进入报告”
-- [ ] BF-005 [E2E 回归通过，真机待验] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
-  - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
-  - 测试数据：沿用 BF-003 的数学第 1 章模块练习题库和测试账号别名，不记录手机号、token
-  - 前置条件：模块练习首组正常加载；即时解析已开启；SSE 会话正常
-  - 操作步骤：1. 进入模块练习；2. 在第一组中跳过至少 1 道题不选择答案，可通过滑动继续或直接使用下一题；3. 完成该组其余题目；4. 点击组末“继续”并观察下一组加载
-  - 预期结果：未选择题允许通过“下一题”跳过；到组末点击“继续”或左滑时，若本组有未答题弹窗提示，点击“去作答”跳到本组第一道未答题，点击“继续提交”后补报未答题并继续加载下一组；最终报告仍不把未答题计入成绩
-  - 实际结果：未选择题没有 `checked` 状态，底部“下一题/继续”不显示；即便通过滑动跳过，后端只收到部分 `/module_question` 结果，组状态未完成，页面停留在“正在加载下一组题目”
-  - 证据：代码链路为 `ExerciseContainer` 即时反馈底部按钮依赖 `currentAnswer.checked`；模块后端 `DoModelQuestionDto.hasCurrentGroupComplete()` 按 `answerMap.size < 5` 等待完整 5 题
-  - 定位与影响：weapp 前端跳题入口和模块 SSE 状态补齐；后端接口契约不变，P1
-  - 修复记录：2026-09-02，模块未答题允许显示“下一题”；仅在当前组最后一题点击“继续”或左滑下一组时检查本组未答题，弹窗提供“去作答”（跳到本组第一道未答题）和“继续提交”（按组内顺序通过既有接口向 `/module_question` 补报 `error`）两个分支；最终交卷仍不生成未答单题记录、不纳入成绩。同步更新产品规则 3.3，study/back 不改
-  - 自动化验证：weapp `pnpm test`（154 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；`git diff --check` 通过；构建仅有既有 `vendors.js` 体积和未拆分异步 chunk 警告
-  - 回归结果：2026-09-22 由 weapp E2E `pnpm e2e -- --only=08`（场景 `08-module-unanswered`）自动化回归通过：未作答时底部推进按钮可见并可跳过、组末点击才弹「本组还有未答题」、「去作答」跳回本组第一道未答题（该题解析面板为空）、「继续提交」按题目顺序补报未答题（POST /module_question 由 4 次增至 5 次）并收到下一组 SSE 推送。开发者工具模拟环境通过，真机回归仍待执行
-- [ ] BF-007 [待定位] weapp / 知识点练习：取题为空时离开练习页，服务层页面栈不弹且后续跳转抛未捕获异常
-  - 环境：2026-09-22 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
-  - 测试数据：数学课程（`courseCode=math`）第一个小节内未配题的知识点（实测 `study_knowledge_point` 3101、3102：`GET /knowledge_point_question/{id}` 返回 200 且列表为空）；测试账号别名，不记录手机号、token
-  - 前置条件：已登录；该知识点进入练习页后落到「暂无题目」空态（`.exercise-page__tip-text`）
-  - 操作步骤：1. 课程详情展开章节/小节；2. 进入无题知识点，点「开始知识点练习」落到空态；3. 返回上一页；4. 再 reLaunch 到其它页面
-  - 预期结果：正常离开，渲染层与服务层页面栈一致，不产生未捕获异常
-  - 实际结果：间歇复现（同一数据当天两次跑到都出现，第三次通过）。步骤 3 之后截图已是上一页，但服务层 `getCurrentPages()` 仍把练习页留在栈顶 8 秒以上，`navigateBack` 像是只完成了一半；步骤 4 的 reLaunch 在自动化通道上抛 `Uncaught [object Object]`，并且把同一 IDE 会话里后续场景的首次跳转一起带崩
-  - 证据：E2E 场景 `02-course-navigation` 失败日志与现场截图（`.e2e-shots/02-course-navigation--FAILED-assert.png`：渲染层为知识点页、页面栈仍含 `learn/pages/exercise`）；`weapp/src/subpackages/learn/pages/exercise/index.tsx` 的 `useDidHide` 只断开 SSE，非模块链路下 `disconnectRef` 为空，不足以解释该异常，具体抛出点待定位
-  - 定位与影响：weapp 前端，练习页空态的离开路径；用户侧表现待确认（自动化里表现为返回后页面栈不一致、后续跳转失败），P2
-  - 修复记录：待修复。E2E 侧已做的规避仅用于保住回归链路，不是修复：`02-course-navigation` 换下一个知识点时改用 reLaunch 重进详情而不是连按返回，并容忍这一次抛错、以落地路由判定是否真的离开
-  - 自动化验证：待修复后跑 `STUDENT_MOBILE=... pnpm e2e -- --only=02`，并要求 `ctx.errors()` 无新增未捕获异常
-  - 回归结果：未回归
-- [x] BF-008 [回归通过] study / 课程详情(数学)/模块练习 SSE：客户端断开后的写入把断流冒成业务接口异常
-  - 环境：2026-09-22 macOS，dev profile、端口 2097（Undertow + Spring MVC `SseEmitter`）；触发端为微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`，由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
-  - 测试数据：数学课程（`courseCode=math`）模块章节；测试账号别名，不记录手机号、token
-  - 前置条件：已登录并进入模块练习，`GET /module_question/{chapterId}/{level}` SSE 建流成功
-  - 操作步骤：1. 进入模块练习；2. 逐题作答，由 `POST /module_question` 触发后端推下一组；3. 在流仍开着的时候离开练习页（进报告页、或 E2E 场景直接结束导致页面销毁），小程序侧 `task.abort()` 主动断流；4. 观察后端控制台与后续接口
-  - 预期结果：客户端已断开时后端只记一条可识别的调试日志并清掉该学员的会话状态，不影响业务接口的返回码
-  - 实际结果：`sendOneGroup` 标注 `@SneakyThrows(Exception.class)` 且两处 `emitter.send(...)` 无异常处理，断流产生的 IOException 会冒到调用方 `saveDoQuestionRecord`（即 `POST /module_question`），并把该学员的会话 map 留在原地；后端控制台同时打印容器级 `java.io.IOException: Broken pipe`
-  - 证据：2026-09-22 后端控制台完整栈（`ServletInitialHandler.handleFirstRequest → responseDone → closeStreamAndWriter → ServletOutputStreamImpl.close → …ChunkedStreamSinkConduit.flush → SocketChannelImpl.write`）；修复前源码 `study/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java:200-241`；断流方为 `../weapp/src/services/learn.ts:744` 的 `task.abort()`（由 `subpackages/learn/pages/exercise/index.tsx:87,235` 在卸载/隐藏时调用）；触发场景为 E2E `03-module-practice`、`08-module-unanswered` 收尾
-  - 待确认（2026-09-22 已实测关闭）：那条容器栈发生在异步交换收尾阶段，属连接已断后的最后 chunk 写入失败，本身不代表业务写失败；「断流会让 `POST /module_question` 按异常收场」原先只是代码路径推断，本次回归用 weapp 侧新增的 `expectModuleSubmissionsOk` 直接回查状态码，实测 25 次提交全部 HTTP 200，未出现非 2xx 或非 0 code 收场
-  - 定位与影响：后端 `study-biz`，模块练习推题分支；把「客户端走了」和「接口失败」混在一起，异常路径不可观测且日志噪音大，P2（主流程可继续，可绕过）
-  - 修复记录：2026-09-22 新增包内可见的 `sendEventQuietly(studentId, emitter, event)`：catch `IOException | IllegalStateException` → `log.debug` + `clearSessionInfoIfCurrent(studentId, emitter)`，返回是否写成功；`sendOneGroup` 去掉 `@SneakyThrows`，跳组提示写失败时提前返回、不再继续改组状态。同源的第二处 `VideoInfoServiceImpl.sendEvent`（后台视频上传进度推送）一并按同一方式收口：去掉 `@SneakyThrows`，catch `IOException | IllegalStateException` → `log.debug` + `emitterMap.remove(userId, emitter)`（两参删除，只摘这个已断开的连接）。该类另有两处 `@SneakyThrows` 在 `saveVideoInfo`/`updateVideoInfo` 上，与 SSE 无关，本次未动。接口路径/字段/权限无变化，weapp `pnpm gen:api` 与 back 均不涉及（按工作区联动规则在此说明原因）
-  - 自动化验证：`mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 3, Failures: 0, Errors: 0`，BUILD SUCCESS。新增 `ModuleQuestionServiceImplTest` 三条：连接正常返回 true、断流不抛异常且清掉本次会话、旧连接写失败不得清掉已被替换的新会话；新增 `VideoInfoServiceImplTest` 两条（连接正常推送成功、断流不抛且摘掉该连接）。合并执行 `mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest,VideoInfoServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 5, Failures: 0, Errors: 0`，BUILD SUCCESS。模块全量 `mvn -pl study-biz -am test` → `Tests run: 88, Failures: 0, Errors: 0, Skipped: 0`，11 个 Reactor 模块全部 SUCCESS、BUILD SUCCESS，无既有用例被本次改动打红。两处均做过变异验证：删掉 `clearSessionInfoIfCurrent` / `emitterMap.remove(userId, emitter)` 后对应「清会话」「摘连接」用例红（`expected: <null> but was: <Mock for SseEmitter…>`），还原后恢复绿
-  - 回归结果：2026-09-22 回归通过（模块练习这一处）。重启 dev 后端（进程 21:49:49 起，晚于两处 class 的 21:42:55，确认跑的是修复后代码）后，用同一测试账号、数学课程同一模块章节实跑：`STUDENT_MOBILE=… pnpm e2e -- --only=03,08` → 两条通过；全量 `pnpm e2e` 第三轮 8/8 通过、0 失败、0 数据不足、153 条断言，SSE 事件序列仍是 `one_group` 正常推组、报告只统计本次快照。为把「断流不得冒成业务接口异常」变成可回归的证据，新增 `../weapp/scripts/e2e/entry.mjs` 的 `expectModuleSubmissionsOk`，在 03/08 收尾回查本轮每一次 `POST /module_question` 的 HTTP 状态：03 实测 20 次全 2xx、08 补报 5 次全 2xx（配套 6 条 harness 单测与 4 个变异验证，见 `../weapp/doc/test-cases.md` 2.2 节）。后端侧再跑 `scripts/api-smoke.sh` → 通过 15、失败 0、跳过 1（SSE 首事件未设 `CHAPTER_ID`）。未覆盖范围：① 视频上传进度那一处（back 管理端链路）只有单测与编译验证，没有后台手工回归，不作为本条关闭依据；② 真机「练习中途退出」仍属人工回归范围；③ Undertow 在异步交换收尾时打印的 `Broken pipe` 无法由业务代码消除（要静音需调 `io.undertow.servlet.spec` 日志级别），不作为本条关闭条件
-- [ ] BF-009 [修复中] weapp / 学习报告 → 知识点学习页：`navigateTo` 压栈的页面离开时**路由完成回调丢失**，automator 报未捕获异常、页面侧 promise 误判失败
-  - 环境：2026-09-23 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `../weapp-dist` dev 产物
-  - 测试数据：数学课程（`courseCode=math`）、知识点 55（`E2E_POINT_STABLE_PASS`）；学习报告与 AI 建议响应由 E2E 请求 mock 提供，不依赖真实报告/AI 数据；测试账号别名，不记录手机号、token
-  - 前置条件：已登录；**同一 IDE 会话内先跑过 `07-mastery-regression`**（它会 reLaunch 打开知识点 55 并展开整章）
-  - 操作步骤：1. 跑 `07`；2. 跑 `09-report-advice`：从「我的」tab 点「学习报告」入口进报告页；3. 点带 `review_point` action 的建议条目，`navigateTo` 落到知识点 55，页面栈为 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`；4. 执行任意外出导航（`reLaunch` 回报告页，或 `switchTab` 回「我的」tab）
-  - 预期结果：正常离开知识点页，服务层页面栈与渲染层一致，不产生未捕获异常
-  - 实际结果：**稳定复现**（2026-09-25 下修为**间歇复现**，见下面「复现性下修 + 定责工具箱」条）。步骤 4 无论 `reLaunch` 还是 `switchTab` 都不生效——页面栈仍停在知识点页（栈深 3 不变），automator 侧抛 `Uncaught [object Object]`，场景固定以 17.4s 失败。同一场景单独跑（`--only=09`）或与 `02`、`08` 组合跑均通过，**只有前置 `07` 时必现**
-  - 证据：三轮全量与 `--only=07,09` 的失败日志（诊断行「当前页面 subpackages/learn/pages/point/index」「页面栈 pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index」「最近请求 GET /student/study_report → 200 | GET /student/study_report_ai_advice → 200 | GET /student/study_knowledge_point/55 → 200 | GET /video/urls/55 → 200」）；现场截图 `.e2e-shots/09-report-advice--FAILED-assert.png`；`ctx.errors()` 里没有应用侧未捕获异常记录，说明异常出自自动化通道而不是页面 JS
-  - 附带观察（是否同一根因待确认）：失败诊断里同时记录到一次 `showToast(跳转失败，请重试)`，而「落地知识点学习页」断言是绿的 —— 基础库在跳转**已成功之后**又回调了一次 `fail`，weapp 的导航锁（`../weapp/src/subpackages/user/pages/report/index.tsx:445`）照实提示。锁自身行为正确（`failed` 去重、迟到回调不误释放已由 `tests/utils/navigationLock.test.ts` 覆盖），但用户会看到一次误报提示
-  - 影响面（2026-09-23 全量补证）：**不止卡住本场景**。新增场景 `10-module-group-end` 排在 09 之后时，开局第一步 `reLaunch` 回课程详情即不生效，10.1s 抛 `Uncaught [object Object]`、0 条断言，诊断里页面栈仍停在 09 结束时的 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`，并同样带一次 `showToast(跳转失败，请重试)`。也就是说该知识点页会把同一会话里**其后所有场景**带崩，因此回归顺序被约束成「09 必须排最后」（见 `../weapp/scripts/e2e/scenarios/index.mjs` 的注释）；这是排布约束，不是修复。**该排布约束已于同日由 runner 的会话恢复放开**（见下面「E2E 侧的兜底」），但缺陷本身仍在，恢复一次要 25s 且记为降级执行
-  - 同类现场（2026-09-23，新证据）：**取题接口被 mock 成网络失败后停留的那个「暂无题目」练习页，也会钉死其后的跳转**。当时把「故障分类」做成场景 11 的子场景 B（专项取题 mock `networkError` → 4 条断言全绿，页面渲染成空态但 `questionLanding` 判 `error`），紧接其后的 09 开局 `switchTab` 即挂，签名与上面完全一致（调用返回、页面栈停在 `detail > exercise`、`Uncaught [object Object]`、`ctx.errors()` 为空）。结论：一个共享会话只能容下最后一个「中毒场景」，所以故障分类目前只以一次性探针存在，未进常规套件（见 `../weapp/doc/test-cases.md` §4）。是否给 runner 加「会话中毒后关窗重开并重试一次」的恢复能力，待与用户定
-  - 第三类现场（2026-09-23 全量补证）：**首页的运营内容详情页同签名**。`01-auth-guard` 在未登录态逐张试点首页卡片找「免费课程」时，每张内容卡片都是一次 `navigateTo` 进 `subpackages/content/pages/detail/index`；试点没命中而累计到第四张时，`ctx.back()` 的 navigateBack 未生效、其兜底 reLaunch 直接抛 `Uncaught [object Object]`，01 自己把会话钉死，紧接着的**登录前置**也起不来（`reLaunch /subpackages/user/pages/login/index` 抛同一异常），整轮在 `前置步骤 登录 失败` 处中止。所以这条不是「知识点页专属」，而是**被 `navigateTo` 压栈的页面**这一类；也说明影响面不止后续场景，还包括前置步骤。
-  - E2E 侧的兜底（2026-09-23，规避升级，仍不是修复）：`ctx.open()` 与 `ctx.back()` 的兜底 reLaunch 现在把「调用抛错」和「调用返回但页面栈没换」两种形态统一归成 `E2eNavigationStuck`，runner 收到后关掉项目窗口重开会话、按该场景所属 phase 重走登录/退出前置、把场景重跑一次，并记一条降级执行（`--strict` 下仍算不干净）。因此「一个会话只容得下最后一个中毒场景」的排布约束已放开：13 个场景可以常驻全量（实测 13/13 绿、恢复 2 次），但恢复一次要 25s 左右，所以 09 与其后的 13 仍保持现在这个次序，不拿恢复当常态。
-  - **探针实测到的现象（2026-09-23，初步归因：路由完成回调未结算）**：从被 `navigateTo` 压栈的页面离开时，服务层 `getCurrentPages()` 显示页面**已经换到目标页**，但这次跳转的回调没有以成功收场，观测到的是 `reLaunch:fail timeout` / `navigateTo:fail timeout`；automator 那条依赖同一回调，报 `Uncaught [object Object]` 且那一次页面栈确实没动；一旦有一条导航走完，automator 通道自行恢复。`我的 → 学习报告`（前面没有任何自动化导航）也记录到 `navigateTo:fail timeout` 而页面正常落地，所以现象不限于自动化触发。
-  - **证据局限（为什么还不能定责）**：① 只排除了「路由层没换页」，没排除 Taro 的 API 桥、页面生命周期或自动化注入自身 —— 本项目已经实锤过一次「观测代码改变导航行为」（给 `wx.navigateTo` 补调用方没传的回调后，基础库改走回调式返回、`mp.screenshot` 被拖死），所以不能默认注入侧是无辜的；② 观测面只看得见调用方自己传给 `wx.*` 的回调：报告页的建议跳转带了 `fail`（导航锁传的），所以那次的回调序列是可观测的；但完全不传回调的 Taro promisified 调用仍在观测面之外 —— 因此「某次跳转没记到 fail」不能反推「回调正常」；③ 全部证据都取自开发者工具模拟环境，真机未验。仍需做的定责动作：在真机或别的工具链（不挂我们的注入代码）下复现同一序列。
-  - **定责实验（2026-09-24，零注入对照；一次性脚本跑完已删）**：用独立 automator 脚本 —— **完全不安装 `observe.mjs`**、业务侧导航一律用原生 `wx[action]` —— 跑同一条序列：`reLaunch` 到课程详情 → 原生 `navigateTo` 把知识点页压栈 → `automator.reLaunch` 离开 → 页面内 `wx.reLaunch` → 再 `automator.reLaunch`。结果**三步全部正常**（离开压栈页 5.7s 换页成功、页面内那条回 `success:reLaunch:ok`、之后再 automator 也可用）。再把 `installObservation()` 原样装上跑同一条序列，**同样全部正常**。⇒ 上面「证据局限」第①条在这条最小序列上被排除：**干净会话里挂满我们的注入也不会让"离开被压栈页"钉死**，注入不是充分条件；BF-009 的必要条件指向**会话状态**（07 重度展开 + 同一知识点被访问过那一类前置）。仍未排除的一项：实验里压栈用的是我从服务层直接调 `wx.navigateTo`，不是 Taro 页面自己的跳转，两者差异没吃到。
-  - **复现性下修 + 定责工具箱（2026-09-25）**：上面 09-24 那次"零注入对照"用的是**干净会话**，
-    而且压栈是从服务层直调 `wx.navigateTo`，两个必要条件都没吃到，所以它证明的东西比当时写的少。
-    今天把"排除注入"变成一条命令能问的问题，并当场量了四组：
-    ① `observe.mjs` 的注入拆成六个可单独关掉的观测项（`modal`/`dialog`/`nav`/`request`/`chunk`/`error`，
-    `E2E_OBSERVE=…`），关掉的那一项必须保持**原函数身份**而不是"包一层什么都不做"；
-    另有 `ctx.observer.uninstall()` 逐项还原、`--probe=probes/x.mjs` 把一次性探针挂在所选场景之后
-    （不用 `cp` 文件、不用改 `scenarios/index.mjs` 再记得撤）。名字写错在进小程序之前就抛，不静默按全开跑。
-    10 条用例钉语义，8 个变异（`facetOn` 恒真、两处 `keep()` 缺失、未知项不拦、`uninstall` 不清 scope、
-    撤销后重装走 `already`、chunk/request 开关失效）全部被杀。
-    ② 探针 `scripts/e2e/probes/bf009-poisoned-attribution.mjs` 开局必须钉住现场（栈里没有页面自己
-    `navigateTo` 压上来的页就抛错），A 组带注入量、B 组进门先撤销注入再量同样的动作。
-    ③ **四组实测结果：全部没复现**。`--only=07,09`（09 结束在 `my > report > point`，知识点页由页面自己的
-    `Taro.navigateTo` 压栈、且就是 07 访问过的那个 55）A、B 两组各三次 automator 跳转都正常；
-    `--only=02`（结束在 `detail > point > exercise`）A、B 两组同样正常（日志
-    `/tmp/e2e-bf009-A.log`、`/tmp/e2e-bf009-B09.log`、`/tmp/e2e-bf009-A2.log`、`/tmp/e2e-bf009-B.log`）。
-    ⇒ 上面「只有前置 07 时**必现**」这句话在当前代码 + 同一套 IDE（`2.01.2510290` / 基础库 `3.17.3`）上
-    **站不住**，改记为**间歇复现**：2026-09-25 早上那轮全量里它仍然发生了两次（03 开局与 14 开局各一次
-    `降级执行 automator 导航未生效（BF-009 路由回调丢失）`，两条诊断都是"上一个场景结束在被 navigateTo
-    压栈的页面上"），但同样的现场单跑两组都不出现。责任层仍未定，本条不关闭。
-    ④ 兜底被走到的那一刻现在**自带证据**：`ctx.open()` / `ctx.back()` 的 BF-009 降级记录里写上「页面内那条
-    导航的回调序列 + 当轮装了哪几项观测」（3 条用例钉住，含"读证据失败也不许把兜底搞炸"）。
-    下次全量再撞上，日志本身就能定性，不用事先准备控制实验 —— 间歇故障没法挑时间发生。
-    ⑤ **再补一次负结果，"长会话"这个假设也被削弱**：把不写共享库的场景串成 7 个的长会话
-    （`--only=02,07,09,11,14,15,16`，183 条断言全绿，日志 `/tmp/e2e-longsession.log`），
-    **一次降级都没有** —— 包括早上出过事的 14 开局那一步。所以"7 个场景够长就能撞上"也不成立：
-    目前它只在**完整的一轮全量**里出现过（早上三轮各 1–2 次），差别可能在 guest 阶段的逐张试点、
-    03/04/05/06 的真实答题页，或者纯粹是按轮概率发生。没有全量授权就不造这个样本，本条按
-    "等自然发生 + 降级行自带证据"处理。
-    ⑦ **全量抓到两次现行（2026-09-25 深夜，用户授权后跑的那一轮）**，并且现场把这条拆成了两种形态：
-    14 开局第一步 `reLaunch` 回课程详情 —— automator 那条**调用返回了但页面栈没换**，走页面内兜底后
-    立刻换页通过（该场景随后 36 条断言全绿）；同一轮 13 之后又出现一次同签名。关键证据是诊断行：
-    `页面内导航 1 次：reLaunch(/subpackages/learn/pages/detail/index?…→success:reLaunch:ok)`
-    —— **应用自己的 `wx.reLaunch` 既换页又正常回了 success**。
-    ⇒ 所以这一支不是"路由完成回调丢失"（那是原来记的形态：页面已换、回调迟到 `fail timeout`，
-    用户侧会看到「跳转失败，请重试」），而是 **automator 的跳转指令无声无效**、应用内同一跳完全健康。
-    两种形态共用一个兜底路径，但责任层不同：前者还可能在基础库/Taro 桥，后者只剩 automator/开发者工具
-    协议这一侧（注入当时是全开的六项，且回调链路被证明正常）。本条标题里的"回调丢失"因此要限定到形态一。
-    ⑧ 顺着⑦把自己刚加的证据文案修了（weapp `8be3873`）：它在兜底瞬间读 `navigations`，那一刻回调
-    还没回，于是写成「无回调记录（调用方没传）」—— 可这条的 `success/fail` 是我们自己传的，
-    实际几秒后就落了 `success:ok`。现在 `state.navigate` 的条目带 `dispatched` 标记，两种"空"分开说，
-    并且先等 ≤4s（上限取 `min(4s, callTimeoutMs)`）再下结论；两条用例分别钉"迟到回写实际序列"与
-    "等满仍空才说没回"。**这是我自己写下的错误归因，抓到现场才暴露。**
-    ⑨ 那一轮全量的 5 处红是**共享后端抖动不是回归**：07/08/11 开局 0 条断言 + `study_stage`/`knowledge_tree`
-    → `request:fail timeout`，10 是 `/module_question` 没等到，06 是真题面板取不到选项；
-    容器降到 <5% CPU 后定向重跑 06/07/08/10 = 27/14/27/35 条全绿，11 单独再跑 28 条全绿。
-    与今天早上的三轮同因（另有会话在同一套 MySQL/Redis/Milvus 上跑测试）。
-    这一轮之后 17 个场景的绿记录并集 = **429 条断言**，与 `../weapp/doc/test-cases.md` 的口径完全对上。
-    ⑥ 顺手修了一处措辞 bug：降级文本里「改用改用页面内 wx.reLaunch」重复了一遍"改用"。
-  - **同批补到的独立证据（把"通道卡死"从我们身上摘走）**：想零注入复刻 07 前置时，automator 自带的 DOM 查询通道 `page.$$('.chapter-accordion__chapter-header')` 在课程详情页 **210 秒不返回**，而此时进程里没有任何我们的代码。⇒ 「DOM 查询通道会卡住」是 automator 通道自身的既有故障面，不是注入引入的；weapp E2E 改用服务层 `SelectorQuery` + `page.eh` 走位的决定继续成立，本条「丢失回调钉住渲染层通道」与它是同一族表现。
-  - 影响面（比原登记更大一条）：丢失的回调还会钉住渲染层通道 —— `mp.screenshot()` 30s 不返回。实测 03 全流程断言 54 条走完后只红在 `ctx.shot('report')`，被误判成前端回归。
-  - 影响面（2026-09-24 全量补证，持续而非一次性）：那一轮 14 个场景里，**从 07 打开知识点页开始，截图通道连续卡到 10 结束**（07 的 4 张、08 的 1 张、10 的 2 张全部 `screenshot 超时 30000ms`），到 11/12/14 才恢复正常。也就是说一次中毒可以带走**其后整个区段**的证据采集，而不只是紧接的那一次跳转 —— 现在 `ctx.shot()` 只记 `⚠` 不判红，所以这 7 处表现为「场景全绿但没留下图」。同一轮里 14 的开局 automator 不生效、改走页面内 `wx.reLaunch`（12 结束在被压栈的报告页上），也是本条的既有形态。
-  - 已修（weapp 侧，用户可见的那一半）：`src/utils/navigationLock.ts` 的 `run()` 新增 `stackSnapshot`，弹「跳转失败，请重试」之前先比一次页面栈指纹（`pageStackSignature` = 深度 + 栈顶 route）——**页面已经换了就不提示，但锁照常释放**；学习报告的建议条目跳转已接线。这样基础库补发迟到 fail 时，用户不会在已经到达的页面上看到失败提示。单测 4 条（迟到 fail / 真失败仍提示 / 不传指纹时行为不变 / 指纹纯函数）。
-  - E2E 侧不再被它拖住：`ctx.open()` 现在走两条路 —— 先 automator，页面栈没动就改用服务层自己的 `wx[action]`（实测这条路能换页），两条都不通才归 `E2eNavigationStuck` 交给 runner 关窗重开；`ctx.shot()` 取不到截图只记一条 `ctx.warn`，不再把走完的场景判成失败。观测层新增 `state.navigations`（每次导航调用 + 回调结果），失败诊断里直接显示 `reLaunch(…→fail:reLaunch:fail timeout)`。
-  - 仍未修也未定责：现象在开发者工具 `2.01.2510290` + 基础库 `3.17.3` 的自动化环境下稳定复现，但责任层（IDE 自动化协议 / 基础库路由回调 / Taro API 桥 / 我们自己的注入代码）尚未排除干净，见上面「证据局限」；**真机是否复现待确认**。本条不按「IDE 的锅、与本仓库无关」结案，也不按「已修复」关闭。新线索：注入实验证明「成功之后再来一次 fail」这条链路业务侧收得到（导航锁传的 `fail` 被回调了），所以守卫要防的形态是真实可达的，不是观测假象。
-  - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**（此判据 2026-09-25 站不住：同样现场 A/B 两组各量一次都没复现，改记间歇）。用户侧真机是否可复现待确认；P2
-  - 修复记录：weapp 侧的误报提示已修（见上面「已修」），E2E 侧已能自愈；**根因仍未定**（见上面「证据局限」与「定责实验」：已排除"我们的注入是充分条件"，但工具链、基础库、Taro 桥与会话状态之间还没分开），本条不按"IDE 的锅、与本仓库无关"结案，也不按已修复关闭。历史上记的「E2E 侧规避」三步都已作废并被替换：09 重排子场景、09 强制排最后、「一个会话只容一个中毒场景」。
-  - 自动化验证：归因探针（automator 跳转 vs 页面内 `wx.reLaunch` vs 事后再试一次）已入库为
-    `../weapp/scripts/e2e/probes/bf009-navigate-attribution.mjs`，**不登记进常规套件**；用法是把它复制进
-    `scripts/e2e/scenarios/` 并在 `index.mjs` 里 import + 追加到数组末尾，先跑 `13` 把会话钉住再跑它
-    （`STUDENT_MOBILE=… pnpm e2e -- --only=13,p0-bf009-probe`），末行判定应为
-    `automator 路 不通、页面内路 通`。不放 `/tmp` 是因为它跨会话会被清空、引用会失效。
-    常规回归里 BF-009 的证据由三处承担：09 的「跳转已成功、只是回调迟到时不该提示失败」断言、
-    失败诊断里的 `页面内导航 …→fail:…:timeout` 行、以及被 `ctx.open()` 兜底/会话恢复消化的恢复计数。
-  - 回归结果：weapp 侧那半**已有页面级证据**（受控注入，不是等自然故障）：`09` 在点击建议条目前用 `setNavigationFaults` 注入一次 `navigateTo:fail timeout`，落地知识点页后断言不弹「跳转失败，请重试」—— 守卫在位时通过（6 条断言、11.2s），把 `navigationLock` 的栈指纹判断临时改哑后同一轮立刻红在那条断言上（诊断里 `success:navigateTo:ok` 之后跟着迟到的 `fail:navigateTo:fail timeout`），还原后复绿。**自然发生**的迟到回调仍只观测过一次（`我的 → 学习报告`），后续几轮 `09` 那次跳转回调都是干净的，所以"自然故障是否已消失"不在结论里；根因侧不判回归。
-- [ ] BF-010 [已修复，待真机回归] weapp / 课程详情(数学)/模块练习：底部「继续」没有防抖，连点会一次跳过若干未作答的题
-  - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，本条复现不写共享 dev 库）
-  - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-end-a1..a5`，正确项都是 A）
-  - 前置条件：已登录；即时反馈模式；SSE 推完首组后下发 `no_find_question`（流明确结束）
-  - 操作步骤：1. 进入模块练习；2. 答第 1 题（解析面板出现）；3. 以约 180ms 间隔连点底部「继续」三次；4. 看页面停在哪一题
-  - 预期结果：一次点击推进一题；重复点击应被去抖或忽略，不跳过未作答的题
-  - 实际结果：三次点击推进三题，第 2、3 题从未作答就被跳过；末题收卷时报告路由参数是 `total=5&correct=3&answered=3`，被跳过的两题**不生成作答记录、也不参与正确率分母**：模块练习传 `unansweredAsError={false}`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:312`，注释写明"已取消提前交卷，流程结束时只汇总实际完成的题目"），`../weapp/src/utils/exerciseResult.ts:44` 的"未答追加为 error"分支不进，`questionCount` 只算已答的 3 题，正确率 3/3=100%。**但"报告里没有痕迹"不成立** —— 报告页有 `{answered}/{total} 题已作答` 与「未答 N」两项（`../weapp/src/subpackages/learn/pages/report/index.tsx:332`（`{answered}/{total} 题已作答`）与 `:338`（`未答` 指标）），且按已答算正确率是**现有口径**：交卷弹窗原文就写着「未作答题目不计入成绩」（`ExerciseContainer/index.tsx:519`，`:518` 是 `unansweredAsError` 为真时的那句「按错误计入成绩」）。所以 3/3=100% 是口径如此，不是统计出错
-  - 证据：`STUDENT_MOBILE=… pnpm e2e -- --only=14` 的日志（`第 1 题连点继续#1..#3` 之后直接出现「第 4 题就绪」）与该场景的报告路由断言；代码侧 `handleImmediateContinue` 把决策交给纯函数 `resolveModuleContinue`（`src/utils/modulePractice.ts`），该函数只看 `currentIndex < total - 1` 就返回 `advance`，输入里没有任何「本帧已推进」标记，`savingResult` / `waitingForNextGroup` 两个 blocker 在逐题作答期间都是 false
-  - 定位与影响：weapp 前端交互。**本条成立的只剩「误触会一次连跳多题」**（模拟环境实测：连点三次推进三题，且不产生额外提交）；不产生脏数据、不重复提交，错题本也不增条目。两处旧说法都已否定：① 原登记「成绩里凭空多两道错题」错（未答根本不判错）；② 我上一轮改的「不留痕／正确率虚高」同样错（报告保留未答数，100% 是现有口径的必然结果）。⇒ 定性降为 P3，**是否要加防误触、防多久属交互口径** —— 2026-09-25 由需求方拍板「要防误触」，取值见下面修复记录。真机是否更易触发**没有证据**，不写进结论（要验就填 RV-4）。模拟环境的实测范围见上面「证据」行：连点三次推进三题、且不产生额外提交
-  - 修复记录：已修（2026-09-25）。两道守卫都进纯函数 `resolveModuleContinue`（`../weapp/src/utils/modulePractice.ts`），页面只报事实：
-    - `advanceInFlight` —— 上一次点击要推进的那题还没落地（`currentIndex` 还没真的变）就不叠加，**不限时长**；由 `ExerciseContainer` 的 `advanceInFlightRef` 承担，`currentIndex` 变化的 effect 里解除。这一档是主判据，防的是慢渲染（共享后端/IDE 抖）下 `setData` 超过时间窗的情形。
-    - `msSinceLastAdvance < MODULE_CONTINUE_GUARD_MS`（**350ms**）—— 真正的防误触兜底。取值理由：180ms 是本条实测复现连点用的间隔（也是修复后反向对照里真把题跳掉的间隔），人手误触的双击在 250ms 以内；上限不敢再放，因为这一页答完一题再点是秒级节奏，窗口拉到 500ms 会把用户主动补的那一下也吃掉、表现成「按钮点了没反应」。这条口径由一条单测钉住（`180 ≤ 常量 ≤ 400`），改数值必须同时改判据。
-    - **两道守卫排在组末分支之前**：那里的 `confirm-unanswered` 会弹原生弹窗，连点两下就是两个叠着的弹窗。已交卷/保存中/等待下一组三个 blocker 仍排在最前（业务终态优先于手速问题）。
-    - 副作用范围：`handleImmediateContinue` 是所有即时反馈练习（知识点/专项/真题/模拟/模块）共用的「继续」入口，所以这道窗口对它们同时生效；`wait-for-next-group` 与 `submit` 两档也记录点击时刻，但不置幂等锁（那两条各有自己的 blocker）。
-  - 自动化验证：`tests/utils/modulePractice.test.ts` 16 → 22 条（幂等锁、窗口边界 349/350、组末确认与交卷同样吃窗口、三个业务 blocker 优先、取值区间口径）。**4 个变异全部被杀**：删幂等锁、窗口改 100ms、边界写成 `<=`、把 `debounce` 归因写成 `advancing`。场景 14 从「按既成事实走位」回改：旧 `ADVANCE_PER_TAP = 1` 换成 `ADVANCES_FROM_THREE_TAPS = 1`（三下里只有第一下是用户要点的），连点间隔由 180ms 收到 60ms 让三下都落在同一个窗口内（边界由单测钉，不在 E2E 里贴边跑），`⚠` 已删；**新增「从 `/module_question` 的 `questionId` 反查落在第几题」** —— DOM 读不到题号，"还停在某一题的作答态"证明不了没跳题；报告路由改钉 `total=5 / answered=5 / correct=5`，该场景 36 → **47 条**、17.1s 全绿 0 缺口。**反向对照**：只删页面里那两行守卫输入、重新构建产物后跑 14，红在新断言上且读数正是本条的原现象（`实际 "e2e-end-a4"｜预期 "e2e-end-a2"`）—— 证明吃到的是页面接线而不只是纯函数。恢复后 `--only=11,14,15,16`（四条 mock 模块场景）合计 153 条全绿、0 缺口。
-  - 回归结果：E2E（开发者工具模拟环境）回归通过，`pnpm test` 479 条、`pnpm lint`/`pnpm typecheck` 全绿。**不关闭**：① 真机手指级连点未验（RV-4）；② 03/08/10/12 四条**真后端**模块场景已在同一批改动上重跑通过（169 条、0 缺口、0 降级；条数与文档记录逐条一致），所以「350ms 窗口碰不到真后端链路」从读代码的判断变成了实跑证据 —— 但这四条的点击节奏本来就是 `sleep(≥600ms)` + 元素等待，它们证明的是**没有把正常节奏挡坏**，不是真机上误触被挡住；③ 窗口对非模块的即时反馈练习（知识点/专项/真题/模拟）同样生效，那条链路本轮没有新增场景覆盖（只有既有场景顺路走过）。
-- [ ] BF-011 [已修复，待真机回归] weapp / 课程详情(数学)/模块练习：收到 `session_replaced` 后组末永远停在「正在加载下一组题目」，且没有任何交卷入口
-  - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，复现不写共享 dev 库）
-  - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-replaced-a1..a5`，正确项都是 A）
-  - 前置条件：已登录；即时反馈模式；页面正在跑一条模块取题流
-  - 操作步骤：1. 进入模块练习；2. 依次下发 `one_group`（5 题）与 `session_replaced`，随后服务端关闭连接；3. 把 5 题答完；4. 在组末点「继续」
-  - 预期结果：顶替是会话管理消息，静默不弹提示可以接受，但流既然已经结束，页面就该按"没有下一组"收卷（或至少保留一个交卷/退出入口），已作答的题要能出本次报告
-  - 实际结果：静默与不重复提交两条成立，但组末进入「正在加载下一组题目」后**永不解除**；等待态把底部按钮隐藏（`!waitingForNextGroup` 才渲染），而即时反馈模式又不渲染答题卡入口，「更多」面板里只有收藏和字号 —— 用户没有任何交卷出口，`POST /do_question_result` 始终 0 次，本次练习产不出报告
-  - 证据：`weapp/scripts/e2e/scenarios/16-module-session-replaced.mjs`（35 条断言、22.1s 绿，其中 4 条就是在断这个既成死局）；代码侧 `exercise/index.tsx:134-136` 的 `onEvent` 对 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`，而 `services/learn.ts` 收到该事件时把 `closed` 置真，导致随后的 `success` 也不再触发 `onClose` —— 两条"流已结束"的信号都到不了页面
-  - **真后端证据（2026-09-24，不依赖 mock）**：`STUDENT_MOBILE=… pnpm e2e -- --only=08,10` 里 10 的**真实** SSE 事件序列是 `session_replaced、one_group、one_group_question_all_success、one_group` —— 开头那条是 08 留下的模块流被 10 重新建流顶掉时后端真发出来的，并被页面的分块回调收到。⇒ 「后端会发这条事件、前端收得到」这一前提不需要真机即已成立；仍然只有 mock 能覆盖的是「**正被使用的那条连接**被顶替后页面怎么收场」（即本条的死等），因为这要求旧连接仍然活着且仍在交互，只有双端/真机能自然造出来。
-  - **死路三段（2026-09-24 逐段核对源码，不靠推断）**：① 页面 `onEvent` 收到 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:134`）；② 服务层对该事件把连接标记 `closed`，随后的 `success` 不再触发 `onClose`（`../weapp/src/services/learn.ts:693`）；③ 状态机在「已到最后一题且流未结束」时返回 `wait-for-stream`（`../weapp/src/utils/modulePractice.ts:156`）。三段合起来是死路，且后端确实会发这条事件并关旧连接（`ModuleQuestionServiceImpl.closeQuietly`）⇒ 本条不是测试造出来的假问题。**措辞边界**：缺的是**交卷／查看报告入口**，用户仍可返回上一页 —— 不写成"没有任何退出入口"。
-  - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
-  - 修复记录：已修（2026-09-25）。① 「哪条事件算流结束」从页面的 if 串联收成纯函数 `getModuleStreamEventEffect`（`../weapp/src/utils/modulePractice.ts`），`session_replaced` 归为「流已结束 + 按 normal 收卷 + 停止逐题补报」，`onEvent` 只按映射置 `moduleStreamEnded`/`moduleStreamEndReason`；② 新增 `moduleReplacedRef`，顶替后 `handleModuleQuestionChecked` 直接返回，不再 POST `/module_question`。②是验收里「旧页面不继续向新会话补报答案」那半条 —— 后端按**学员**而不是按连接存进度（`questionModuleMap`），旧页面再报会写进另一端那一轮新会话；只做「设置流结束」会把它漏掉。顶替仍然静默（不弹提示），保持矩阵原要求
-  - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`（41 条断言）。场景已从「确认卡死存在」改写成断期望行为：静默、题面保留、**顶替后答完整组 `/module_question` 新增 0 次**、组末点「继续」能收卷（汇总恰好一次，第二下落在「查看报告」上）、等待态自行解除、落地报告且 `total=5 / answered=5`、`/do_question` 单题记录按题目 id 每题恰好一次。纯函数侧另有 5 条单测与 4 个变异（把 `session_replaced` 改回"不结束"、改回"允许补报"、全错按 normal 收、未知事件算结束）全部被杀；注入侧反向对照保留（去掉 `session_replaced` 包必红在「没送达观测层」）
-  - 回归结果：E2E（开发者工具模拟环境）回归通过 —— `--only=16` 41 条全绿，且在同一轮全量里也绿；**组中形态已在同批改动上补齐**（2026-09-25 新增场景 18/19，见下面「组中顶替的两段补齐」）。**不关闭**：① 真机双端顶替未验（见 RV-5）；② 「顶替后不再补报」只在 mock 流下验过，后端真收到迟到 POST 时到底会写坏谁的那一轮，没有服务端侧证据；③ ~~顶替发生在组中时的收场路径未单独造样本~~ 已由 18/19 闭合
-  - **组中顶替的两段补齐（2026-09-25，全程 mock、不写共享库）**：造的时候才发现「组中」不是一条路径，是两条，差别只在**本地还压着下一组题没有**。
-    - `18-module-replaced-mid-group`（31 条）：只推首组、流保持活着，组中补 `session_replaced`，不作答推到本地最后一题再点「继续」→ **不弹**「本组还有未答题」，直接收卷、汇总恰好一次、`/module_question` 零新增、报告 `total=5 / answered=2 / correct=2`。这条「不弹」是实跑读出来的既有行为（`isStreamEndedAtLastQuestion` 捷径：流已结束 + 本地最后一题 → 按钮本身就是交卷入口）；**第一版按「会弹」写断言，当场红在这一条**，红过之后才把分支读准。
-    - `19-module-replaced-with-next-group`（51 条）：一次推两组（10 题全落地）后在组中顶替，同一个组末就**会**弹未答确认；确认时页面要走 `submitUnansweredModuleQuestions` 补报 —— **这条分支 16 和 18 都一次没走到过**，也正是「旧页面写进另一端那一轮新会话」最现实的入口。断补报零新增 + 次组 5 题答完仍零新增 + 收卷一次 + 报告 `total=10 / answered=7`。
-    - 反向对照：把 `handleModuleQuestionChecked` 里的 `moduleReplacedRef` 守卫改哑、重新构建产物跑 19 → 红在「确认后补报没有发出 /module_question」（实际 5、预期 2）。一红两用：证明补报真的被触发（不是空转），也证明拦住它的就是那条守卫；`/tmp` 备份 + `diff -q` 核对还原后复绿。
-    - **一条待拍板的口径（本次只钉事实，没改行为）**：被顶替的旧页面仍然可以继续答完已经加载的下一组、写 `/do_question` 并交出一份成绩（19 里那 7 题）。后端那一轮已经不属于它了，但单题记录与报告照产。要不要禁止（或至少提示「本轮成绩不计入模块进度」），属产品口径，未擅自改动。
+  - weapp
+    - [ ] BF-006 [待回归] weapp / 课程详情 / 学习路径：长 AI 通知向上遮挡路径节点
+      - 环境：2026-09-10 用户提供课程详情截图；具体基础库、设备、后端 profile 待页面回归时补充；本次修复基于 weapp 当前未提交工作区
+      - 测试数据：数学课程（courseCode=math）；截图通知包含已练习 8 个知识点、掌握 1 个；账号/学员 id 未提供，不操作数据库
+      - 前置条件：阶段接口与 AI 通知接口返回成功，正文换行达到 3 行或更多
+      - 操作步骤：1. 进入数学课程详情；2. 等待截图中的长通知出现；3. 观察模拟题训练、真题训练节点下方副标题与通知的交叠
+      - 预期结果：完整显示路径与通知，通知位于路径下方，长正文向下撑高卡片
+      - 实际结果：通知从底部向上扩展，覆盖路径节点副标题（用户截图已复现）
+      - 证据：用户本轮截图；源码原 `.learning-path-card` 固定 `aspect-ratio: 656 / 394`，`&__notice` 绝对定位并 `bottom: 13px`，文字变多不撑高卡片
+      - 定位与影响：前端布局，P2；AI 文案长度增加暴露原固定高度问题
+      - 修复记录：2026-09-10，`LearningPathCard/index.tsx` 与 `index.scss` 增加独立路径图容器，通知进入正常文档流并完整换行；同时按已确认规则取消固定兜底，加入加载、失败重试，见产品规则 3.5、《[小程序AI功能接入规则与规划.md](../study/docs/小程序AI功能接入规则与规划.md)》5.1/6 节和联调 E12。后端接口/back 不涉及，超时联动待完善项另见 D40/E13
+      - 自动化验证：`pnpm test`（180 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；正文边界及请求顺序、防重复、失败重试、旧响应丢弃均有纯逻辑测试。构建有 Sass @import 弃用和 bundle 大小/分包建议警告，无编译错误
+      - 回归结果：待微信开发者工具/真机验证截图同文案、短文案、80 字正文及小屏下无覆盖；补充加载→成功、失败→重试、通知点击/节点点击及离开页面返回场景。自动化检查不等于视觉回归通过
+    - [x] BF-001 [回归通过] weapp / 课程详情(数学)/模块练习：前面 5 题全对的情况下，第五题自动切换到下一题
+      - 环境：原始报告未记录开发者工具与基础库版本、后端 profile；本次回归（2026-09-23）用的是微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`、后端 dev profile 端口 2097、`../weapp-dist` dev 产物
+      - 测试数据：数学课程（`courseCode=math`）课程详情 → 模块练习 tab → 第一个模块；本组 5 题全部答对（第 1–4 题正确项 A、第 5 题 C）；账号为测试账号别名，不记录手机号、token
+      - 前置条件：已登录并进入模块练习，`GET /module_question/{chapterId}/{level}` SSE 建流成功，本组 5 题均已作答
+      - 操作步骤：1. 进入课程详情的模块练习；2. 依次作答本组 5 题且全部答对；3. 在第 5 题（组末）作答后不点「继续」，观察页面
+      - 预期结果：停留在第 5 题解析页，不自动推进；由用户点击「继续」才进入等待态「正在加载下一组题目」并锁定操作，下一组到达后再推进；全对跳组不 toast。依据 `产品业务逻辑与规则.md` 的「模块练习的分组与答题流程（当前实现，2026-09-02 修订）」一节（原文：「组末确认继续后，前端显示“正在加载下一组题目”并锁定操作」，等待态在点击之后才出现）
+      - 实际结果：答完第 5 题后页面自动切到下一题，用户未点击任何推进入口
+      - 证据：组末推进决策现集中在 `../weapp/src/utils/modulePractice.ts` 的 `resolveModulePendingProgress`（其注释写明「pending 题后已有新题时，无论上一组全对还是部分正确，都继续尝试下一组；只有没有新题且流明确结束时才结束」），页面侧消费在 `../weapp/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx`。原始缺陷的复现截图/录屏未留存
+      - 定位与影响：weapp 前端模块练习组末状态机；P2
+      - 修复记录：引入该状态机与决策用例的是 weapp 提交 `ace9511`（2026-09-03，`test(模块练习): 增加状态机决策测试`，抽取模块分组/SSE 推进/交卷防重决策，新增 `src/utils/modulePractice.ts` 176 行与 `tests/utils/modulePractice.test.ts` 162 行，同时改写 `ExerciseContainer/index.tsx`）。**该提交信息未点名 BF-001，是否即本条的针对性修复待确认**
+      - 自动化验证：`../weapp/tests/utils/modulePractice.test.ts:53`「完整组末进入等待，SSE 即使已预取下一组也不会自动跳题」直接锁住本条行为；相邻的 `:96`「跳过第二组后的下一实际组到达时仍推进，不会提前结束」与 `:107`「没有下一题且流未结束时继续等待；题库不足正常收卷」覆盖跳组与收卷分支。E2E 侧原先没有能复现本条的场景（`03-module-practice` 每步都自己点底部按钮推进，「没点就跳题」在它自己的流程里看不出来，单靠 03 绿不能关闭本条）；2026-09-23 已把它固化成 `../weapp/scripts/e2e/scenarios/10-module-group-end.mjs`，`--only=10` 与全量均通过 30 条断言（2026-09-23 全量 10/10 绿、187 条），并在静置前先确认下一组已由 SSE 推到，避免「没有下一组所以当然不跳题」的空转
+      - 回归结果：2026-09-23 页面回归通过（微信开发者工具模拟环境）。用一次性探针 `/tmp/bf001-page-regression.mjs` 复用 `../weapp/scripts/e2e/` 运行时执行（当时未进仓库；同一断言已于同日固化成场景 `10-module-group-end`，复跑用 `STUDENT_MOBILE=… pnpm e2e -- --only=10`）：按 SSE 包里的 `questionAnswer` 逐题选到正确项，本组 5 题全对；**第 5 题作答后不做任何点击静置 9s**，期间断言 `.exercise-answer` 仍在（未跳题）且 `.exercise-container__group-loading` 不存在（未点就不进等待态）；随后点「继续」才推进到下一组首题。为避免「下一组没推所以当然不跳题」的空转，静置前先确认 SSE 已推第二组，实测事件序列 `one_group → one_group_question_all_success → one_group`，即**下一组已在页面上、仍未自动跳题**。同时成立的两点：静置期原生弹窗 0 次（全对跳组不 toast）、`POST /module_question` 5 次全 2xx（无 BF-008 复发）。截图 `../weapp/.e2e-shots/bf001--bf001-group-end.png`（停在第 5 题解析页、正确项 C 高亮）与 `bf001--bf001-next-group.png`（点继续后第 6 题）。未覆盖：真机（本条只在开发者工具模拟器验证）；多选题/材料题的全对路径（探针遇到非单选会判 DATA，本次 5 题均为单选）
+    - [x] BF-002 [回归通过] weapp: 课程详情(数学)/模块练习，第一组选项全部错误，结束后停留在最后一题
+      - 环境：小程序源码当前工作区；微信开发者工具页面已回归
+      - 测试数据：数学课程模块练习；账号、学员 id、章节 id 待补充
+      - 操作步骤：1. 进入课程详情的模块练习；2. 连续将第一组 5 题全部答错；3. 在全错提示中确认“结束练习”
+      - 预期结果：结果保存完成后停留在第 5 题解析页，可继续点击“查看报告”
+      - 修复记录：2026-09-02，`ExerciseContainer` 全错结束时保留最后题下标，普通交卷仍从第 1 题回顾；关联产品规则 3.3
+      - 自动化验证：`pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过
+      - 页面回归：2026-09-02，用户确认微信开发者工具页面回归通过；具体设备和账号别名未记录
+    - [ ] BF-004 [待回归] weapp / 课程详情(数学)/模块练习：题量不足提前结束时点击“查看报告”切回第一题且报告未打开
+      - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
+      - 测试数据：沿用 BF-003 的数学第 1 章题库不足场景；账号、学员 id、章节 id 不写入敏感信息
+      - 前置条件：模块练习已加载至少一组题；后端因 `no_find_question` 正常结束；当前最后一题已作答并显示解析
+      - 操作步骤：1. 在题量不足提示后观察最后一题下方按钮；2. 点击“查看报告”；3. 观察题目位置和页面跳转
+      - 预期结果：结果保存完成后直接进入本次练习报告，报告使用本次提交快照；不应先切到第 1 题，也不需要再次点击按钮
+      - 实际结果：此前点击按钮仍走通用交卷逻辑，保存后把 `currentIndex` 重置为 0，但没有继续调用报告跳转，页面停在第 1 题
+      - 证据：代码链路为 `handleEndAction` → `handleSubmitPaper(true)`；`handleSubmitPaper` 普通交卷分支固定 `setCurrentIndex(0)`，且没有保存完成回调连接 `handleFinish`
+      - 定位与影响：weapp 练习页保存完成与报告导航的状态竞态；结果已保存但用户无法查看本次报告；P1
+      - 修复记录：2026-09-02，`ExerciseContainer` 增加保存完成回调和回调等待 ref；“查看报告”保存完成后直接调用报告导航，保存中点击也会排队到保存完成后执行，并在该路径保留当前最后一题下标。无接口契约变化，study/back 不涉及
+      - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；微信开发者工具页面回归待执行
+      - 回归结果：待使用 BF-003 同一账号、题库和操作步骤验证“一次点击直接进入报告”
+    - [ ] BF-005 [E2E 回归通过，真机待验] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
+      - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
+      - 测试数据：沿用 BF-003 的数学第 1 章模块练习题库和测试账号别名，不记录手机号、token
+      - 前置条件：模块练习首组正常加载；即时解析已开启；SSE 会话正常
+      - 操作步骤：1. 进入模块练习；2. 在第一组中跳过至少 1 道题不选择答案，可通过滑动继续或直接使用下一题；3. 完成该组其余题目；4. 点击组末“继续”并观察下一组加载
+      - 预期结果：未选择题允许通过“下一题”跳过；到组末点击“继续”或左滑时，若本组有未答题弹窗提示，点击“去作答”跳到本组第一道未答题，点击“继续提交”后补报未答题并继续加载下一组；最终报告仍不把未答题计入成绩
+      - 实际结果：未选择题没有 `checked` 状态，底部“下一题/继续”不显示；即便通过滑动跳过，后端只收到部分 `/module_question` 结果，组状态未完成，页面停留在“正在加载下一组题目”
+      - 证据：代码链路为 `ExerciseContainer` 即时反馈底部按钮依赖 `currentAnswer.checked`；模块后端 `DoModelQuestionDto.hasCurrentGroupComplete()` 按 `answerMap.size < 5` 等待完整 5 题
+      - 定位与影响：weapp 前端跳题入口和模块 SSE 状态补齐；后端接口契约不变，P1
+      - 修复记录：2026-09-02，模块未答题允许显示“下一题”；仅在当前组最后一题点击“继续”或左滑下一组时检查本组未答题，弹窗提供“去作答”（跳到本组第一道未答题）和“继续提交”（按组内顺序通过既有接口向 `/module_question` 补报 `error`）两个分支；最终交卷仍不生成未答单题记录、不纳入成绩。同步更新产品规则 3.3，study/back 不改
+      - 自动化验证：weapp `pnpm test`（154 项）、`pnpm lint`、`pnpm typecheck`、`pnpm build:weapp` 通过；`git diff --check` 通过；构建仅有既有 `vendors.js` 体积和未拆分异步 chunk 警告
+      - 回归结果：2026-09-22 由 weapp E2E `pnpm e2e -- --only=08`（场景 `08-module-unanswered`）自动化回归通过：未作答时底部推进按钮可见并可跳过、组末点击才弹「本组还有未答题」、「去作答」跳回本组第一道未答题（该题解析面板为空）、「继续提交」按题目顺序补报未答题（POST /module_question 由 4 次增至 5 次）并收到下一组 SSE 推送。开发者工具模拟环境通过，真机回归仍待执行
+    - [ ] BF-007 [待定位] weapp / 知识点练习：取题为空时离开练习页，服务层页面栈不弹且后续跳转抛未捕获异常
+      - 环境：2026-09-22 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
+      - 测试数据：数学课程（`courseCode=math`）第一个小节内未配题的知识点（实测 `study_knowledge_point` 3101、3102：`GET /knowledge_point_question/{id}` 返回 200 且列表为空）；测试账号别名，不记录手机号、token
+      - 前置条件：已登录；该知识点进入练习页后落到「暂无题目」空态（`.exercise-page__tip-text`）
+      - 操作步骤：1. 课程详情展开章节/小节；2. 进入无题知识点，点「开始知识点练习」落到空态；3. 返回上一页；4. 再 reLaunch 到其它页面
+      - 预期结果：正常离开，渲染层与服务层页面栈一致，不产生未捕获异常
+      - 实际结果：间歇复现（同一数据当天两次跑到都出现，第三次通过）。步骤 3 之后截图已是上一页，但服务层 `getCurrentPages()` 仍把练习页留在栈顶 8 秒以上，`navigateBack` 像是只完成了一半；步骤 4 的 reLaunch 在自动化通道上抛 `Uncaught [object Object]`，并且把同一 IDE 会话里后续场景的首次跳转一起带崩
+      - 证据：E2E 场景 `02-course-navigation` 失败日志与现场截图（`.e2e-shots/02-course-navigation--FAILED-assert.png`：渲染层为知识点页、页面栈仍含 `learn/pages/exercise`）；`weapp/src/subpackages/learn/pages/exercise/index.tsx` 的 `useDidHide` 只断开 SSE，非模块链路下 `disconnectRef` 为空，不足以解释该异常，具体抛出点待定位
+      - 定位与影响：weapp 前端，练习页空态的离开路径；用户侧表现待确认（自动化里表现为返回后页面栈不一致、后续跳转失败），P2
+      - 修复记录：待修复。E2E 侧已做的规避仅用于保住回归链路，不是修复：`02-course-navigation` 换下一个知识点时改用 reLaunch 重进详情而不是连按返回，并容忍这一次抛错、以落地路由判定是否真的离开
+      - 自动化验证：待修复后跑 `STUDENT_MOBILE=... pnpm e2e -- --only=02`，并要求 `ctx.errors()` 无新增未捕获异常
+      - 回归结果：未回归
+    - [ ] BF-009 [修复中] weapp / 学习报告 → 知识点学习页：`navigateTo` 压栈的页面离开时**路由完成回调丢失**，automator 报未捕获异常、页面侧 promise 误判失败
+      - 环境：2026-09-23 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `../weapp-dist` dev 产物
+      - 测试数据：数学课程（`courseCode=math`）、知识点 55（`E2E_POINT_STABLE_PASS`）；学习报告与 AI 建议响应由 E2E 请求 mock 提供，不依赖真实报告/AI 数据；测试账号别名，不记录手机号、token
+      - 前置条件：已登录；**同一 IDE 会话内先跑过 `07-mastery-regression`**（它会 reLaunch 打开知识点 55 并展开整章）
+      - 操作步骤：1. 跑 `07`；2. 跑 `09-report-advice`：从「我的」tab 点「学习报告」入口进报告页；3. 点带 `review_point` action 的建议条目，`navigateTo` 落到知识点 55，页面栈为 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`；4. 执行任意外出导航（`reLaunch` 回报告页，或 `switchTab` 回「我的」tab）
+      - 预期结果：正常离开知识点页，服务层页面栈与渲染层一致，不产生未捕获异常
+      - 实际结果：**稳定复现**（2026-09-25 下修为**间歇复现**，见下面「复现性下修 + 定责工具箱」条）。步骤 4 无论 `reLaunch` 还是 `switchTab` 都不生效——页面栈仍停在知识点页（栈深 3 不变），automator 侧抛 `Uncaught [object Object]`，场景固定以 17.4s 失败。同一场景单独跑（`--only=09`）或与 `02`、`08` 组合跑均通过，**只有前置 `07` 时必现**
+      - 证据：三轮全量与 `--only=07,09` 的失败日志（诊断行「当前页面 subpackages/learn/pages/point/index」「页面栈 pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index」「最近请求 GET /student/study_report → 200 | GET /student/study_report_ai_advice → 200 | GET /student/study_knowledge_point/55 → 200 | GET /video/urls/55 → 200」）；现场截图 `.e2e-shots/09-report-advice--FAILED-assert.png`；`ctx.errors()` 里没有应用侧未捕获异常记录，说明异常出自自动化通道而不是页面 JS
+      - 附带观察（是否同一根因待确认）：失败诊断里同时记录到一次 `showToast(跳转失败，请重试)`，而「落地知识点学习页」断言是绿的 —— 基础库在跳转**已成功之后**又回调了一次 `fail`，weapp 的导航锁（`../weapp/src/subpackages/user/pages/report/index.tsx:445`）照实提示。锁自身行为正确（`failed` 去重、迟到回调不误释放已由 `tests/utils/navigationLock.test.ts` 覆盖），但用户会看到一次误报提示
+      - 影响面（2026-09-23 全量补证）：**不止卡住本场景**。新增场景 `10-module-group-end` 排在 09 之后时，开局第一步 `reLaunch` 回课程详情即不生效，10.1s 抛 `Uncaught [object Object]`、0 条断言，诊断里页面栈仍停在 09 结束时的 `pages/my/index > subpackages/user/pages/report/index > subpackages/learn/pages/point/index`，并同样带一次 `showToast(跳转失败，请重试)`。也就是说该知识点页会把同一会话里**其后所有场景**带崩，因此回归顺序被约束成「09 必须排最后」（见 `../weapp/scripts/e2e/scenarios/index.mjs` 的注释）；这是排布约束，不是修复。**该排布约束已于同日由 runner 的会话恢复放开**（见下面「E2E 侧的兜底」），但缺陷本身仍在，恢复一次要 25s 且记为降级执行
+      - 同类现场（2026-09-23，新证据）：**取题接口被 mock 成网络失败后停留的那个「暂无题目」练习页，也会钉死其后的跳转**。当时把「故障分类」做成场景 11 的子场景 B（专项取题 mock `networkError` → 4 条断言全绿，页面渲染成空态但 `questionLanding` 判 `error`），紧接其后的 09 开局 `switchTab` 即挂，签名与上面完全一致（调用返回、页面栈停在 `detail > exercise`、`Uncaught [object Object]`、`ctx.errors()` 为空）。结论：一个共享会话只能容下最后一个「中毒场景」，所以故障分类目前只以一次性探针存在，未进常规套件（见 `../weapp/doc/test-cases.md` §4）。是否给 runner 加「会话中毒后关窗重开并重试一次」的恢复能力，待与用户定
+      - 第三类现场（2026-09-23 全量补证）：**首页的运营内容详情页同签名**。`01-auth-guard` 在未登录态逐张试点首页卡片找「免费课程」时，每张内容卡片都是一次 `navigateTo` 进 `subpackages/content/pages/detail/index`；试点没命中而累计到第四张时，`ctx.back()` 的 navigateBack 未生效、其兜底 reLaunch 直接抛 `Uncaught [object Object]`，01 自己把会话钉死，紧接着的**登录前置**也起不来（`reLaunch /subpackages/user/pages/login/index` 抛同一异常），整轮在 `前置步骤 登录 失败` 处中止。所以这条不是「知识点页专属」，而是**被 `navigateTo` 压栈的页面**这一类；也说明影响面不止后续场景，还包括前置步骤。
+      - E2E 侧的兜底（2026-09-23，规避升级，仍不是修复）：`ctx.open()` 与 `ctx.back()` 的兜底 reLaunch 现在把「调用抛错」和「调用返回但页面栈没换」两种形态统一归成 `E2eNavigationStuck`，runner 收到后关掉项目窗口重开会话、按该场景所属 phase 重走登录/退出前置、把场景重跑一次，并记一条降级执行（`--strict` 下仍算不干净）。因此「一个会话只容得下最后一个中毒场景」的排布约束已放开：13 个场景可以常驻全量（实测 13/13 绿、恢复 2 次），但恢复一次要 25s 左右，所以 09 与其后的 13 仍保持现在这个次序，不拿恢复当常态。
+      - **探针实测到的现象（2026-09-23，初步归因：路由完成回调未结算）**：从被 `navigateTo` 压栈的页面离开时，服务层 `getCurrentPages()` 显示页面**已经换到目标页**，但这次跳转的回调没有以成功收场，观测到的是 `reLaunch:fail timeout` / `navigateTo:fail timeout`；automator 那条依赖同一回调，报 `Uncaught [object Object]` 且那一次页面栈确实没动；一旦有一条导航走完，automator 通道自行恢复。`我的 → 学习报告`（前面没有任何自动化导航）也记录到 `navigateTo:fail timeout` 而页面正常落地，所以现象不限于自动化触发。
+      - **证据局限（为什么还不能定责）**：① 只排除了「路由层没换页」，没排除 Taro 的 API 桥、页面生命周期或自动化注入自身 —— 本项目已经实锤过一次「观测代码改变导航行为」（给 `wx.navigateTo` 补调用方没传的回调后，基础库改走回调式返回、`mp.screenshot` 被拖死），所以不能默认注入侧是无辜的；② 观测面只看得见调用方自己传给 `wx.*` 的回调：报告页的建议跳转带了 `fail`（导航锁传的），所以那次的回调序列是可观测的；但完全不传回调的 Taro promisified 调用仍在观测面之外 —— 因此「某次跳转没记到 fail」不能反推「回调正常」；③ 全部证据都取自开发者工具模拟环境，真机未验。仍需做的定责动作：在真机或别的工具链（不挂我们的注入代码）下复现同一序列。
+      - **定责实验（2026-09-24，零注入对照；一次性脚本跑完已删）**：用独立 automator 脚本 —— **完全不安装 `observe.mjs`**、业务侧导航一律用原生 `wx[action]` —— 跑同一条序列：`reLaunch` 到课程详情 → 原生 `navigateTo` 把知识点页压栈 → `automator.reLaunch` 离开 → 页面内 `wx.reLaunch` → 再 `automator.reLaunch`。结果**三步全部正常**（离开压栈页 5.7s 换页成功、页面内那条回 `success:reLaunch:ok`、之后再 automator 也可用）。再把 `installObservation()` 原样装上跑同一条序列，**同样全部正常**。⇒ 上面「证据局限」第①条在这条最小序列上被排除：**干净会话里挂满我们的注入也不会让"离开被压栈页"钉死**，注入不是充分条件；BF-009 的必要条件指向**会话状态**（07 重度展开 + 同一知识点被访问过那一类前置）。仍未排除的一项：实验里压栈用的是我从服务层直接调 `wx.navigateTo`，不是 Taro 页面自己的跳转，两者差异没吃到。
+      - **复现性下修 + 定责工具箱（2026-09-25）**：上面 09-24 那次"零注入对照"用的是**干净会话**，
+        而且压栈是从服务层直调 `wx.navigateTo`，两个必要条件都没吃到，所以它证明的东西比当时写的少。
+        今天把"排除注入"变成一条命令能问的问题，并当场量了四组：
+        ① `observe.mjs` 的注入拆成六个可单独关掉的观测项（`modal`/`dialog`/`nav`/`request`/`chunk`/`error`，
+        `E2E_OBSERVE=…`），关掉的那一项必须保持**原函数身份**而不是"包一层什么都不做"；
+        另有 `ctx.observer.uninstall()` 逐项还原、`--probe=probes/x.mjs` 把一次性探针挂在所选场景之后
+        （不用 `cp` 文件、不用改 `scenarios/index.mjs` 再记得撤）。名字写错在进小程序之前就抛，不静默按全开跑。
+        10 条用例钉语义，8 个变异（`facetOn` 恒真、两处 `keep()` 缺失、未知项不拦、`uninstall` 不清 scope、
+        撤销后重装走 `already`、chunk/request 开关失效）全部被杀。
+        ② 探针 `scripts/e2e/probes/bf009-poisoned-attribution.mjs` 开局必须钉住现场（栈里没有页面自己
+        `navigateTo` 压上来的页就抛错），A 组带注入量、B 组进门先撤销注入再量同样的动作。
+        ③ **四组实测结果：全部没复现**。`--only=07,09`（09 结束在 `my > report > point`，知识点页由页面自己的
+        `Taro.navigateTo` 压栈、且就是 07 访问过的那个 55）A、B 两组各三次 automator 跳转都正常；
+        `--only=02`（结束在 `detail > point > exercise`）A、B 两组同样正常（日志
+        `/tmp/e2e-bf009-A.log`、`/tmp/e2e-bf009-B09.log`、`/tmp/e2e-bf009-A2.log`、`/tmp/e2e-bf009-B.log`）。
+        ⇒ 上面「只有前置 07 时**必现**」这句话在当前代码 + 同一套 IDE（`2.01.2510290` / 基础库 `3.17.3`）上
+        **站不住**，改记为**间歇复现**：2026-09-25 早上那轮全量里它仍然发生了两次（03 开局与 14 开局各一次
+        `降级执行 automator 导航未生效（BF-009 路由回调丢失）`，两条诊断都是"上一个场景结束在被 navigateTo
+        压栈的页面上"），但同样的现场单跑两组都不出现。责任层仍未定，本条不关闭。
+        ④ 兜底被走到的那一刻现在**自带证据**：`ctx.open()` / `ctx.back()` 的 BF-009 降级记录里写上「页面内那条
+        导航的回调序列 + 当轮装了哪几项观测」（3 条用例钉住，含"读证据失败也不许把兜底搞炸"）。
+        下次全量再撞上，日志本身就能定性，不用事先准备控制实验 —— 间歇故障没法挑时间发生。
+        ⑤ **再补一次负结果，"长会话"这个假设也被削弱**：把不写共享库的场景串成 7 个的长会话
+        （`--only=02,07,09,11,14,15,16`，183 条断言全绿，日志 `/tmp/e2e-longsession.log`），
+        **一次降级都没有** —— 包括早上出过事的 14 开局那一步。所以"7 个场景够长就能撞上"也不成立：
+        目前它只在**完整的一轮全量**里出现过（早上三轮各 1–2 次），差别可能在 guest 阶段的逐张试点、
+        03/04/05/06 的真实答题页，或者纯粹是按轮概率发生。没有全量授权就不造这个样本，本条按
+        "等自然发生 + 降级行自带证据"处理。
+        ⑦ **全量抓到两次现行（2026-09-25 深夜，用户授权后跑的那一轮）**，并且现场把这条拆成了两种形态：
+        14 开局第一步 `reLaunch` 回课程详情 —— automator 那条**调用返回了但页面栈没换**，走页面内兜底后
+        立刻换页通过（该场景随后 36 条断言全绿）；同一轮 13 之后又出现一次同签名。关键证据是诊断行：
+        `页面内导航 1 次：reLaunch(/subpackages/learn/pages/detail/index?…→success:reLaunch:ok)`
+        —— **应用自己的 `wx.reLaunch` 既换页又正常回了 success**。
+        ⇒ 所以这一支不是"路由完成回调丢失"（那是原来记的形态：页面已换、回调迟到 `fail timeout`，
+        用户侧会看到「跳转失败，请重试」），而是 **automator 的跳转指令无声无效**、应用内同一跳完全健康。
+        两种形态共用一个兜底路径，但责任层不同：前者还可能在基础库/Taro 桥，后者只剩 automator/开发者工具
+        协议这一侧（注入当时是全开的六项，且回调链路被证明正常）。本条标题里的"回调丢失"因此要限定到形态一。
+        ⑧ 顺着⑦把自己刚加的证据文案修了（weapp `8be3873`）：它在兜底瞬间读 `navigations`，那一刻回调
+        还没回，于是写成「无回调记录（调用方没传）」—— 可这条的 `success/fail` 是我们自己传的，
+        实际几秒后就落了 `success:ok`。现在 `state.navigate` 的条目带 `dispatched` 标记，两种"空"分开说，
+        并且先等 ≤4s（上限取 `min(4s, callTimeoutMs)`）再下结论；两条用例分别钉"迟到回写实际序列"与
+        "等满仍空才说没回"。**这是我自己写下的错误归因，抓到现场才暴露。**
+        ⑨ 那一轮全量的 5 处红是**共享后端抖动不是回归**：07/08/11 开局 0 条断言 + `study_stage`/`knowledge_tree`
+        → `request:fail timeout`，10 是 `/module_question` 没等到，06 是真题面板取不到选项；
+        容器降到 <5% CPU 后定向重跑 06/07/08/10 = 27/14/27/35 条全绿，11 单独再跑 28 条全绿。
+        与今天早上的三轮同因（另有会话在同一套 MySQL/Redis/Milvus 上跑测试）。
+        这一轮之后 17 个场景的绿记录并集 = **429 条断言**，与 `../weapp/doc/test-cases.md` 的口径完全对上。
+        ⑥ 顺手修了一处措辞 bug：降级文本里「改用改用页面内 wx.reLaunch」重复了一遍"改用"。
+      - **同批补到的独立证据（把"通道卡死"从我们身上摘走）**：想零注入复刻 07 前置时，automator 自带的 DOM 查询通道 `page.$$('.chapter-accordion__chapter-header')` 在课程详情页 **210 秒不返回**，而此时进程里没有任何我们的代码。⇒ 「DOM 查询通道会卡住」是 automator 通道自身的既有故障面，不是注入引入的；weapp E2E 改用服务层 `SelectorQuery` + `page.eh` 走位的决定继续成立，本条「丢失回调钉住渲染层通道」与它是同一族表现。
+      - 影响面（比原登记更大一条）：丢失的回调还会钉住渲染层通道 —— `mp.screenshot()` 30s 不返回。实测 03 全流程断言 54 条走完后只红在 `ctx.shot('report')`，被误判成前端回归。
+      - 影响面（2026-09-24 全量补证，持续而非一次性）：那一轮 14 个场景里，**从 07 打开知识点页开始，截图通道连续卡到 10 结束**（07 的 4 张、08 的 1 张、10 的 2 张全部 `screenshot 超时 30000ms`），到 11/12/14 才恢复正常。也就是说一次中毒可以带走**其后整个区段**的证据采集，而不只是紧接的那一次跳转 —— 现在 `ctx.shot()` 只记 `⚠` 不判红，所以这 7 处表现为「场景全绿但没留下图」。同一轮里 14 的开局 automator 不生效、改走页面内 `wx.reLaunch`（12 结束在被压栈的报告页上），也是本条的既有形态。
+      - 已修（weapp 侧，用户可见的那一半）：`src/utils/navigationLock.ts` 的 `run()` 新增 `stackSnapshot`，弹「跳转失败，请重试」之前先比一次页面栈指纹（`pageStackSignature` = 深度 + 栈顶 route）——**页面已经换了就不提示，但锁照常释放**；学习报告的建议条目跳转已接线。这样基础库补发迟到 fail 时，用户不会在已经到达的页面上看到失败提示。单测 4 条（迟到 fail / 真失败仍提示 / 不传指纹时行为不变 / 指纹纯函数）。
+      - E2E 侧不再被它拖住：`ctx.open()` 现在走两条路 —— 先 automator，页面栈没动就改用服务层自己的 `wx[action]`（实测这条路能换页），两条都不通才归 `E2eNavigationStuck` 交给 runner 关窗重开；`ctx.shot()` 取不到截图只记一条 `ctx.warn`，不再把走完的场景判成失败。观测层新增 `state.navigations`（每次导航调用 + 回调结果），失败诊断里直接显示 `reLaunch(…→fail:reLaunch:fail timeout)`。
+      - 仍未修也未定责：现象在开发者工具 `2.01.2510290` + 基础库 `3.17.3` 的自动化环境下稳定复现，但责任层（IDE 自动化协议 / 基础库路由回调 / Taro API 桥 / 我们自己的注入代码）尚未排除干净，见上面「证据局限」；**真机是否复现待确认**。本条不按「IDE 的锅、与本仓库无关」结案，也不按「已修复」关闭。新线索：注入实验证明「成功之后再来一次 fail」这条链路业务侧收得到（导航锁传的 `fail` 被回调了），所以守卫要防的形态是真实可达的，不是观测假象。
+      - 定位与影响：前端/环境，与 BF-007 同族（离开某页时服务层栈不弹 + 后续跳转抛未捕获异常）。差异：BF-007 是练习页空态、间歇复现；本条是 `navigateTo` 压栈的知识点页、且需同一知识点已被 07 访问过，**必现**（此判据 2026-09-25 站不住：同样现场 A/B 两组各量一次都没复现，改记间歇）。用户侧真机是否可复现待确认；P2
+      - 修复记录：weapp 侧的误报提示已修（见上面「已修」），E2E 侧已能自愈；**根因仍未定**（见上面「证据局限」与「定责实验」：已排除"我们的注入是充分条件"，但工具链、基础库、Taro 桥与会话状态之间还没分开），本条不按"IDE 的锅、与本仓库无关"结案，也不按已修复关闭。历史上记的「E2E 侧规避」三步都已作废并被替换：09 重排子场景、09 强制排最后、「一个会话只容一个中毒场景」。
+      - 自动化验证：归因探针（automator 跳转 vs 页面内 `wx.reLaunch` vs 事后再试一次）已入库为
+        `../weapp/scripts/e2e/probes/bf009-navigate-attribution.mjs`，**不登记进常规套件**；用法是把它复制进
+        `scripts/e2e/scenarios/` 并在 `index.mjs` 里 import + 追加到数组末尾，先跑 `13` 把会话钉住再跑它
+        （`STUDENT_MOBILE=… pnpm e2e -- --only=13,p0-bf009-probe`），末行判定应为
+        `automator 路 不通、页面内路 通`。不放 `/tmp` 是因为它跨会话会被清空、引用会失效。
+        常规回归里 BF-009 的证据由三处承担：09 的「跳转已成功、只是回调迟到时不该提示失败」断言、
+        失败诊断里的 `页面内导航 …→fail:…:timeout` 行、以及被 `ctx.open()` 兜底/会话恢复消化的恢复计数。
+      - 回归结果：weapp 侧那半**已有页面级证据**（受控注入，不是等自然故障）：`09` 在点击建议条目前用 `setNavigationFaults` 注入一次 `navigateTo:fail timeout`，落地知识点页后断言不弹「跳转失败，请重试」—— 守卫在位时通过（6 条断言、11.2s），把 `navigationLock` 的栈指纹判断临时改哑后同一轮立刻红在那条断言上（诊断里 `success:navigateTo:ok` 之后跟着迟到的 `fail:navigateTo:fail timeout`），还原后复绿。**自然发生**的迟到回调仍只观测过一次（`我的 → 学习报告`），后续几轮 `09` 那次跳转回调都是干净的，所以"自然故障是否已消失"不在结论里；根因侧不判回归。
+    - [ ] BF-010 [已修复，待真机回归] weapp / 课程详情(数学)/模块练习：底部「继续」没有防抖，连点会一次跳过若干未作答的题
+      - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，本条复现不写共享 dev 库）
+      - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-end-a1..a5`，正确项都是 A）
+      - 前置条件：已登录；即时反馈模式；SSE 推完首组后下发 `no_find_question`（流明确结束）
+      - 操作步骤：1. 进入模块练习；2. 答第 1 题（解析面板出现）；3. 以约 180ms 间隔连点底部「继续」三次；4. 看页面停在哪一题
+      - 预期结果：一次点击推进一题；重复点击应被去抖或忽略，不跳过未作答的题
+      - 实际结果：三次点击推进三题，第 2、3 题从未作答就被跳过；末题收卷时报告路由参数是 `total=5&correct=3&answered=3`，被跳过的两题**不生成作答记录、也不参与正确率分母**：模块练习传 `unansweredAsError={false}`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:312`，注释写明"已取消提前交卷，流程结束时只汇总实际完成的题目"），`../weapp/src/utils/exerciseResult.ts:44` 的"未答追加为 error"分支不进，`questionCount` 只算已答的 3 题，正确率 3/3=100%。**但"报告里没有痕迹"不成立** —— 报告页有 `{answered}/{total} 题已作答` 与「未答 N」两项（`../weapp/src/subpackages/learn/pages/report/index.tsx:332`（`{answered}/{total} 题已作答`）与 `:338`（`未答` 指标）），且按已答算正确率是**现有口径**：交卷弹窗原文就写着「未作答题目不计入成绩」（`ExerciseContainer/index.tsx:519`，`:518` 是 `unansweredAsError` 为真时的那句「按错误计入成绩」）。所以 3/3=100% 是口径如此，不是统计出错
+      - 证据：`STUDENT_MOBILE=… pnpm e2e -- --only=14` 的日志（`第 1 题连点继续#1..#3` 之后直接出现「第 4 题就绪」）与该场景的报告路由断言；代码侧 `handleImmediateContinue` 把决策交给纯函数 `resolveModuleContinue`（`src/utils/modulePractice.ts`），该函数只看 `currentIndex < total - 1` 就返回 `advance`，输入里没有任何「本帧已推进」标记，`savingResult` / `waitingForNextGroup` 两个 blocker 在逐题作答期间都是 false
+      - 定位与影响：weapp 前端交互。**本条成立的只剩「误触会一次连跳多题」**（模拟环境实测：连点三次推进三题，且不产生额外提交）；不产生脏数据、不重复提交，错题本也不增条目。两处旧说法都已否定：① 原登记「成绩里凭空多两道错题」错（未答根本不判错）；② 我上一轮改的「不留痕／正确率虚高」同样错（报告保留未答数，100% 是现有口径的必然结果）。⇒ 定性降为 P3，**是否要加防误触、防多久属交互口径** —— 2026-09-25 由需求方拍板「要防误触」，取值见下面修复记录。真机是否更易触发**没有证据**，不写进结论（要验就填 RV-4）。模拟环境的实测范围见上面「证据」行：连点三次推进三题、且不产生额外提交
+      - 修复记录：已修（2026-09-25）。两道守卫都进纯函数 `resolveModuleContinue`（`../weapp/src/utils/modulePractice.ts`），页面只报事实：
+        - `advanceInFlight` —— 上一次点击要推进的那题还没落地（`currentIndex` 还没真的变）就不叠加，**不限时长**；由 `ExerciseContainer` 的 `advanceInFlightRef` 承担，`currentIndex` 变化的 effect 里解除。这一档是主判据，防的是慢渲染（共享后端/IDE 抖）下 `setData` 超过时间窗的情形。
+        - `msSinceLastAdvance < MODULE_CONTINUE_GUARD_MS`（**350ms**）—— 真正的防误触兜底。取值理由：180ms 是本条实测复现连点用的间隔（也是修复后反向对照里真把题跳掉的间隔），人手误触的双击在 250ms 以内；上限不敢再放，因为这一页答完一题再点是秒级节奏，窗口拉到 500ms 会把用户主动补的那一下也吃掉、表现成「按钮点了没反应」。这条口径由一条单测钉住（`180 ≤ 常量 ≤ 400`），改数值必须同时改判据。
+        - **两道守卫排在组末分支之前**：那里的 `confirm-unanswered` 会弹原生弹窗，连点两下就是两个叠着的弹窗。已交卷/保存中/等待下一组三个 blocker 仍排在最前（业务终态优先于手速问题）。
+        - 副作用范围：`handleImmediateContinue` 是所有即时反馈练习（知识点/专项/真题/模拟/模块）共用的「继续」入口，所以这道窗口对它们同时生效；`wait-for-next-group` 与 `submit` 两档也记录点击时刻，但不置幂等锁（那两条各有自己的 blocker）。
+      - 自动化验证：`tests/utils/modulePractice.test.ts` 16 → 22 条（幂等锁、窗口边界 349/350、组末确认与交卷同样吃窗口、三个业务 blocker 优先、取值区间口径）。**4 个变异全部被杀**：删幂等锁、窗口改 100ms、边界写成 `<=`、把 `debounce` 归因写成 `advancing`。场景 14 从「按既成事实走位」回改：旧 `ADVANCE_PER_TAP = 1` 换成 `ADVANCES_FROM_THREE_TAPS = 1`（三下里只有第一下是用户要点的），连点间隔由 180ms 收到 60ms 让三下都落在同一个窗口内（边界由单测钉，不在 E2E 里贴边跑），`⚠` 已删；**新增「从 `/module_question` 的 `questionId` 反查落在第几题」** —— DOM 读不到题号，"还停在某一题的作答态"证明不了没跳题；报告路由改钉 `total=5 / answered=5 / correct=5`，该场景 36 → **47 条**、17.1s 全绿 0 缺口。**反向对照**：只删页面里那两行守卫输入、重新构建产物后跑 14，红在新断言上且读数正是本条的原现象（`实际 "e2e-end-a4"｜预期 "e2e-end-a2"`）—— 证明吃到的是页面接线而不只是纯函数。恢复后 `--only=11,14,15,16`（四条 mock 模块场景）合计 153 条全绿、0 缺口。
+      - 回归结果：E2E（开发者工具模拟环境）回归通过，`pnpm test` 479 条、`pnpm lint`/`pnpm typecheck` 全绿。**不关闭**：① 真机手指级连点未验（RV-4）；② 03/08/10/12 四条**真后端**模块场景已在同一批改动上重跑通过（169 条、0 缺口、0 降级；条数与文档记录逐条一致），所以「350ms 窗口碰不到真后端链路」从读代码的判断变成了实跑证据 —— 但这四条的点击节奏本来就是 `sleep(≥600ms)` + 元素等待，它们证明的是**没有把正常节奏挡坏**，不是真机上误触被挡住；③ 窗口对非模块的即时反馈练习（知识点/专项/真题/模拟）同样生效，那条链路本轮没有新增场景覆盖（只有既有场景顺路走过）。
+    - [ ] BF-011 [已修复，待真机回归] weapp / 课程详情(数学)/模块练习：收到 `session_replaced` 后组末永远停在「正在加载下一组题目」，且没有任何交卷入口
+      - 环境：2026-09-24 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；weapp E2E 驱动 `weapp-dist` dev 产物（取题流与三个保存接口全部 mock，复现不写共享 dev 库）
+      - 测试数据：数学课程第 1 章模块练习入口；mock 首组 5 题（`e2e-replaced-a1..a5`，正确项都是 A）
+      - 前置条件：已登录；即时反馈模式；页面正在跑一条模块取题流
+      - 操作步骤：1. 进入模块练习；2. 依次下发 `one_group`（5 题）与 `session_replaced`，随后服务端关闭连接；3. 把 5 题答完；4. 在组末点「继续」
+      - 预期结果：顶替是会话管理消息，静默不弹提示可以接受，但流既然已经结束，页面就该按"没有下一组"收卷（或至少保留一个交卷/退出入口），已作答的题要能出本次报告
+      - 实际结果：静默与不重复提交两条成立，但组末进入「正在加载下一组题目」后**永不解除**；等待态把底部按钮隐藏（`!waitingForNextGroup` 才渲染），而即时反馈模式又不渲染答题卡入口，「更多」面板里只有收藏和字号 —— 用户没有任何交卷出口，`POST /do_question_result` 始终 0 次，本次练习产不出报告
+      - 证据：`weapp/scripts/e2e/scenarios/16-module-session-replaced.mjs`（35 条断言、22.1s 绿，其中 4 条就是在断这个既成死局）；代码侧 `exercise/index.tsx:134-136` 的 `onEvent` 对 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`，而 `services/learn.ts` 收到该事件时把 `closed` 置真，导致随后的 `success` 也不再触发 `onClose` —— 两条"流已结束"的信号都到不了页面
+      - **真后端证据（2026-09-24，不依赖 mock）**：`STUDENT_MOBILE=… pnpm e2e -- --only=08,10` 里 10 的**真实** SSE 事件序列是 `session_replaced、one_group、one_group_question_all_success、one_group` —— 开头那条是 08 留下的模块流被 10 重新建流顶掉时后端真发出来的，并被页面的分块回调收到。⇒ 「后端会发这条事件、前端收得到」这一前提不需要真机即已成立；仍然只有 mock 能覆盖的是「**正被使用的那条连接**被顶替后页面怎么收场」（即本条的死等），因为这要求旧连接仍然活着且仍在交互，只有双端/真机能自然造出来。
+      - **死路三段（2026-09-24 逐段核对源码，不靠推断）**：① 页面 `onEvent` 收到 `session_replaced` 直接 `return`，不置 `moduleStreamEnded`（`../weapp/src/subpackages/learn/pages/exercise/index.tsx:134`）；② 服务层对该事件把连接标记 `closed`，随后的 `success` 不再触发 `onClose`（`../weapp/src/services/learn.ts:693`）；③ 状态机在「已到最后一题且流未结束」时返回 `wait-for-stream`（`../weapp/src/utils/modulePractice.ts:156`）。三段合起来是死路，且后端确实会发这条事件并关旧连接（`ModuleQuestionServiceImpl.closeQuietly`）⇒ 本条不是测试造出来的假问题。**措辞边界**：缺的是**交卷／查看报告入口**，用户仍可返回上一页 —— 不写成"没有任何退出入口"。
+      - 定位与影响：weapp 前端。触发条件是同一账号另开一条模块流（换设备/另一端继续学习最现实；小程序内两个练习页会因 `useDidHide` 主动断流而不太触发），后果是当前练习作废且成绩无汇总，P2（若双端确认可复现则按 P1 看）
+      - 修复记录：已修（2026-09-25）。① 「哪条事件算流结束」从页面的 if 串联收成纯函数 `getModuleStreamEventEffect`（`../weapp/src/utils/modulePractice.ts`），`session_replaced` 归为「流已结束 + 按 normal 收卷 + 停止逐题补报」，`onEvent` 只按映射置 `moduleStreamEnded`/`moduleStreamEndReason`；② 新增 `moduleReplacedRef`，顶替后 `handleModuleQuestionChecked` 直接返回，不再 POST `/module_question`。②是验收里「旧页面不继续向新会话补报答案」那半条 —— 后端按**学员**而不是按连接存进度（`questionModuleMap`），旧页面再报会写进另一端那一轮新会话；只做「设置流结束」会把它漏掉。顶替仍然静默（不弹提示），保持矩阵原要求
+      - 自动化验证：`STUDENT_MOBILE=… pnpm e2e -- --only=16`（41 条断言）。场景已从「确认卡死存在」改写成断期望行为：静默、题面保留、**顶替后答完整组 `/module_question` 新增 0 次**、组末点「继续」能收卷（汇总恰好一次，第二下落在「查看报告」上）、等待态自行解除、落地报告且 `total=5 / answered=5`、`/do_question` 单题记录按题目 id 每题恰好一次。纯函数侧另有 5 条单测与 4 个变异（把 `session_replaced` 改回"不结束"、改回"允许补报"、全错按 normal 收、未知事件算结束）全部被杀；注入侧反向对照保留（去掉 `session_replaced` 包必红在「没送达观测层」）
+      - 回归结果：E2E（开发者工具模拟环境）回归通过 —— `--only=16` 41 条全绿，且在同一轮全量里也绿；**组中形态已在同批改动上补齐**（2026-09-25 新增场景 18/19，见下面「组中顶替的两段补齐」）。**不关闭**：① 真机双端顶替未验（见 RV-5）；② 「顶替后不再补报」只在 mock 流下验过，后端真收到迟到 POST 时到底会写坏谁的那一轮，没有服务端侧证据；③ ~~顶替发生在组中时的收场路径未单独造样本~~ 已由 18/19 闭合
+      - **组中顶替的两段补齐（2026-09-25，全程 mock、不写共享库）**：造的时候才发现「组中」不是一条路径，是两条，差别只在**本地还压着下一组题没有**。
+        - `18-module-replaced-mid-group`（31 条）：只推首组、流保持活着，组中补 `session_replaced`，不作答推到本地最后一题再点「继续」→ **不弹**「本组还有未答题」，直接收卷、汇总恰好一次、`/module_question` 零新增、报告 `total=5 / answered=2 / correct=2`。这条「不弹」是实跑读出来的既有行为（`isStreamEndedAtLastQuestion` 捷径：流已结束 + 本地最后一题 → 按钮本身就是交卷入口）；**第一版按「会弹」写断言，当场红在这一条**，红过之后才把分支读准。
+        - `19-module-replaced-with-next-group`（51 条）：一次推两组（10 题全落地）后在组中顶替，同一个组末就**会**弹未答确认；确认时页面要走 `submitUnansweredModuleQuestions` 补报 —— **这条分支 16 和 18 都一次没走到过**，也正是「旧页面写进另一端那一轮新会话」最现实的入口。断补报零新增 + 次组 5 题答完仍零新增 + 收卷一次 + 报告 `total=10 / answered=7`。
+        - 反向对照：把 `handleModuleQuestionChecked` 里的 `moduleReplacedRef` 守卫改哑、重新构建产物跑 19 → 红在「确认后补报没有发出 /module_question」（实际 5、预期 2）。一红两用：证明补报真的被触发（不是空转），也证明拦住它的就是那条守卫；`/tmp` 备份 + `diff -q` 核对还原后复绿。
+        - **一条待拍板的口径（本次只钉事实，没改行为）**：被顶替的旧页面仍然可以继续答完已经加载的下一组、写 `/do_question` 并交出一份成绩（19 里那 7 题）。后端那一轮已经不属于它了，但单题记录与报告照产。要不要禁止（或至少提示「本轮成绩不计入模块进度」），属产品口径，未擅自改动。
+    - [x] BF-012 [回归通过（E2E + 单测）] weapp / E2E 前置：`ensureLoggedIn` 只看 storage 里有没有 token，会话失效与后端故障分不开
+      - 环境：2026-09-25 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；Docker Redis `study-redis`
+      - 测试数据：测试账号别名（手机号只从 `STUDENT_MOBILE` 读，不入库）；探测接口 `GET /student/current_info`（只读、无参数）
+      - 前置条件：E2E 回归的登录/退出前置（`../weapp/scripts/e2e/login.mjs`）
+      - 操作步骤：1. 让 storage 里留着一个后端已不认的 token（或把后端探测地址指到不可达端口）；2. 跑一轮回归；3. 看红点落在哪里
+      - 预期结果：token 失效要能自己重登恢复；网络不通、5xx、探测本身没结论时要**报前置失败**并说清原因，不能靠重登把故障洗成一次绿色通过
+      - 实际结果（修复前）：判据只有一行 `Boolean(session && session.token)`。会话过期时前置照样报「复用已有登录态」，于是整轮以「课程详情没加载/章节树 0 个节点」这类离根因很远的形态红掉（2026-09-25 那三次全量里，这一类与真正的后端负载抖动混在一起，靠 `curl` 才分得开）；反过来若把「红」一律当「token 不行」去重登，后端故障就会被重登掩盖
+      - 证据：`../weapp/scripts/e2e/login.mjs` 旧版 `ensureLoggedIn`；`../weapp/doc/test-cases.md` §0 的 2026-09-25 轮次记录
+      - 定位与影响：测试 harness 自身（weapp 仓库 `scripts/e2e/`），不是用户侧缺陷，P3。用户侧同源现象是 `request.ts` 的 401 分支（清态 + `navigateTo` 登录页 + 「登录已失效，请重新登录」），它顺带是 BF-009 那一类「被 `navigateTo` 压栈的页」的来源之一，真机表现并入 RV-1 观察，不单列
+      - 修复记录：2026-09-25。① 新增纯函数 `classifySessionProbe`：401/403（含 HTTP 200 包裹的业务码 401）判「重登」，5xx、`request:fail`（观测层记作 `statusCode 0`）、探测没回来、**2xx 但读不到业务码**、404 一律判「前置失败」；② 探测在**小程序服务层内**用 `wx.request` 发（不是 node 侧 fetch），这样它和页面走同一个网络栈、同一条 `Authorization` 头，也能被观测层记进 `state.requests` 供归因；③ 地址取 `config.apiBase`（默认与 `config/dev.ts` 的 `API_BASE` 同值，隧道/局域网构建用 `E2E_API_BASE` 覆盖）；④ 登录成功之后再探一次，"登录页报成功但后端不认"不再能进场景；⑤ guest 前置同源修：token 已被后端判失效时进设置页就会被 `request.ts` 清态带回登录页，那时**已经**是未登录态，不再傻等退出按钮（那是一次假红）
+      - 自动化验证：`pnpm test` 455 条（新增 `../weapp/tests/scripts/e2e/login.test.ts` 18 条：分类器逐分支、注入侧函数体自包含与两种响应体、`apiBase` 与 dev 构建的防漂移、guest 前置三条）。变异 8 个：7 个被杀（去掉 `settled` 判定、401 写成 400、去掉业务码缺失判定、非 2xx 一律判重登、业务码非 0 也放行、去掉 guest 短路、短路换文案），1 个等价变异（`statusCode === 0` 单写与不写同解，保留是它为观测层的约定）。E2E 侧新增常驻场景 `17-preflight-session`（11 条断言）：真实会话复用不重登 → 探测被 mock 成 500 必报前置失败且零登录请求 → 一次性 401 走真实登录页重登并钉在那条被劫持的探测上、随后真实探测回 200
+      - 回归结果：2026-09-25 通过 —— `--only=17`（11 条、11.7s）与 `--only=01,02,17`（3/3、41 条）两轮，后者在同一轮里跑出五条前置路径：guest 真实退出、无 token 首次登录、有效会话复用、500 报前置失败、401 重登。另做一次真故障对照：`E2E_API_BASE=http://localhost:59999 pnpm e2e -- --only=17` 在真实 `request:fail` 上于前置即中止整轮（诊断行 `HTTP 0、errMsg request:fail`），一条场景都没跑、也没有偷偷重登。`--only=17,14`（47 条全绿、14 开局没有降级）另证了一件事：本场景中途真重登一次，紧跟其后的场景不受影响。**两处仍未覆盖**：① 真·token 过期（Redis key 自己到期）没造样本 —— 那要删共享 dev 后端的会话 key，会顺手废掉别人正在跑的账号，改用替身 ctx 在单测里钉分支；② 本条只动前置，无页面交互，故不占真机清单
+    - [x] BF-020 [已修正（夹具与页面口径不一致，非产品缺陷）] weapp+study / 测试夹具：模块练习未答题被按「计入汇总、算 error」构造，导出了一整套不成立的结论
+      - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb`、`weapp` HEAD `b2281f7`；独立 `mysql:8` 容器
+      - 现象：昨晚落 D 项对账 IT 时，夹具 `module-report-attempt-v1.json` 声明 `unansweredCountsAsErrorInSummary=true`，据推出「6 题 / 3 对 / 50% / 红」，并写下「报告说 3 错、错题本只多 2 条」「未答在单题表里与答错同值、事后分不开」两条产品结论
+      - 核对结果（2026-09-26 上午，用户评审指出后逐条重看源码）：
+        1. `weapp/src/subpackages/learn/pages/exercise/index.tsx:313` 传的是 `unansweredAsError={false}`，`ExerciseContainer/index.tsx:135` 默认值也是 `false`，仓库里没有第二个调用点；
+        2. `src/utils/exerciseResult.ts:36-48`：只有 `unansweredAsError=true` 才为未答产出条目 —— false 时未答**既不进汇总也不提交单题记录**，所以「未答在单题表存成 error」与「未答没有单题记录」两句不可能同时成立，我上一版两条都写了；
+        3. `src/subpackages/learn/pages/report/index.tsx:337-340` 报告页是 答对 / 答错 / 未答 三个指标分开显示，「报告显示 3 错」不成立；
+        4. 模块练习的未答只通过 `POST /module_question` 补报（`ExerciseContainer/index.tsx:286-300` → `handleModuleQuestionChecked`，`index.tsx:220-232`），该接口只驱动后端组末决策，不落 `do_question_info`。
+      - 正确处理：改夹具，不改产品。重建为 `module-report-attempt-v2.json`（5 题计分 / 3 对 / 60% / 黄，`do_question_count=5`），IT 与 weapp 断言同步；两侧 SHA-256 常量重钉，**以 weapp 自己 prettier 输出的字节为准** = `8bc6ef7bb5629e6928aeba949dec5f4cc31ca95dfcdf00cbb41353a20adf8ad8`（先前手工规范化成 `80ffb1f5…`：短数组被展开成多行，weapp 提交时 lint-staged 又按项目配置合并回一行，于是常量自己变红、两仓库 HEAD 字节不再一致 —— 2026-09-26 提交时发现并改钉）。IT 的汇总载荷改为与 `buildQuestionResults(…, false)` 同口径，原先硬编码的 `"red"` 也改成读夹具值。
+      - 证据：`mutation-evidence/D/20260926T00*/SUPERSEDED.md`（旧口径归档不删不改写，只标失效）；`mutation-evidence/D/20260926T095952+0800-*`（修正后的基线 6/6、三条变异各红 1 条、`cmp` 还原）。weapp `npx vitest run tests/utils/moduleReportFixture.test.ts` 5/5
+      - 顺带留下两条**真实存在、但仍需产品核对**的口径，拆到 BF-021 / BF-022，不再混在本条里
+      - 教训（写进方案 §6）：夹具的 `wireContract` 必须写「页面实际传的开关值 + 代码行号」，不能写「函数支持的某条分支」；否则测试会把自己的假设当成产品行为
 
-- [x] BF-012 [回归通过（E2E + 单测）] weapp / E2E 前置：`ensureLoggedIn` 只看 storage 里有没有 token，会话失效与后端故障分不开
-  - 环境：2026-09-25 微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`；后端 dev profile、端口 2097；Docker Redis `study-redis`
-  - 测试数据：测试账号别名（手机号只从 `STUDENT_MOBILE` 读，不入库）；探测接口 `GET /student/current_info`（只读、无参数）
-  - 前置条件：E2E 回归的登录/退出前置（`../weapp/scripts/e2e/login.mjs`）
-  - 操作步骤：1. 让 storage 里留着一个后端已不认的 token（或把后端探测地址指到不可达端口）；2. 跑一轮回归；3. 看红点落在哪里
-  - 预期结果：token 失效要能自己重登恢复；网络不通、5xx、探测本身没结论时要**报前置失败**并说清原因，不能靠重登把故障洗成一次绿色通过
-  - 实际结果（修复前）：判据只有一行 `Boolean(session && session.token)`。会话过期时前置照样报「复用已有登录态」，于是整轮以「课程详情没加载/章节树 0 个节点」这类离根因很远的形态红掉（2026-09-25 那三次全量里，这一类与真正的后端负载抖动混在一起，靠 `curl` 才分得开）；反过来若把「红」一律当「token 不行」去重登，后端故障就会被重登掩盖
-  - 证据：`../weapp/scripts/e2e/login.mjs` 旧版 `ensureLoggedIn`；`../weapp/doc/test-cases.md` §0 的 2026-09-25 轮次记录
-  - 定位与影响：测试 harness 自身（weapp 仓库 `scripts/e2e/`），不是用户侧缺陷，P3。用户侧同源现象是 `request.ts` 的 401 分支（清态 + `navigateTo` 登录页 + 「登录已失效，请重新登录」），它顺带是 BF-009 那一类「被 `navigateTo` 压栈的页」的来源之一，真机表现并入 RV-1 观察，不单列
-  - 修复记录：2026-09-25。① 新增纯函数 `classifySessionProbe`：401/403（含 HTTP 200 包裹的业务码 401）判「重登」，5xx、`request:fail`（观测层记作 `statusCode 0`）、探测没回来、**2xx 但读不到业务码**、404 一律判「前置失败」；② 探测在**小程序服务层内**用 `wx.request` 发（不是 node 侧 fetch），这样它和页面走同一个网络栈、同一条 `Authorization` 头，也能被观测层记进 `state.requests` 供归因；③ 地址取 `config.apiBase`（默认与 `config/dev.ts` 的 `API_BASE` 同值，隧道/局域网构建用 `E2E_API_BASE` 覆盖）；④ 登录成功之后再探一次，"登录页报成功但后端不认"不再能进场景；⑤ guest 前置同源修：token 已被后端判失效时进设置页就会被 `request.ts` 清态带回登录页，那时**已经**是未登录态，不再傻等退出按钮（那是一次假红）
-  - 自动化验证：`pnpm test` 455 条（新增 `../weapp/tests/scripts/e2e/login.test.ts` 18 条：分类器逐分支、注入侧函数体自包含与两种响应体、`apiBase` 与 dev 构建的防漂移、guest 前置三条）。变异 8 个：7 个被杀（去掉 `settled` 判定、401 写成 400、去掉业务码缺失判定、非 2xx 一律判重登、业务码非 0 也放行、去掉 guest 短路、短路换文案），1 个等价变异（`statusCode === 0` 单写与不写同解，保留是它为观测层的约定）。E2E 侧新增常驻场景 `17-preflight-session`（11 条断言）：真实会话复用不重登 → 探测被 mock 成 500 必报前置失败且零登录请求 → 一次性 401 走真实登录页重登并钉在那条被劫持的探测上、随后真实探测回 200
-  - 回归结果：2026-09-25 通过 —— `--only=17`（11 条、11.7s）与 `--only=01,02,17`（3/3、41 条）两轮，后者在同一轮里跑出五条前置路径：guest 真实退出、无 token 首次登录、有效会话复用、500 报前置失败、401 重登。另做一次真故障对照：`E2E_API_BASE=http://localhost:59999 pnpm e2e -- --only=17` 在真实 `request:fail` 上于前置即中止整轮（诊断行 `HTTP 0、errMsg request:fail`），一条场景都没跑、也没有偷偷重登。`--only=17,14`（47 条全绿、14 开局没有降级）另证了一件事：本场景中途真重登一次，紧跟其后的场景不受影响。**两处仍未覆盖**：① 真·token 过期（Redis key 自己到期）没造样本 —— 那要删共享 dev 后端的会话 key，会顺手废掉别人正在跑的账号，改用替身 ctx 在单测里钉分支；② 本条只动前置，无页面交互，故不占真机清单
+  - study
+    - [ ] BF-003 [待回归] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
+      - 环境：后端 dev profile、端口 2097；Milvus `question.question_info`；微信开发者工具页面待用同一数据回归
+      - 测试数据：当前 dev 题库数学第 1 章对应知识点 53～63；已有测试记录显示学员 33（知识水平 `study_center`）在 2026-09-02 14:47:03 出现“两组共 10 题、第一组 1 错、第二组 4 错”的复现轨迹；本次在“算术/整数”（知识点 53、54）补充 20 道已发布模块联调题；不记录账号手机号、token
+      - 前置条件：模块练习首组正常加载；第一组 5 题全部答对，跳过紧邻的第二组后进入下一组；下一组完成部分正确、部分错误
+      - 操作步骤：1. 进入数学课程详情的模块练习；2. 第一组 5 题全部答对；3. 在跳过一组后显示的下一组中作答为部分正确；4. 点击组末“继续”并观察 SSE 事件和页面题目数
+      - 预期结果：状态机继续尝试下发实际第 4 组；题库足量时页面追加第 3 个显示分组并进入首题；题库不足时提示提前结束，最后一题下方显示“查看报告”
+      - 实际结果：旧版本在 `currentGroupIndex=2` 时因叠加 `skipGroupCount` 误判无后续组，直接结束；修复组状态后曾因题库策略库存不足收到 `no_find_question`，不会追加题目；补充题目后，按 `study_center` 的“第一组全对、跳过第二组、第三组部分作答”路径可连续取满第 3 个显示分组，并继续尝试第 4 组。题量不足分支仍保留，用于验证提示和报告入口
+      - 证据（注意证据与前提的匹配）：后端历史记录 14:47:03 为 10 条模块题记录，结果序列为第一组 1 错、第二组 4 错 —— 这条**不满足本条"第一组全对才会跳组"的前提**，只能算相邻现象（题库不足分支），不作为本条的复现证据；真正对上前提的是下面"补题后按 `study_center` 的第一组全对、跳过第二组、第三组部分作答可连续取满 3 组"那条；补题前 Milvus 第 1 章匹配题按难度 L4/L5/L6/L7/L8 为 4/4/3/3/3，补题后（知识点 53、54）为 L4/L5/L6/L7/L8/L9 = 8/9/8/6/5/1；策略模拟显示 `study_center` 首组、跳组后的下一组及部分作答后的后续组均为 5 题；代码链路为 `DoModelQuestionDto.hasMoreGroups()` → `ModuleQuestionServiceImpl.sendOneGroup()` → 不足 5 题发送 `no_find_question` → weapp `ExercisePage` 按正常结束处理
+      - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
+      - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。查看报告保存后未跳转的问题另记 BF-004。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及；补题前快照见 `sql-backup/20260902-192438/`
+      - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；Milvus 补题后策略库存校验通过；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待执行
+      - 回归结果：代码与题库数据校验通过；补题后的微信开发者工具完整回归待执行
+    - [x] BF-008 [回归通过] study / 课程详情(数学)/模块练习 SSE：客户端断开后的写入把断流冒成业务接口异常
+      - 环境：2026-09-22 macOS，dev profile、端口 2097（Undertow + Spring MVC `SseEmitter`）；触发端为微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`，由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
+      - 测试数据：数学课程（`courseCode=math`）模块章节；测试账号别名，不记录手机号、token
+      - 前置条件：已登录并进入模块练习，`GET /module_question/{chapterId}/{level}` SSE 建流成功
+      - 操作步骤：1. 进入模块练习；2. 逐题作答，由 `POST /module_question` 触发后端推下一组；3. 在流仍开着的时候离开练习页（进报告页、或 E2E 场景直接结束导致页面销毁），小程序侧 `task.abort()` 主动断流；4. 观察后端控制台与后续接口
+      - 预期结果：客户端已断开时后端只记一条可识别的调试日志并清掉该学员的会话状态，不影响业务接口的返回码
+      - 实际结果：`sendOneGroup` 标注 `@SneakyThrows(Exception.class)` 且两处 `emitter.send(...)` 无异常处理，断流产生的 IOException 会冒到调用方 `saveDoQuestionRecord`（即 `POST /module_question`），并把该学员的会话 map 留在原地；后端控制台同时打印容器级 `java.io.IOException: Broken pipe`
+      - 证据：2026-09-22 后端控制台完整栈（`ServletInitialHandler.handleFirstRequest → responseDone → closeStreamAndWriter → ServletOutputStreamImpl.close → …ChunkedStreamSinkConduit.flush → SocketChannelImpl.write`）；修复前源码 `study/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java:200-241`；断流方为 `../weapp/src/services/learn.ts:744` 的 `task.abort()`（由 `subpackages/learn/pages/exercise/index.tsx:87,235` 在卸载/隐藏时调用）；触发场景为 E2E `03-module-practice`、`08-module-unanswered` 收尾
+      - 待确认（2026-09-22 已实测关闭）：那条容器栈发生在异步交换收尾阶段，属连接已断后的最后 chunk 写入失败，本身不代表业务写失败；「断流会让 `POST /module_question` 按异常收场」原先只是代码路径推断，本次回归用 weapp 侧新增的 `expectModuleSubmissionsOk` 直接回查状态码，实测 25 次提交全部 HTTP 200，未出现非 2xx 或非 0 code 收场
+      - 定位与影响：后端 `study-biz`，模块练习推题分支；把「客户端走了」和「接口失败」混在一起，异常路径不可观测且日志噪音大，P2（主流程可继续，可绕过）
+      - 修复记录：2026-09-22 新增包内可见的 `sendEventQuietly(studentId, emitter, event)`：catch `IOException | IllegalStateException` → `log.debug` + `clearSessionInfoIfCurrent(studentId, emitter)`，返回是否写成功；`sendOneGroup` 去掉 `@SneakyThrows`，跳组提示写失败时提前返回、不再继续改组状态。同源的第二处 `VideoInfoServiceImpl.sendEvent`（后台视频上传进度推送）一并按同一方式收口：去掉 `@SneakyThrows`，catch `IOException | IllegalStateException` → `log.debug` + `emitterMap.remove(userId, emitter)`（两参删除，只摘这个已断开的连接）。该类另有两处 `@SneakyThrows` 在 `saveVideoInfo`/`updateVideoInfo` 上，与 SSE 无关，本次未动。接口路径/字段/权限无变化，weapp `pnpm gen:api` 与 back 均不涉及（按工作区联动规则在此说明原因）
+      - 自动化验证：`mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 3, Failures: 0, Errors: 0`，BUILD SUCCESS。新增 `ModuleQuestionServiceImplTest` 三条：连接正常返回 true、断流不抛异常且清掉本次会话、旧连接写失败不得清掉已被替换的新会话；新增 `VideoInfoServiceImplTest` 两条（连接正常推送成功、断流不抛且摘掉该连接）。合并执行 `mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest,VideoInfoServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 5, Failures: 0, Errors: 0`，BUILD SUCCESS。模块全量 `mvn -pl study-biz -am test` → `Tests run: 88, Failures: 0, Errors: 0, Skipped: 0`，11 个 Reactor 模块全部 SUCCESS、BUILD SUCCESS，无既有用例被本次改动打红。两处均做过变异验证：删掉 `clearSessionInfoIfCurrent` / `emitterMap.remove(userId, emitter)` 后对应「清会话」「摘连接」用例红（`expected: <null> but was: <Mock for SseEmitter…>`），还原后恢复绿
+      - 回归结果：2026-09-22 回归通过（模块练习这一处）。重启 dev 后端（进程 21:49:49 起，晚于两处 class 的 21:42:55，确认跑的是修复后代码）后，用同一测试账号、数学课程同一模块章节实跑：`STUDENT_MOBILE=… pnpm e2e -- --only=03,08` → 两条通过；全量 `pnpm e2e` 第三轮 8/8 通过、0 失败、0 数据不足、153 条断言，SSE 事件序列仍是 `one_group` 正常推组、报告只统计本次快照。为把「断流不得冒成业务接口异常」变成可回归的证据，新增 `../weapp/scripts/e2e/entry.mjs` 的 `expectModuleSubmissionsOk`，在 03/08 收尾回查本轮每一次 `POST /module_question` 的 HTTP 状态：03 实测 20 次全 2xx、08 补报 5 次全 2xx（配套 6 条 harness 单测与 4 个变异验证，见 `../weapp/doc/test-cases.md` 2.2 节）。后端侧再跑 `scripts/api-smoke.sh` → 通过 15、失败 0、跳过 1（SSE 首事件未设 `CHAPTER_ID`）。未覆盖范围：① 视频上传进度那一处（back 管理端链路）只有单测与编译验证，没有后台手工回归，不作为本条关闭依据；② 真机「练习中途退出」仍属人工回归范围；③ Undertow 在异步交换收尾时打印的 `Broken pipe` 无法由业务代码消除（要静音需调 `io.undertow.servlet.spec` 日志级别），不作为本条关闭条件
+    - [ ] BF-013 [待处理，属他人 WIP] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
+      - 环境：2026-09-25 本机 dev 后端（在 `study/` 根跑 `mvn spring-boot:run -pl study-biz`，默认 dev profile、端口 2097）；MySQL/Redis/Milvus 为本机 docker 容器
+      - 测试数据：错题本与学习报告的 AI 建议接口（`/student/error_book_ai_advice`、`/student/study_report_ai_advice`），走学员登录态（账号用别名，不记手机号与 token）
+      - 前置条件：工作树里 `AiGenerationLockService` 已改成调 `RedisService.compareAndDelete(...)`，但 `~/.m2` 里那份 `study-common-core-1.0.0.jar` 还没有这个方法（实测 `unzip -p <jar> .../RedisService.class | strings | grep -c compareAndDelete` = 0）
+      - 操作步骤：1. 跑 `mvn -pl study-biz -am test`（只把依赖模块编到各自 `target/classes`，不会 install）；2. 按单模块方式重启 dev 后端；3. 进任意 AI 建议入口
+      - 预期结果：AI 建议正常返回，或按既有规则命中指纹缓存复用
+      - 实际结果：`Handler dispatch failed: java.lang.NoSuchMethodError: 'boolean com.zongdiao.study.common.core.service.RedisService.compareAndDelete(String, Object)'`，被 `GlobalExceptionHandler` 收成 500；`mvn test` 却全绿
+      - 证据：`../study/study-biz/logs/error.log` 按小时统计 —— 06 点 1 次、07 点 5、08 点 24、11 点 3、12 点 13、13 点 9、14 点 4，2026-09-25 16:59 我重启后又 4 次（17 点）；即**在我动手之前它就在发生**，我只是忠实复现
+      - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
+      - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含「不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class」）。**该段目前只在工作树里**：那个文件同时有别人未提交的改动，我没有把别人的 WIP 一起提交，等他们那笔落库时一并带走
+      - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
+    - [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
+      - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
+      - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
+      - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"
+      - 操作步骤：1. `node study-dev/scripts/contract-diff.mjs --base ../study/docs/api-docs.json --head ../weapp/api-docs.json --weapp ../weapp --back ../back`；2. 用 python 分别读两份快照的 `paths` 计数并查 `/content/wx/subjects`
+      - 预期结果：两份快照一致，或差异能明确判出"哪份更新"
+      - 实际结果：报 `兼容（1）｜operation 新增｜GET /content/wx/subjects`。**方向不能自动判定** —— 工具按 `--base → --head` 出结论，把哪份当 base 是人给的；结合 mtime 与"weapp 生成客户端里已有该函数"看，落后方是 study 仓库那份
+      - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。**回退来源要纠正**：`pnpm gen:api` 的前置脚本 `weapp/scripts/gen-api.mjs:16,25-30` 拉不到后端时回退的是 **weapp 自己的 `api-docs.json`**，不会去读 `study/docs/api-docs.json`，所以这份落后不会直接生成错代码。真实影响是：`study/docs/项目结构分析.md:81` 与 `study-dev/AGENTS.md:176` 都写着"接口变更后重新导出覆盖该文件"，而它已经落后一截 —— 拿它当"后端当前契约"来读或比对的排障会被带偏（本次契约工具的第一份 base 就是这么挑的，才暴露出差异）
+      - 证据：`mutation-evidence/C/20260925T234514+0800-field-removal-not-breaking/logs/tool-run-real-snapshot.log`（本次实跑报告原文）
+      - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，需与并行会话协调）；② 在两份快照里指定一份为唯一事实源、另一份由脚本生成，避免靠人记得"重新导出"。本轮只登记，未改任一仓库快照
+      - 自动化验证：契约工具跑通两份真实快照（`--base study/docs/api-docs.json --head weapp/api-docs.json`）并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
+      - 回归结果：不涉及页面
+    - [ ] BF-021 [已复现（真实 MySQL IT），待核对产品规则] study / 掌握度与知识水平的两个窗口各自少一个过滤条件
+      - 环境：2026-09-26；独立 `mysql:8` 容器 + 夹具 v2；`study` HEAD `cb620bb`
+      - 现象一（掌握度窗口不分 classify）：`DoQuestionResultInfoMapper.xml` 的 `getStudentKnowledgePointRecentResultStats` 只按 `student_id + course_code` 过滤，**不按 `question_classify`** → 模块练习批次与知识点练习批次混在同一个「最近 3 批」窗口里数（夹具实测 KP-A 的三批是 本次(模块·黄)、X1(知识点·红)、H1(模块·绿)）
+      - 现象二（级别窗口不分课程）：同文件 `getQuestionResultInfosByLimit` 只按 `student_id + question_classify + compute_flag` 过滤，**不带 `course_code`** → 夹具里另一课程（cn）的绿色模块批次被数进数学的降级/升级判定，实测绿色批次数 = 3（H1、H2、X-COURSE），若本次是绿色就直接达「同色满 3 条」阈值升档
+      - 复现方式：`bash study/scripts/test-report-mysql.sh -o`，夹具 v2 的 `expected.knowledgeLevel.moduleBatchesByColor`（green 3 / yellow 1 / red 1）就是按上述真实行为写死的；`knowledgeLevelAndComputeFlagStayUntouched` 逐颜色核对
+      - 待核对：这两条是「有意按学员总体掌握」还是「漏了过滤条件」。本轮**不改产品代码、也不按猜测改断言**，只把现状钉住并在 IT 里注明；判绿不代表规则正确
+      - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
+      - 回归结果：待产品核对；不涉及页面（数据口径）
+    - [ ] BF-022 [已复现（真实 MySQL IT），待核对产品规则] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
+      - 环境：同上（夹具 v2 + 独立 MySQL）
+      - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
+      - 与产品规则的关系：`../study-dev/产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」是不是有意设计，没有文档依据
+      - 待核对：若属有意，就把口径写进产品文档并在两条 SQL 上加注释；若属遗漏，则要放宽 classify 集合并同步 weapp 的报告页/汇总页展示
+      - 自动化验证：夹具 `expected.dailyAggregate`（当天知识点批次 1、题数 2、答对 1）+ `dailyAggregateStaysSeparateFromThisReport`；反向对照 D-3 把 classify 放宽后该条必红（1 变 2），证明这条硬编码确实是被测点
+      - 回归结果：待产品核对 + 待页面回归（汇总页实际展示需人工看）
+    - [x] BF-023 [已修复（自动化回归通过，待接口冒烟与页面回归）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
+      - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
+      - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
+      - 操作步骤：1. `GET /student/current_info` 带该伪造 token；2. 看状态码与响应体
+      - 预期结果：401，响应体是一个完整 JSON（统一结构体，客户端可直接解析）
+      - 实际结果：状态码 401 正确，但响应体是两段拼接的 JSON：
+        `{"code":1,"data":null,"msg":"解析用户token异常'：JWT signature does not match locally computed signature. …"}`
+        `{"code":1,"data":null,"msg":"权限不足"}`
+        —— `TokenService.getUserInfo` 的 catch 先 `ResponseUtil.renderString` 写一段，过滤器继续走链，认证入口
+        `AuthenticationEntryPointEventHandler.commence` 又写一段；两处都只 `getWriter().print()`、不 flush 也不判 `isCommitted()`
+      - 定位与影响：`study-common-security/.../service/TokenService.java`（catch 分支）+ `.../handle/AuthenticationEntryPointEventHandler.java`。
+        两个问题：① 401 的 body 不是合法 JSON（weapp `src/services/request.ts:57` 只看 `statusCode === 401`、不解析 body，所以小程序侧目前没被打断；
+        后台 `back` 与任何按统一结构体判 `code` 的客户端都可能在解析上出问题）；② JWT 库的实现级异常原文外泄给客户端，与"权限不足"这条统一话术不一致
+      - 修复记录（2026-09-26，本轮动了生产代码）：按"单一写者"收口，而不是在写之前判 `isCommitted()`（MockMvc 与容器缓冲都不可靠）。
+        ① `TokenService.getUserInfo` 的 catch 不再写响应，只 `log.error`，并把 `response` 参数整个去掉（该方法只被过滤器与退出处理器调用）；
+        ② `TokenAuthenticationFilter` 调用点同步；③ `LogoutSuccessEventHandler` 原来靠 `TokenService` 顺手写出 401，现改为自己回 `401 + 登录态已失效`，
+        否则退出接口对坏 token 会回一个空 body 的 200 —— **这条新分支目前没有测试覆盖**（见下方缺口）。
+      - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；用例 `forgedSignatureWritesResponseTwice`（断 2 段）改名并翻成
+        `forgedSignatureWritesSingleJsonBody`（断 1 段 + msg=`权限不足` + body 不含 `JWT`）。反向对照：在过滤器里重新制造"两处写"，
+        该条立刻红在 `expected: <1> but was: <2>`（`mutation-evidence/FIX-BF023-024/20260926T120255+0800-double-write-401-in-filter/`）。
+      - 回归结果（2026-09-26 12:16 重启 dev 后端后补实跑）：
+        ① 自动化：切片 16/16、默认全套 136/136、Redis IT 7/7、MySQL IT 6/6；
+        ② 接口冒烟 `STUDENT_MOBILE=… bash scripts/api-smoke.sh` **16/16**（含 SSE 首事件），其中 `AUTH_NO_TOKEN`/`AUTH_BAD_TOKEN` 仍是 401 + `code=1`，未因本修复回退；
+        ③ 真实容器定向对照（curl，重启前先 `mvn -o install -DskipTests` 刷新 `~/.m2` 的 `study-common-*` jar，否则 `spring-boot:run -pl study-biz` 加载的还是旧 jar）：
+           伪造签名 token 打 `GET /student/current_info` → **401 + `{"code":1,"data":null,"msg":"权限不足"}`，响应体里 JSON 段数 = 1、客户端可整体解析**，不再含 JWT 原文；
+           `POST /logout` 带伪造 token → **401「登录态已失效」**（`LogoutSuccessEventHandler` 新分支在真实服务下确实生效），带真 token → 200 + `code=0`；
+           重启后 `study-biz/logs/error.log` 零新增、无 `NoSuchMethodError`。
+        ④ 仍未闭环：**待页面回归**（小程序侧对 401 只读 `statusCode`，文案不受影响，但退出登录的提示需人工看一眼）；
+           另需更正一处说法：dev/prod 都**不是 Tomcat** —— `study-common-core` 排掉了 `spring-boot-starter-tomcat`、改用 `spring-boot-starter-undertow`（日志线程名 `XNIO-1 task-*` 可证），上面这轮对照是在 Undertow 下做的。"修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
+      - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
+        ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
+    - [ ] BF-024 [修复中（四类分支已加并回归通过；第 ① 项未改）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+      - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
+      - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
+      - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
+        1. `GET /student/error_book?courseCode=math&startDate=2026-13-45` → **400**，`msg` 是英文原文
+           `Failed to convert property value of type 'java.lang.String' to required type 'java.time.LocalDate' for property 'startDate'; …`
+           —— 同为 400，却拿不到"课程编码不能为空"那种中文提示，前端没法按 msg 做本地化；
+        2. `POST /do_question_result` 带半截 JSON → **500** `{"code":1,"msg":"JSON parse error: Unexpected end-of-input within/between Object entries"}`；
+        3. `POST /do_question_result` 完全不带体 → **500**，`msg` 开头是 `Required request body is missing: public com.zongdiao.study.common.core.util.R<…DoQuestionResultVo> com.zongdiao.study.biz…Controller.saveDoQuestionResultInfo(…Dto)` —— 控制器方法签名、包名、DTO/VO 类名全在外面；
+        4. `GET /student/nope`（路径拼错）→ **500** `No static resource student/nope.`；`GET /do_question_result/check?knowledgePointId=abc` → **500** `Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "abc"`
+      - 定位与影响：后端 `study-common-core/.../handle/GlobalExceptionHandler.java`；表现却在三端。小程序侧 `weapp/src/services/request.ts:63` 把 `statusCode` 非 2xx 一律抛 `网络异常（500）`，
+        所以"参数拼错/JSON 坏了/路径打错"这三类在页面上都长成**后端挂了**：用户看到网络异常、埋点记成网络故障、排查方向被带偏（P1 的定级理由不是崩溃，而是它系统性地误导定位）。
+        第 3 条的签名与类名泄漏属信息安全面（P2），和 BF-023 把 JWT 原文回出去是同一类问题。真实用户能否触发第 4 条：待页面回归时确认（正常点击不会拼错路径，但生成器漂移或旧版本客户端会）。
+      - 修复记录（2026-09-26，本轮动了生产代码 `GlobalExceptionHandler`）：新增四个分支，异常原文一律只进 `log.error`
+        1. `HttpMessageNotReadableException` → **400** +「请求体格式不正确，无法解析」（覆盖原来的 ②坏 JSON 与 ③缺请求体，签名泄漏随之消失）；
+        2. `MethodArgumentTypeMismatchException` → **400** +「参数 {name} 格式不正确」（只带参数名，不再带 Spring 的类型转换原文）；
+        3. `NoResourceFoundException` → **404** +「接口不存在」；
+        4. `HttpRequestMethodNotSupportedException` → **405** +「请求方法不支持」；
+        另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」（这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例）。
+        第 ① 项（查询串日期格式错回英文原文）**未改**：它走 `BindException` 的字段消息，要动的是消息组装而非新增分支。
+      - 自动化验证：`mvn -o -pl study-biz -am test` 136/136；`WebParamAndEnvelopeTest` 15→16 条（新增 verb 用错那条），
+        五条原"按现状钉住"的断言已逐条翻成期望形状（400/404/405 + 固定话术 + 断响应体**不含** `com.zongdiao`/异常原文）。
+        反向对照 6 条全部杀住在目标断言（`mutation-evidence/FIX-BF023-024/`）：把兜底改回原文、逐个删掉四个新分支的注解行、以及在过滤器里重造"两处写"
+      - 证据局限：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；真实请求未登录时同类收场是 401（B 项）。
+        前端侧还有一层未做：`weapp/src/services/request.ts` 把非 2xx 一律归成「网络异常」，现在后端把参数类错误归到 400/404/405，
+        前端要不要按状态码分开提示属产品取舍（登记在本条待办，不在本轮范围）
+      - 回归结果（2026-09-26 12:16 重启后补实跑）：`scripts/api-smoke.sh` 16/16（三条参数负面仍 400，未受新增分支影响）；
+        真实容器 curl 逐项对照：坏 JSON → 400「请求体格式不正确，无法解析」、缺请求体 → 400 同一话术且响应体不含 `com.zongdiao`、
+        未知路径 → 404「接口不存在」、verb 用错 → 405「请求方法不支持」、query 与路径变量类型不匹配 → 400「参数 X 格式不正确」（`knowledgePointId`、`knowledgeId` 各一例），
+        响应体全部是单段可解析 JSON。重启后 `error.log` 无新增异常。
+        剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示
+    - [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
+      - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
+      - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）
+      - 操作步骤：1. 建立 SSE；2. 收到首个 `one_group` 后立即关闭连接；3. 看 `study-biz/logs/error.log`
+      - 预期结果：客户端主动断开不该在服务端产生 ERROR 级堆栈（最多 DEBUG/INFO 记一次"流被取消"）
+      - 实际结果：`io.undertow.request : UT005023: Exception handling request to /module_question/1/study_grass` +
+        `jakarta.servlet.ServletException: Unable to handle the Spring Security Exception because the response is already committed.`，
+        根因行是 `Caused by: AccessDeniedException: Access Denied`（`ExceptionTranslationFilter`）—— 流已提交后再走一次异步派发，安全链想写 403 却写不出去
+      - 定位与影响：`study-common-security` 的链 + Spring Security 异步派发；环境噪音类，P3。危害是把 error.log 冲淡：
+        实测历史计数 `error.log` 里 `UT005023` 共 **392 条**，分布在 09-02（102）、09-22（46）、09-23（92）等，**全部**落在 `/module_question/*` 上；
+        本轮 BF-023/024 修改（12:16 重启）之后只新增 2 条，与"每次 SSE 早断 = 2 条"的历史比率一致，**不是这次改动引入的回归**
+      - 待定性：是否与 BF-011（模块练习组中被顶替后 SSE 收场）、断网/切后台的收场同源 —— 需要先按"异步派发未带认证"这条路核，不要顺手放宽安全配置
+      - 自动化验证：`STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 16/16（SSE 首事件 40），本条目前无自动化断言，只有日志计数
+      - 回归结果：未修复，不涉及回归
 
-- [ ] BF-013 [待处理，属他人 WIP] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
-  - 环境：2026-09-25 本机 dev 后端（在 `study/` 根跑 `mvn spring-boot:run -pl study-biz`，默认 dev profile、端口 2097）；MySQL/Redis/Milvus 为本机 docker 容器
-  - 测试数据：错题本与学习报告的 AI 建议接口（`/student/error_book_ai_advice`、`/student/study_report_ai_advice`），走学员登录态（账号用别名，不记手机号与 token）
-  - 前置条件：工作树里 `AiGenerationLockService` 已改成调 `RedisService.compareAndDelete(...)`，但 `~/.m2` 里那份 `study-common-core-1.0.0.jar` 还没有这个方法（实测 `unzip -p <jar> .../RedisService.class | strings | grep -c compareAndDelete` = 0）
-  - 操作步骤：1. 跑 `mvn -pl study-biz -am test`（只把依赖模块编到各自 `target/classes`，不会 install）；2. 按单模块方式重启 dev 后端；3. 进任意 AI 建议入口
-  - 预期结果：AI 建议正常返回，或按既有规则命中指纹缓存复用
-  - 实际结果：`Handler dispatch failed: java.lang.NoSuchMethodError: 'boolean com.zongdiao.study.common.core.service.RedisService.compareAndDelete(String, Object)'`，被 `GlobalExceptionHandler` 收成 500；`mvn test` 却全绿
-  - 证据：`../study/study-biz/logs/error.log` 按小时统计 —— 06 点 1 次、07 点 5、08 点 24、11 点 3、12 点 13、13 点 9、14 点 4，2026-09-25 16:59 我重启后又 4 次（17 点）；即**在我动手之前它就在发生**，我只是忠实复现
-  - 定位与影响：后端本地运行环境问题，不是业务缺陷也不是回归 —— 根因是「`study-biz` 用源码现编的 `target/classes`，跨模块依赖却取 `~/.m2` 旧 jar」。影响面是 dev 环境所有 AI 建议接口 500，前端表现为「AI 建议加载失败」，还会把 `scripts/ai-smoke.sh` 判成接口坏了
-  - 修复记录：未修。这属于别人未提交的锁改造，正规修法是改完之后 `mvn install -pl study-common/study-common-core -DskipTests` 再重启，或由该改动作者连源码带 install 一起收尾；把没验证过的 WIP 装进本地仓库不是我能替作者决定的。运维侧的坑已写进 `../study/AGENTS.md`「本地重启 dev 后端：单模块启动会撞『类不匹配』」一节（含「不能加 `-am`，那个 goal 会落到聚合模块上报找不到 main class」）。**该段目前只在工作树里**：那个文件同时有别人未提交的改动，我没有把别人的 WIP 一起提交，等他们那笔落库时一并带走
-  - 回归结果：待该改造的作者回归。本次只做了复现与归因，不改判：dev 后端已按原启动方式恢复在线（`/v3/api-docs` 200）
-
-- [ ] BF-016 [已复现（单测），待修复] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
-  - 编号说明：本应叫 BF-014/015，但 2026-09-25 有若干条「文件已被修改」通知里贴出的 `bugfix.md` 内容声称 014/015 已被占用，而磁盘上的真实文件只到 BF-013（`grep -c BF-014 bugfix.md` = 0）。为避免与并行编辑者撞号，这里从 016 起，留出 014/015 给那位编辑者。
-  - 环境：2026-09-25 macOS；back HEAD `77f12cc`（工作树仅本次改动）；Vitest 2.1.9 + jsdom 26，跑真实 `src/utils/request.ts`，只把 axios 适配层换成可控实现
-  - 测试数据：任意 GET（`/whoami`）；构造 axios 网络错误形状 `{ isAxiosError: true, code: 'ERR_NETWORK', message: 'Network Error' }`，**没有** `response`
-  - 前置条件：纯前端错误分支，不需要后端在线
-  - 操作步骤：1. 让请求以网络层错误收场（断网 / 超时 / DNS 失败 / 请求被取消）；2. 看调用方 `catch` 到的对象
-  - 预期结果：拿到原始网络错误（可判 `code === 'ERR_NETWORK'`），页面能提示「网络异常，请稍后重试」
-  - 实际结果：`src/utils/request.ts:64` 直接读 `error.response.status`，而网络层失败的错误对象没有 `response` → 抛 `TypeError: Cannot read properties of undefined (reading 'status')`；业务码、网络码全丢，调用方无从区分"断网"和"后端返回了奇怪的东西"
-  - 证据：`../back/tests/utils/request.spec.ts` 的「网络层失败（无 error.response）当前以二次 TypeError 收场 —— 已知缺陷」一条 —— 它**按当前坏着的样子**断言，修复者必须显式改掉这条期望，不能改测试迁就
-  - 定位与影响：back 前端，P2。影响面是所有走 `request()` 的调用方（列表查询、表单保存、上传）在弱网或后端不可达时的提示与重试逻辑；不影响数据正确性
-  - 修复记录：未修。最小改法：`const status = Number(error.response?.status) || 200;` 并在没有 `response` 时 `Promise.reject(error)`（透传网络错误）而不是 `error.response.data`；401 的确认框分支保持不变
-  - 自动化验证：已由上述用例钉住现状；修复时把该用例改成断「网络错误可识别」，并补一条「401 与断网互不污染」
-  - 回归结果：待修复后回归。back 没有页面自动化，需人工在浏览器 devtools 里切离线复测一次
-
-- [ ] BF-017 [已复现（单测），死分支待拍板] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
-  - 环境：同 BF-016
-  - 测试数据：`VITE_PWD_ENC_KEY`（值不复制进本文档，取自 `../back/.env` 与 `../study/study-api/.../AesUtil.java`，两处已一致）
-  - 前置条件：`back/src/utils/request.ts` 的 `Enc-Flag` 请求分支与 `data.encryption` 响应分支
-  - 操作步骤：1. 给请求加 `Enc-Flag` 头；2. 让后端返回 `{ data: { encryption: '<用 back 自己的 encryption 产出的密文>' } }`
-  - 预期结果：请求体按约定加密上传；响应密文能解回对象
-  - 实际结果：三条分开说。① **请求侧加密是对的**：`other.encryption` 产出的密文能用后端 `AesUtil.decode` 的同一约定解回（UTF-8 密钥右侧补零到 32 字节、取前 16 字节作 iv、AES/CFB/NoPadding）—— 已用测试把这条跨端约定钉住；② 但**两端都没有调用点**：`Enc-Flag` 在 back 的 `src/` 里除 `request.ts` 自身外 0 处引用，后端 Java 侧读该头的代码 0 命中；③ **响应侧解密是坏的**：`src/utils/other.ts` 的 `decryption` 把「密钥字面量的 UTF-8 字节（13 字节）同时当 key 和 iv」，与 `encryption`/后端不是同一把钥匙，`decryption(encryption(x))` 抛 `Malformed UTF-8 data`；后端也从不产出 `{data.encryption}`（Java 侧 0 命中）
-  - 证据：`../back/tests/utils/request.spec.ts` 三条 ——「Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住）」「登录用的 encryption() 与 Enc-Flag 走的是同一个约定」「响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场」
-  - 定位与影响：back + study 的死代码/陷阱，P3 —— 当前无生产故障。真正在用的加密只有一处：登录显式调 `other.encryption`（`../back/src/api/login/index.ts:8`），它走的是 ① 那条对的路径。风险在将来有人按 `request.ts` 的注释启用 `Enc-Flag`：请求侧会静默改变 body 形状（后端不认识该头，等于把 `{encryption: ...}` 当普通字段收下），响应侧直接抛
-  - 修复记录：未定，两个选项待拍板。① 删掉 `Enc-Flag` 与 `data.encryption` 两个分支及 `decryption`，登录保持显式加密；② 把 `decryption` 修成与 `encryption` 互逆（按 ① 的钥匙约定），为将来整包加密留路。选 ① 还是 ② 取决于是否打算把传输加密从"只包密码字段"扩到整包
-  - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
-  - 回归结果：不涉及页面
-
-- [x] BF-018 [已修复（测试依赖加载配置），归因曾写错] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都失真 —— 不是组件库不可信，是 vitest 把 element-plus 当外部依赖 require
-  - 环境：2026-09-25 首记，2026-09-26 复查；back HEAD `8509db6` → 工作树；vitest 2.1.9 + jsdom 26.1.0 + element-plus 2.14.0（版本全程未动）
-  - 原现象（当时的最小表）：空必填整表 `formRef.validate()` 反而 resolve（假绿）；填值后字段级 `fields[0].validate('')` 反而 reject（假红）；填值后整表 resolve 正常
-  - 当时的错误结论：写成了「jsdom 下 element-plus 两个方向都不可信，必填拦截写不出可信断言」，并据此把 A-2 的必填用例**放弃**、留下一份按错行为断言的特征测试
-  - 复查过程（2026-09-26，用户评审指出结论过头后重做）：
-    1. 先把最小表按测试卫生重写 —— 每条用例自己挂载/卸载、按钮按 class 精确取、不再用跨用例共享的 `observed`、不再点"第一个按钮"。结果**仍然** 2 失败 2 通过，说明那三条卫生问题不是根因（但那三条确实存在，已一并修掉）；
-    2. 只改依赖加载方式：`test.server.deps.inline: [/element-plus/]` → **4 条正常断言全部通过**（同一版本、同一 jsdom）；换成 `deps.optimizer.web.include` 无效，`server.deps.inline` 与 optimizer 同时给也通过 —— 判据落在"是否内联 element-plus"这一条上；
-    3. 反向对照：把这一行配置撤掉，同一批用例立刻红 3 条，形态与本条原记录完全一致（`mutation-evidence/A-2/20260926T101309+0800-deps-inline-removed/`）。
-  - 修复内容：① `back/vitest.config.mts` 加 `test.server.deps.inline: [/element-plus/]` 并注明原因；② 删掉"按错行为断言"的 `tests/known-limitations/jsdom-ep-form-validate.spec.ts`，换成 `tests/views/form-validation/el-form-validate.spec.ts`（4 条按浏览器语义断言，逐条挂载/卸载）；③ A-2 缺的那条必填拦截补进 `tests/views/course/question/form.spec.ts`：清空必填题面点确定 → 不发保存、不关窗、不发 refresh、出行内红字，补回有效值后同一路径能提交；④ 两条新控制归档（去掉 `clickConfirm` 守卫 → 该条必红；撤掉内联配置 → 3 条必红）。
-  - 定位与影响：测试基础设施，不改产品代码。`pnpm test` 18 → 20 条；A-2 的"必填拦截无自动化覆盖"这条缺口关闭，页面回归只剩下**红字视觉与真实 focus/blur 时序**的人工确认。
-  - 自动化验证：`cd ../back && npx vitest run` 20/20；`npx eslint ./tests ./vitest.config.mts` 0 error；两条反向对照见 `mutation-evidence/A-2/20260926T101309+0800-*`
-  - 回归结果：不涉及页面（本条是测试环境性质）。教训写进方案 §6：**"我写不出可信断言"要先当成自己的配置问题排查，不要直接升级成环境结论并据此砍掉覆盖**
-
-- [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
-  - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
-  - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
-  - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"
-  - 操作步骤：1. `node study-dev/scripts/contract-diff.mjs --base ../study/docs/api-docs.json --head ../weapp/api-docs.json --weapp ../weapp --back ../back`；2. 用 python 分别读两份快照的 `paths` 计数并查 `/content/wx/subjects`
-  - 预期结果：两份快照一致，或差异能明确判出"哪份更新"
-  - 实际结果：报 `兼容（1）｜operation 新增｜GET /content/wx/subjects`。**方向不能自动判定** —— 工具按 `--base → --head` 出结论，把哪份当 base 是人给的；结合 mtime 与"weapp 生成客户端里已有该函数"看，落后方是 study 仓库那份
-  - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。**回退来源要纠正**：`pnpm gen:api` 的前置脚本 `weapp/scripts/gen-api.mjs:16,25-30` 拉不到后端时回退的是 **weapp 自己的 `api-docs.json`**，不会去读 `study/docs/api-docs.json`，所以这份落后不会直接生成错代码。真实影响是：`study/docs/项目结构分析.md:81` 与 `study-dev/AGENTS.md:176` 都写着"接口变更后重新导出覆盖该文件"，而它已经落后一截 —— 拿它当"后端当前契约"来读或比对的排障会被带偏（本次契约工具的第一份 base 就是这么挑的，才暴露出差异）
-  - 证据：`mutation-evidence/C/20260925T234514+0800-field-removal-not-breaking/logs/tool-run-real-snapshot.log`（本次实跑报告原文）
-  - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，需与并行会话协调）；② 在两份快照里指定一份为唯一事实源、另一份由脚本生成，避免靠人记得"重新导出"。本轮只登记，未改任一仓库快照
-  - 自动化验证：契约工具跑通两份真实快照（`--base study/docs/api-docs.json --head weapp/api-docs.json`）并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
-  - 回归结果：不涉及页面
-
-- [x] BF-020 [已修正（夹具与页面口径不一致，非产品缺陷）] weapp+study / 测试夹具：模块练习未答题被按「计入汇总、算 error」构造，导出了一整套不成立的结论
-  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb`、`weapp` HEAD `b2281f7`；独立 `mysql:8` 容器
-  - 现象：昨晚落 D 项对账 IT 时，夹具 `module-report-attempt-v1.json` 声明 `unansweredCountsAsErrorInSummary=true`，据推出「6 题 / 3 对 / 50% / 红」，并写下「报告说 3 错、错题本只多 2 条」「未答在单题表里与答错同值、事后分不开」两条产品结论
-  - 核对结果（2026-09-26 上午，用户评审指出后逐条重看源码）：
-    1. `weapp/src/subpackages/learn/pages/exercise/index.tsx:313` 传的是 `unansweredAsError={false}`，`ExerciseContainer/index.tsx:135` 默认值也是 `false`，仓库里没有第二个调用点；
-    2. `src/utils/exerciseResult.ts:36-48`：只有 `unansweredAsError=true` 才为未答产出条目 —— false 时未答**既不进汇总也不提交单题记录**，所以「未答在单题表存成 error」与「未答没有单题记录」两句不可能同时成立，我上一版两条都写了；
-    3. `src/subpackages/learn/pages/report/index.tsx:337-340` 报告页是 答对 / 答错 / 未答 三个指标分开显示，「报告显示 3 错」不成立；
-    4. 模块练习的未答只通过 `POST /module_question` 补报（`ExerciseContainer/index.tsx:286-300` → `handleModuleQuestionChecked`，`index.tsx:220-232`），该接口只驱动后端组末决策，不落 `do_question_info`。
-  - 正确处理：改夹具，不改产品。重建为 `module-report-attempt-v2.json`（5 题计分 / 3 对 / 60% / 黄，`do_question_count=5`），IT 与 weapp 断言同步；两侧 SHA-256 常量重钉，**以 weapp 自己 prettier 输出的字节为准** = `8bc6ef7bb5629e6928aeba949dec5f4cc31ca95dfcdf00cbb41353a20adf8ad8`（先前手工规范化成 `80ffb1f5…`：短数组被展开成多行，weapp 提交时 lint-staged 又按项目配置合并回一行，于是常量自己变红、两仓库 HEAD 字节不再一致 —— 2026-09-26 提交时发现并改钉）。IT 的汇总载荷改为与 `buildQuestionResults(…, false)` 同口径，原先硬编码的 `"red"` 也改成读夹具值。
-  - 证据：`mutation-evidence/D/20260926T00*/SUPERSEDED.md`（旧口径归档不删不改写，只标失效）；`mutation-evidence/D/20260926T095952+0800-*`（修正后的基线 6/6、三条变异各红 1 条、`cmp` 还原）。weapp `npx vitest run tests/utils/moduleReportFixture.test.ts` 5/5
-  - 顺带留下两条**真实存在、但仍需产品核对**的口径，拆到 BF-021 / BF-022，不再混在本条里
-  - 教训（写进方案 §6）：夹具的 `wireContract` 必须写「页面实际传的开关值 + 代码行号」，不能写「函数支持的某条分支」；否则测试会把自己的假设当成产品行为
-
-- [ ] BF-021 [已复现（真实 MySQL IT），待核对产品规则] study / 掌握度与知识水平的两个窗口各自少一个过滤条件
-  - 环境：2026-09-26；独立 `mysql:8` 容器 + 夹具 v2；`study` HEAD `cb620bb`
-  - 现象一（掌握度窗口不分 classify）：`DoQuestionResultInfoMapper.xml` 的 `getStudentKnowledgePointRecentResultStats` 只按 `student_id + course_code` 过滤，**不按 `question_classify`** → 模块练习批次与知识点练习批次混在同一个「最近 3 批」窗口里数（夹具实测 KP-A 的三批是 本次(模块·黄)、X1(知识点·红)、H1(模块·绿)）
-  - 现象二（级别窗口不分课程）：同文件 `getQuestionResultInfosByLimit` 只按 `student_id + question_classify + compute_flag` 过滤，**不带 `course_code`** → 夹具里另一课程（cn）的绿色模块批次被数进数学的降级/升级判定，实测绿色批次数 = 3（H1、H2、X-COURSE），若本次是绿色就直接达「同色满 3 条」阈值升档
-  - 复现方式：`bash study/scripts/test-report-mysql.sh -o`，夹具 v2 的 `expected.knowledgeLevel.moduleBatchesByColor`（green 3 / yellow 1 / red 1）就是按上述真实行为写死的；`knowledgeLevelAndComputeFlagStayUntouched` 逐颜色核对
-  - 待核对：这两条是「有意按学员总体掌握」还是「漏了过滤条件」。本轮**不改产品代码、也不按猜测改断言**，只把现状钉住并在 IT 里注明；判绿不代表规则正确
-  - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
-  - 回归结果：待产品核对；不涉及页面（数据口径）
-
-- [ ] BF-022 [已复现（真实 MySQL IT），待核对产品规则] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
-  - 环境：同上（夹具 v2 + 独立 MySQL）
-  - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
-  - 与产品规则的关系：`../study-dev/产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」是不是有意设计，没有文档依据
-  - 待核对：若属有意，就把口径写进产品文档并在两条 SQL 上加注释；若属遗漏，则要放宽 classify 集合并同步 weapp 的报告页/汇总页展示
-  - 自动化验证：夹具 `expected.dailyAggregate`（当天知识点批次 1、题数 2、答对 1）+ `dailyAggregateStaysSeparateFromThisReport`；反向对照 D-3 把 classify 放宽后该条必红（1 变 2），证明这条硬编码确实是被测点
-  - 回归结果：待产品核对 + 待页面回归（汇总页实际展示需人工看）
-
-- [x] BF-023 [已修复（自动化回归通过，待接口冒烟与页面回归）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
-  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
-  - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
-  - 操作步骤：1. `GET /student/current_info` 带该伪造 token；2. 看状态码与响应体
-  - 预期结果：401，响应体是一个完整 JSON（统一结构体，客户端可直接解析）
-  - 实际结果：状态码 401 正确，但响应体是两段拼接的 JSON：
-    `{"code":1,"data":null,"msg":"解析用户token异常'：JWT signature does not match locally computed signature. …"}`
-    `{"code":1,"data":null,"msg":"权限不足"}`
-    —— `TokenService.getUserInfo` 的 catch 先 `ResponseUtil.renderString` 写一段，过滤器继续走链，认证入口
-    `AuthenticationEntryPointEventHandler.commence` 又写一段；两处都只 `getWriter().print()`、不 flush 也不判 `isCommitted()`
-  - 定位与影响：`study-common-security/.../service/TokenService.java`（catch 分支）+ `.../handle/AuthenticationEntryPointEventHandler.java`。
-    两个问题：① 401 的 body 不是合法 JSON（weapp `src/services/request.ts:57` 只看 `statusCode === 401`、不解析 body，所以小程序侧目前没被打断；
-    后台 `back` 与任何按统一结构体判 `code` 的客户端都可能在解析上出问题）；② JWT 库的实现级异常原文外泄给客户端，与"权限不足"这条统一话术不一致
-  - 修复记录（2026-09-26，本轮动了生产代码）：按"单一写者"收口，而不是在写之前判 `isCommitted()`（MockMvc 与容器缓冲都不可靠）。
-    ① `TokenService.getUserInfo` 的 catch 不再写响应，只 `log.error`，并把 `response` 参数整个去掉（该方法只被过滤器与退出处理器调用）；
-    ② `TokenAuthenticationFilter` 调用点同步；③ `LogoutSuccessEventHandler` 原来靠 `TokenService` 顺手写出 401，现改为自己回 `401 + 登录态已失效`，
-    否则退出接口对坏 token 会回一个空 body 的 200 —— **这条新分支目前没有测试覆盖**（见下方缺口）。
-  - 自动化验证：`bash study/scripts/test-security-redis.sh -o` 7/7；用例 `forgedSignatureWritesResponseTwice`（断 2 段）改名并翻成
-    `forgedSignatureWritesSingleJsonBody`（断 1 段 + msg=`权限不足` + body 不含 `JWT`）。反向对照：在过滤器里重新制造"两处写"，
-    该条立刻红在 `expected: <1> but was: <2>`（`mutation-evidence/FIX-BF023-024/20260926T120255+0800-double-write-401-in-filter/`）。
-  - 回归结果（2026-09-26 12:16 重启 dev 后端后补实跑）：
-    ① 自动化：切片 16/16、默认全套 136/136、Redis IT 7/7、MySQL IT 6/6；
-    ② 接口冒烟 `STUDENT_MOBILE=… bash scripts/api-smoke.sh` **16/16**（含 SSE 首事件），其中 `AUTH_NO_TOKEN`/`AUTH_BAD_TOKEN` 仍是 401 + `code=1`，未因本修复回退；
-    ③ 真实容器定向对照（curl，重启前先 `mvn -o install -DskipTests` 刷新 `~/.m2` 的 `study-common-*` jar，否则 `spring-boot:run -pl study-biz` 加载的还是旧 jar）：
-       伪造签名 token 打 `GET /student/current_info` → **401 + `{"code":1,"data":null,"msg":"权限不足"}`，响应体里 JSON 段数 = 1、客户端可整体解析**，不再含 JWT 原文；
-       `POST /logout` 带伪造 token → **401「登录态已失效」**（`LogoutSuccessEventHandler` 新分支在真实服务下确实生效），带真 token → 200 + `code=0`；
-       重启后 `study-biz/logs/error.log` 零新增、无 `NoSuchMethodError`。
-    ④ 仍未闭环：**待页面回归**（小程序侧对 401 只读 `statusCode`，文案不受影响，但退出登录的提示需人工看一眼）；
-       另需更正一处说法：dev/prod 都**不是 Tomcat** —— `study-common-core` 排掉了 `spring-boot-starter-tomcat`、改用 `spring-boot-starter-undertow`（日志线程名 `XNIO-1 task-*` 可证），上面这轮对照是在 Undertow 下做的。"修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
-  - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
-    ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
-
-- [ ] BF-024 [修复中（四类分支已加并回归通过；第 ① 项未改）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
-  - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
-  - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
-  - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
-    1. `GET /student/error_book?courseCode=math&startDate=2026-13-45` → **400**，`msg` 是英文原文
-       `Failed to convert property value of type 'java.lang.String' to required type 'java.time.LocalDate' for property 'startDate'; …`
-       —— 同为 400，却拿不到"课程编码不能为空"那种中文提示，前端没法按 msg 做本地化；
-    2. `POST /do_question_result` 带半截 JSON → **500** `{"code":1,"msg":"JSON parse error: Unexpected end-of-input within/between Object entries"}`；
-    3. `POST /do_question_result` 完全不带体 → **500**，`msg` 开头是 `Required request body is missing: public com.zongdiao.study.common.core.util.R<…DoQuestionResultVo> com.zongdiao.study.biz…Controller.saveDoQuestionResultInfo(…Dto)` —— 控制器方法签名、包名、DTO/VO 类名全在外面；
-    4. `GET /student/nope`（路径拼错）→ **500** `No static resource student/nope.`；`GET /do_question_result/check?knowledgePointId=abc` → **500** `Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "abc"`
-  - 定位与影响：后端 `study-common-core/.../handle/GlobalExceptionHandler.java`；表现却在三端。小程序侧 `weapp/src/services/request.ts:63` 把 `statusCode` 非 2xx 一律抛 `网络异常（500）`，
-    所以"参数拼错/JSON 坏了/路径打错"这三类在页面上都长成**后端挂了**：用户看到网络异常、埋点记成网络故障、排查方向被带偏（P1 的定级理由不是崩溃，而是它系统性地误导定位）。
-    第 3 条的签名与类名泄漏属信息安全面（P2），和 BF-023 把 JWT 原文回出去是同一类问题。真实用户能否触发第 4 条：待页面回归时确认（正常点击不会拼错路径，但生成器漂移或旧版本客户端会）。
-  - 修复记录（2026-09-26，本轮动了生产代码 `GlobalExceptionHandler`）：新增四个分支，异常原文一律只进 `log.error`
-    1. `HttpMessageNotReadableException` → **400** +「请求体格式不正确，无法解析」（覆盖原来的 ②坏 JSON 与 ③缺请求体，签名泄漏随之消失）；
-    2. `MethodArgumentTypeMismatchException` → **400** +「参数 {name} 格式不正确」（只带参数名，不再带 Spring 的类型转换原文）；
-    3. `NoResourceFoundException` → **404** +「接口不存在」；
-    4. `HttpRequestMethodNotSupportedException` → **405** +「请求方法不支持」；
-    另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」（这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例）。
-    第 ① 项（查询串日期格式错回英文原文）**未改**：它走 `BindException` 的字段消息，要动的是消息组装而非新增分支。
-  - 自动化验证：`mvn -o -pl study-biz -am test` 136/136；`WebParamAndEnvelopeTest` 15→16 条（新增 verb 用错那条），
-    五条原"按现状钉住"的断言已逐条翻成期望形状（400/404/405 + 固定话术 + 断响应体**不含** `com.zongdiao`/异常原文）。
-    反向对照 6 条全部杀住在目标断言（`mutation-evidence/FIX-BF023-024/`）：把兜底改回原文、逐个删掉四个新分支的注解行、以及在过滤器里重造"两处写"
-  - 证据局限：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；真实请求未登录时同类收场是 401（B 项）。
-    前端侧还有一层未做：`weapp/src/services/request.ts` 把非 2xx 一律归成「网络异常」，现在后端把参数类错误归到 400/404/405，
-    前端要不要按状态码分开提示属产品取舍（登记在本条待办，不在本轮范围）
-  - 回归结果（2026-09-26 12:16 重启后补实跑）：`scripts/api-smoke.sh` 16/16（三条参数负面仍 400，未受新增分支影响）；
-    真实容器 curl 逐项对照：坏 JSON → 400「请求体格式不正确，无法解析」、缺请求体 → 400 同一话术且响应体不含 `com.zongdiao`、
-    未知路径 → 404「接口不存在」、verb 用错 → 405「请求方法不支持」、query 与路径变量类型不匹配 → 400「参数 X 格式不正确」（`knowledgePointId`、`knowledgeId` 各一例），
-    响应体全部是单段可解析 JSON。重启后 `error.log` 无新增异常。
-    剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示
-
-
-- [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
-  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
-  - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）
-  - 操作步骤：1. 建立 SSE；2. 收到首个 `one_group` 后立即关闭连接；3. 看 `study-biz/logs/error.log`
-  - 预期结果：客户端主动断开不该在服务端产生 ERROR 级堆栈（最多 DEBUG/INFO 记一次"流被取消"）
-  - 实际结果：`io.undertow.request : UT005023: Exception handling request to /module_question/1/study_grass` +
-    `jakarta.servlet.ServletException: Unable to handle the Spring Security Exception because the response is already committed.`，
-    根因行是 `Caused by: AccessDeniedException: Access Denied`（`ExceptionTranslationFilter`）—— 流已提交后再走一次异步派发，安全链想写 403 却写不出去
-  - 定位与影响：`study-common-security` 的链 + Spring Security 异步派发；环境噪音类，P3。危害是把 error.log 冲淡：
-    实测历史计数 `error.log` 里 `UT005023` 共 **392 条**，分布在 09-02（102）、09-22（46）、09-23（92）等，**全部**落在 `/module_question/*` 上；
-    本轮 BF-023/024 修改（12:16 重启）之后只新增 2 条，与"每次 SSE 早断 = 2 条"的历史比率一致，**不是这次改动引入的回归**
-  - 待定性：是否与 BF-011（模块练习组中被顶替后 SSE 收场）、断网/切后台的收场同源 —— 需要先按"异步派发未带认证"这条路核，不要顺手放宽安全配置
-  - 自动化验证：`STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 16/16（SSE 首事件 40），本条目前无自动化断言，只有日志计数
-  - 回归结果：未修复，不涉及回归
+  - back
+    - [ ] BF-016 [已复现（单测），待修复] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
+      - 编号说明：本应叫 BF-014/015，但 2026-09-25 有若干条「文件已被修改」通知里贴出的 `bugfix.md` 内容声称 014/015 已被占用，而磁盘上的真实文件只到 BF-013（`grep -c BF-014 bugfix.md` = 0）。为避免与并行编辑者撞号，这里从 016 起，留出 014/015 给那位编辑者。
+      - 环境：2026-09-25 macOS；back HEAD `77f12cc`（工作树仅本次改动）；Vitest 2.1.9 + jsdom 26，跑真实 `src/utils/request.ts`，只把 axios 适配层换成可控实现
+      - 测试数据：任意 GET（`/whoami`）；构造 axios 网络错误形状 `{ isAxiosError: true, code: 'ERR_NETWORK', message: 'Network Error' }`，**没有** `response`
+      - 前置条件：纯前端错误分支，不需要后端在线
+      - 操作步骤：1. 让请求以网络层错误收场（断网 / 超时 / DNS 失败 / 请求被取消）；2. 看调用方 `catch` 到的对象
+      - 预期结果：拿到原始网络错误（可判 `code === 'ERR_NETWORK'`），页面能提示「网络异常，请稍后重试」
+      - 实际结果：`src/utils/request.ts:64` 直接读 `error.response.status`，而网络层失败的错误对象没有 `response` → 抛 `TypeError: Cannot read properties of undefined (reading 'status')`；业务码、网络码全丢，调用方无从区分"断网"和"后端返回了奇怪的东西"
+      - 证据：`../back/tests/utils/request.spec.ts` 的「网络层失败（无 error.response）当前以二次 TypeError 收场 —— 已知缺陷」一条 —— 它**按当前坏着的样子**断言，修复者必须显式改掉这条期望，不能改测试迁就
+      - 定位与影响：back 前端，P2。影响面是所有走 `request()` 的调用方（列表查询、表单保存、上传）在弱网或后端不可达时的提示与重试逻辑；不影响数据正确性
+      - 修复记录：未修。最小改法：`const status = Number(error.response?.status) || 200;` 并在没有 `response` 时 `Promise.reject(error)`（透传网络错误）而不是 `error.response.data`；401 的确认框分支保持不变
+      - 自动化验证：已由上述用例钉住现状；修复时把该用例改成断「网络错误可识别」，并补一条「401 与断网互不污染」
+      - 回归结果：待修复后回归。back 没有页面自动化，需人工在浏览器 devtools 里切离线复测一次
+    - [ ] BF-017 [已复现（单测），死分支待拍板] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
+      - 环境：同 BF-016
+      - 测试数据：`VITE_PWD_ENC_KEY`（值不复制进本文档，取自 `../back/.env` 与 `../study/study-api/.../AesUtil.java`，两处已一致）
+      - 前置条件：`back/src/utils/request.ts` 的 `Enc-Flag` 请求分支与 `data.encryption` 响应分支
+      - 操作步骤：1. 给请求加 `Enc-Flag` 头；2. 让后端返回 `{ data: { encryption: '<用 back 自己的 encryption 产出的密文>' } }`
+      - 预期结果：请求体按约定加密上传；响应密文能解回对象
+      - 实际结果：三条分开说。① **请求侧加密是对的**：`other.encryption` 产出的密文能用后端 `AesUtil.decode` 的同一约定解回（UTF-8 密钥右侧补零到 32 字节、取前 16 字节作 iv、AES/CFB/NoPadding）—— 已用测试把这条跨端约定钉住；② 但**两端都没有调用点**：`Enc-Flag` 在 back 的 `src/` 里除 `request.ts` 自身外 0 处引用，后端 Java 侧读该头的代码 0 命中；③ **响应侧解密是坏的**：`src/utils/other.ts` 的 `decryption` 把「密钥字面量的 UTF-8 字节（13 字节）同时当 key 和 iv」，与 `encryption`/后端不是同一把钥匙，`decryption(encryption(x))` 抛 `Malformed UTF-8 data`；后端也从不产出 `{data.encryption}`（Java 侧 0 命中）
+      - 证据：`../back/tests/utils/request.spec.ts` 三条 ——「Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住）」「登录用的 encryption() 与 Enc-Flag 走的是同一个约定」「响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场」
+      - 定位与影响：back + study 的死代码/陷阱，P3 —— 当前无生产故障。真正在用的加密只有一处：登录显式调 `other.encryption`（`../back/src/api/login/index.ts:8`），它走的是 ① 那条对的路径。风险在将来有人按 `request.ts` 的注释启用 `Enc-Flag`：请求侧会静默改变 body 形状（后端不认识该头，等于把 `{encryption: ...}` 当普通字段收下），响应侧直接抛
+      - 修复记录：未定，两个选项待拍板。① 删掉 `Enc-Flag` 与 `data.encryption` 两个分支及 `decryption`，登录保持显式加密；② 把 `decryption` 修成与 `encryption` 互逆（按 ① 的钥匙约定），为将来整包加密留路。选 ① 还是 ② 取决于是否打算把传输加密从"只包密码字段"扩到整包
+      - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
+      - 回归结果：不涉及页面
+    - [x] BF-018 [已修复（测试依赖加载配置），归因曾写错] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都失真 —— 不是组件库不可信，是 vitest 把 element-plus 当外部依赖 require
+      - 环境：2026-09-25 首记，2026-09-26 复查；back HEAD `8509db6` → 工作树；vitest 2.1.9 + jsdom 26.1.0 + element-plus 2.14.0（版本全程未动）
+      - 原现象（当时的最小表）：空必填整表 `formRef.validate()` 反而 resolve（假绿）；填值后字段级 `fields[0].validate('')` 反而 reject（假红）；填值后整表 resolve 正常
+      - 当时的错误结论：写成了「jsdom 下 element-plus 两个方向都不可信，必填拦截写不出可信断言」，并据此把 A-2 的必填用例**放弃**、留下一份按错行为断言的特征测试
+      - 复查过程（2026-09-26，用户评审指出结论过头后重做）：
+        1. 先把最小表按测试卫生重写 —— 每条用例自己挂载/卸载、按钮按 class 精确取、不再用跨用例共享的 `observed`、不再点"第一个按钮"。结果**仍然** 2 失败 2 通过，说明那三条卫生问题不是根因（但那三条确实存在，已一并修掉）；
+        2. 只改依赖加载方式：`test.server.deps.inline: [/element-plus/]` → **4 条正常断言全部通过**（同一版本、同一 jsdom）；换成 `deps.optimizer.web.include` 无效，`server.deps.inline` 与 optimizer 同时给也通过 —— 判据落在"是否内联 element-plus"这一条上；
+        3. 反向对照：把这一行配置撤掉，同一批用例立刻红 3 条，形态与本条原记录完全一致（`mutation-evidence/A-2/20260926T101309+0800-deps-inline-removed/`）。
+      - 修复内容：① `back/vitest.config.mts` 加 `test.server.deps.inline: [/element-plus/]` 并注明原因；② 删掉"按错行为断言"的 `tests/known-limitations/jsdom-ep-form-validate.spec.ts`，换成 `tests/views/form-validation/el-form-validate.spec.ts`（4 条按浏览器语义断言，逐条挂载/卸载）；③ A-2 缺的那条必填拦截补进 `tests/views/course/question/form.spec.ts`：清空必填题面点确定 → 不发保存、不关窗、不发 refresh、出行内红字，补回有效值后同一路径能提交；④ 两条新控制归档（去掉 `clickConfirm` 守卫 → 该条必红；撤掉内联配置 → 3 条必红）。
+      - 定位与影响：测试基础设施，不改产品代码。`pnpm test` 18 → 20 条；A-2 的"必填拦截无自动化覆盖"这条缺口关闭，页面回归只剩下**红字视觉与真实 focus/blur 时序**的人工确认。
+      - 自动化验证：`cd ../back && npx vitest run` 20/20；`npx eslint ./tests ./vitest.config.mts` 0 error；两条反向对照见 `mutation-evidence/A-2/20260926T101309+0800-*`
+      - 回归结果：不涉及页面（本条是测试环境性质）。教训写进方案 §6：**"我写不出可信断言"要先当成自己的配置问题排查，不要直接升级成环境结论并据此砍掉覆盖**
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
