@@ -355,7 +355,7 @@ Bugfix
        `POST /logout` 带伪造 token → **401「登录态已失效」**（`LogoutSuccessEventHandler` 新分支在真实服务下确实生效），带真 token → 200 + `code=0`；
        重启后 `study-biz/logs/error.log` 零新增、无 `NoSuchMethodError`。
     ④ 仍未闭环：**待页面回归**（小程序侧对 401 只读 `statusCode`，文案不受影响，但退出登录的提示需人工看一眼）；
-       另外"修复前真实 Tomcat 是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
+       另需更正一处说法：dev/prod 都**不是 Tomcat** —— `study-common-core` 排掉了 `spring-boot-starter-tomcat`、改用 `spring-boot-starter-undertow`（日志线程名 `XNIO-1 task-*` 可证），上面这轮对照是在 Undertow 下做的。"修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
   - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
     ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
 
