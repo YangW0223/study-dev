@@ -392,6 +392,21 @@ Bugfix
     剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）、③ 前端 4xx 分提示
 
 
+- [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
+  - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
+  - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）
+  - 操作步骤：1. 建立 SSE；2. 收到首个 `one_group` 后立即关闭连接；3. 看 `study-biz/logs/error.log`
+  - 预期结果：客户端主动断开不该在服务端产生 ERROR 级堆栈（最多 DEBUG/INFO 记一次"流被取消"）
+  - 实际结果：`io.undertow.request : UT005023: Exception handling request to /module_question/1/study_grass` +
+    `jakarta.servlet.ServletException: Unable to handle the Spring Security Exception because the response is already committed.`，
+    根因行是 `Caused by: AccessDeniedException: Access Denied`（`ExceptionTranslationFilter`）—— 流已提交后再走一次异步派发，安全链想写 403 却写不出去
+  - 定位与影响：`study-common-security` 的链 + Spring Security 异步派发；环境噪音类，P3。危害是把 error.log 冲淡：
+    实测历史计数 `error.log` 里 `UT005023` 共 **392 条**，分布在 09-02（102）、09-22（46）、09-23（92）等，**全部**落在 `/module_question/*` 上；
+    本轮 BF-023/024 修改（12:16 重启）之后只新增 2 条，与"每次 SSE 早断 = 2 条"的历史比率一致，**不是这次改动引入的回归**
+  - 待定性：是否与 BF-011（模块练习组中被顶替后 SSE 收场）、断网/切后台的收场同源 —— 需要先按"异步派发未带认证"这条路核，不要顺手放宽安全配置
+  - 自动化验证：`STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 16/16（SSE 首事件 40），本条目前无自动化断言，只有日志计数
+  - 回归结果：未修复，不涉及回归
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 
