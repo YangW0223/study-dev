@@ -1,0 +1,11 @@
+--- /tmp/c2-controls/c2-format-change-as-breaking/orig.mjs	2026-09-26 10:03:17
++++ scripts/contract-diff.mjs	2026-09-26 10:03:17
+@@ -261,7 +261,7 @@
+         before.meta.type === entry.meta.type &&
+         (before.meta.format ?? null) !== (entry.meta.format ?? null);
+       findings.push({
+-        level: formatOnly ? MANUAL : BREAKING,
++        level: BREAKING,
+         kind: formatOnly ? "字段格式变化" : "字段类型变化",
+         path: key,
+         detail: formatOnly

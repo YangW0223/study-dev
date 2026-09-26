@@ -1,0 +1,8 @@
+变异后（副本 /private/tmp/sd-mut-c2-opaque-to-guessing，命令 `node --test scripts/tests/contract-diff.test.mjs`）
+基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
+变异后  ℹ pass 14 ℹ fail 2 ℹ skipped 1
+恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
+红掉的用例：
+  ✖ ① 组合 schema 与未解析引用一律交人工，不乱判兼容 (1.145208ms)
+  ✖ ① 递归 $ref 不许栈溢出，落到人工确认 (0.154458ms)
+（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）

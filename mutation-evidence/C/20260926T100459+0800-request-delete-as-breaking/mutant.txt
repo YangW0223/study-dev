@@ -1,0 +1,7 @@
+变异后（副本 /private/tmp/sd-mut-c2-request-delete-as-breaking，命令 `node --test scripts/tests/contract-diff.test.mjs`）
+基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
+变异后  ℹ pass 15 ℹ fail 1 ℹ skipped 1
+恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
+红掉的用例：
+  ✖ ① 请求侧删字段交人工（老客户端还在传），响应侧删字段才算破坏性 (0.42575ms)
+（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）

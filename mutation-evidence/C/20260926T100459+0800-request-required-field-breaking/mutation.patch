@@ -1,0 +1,11 @@
+--- /tmp/c2-controls/c2-request-required-field-breaking/orig.mjs	2026-09-26 10:03:16
++++ scripts/contract-diff.mjs	2026-09-26 10:03:16
+@@ -226,7 +226,7 @@
+       // 请求侧新增必填 = 老请求会被拒；响应侧新增只是多给一个字段，读端可忽略。
+       const requestSide = direction === "request";
+       findings.push({
+-        level: requestSide && entry.required ? BREAKING : NON_BREAKING,
++        level: NON_BREAKING,
+         kind: "字段新增",
+         path: key,
+         detail: requestSide

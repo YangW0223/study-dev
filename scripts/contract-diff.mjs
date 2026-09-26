@@ -40,7 +40,7 @@ const MANUAL = "需人工确认";
 export const SUPPORTED = [
   "operation 增删",
   "参数位置/必填",
-  "字段类型/可空",
+  "字段类型/可空/新增/删除（含嵌套对象逐层）",
   "枚举扩缩",
 ];
 export const UNSUPPORTED_HINT =
@@ -134,10 +134,15 @@ function readResponses(op, doc) {
 const OPAQUE_KEYS = ["oneOf", "anyOf", "allOf"];
 
 /** 解析到"字段名 → {type, nullable, enum}"的扁平视图；解析不动就标 opaque。 */
-export function describeSchema(raw, doc, depth = 0) {
+export function describeSchema(raw, doc, depth = 0, seen = null) {
   let schema = raw;
+  // 自指/互指 schema（节点树、评论树等）会无限展开；撞到重名就停下交人工，
+  // 而不是 RangeError 把整份报告带崩。
+  const visited = seen ?? new Set();
   if (schema?.$ref) {
     const name = schema.$ref.split("/").pop();
+    if (visited.has(name)) return { opaque: `递归引用 ${name}` };
+    visited.add(name);
     schema = doc?.components?.schemas?.[name] ?? { unresolvedRef: name };
   }
   if (!schema || typeof schema !== "object") return { opaque: "空 schema" };
@@ -146,7 +151,7 @@ export function describeSchema(raw, doc, depth = 0) {
   if (schema.type === "array") {
     return {
       kind: "array",
-      items: describeSchema(schema.items ?? {}, doc, depth + 1),
+      items: describeSchema(schema.items ?? {}, doc, depth + 1, visited),
     };
   }
   const props = schema.properties;
@@ -161,6 +166,7 @@ export function describeSchema(raw, doc, depth = 0) {
     return {
       kind: "scalar",
       type,
+      format: schema.format ?? null,
       nullable: Boolean(schema.nullable),
       enum: schema.enum ?? null,
     };
@@ -168,7 +174,7 @@ export function describeSchema(raw, doc, depth = 0) {
   const fields = new Map();
   for (const [name, sub] of Object.entries(props)) {
     fields.set(name, {
-      meta: describeSchema(sub ?? {}, doc, depth + 1),
+      meta: describeSchema(sub ?? {}, doc, depth + 1, visited),
       required: (schema.required ?? []).includes(name),
     });
   }
@@ -183,9 +189,11 @@ export function describeSchema(raw, doc, depth = 0) {
 const typeName = (meta) =>
   meta.kind === "array"
     ? `array<${typeName(meta.items)}>`
-    : (meta.opaque ?? meta.type);
+    : (meta.opaque ??
+      (meta.format ? `${meta.type}|format=${meta.format}` : meta.type) ??
+      "未知结构");
 
-function diffFields(base, head, doc, prefix, findings) {
+function diffFields(base, head, doc, prefix, findings, direction = "response") {
   if (!base?.fields || !head?.fields) {
     if (
       (base?.opaque ?? null) !== (head?.opaque ?? null) ||
@@ -215,11 +223,15 @@ function diffFields(base, head, doc, prefix, findings) {
       continue;
     }
     if (!before) {
+      // 请求侧新增必填 = 老请求会被拒；响应侧新增只是多给一个字段，读端可忽略。
+      const requestSide = direction === "request";
       findings.push({
-        level: entry.required ? NON_BREAKING : NON_BREAKING,
+        level: requestSide && entry.required ? BREAKING : NON_BREAKING,
         kind: "字段新增",
         path: key,
-        detail: `类型 ${typeName(entry.meta)}${entry.required ? "（必填）" : ""}`,
+        detail: requestSide
+          ? `类型 ${typeName(entry.meta)}${entry.required ? "（必填 → 老请求会被拒）" : "（可选）"}`
+          : `类型 ${typeName(entry.meta)}${entry.required ? "（必填）" : ""}`,
       });
       continue;
     }
@@ -231,12 +243,30 @@ function diffFields(base, head, doc, prefix, findings) {
         detail: `${before.required} → ${entry.required}`,
       });
     }
+    if (before.meta.kind === "object" && entry.meta.kind === "object") {
+      // 两侧都是对象就逐层下去比：嵌套字段的删除/新增/类型变化不能再静默
+      diffFields(
+        { fields: before.meta.fields },
+        { fields: entry.meta.fields },
+        doc,
+        key,
+        findings,
+        direction,
+      );
+    }
     if (typeName(before.meta) !== typeName(entry.meta)) {
+      const formatOnly =
+        before.meta.type &&
+        entry.meta.type &&
+        before.meta.type === entry.meta.type &&
+        (before.meta.format ?? null) !== (entry.meta.format ?? null);
       findings.push({
-        level: BREAKING,
-        kind: "字段类型变化",
+        level: formatOnly ? MANUAL : BREAKING,
+        kind: formatOnly ? "字段格式变化" : "字段类型变化",
         path: key,
-        detail: `${typeName(before.meta)} → ${typeName(entry.meta)}`,
+        detail: formatOnly
+          ? `format ${before.meta.format ?? "无"} → ${entry.meta.format ?? "无"}（type 没变，值形状可能变）`
+          : `${typeName(before.meta)} → ${typeName(entry.meta)}`,
       });
     }
     if (before.meta.nullable !== entry.meta.nullable) {
@@ -252,10 +282,11 @@ function diffFields(base, head, doc, prefix, findings) {
   for (const name of base.fields.keys()) {
     if (!head.fields.has(name)) {
       findings.push({
-        level: BREAKING,
-        kind: "字段删除",
+        // 请求侧删字段：老客户端还在传，服务端是否忽略要人判
+        level: direction === "request" ? MANUAL : BREAKING,
+        kind: direction === "request" ? "请求字段删除" : "字段删除",
         path: `${prefix}.${name}`,
-        detail: "消费端读到的会是 undefined",
+        detail: direction === "request" ? "老客户端仍会发送，确认服务端处理" : "消费端读到的会是 undefined",
       });
     }
   }
@@ -320,7 +351,7 @@ function diffOperation(key, baseOp, headOp, doc, findings) {
       });
     }
   }
-  diffFields(baseOp.request, headOp.request, doc, `${key} req`, findings);
+  diffFields(baseOp.request, headOp.request, doc, `${key} req`, findings, "request");
   for (const [status, headRes] of headOp.responses) {
     diffFields(
       baseOp.responses.get(status) ?? null,
@@ -328,6 +359,7 @@ function diffOperation(key, baseOp, headOp, doc, findings) {
       doc,
       `${key} res[${status}]`,
       findings,
+      "response",
     );
   }
   for (const status of baseOp.responses.keys()) {

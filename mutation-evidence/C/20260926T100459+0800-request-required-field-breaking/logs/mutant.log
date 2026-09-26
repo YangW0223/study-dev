@@ -1,0 +1,48 @@
+✔ ① 响应字段删除 = 破坏性 (0.661333ms)
+✔ ① 字段类型变化与可空性变化 = 破坏性 (0.097417ms)
+✔ ① 请求参数新增必填 = 破坏性；新增可选 = 兼容 (0.317958ms)
+✔ ① 枚举扩展进"需人工确认"，收缩算破坏性 (0.108042ms)
+✔ ① operation 删除 = 破坏性，新增 = 兼容 (0.0735ms)
+✔ ① 组合 schema 与未解析引用一律交人工，不乱判兼容 (0.111291ms)
+✔ ① 只有顺序变化不算差异 (0.066833ms)
+✔ ② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移" (1.775083ms)
+✔ ② 缺目录时按空树比，不抛异常 (0.288583ms)
+✔ ③ 搜不到引用时明确写"不等于无影响" (0.139584ms)
+﹣ ③ 能按路径字面量与生成函数名定位消费点 (0.113375ms) # 本副本找不到 /private/tmp/weapp/（隔离副本属正常情况），不算通过也不算失败
+✖ ① 请求体新增必填字段 = 破坏性；新增可选 = 兼容 (0.429167ms)
+✔ ① 嵌套响应字段删除要报破坏性，不许静默 (0.078333ms)
+✔ ① format 变化进"需人工确认"，既不静默也不冒充精判 (0.073833ms)
+✔ ① 递归 $ref 不许栈溢出，落到人工确认 (0.158792ms)
+✔ ① 请求侧删字段交人工（老客户端还在传），响应侧删字段才算破坏性 (0.052292ms)
+✔ 工具自身声明能力边界 (0.027667ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 39.567042
+
+✖ failing tests:
+
+test at scripts/tests/contract-diff.test.mjs:264:1
+✖ ① 请求体新增必填字段 = 破坏性；新增可选 = 兼容 (0.429167ms)
+  AssertionError [ERR_ASSERTION]: 请求体新增必填字段不能判兼容：老请求会被后端拒
+  
+  '兼容' !== '破坏性'
+  
+      at TestContext.<anonymous> (file:///private/tmp/sd-mut-c2-request-required-field-breaking/scripts/tests/contract-diff.test.mjs:280:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '兼容',
+    expected: '破坏性',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

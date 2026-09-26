@@ -1,0 +1,48 @@
+✔ ① 响应字段删除 = 破坏性 (0.6645ms)
+✔ ① 字段类型变化与可空性变化 = 破坏性 (0.0925ms)
+✔ ① 请求参数新增必填 = 破坏性；新增可选 = 兼容 (0.308125ms)
+✔ ① 枚举扩展进"需人工确认"，收缩算破坏性 (0.10675ms)
+✔ ① operation 删除 = 破坏性，新增 = 兼容 (0.074542ms)
+✔ ① 组合 schema 与未解析引用一律交人工，不乱判兼容 (0.111083ms)
+✔ ① 只有顺序变化不算差异 (0.065166ms)
+✔ ② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移" (2.137959ms)
+✔ ② 缺目录时按空树比，不抛异常 (0.291ms)
+✔ ③ 搜不到引用时明确写"不等于无影响" (0.157917ms)
+﹣ ③ 能按路径字面量与生成函数名定位消费点 (0.121834ms) # 本副本找不到 /private/tmp/weapp/（隔离副本属正常情况），不算通过也不算失败
+✔ ① 请求体新增必填字段 = 破坏性；新增可选 = 兼容 (0.093ms)
+✖ ① 嵌套响应字段删除要报破坏性，不许静默 (0.408334ms)
+✔ ① format 变化进"需人工确认"，既不静默也不冒充精判 (0.059875ms)
+✔ ① 递归 $ref 不许栈溢出，落到人工确认 (0.134875ms)
+✔ ① 请求侧删字段交人工（老客户端还在传），响应侧删字段才算破坏性 (0.049ms)
+✔ 工具自身声明能力边界 (0.028875ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 42.12475
+
+✖ failing tests:
+
+test at scripts/tests/contract-diff.test.mjs:289:1
+✖ ① 嵌套响应字段删除要报破坏性，不许静默 (0.408334ms)
+  AssertionError [ERR_ASSERTION]: 嵌套层的删除必须被抓到，实际 finding：[]
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///private/tmp/sd-mut-c2-nested-recursion-disabled/scripts/tests/contract-diff.test.mjs:301:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

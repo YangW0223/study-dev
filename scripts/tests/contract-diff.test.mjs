@@ -259,11 +259,133 @@ test("③ 能按路径字面量与生成函数名定位消费点", (t) => {
   );
 });
 
+// —— 以下四条是 2026-09-26 评审追加的反例：先有红测，再修实现（每条都对应一次真实漏报/误判）——
+
+test("① 请求体新增必填字段 = 破坏性；新增可选 = 兼容", () => {
+  const bodyDoc = (props, required) =>
+    doc({
+      "/a": {
+        post: {
+          requestBody: {
+            content: { "application/json": { schema: { type: "object", properties: props, required } } },
+          },
+          responses: {},
+        },
+      },
+    });
+  const base = bodyDoc({ x: { type: "string" } }, ["x"]);
+  const head = bodyDoc({ x: { type: "string" }, need: { type: "string" } }, ["x", "need"]);
+  const strict = find(diffDocs(base, head), "字段新增");
+  assert.equal(strict.length, 1);
+  assert.equal(strict[0].level, "破坏性", "请求体新增必填字段不能判兼容：老请求会被后端拒");
+
+  const loose = find(
+    diffDocs(base, bodyDoc({ x: { type: "string" }, opt: { type: "string" } }, ["x"])),
+    "字段新增"
+  );
+  assert.equal(loose[0].level, "兼容", "请求体新增可选字段仍算兼容");
+});
+
+test("① 嵌套响应字段删除要报破坏性，不许静默", () => {
+  const nest = (inner) =>
+    doc({
+      "/a": op({
+        req: { properties: { obj: { type: "object", properties: inner } } },
+      }),
+    });
+  const findings = diffDocs(
+    nest({ a: { type: "string" }, gone: { type: "string" } }),
+    nest({ a: { type: "string" } })
+  );
+  const removed = find(findings, "字段删除");
+  assert.equal(removed.length, 1, `嵌套层的删除必须被抓到，实际 finding：${JSON.stringify(findings)}`);
+  assert.equal(removed[0].level, "破坏性");
+  assert.ok(removed[0].path.endsWith("obj.gone"), `路径要指到嵌套层，实际 ${removed[0].path}`);
+});
+
+test('① format 变化进"需人工确认"，既不静默也不冒充精判', () => {
+  const shape = (format) =>
+    doc({
+      "/a": op({ req: { properties: { d: { type: "string", format } } } }),
+    });
+  const findings = diffDocs(shape("date-time"), shape("uuid"));
+  const manual = find(findings, "字段格式变化");
+  assert.equal(manual.length, 1, `format 变化要有 finding：${JSON.stringify(findings)}`);
+  assert.equal(manual[0].level, "需人工确认", "type 没变只有 format 变，判破坏性/兼容都是猜");
+});
+
+test("① 递归 $ref 不许栈溢出，落到人工确认", () => {
+  const rec = (extra) =>
+    doc(
+      {
+        "/a": op({ req: {} }),
+      },
+      {
+        Node: {
+          type: "object",
+          properties: { v: { type: "string" }, child: { $ref: "#/components/schemas/Node" }, ...(extra ?? {}) },
+        },
+      }
+    );
+  // 引用点在响应 schema 上，构造方式与 describeSchema 的解析入口一致
+  const selfRefDoc = (extra) =>
+    doc({
+      "/a": {
+        get: {
+          responses: {
+            200: {
+              content: {
+                "application/json": { schema: { $ref: "#/components/schemas/Node" } },
+              },
+            },
+          },
+        },
+      },
+    }, {
+      Node: {
+        type: "object",
+        properties: { v: { type: "string" }, child: { $ref: "#/components/schemas/Node" }, ...(extra ?? {}) },
+      },
+    });
+  assert.doesNotThrow(() => diffDocs(selfRefDoc(), selfRefDoc()), "递归引用曾把整份报告跑崩");
+  const same = diffDocs(selfRefDoc(), selfRefDoc());
+  assert.ok(
+    same.every((f) => f.level !== "兼容") || same.length === 0,
+    `递归结构不许被判定为"兼容"这种确定结论：${JSON.stringify(same)}`
+  );
+  const changed = diffDocs(selfRefDoc(), selfRefDoc({ v2: { type: "string" } }));
+  assert.ok(
+    changed.some((f) => f.level === "需人工确认"),
+    `递归层里的变化至少要交人工：${JSON.stringify(changed)}`
+  );
+  assert.ok(rec() && rec({}));
+});
+
+test('① 请求侧删字段交人工（老客户端还在传），响应侧删字段才算破坏性', () => {
+  const bodyDoc = (props) =>
+    doc({
+      "/a": {
+        post: {
+          requestBody: {
+            content: { "application/json": { schema: { type: "object", properties: props, required: ["a"] } } },
+          },
+          responses: {},
+        },
+      },
+    });
+  const dropped = find(
+    diffDocs(bodyDoc({ a: { type: "string" }, b: { type: "string" } }), bodyDoc({ a: { type: "string" } })),
+    "请求字段删除"
+  );
+  assert.equal(dropped.length, 1);
+  assert.equal(dropped[0].level, "需人工确认");
+});
+
 test("工具自身声明能力边界", () => {
   assert.deepEqual(SUPPORTED, [
     "operation 增删",
     "参数位置/必填",
-    "字段类型/可空",
+    "字段类型/可空/新增/删除（含嵌套对象逐层）",
     "枚举扩缩",
   ]);
 });

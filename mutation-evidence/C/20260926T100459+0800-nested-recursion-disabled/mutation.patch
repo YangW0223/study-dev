@@ -1,0 +1,11 @@
+--- /tmp/c2-controls/c2-nested-recursion-disabled/orig.mjs	2026-09-26 10:03:16
++++ scripts/contract-diff.mjs	2026-09-26 10:03:16
+@@ -243,7 +243,7 @@
+         detail: `${before.required} → ${entry.required}`,
+       });
+     }
+-    if (before.meta.kind === "object" && entry.meta.kind === "object") {
++    if (false && before.meta.kind === "object" && entry.meta.kind === "object") {
+       // 两侧都是对象就逐层下去比：嵌套字段的删除/新增/类型变化不能再静默
+       diffFields(
+         { fields: before.meta.fields },

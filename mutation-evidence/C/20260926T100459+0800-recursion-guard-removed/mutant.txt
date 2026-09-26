@@ -1,0 +1,7 @@
+变异后（副本 /private/tmp/sd-mut-c2-recursion-guard-removed，命令 `node --test scripts/tests/contract-diff.test.mjs`）
+基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
+变异后  ℹ pass 15 ℹ fail 1 ℹ skipped 1
+恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
+红掉的用例：
+  ✖ ① 递归 $ref 不许栈溢出，落到人工确认 (14.268542ms)
+（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）
