@@ -480,6 +480,10 @@ Bugfix
         场景 15 的落点断言由"停在练习页逐题回顾"改成"**进本次报告**"——旧断言等于把这条缺陷写成了期望；
         单测 `tests/utils/modulePractice.test.ts` 29 条（新增该判定 5 条），`pnpm test` 526 条全绿。
       - 页面回归：模拟器（开发者工具）已过；**真机未复跑**，BF-030 保持未关闭。
+      - 全量复跑（2026-09-27 晚，Phase 1–5 之后首个单轮）：19 场景 **17 通过 / 1 失败 / 1 数据不足、501 条**，
+        模块十个场景（03/08/10/11/12/14/15/16/18/19）与 17 全绿 ⇒ 断流文案与组末收场的改动没打破状态机；
+        唯一红的 05 是 BF-009 那族的环境红（`--only=05` 单跑 13 条全绿），不改判成前端回归。
+        07 仍 DATA（三档无数据）。日志 `/tmp/e2e-full-20260927.log`，逐场景计数写进 `../weapp/doc/test-cases.md` §0 轮次记录。
 
   - study
     - [ ] BF-003 [待回归] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
@@ -562,6 +566,7 @@ Bugfix
       - 自动化验证：夹具 `expected.dailyAggregate` 从「1 批 / 2 题 / 1 对」重算为「**2 批 / 7 题 / 4 对**」（X1 知识点批次 + 本次模块批次），IT 用例改名 `dailyAggregateCoversAllClassifies` 且失败文案翻向；两条 SQL **各有一条独立的"改窄必红"对照**（`mutation-evidence/FIX-Q3B/` 两份 record：变异一红在批次数 `expected <2> but was: <1>`、变异二红在题数 `expected <7> but was: <2>`，各自不遮蔽对方）—— 补上了旧归档 D-3 只放宽过批次那条、逐题那条从未被测的盲区。`mvn -o -pl study-biz -am test` 140/140、D 项 IT 6/6；weapp `pnpm test` 526（含新的夹具 SHA pin `094094bf…`，两侧字节一致）
       - 接口冒烟：dev 后端已重启并带本次改动（PID 83787，21:49 起），`scripts/api-smoke.sh` 15/16（1 条 SSE 需 `CHAPTER_ID` 才跑）；curl 真实登录取 `study_analysis`，当天（math）返回 11 批 / 76 题 / 答对 31、时长 2 分 19 秒，空日期（2026-09-21）返回全 0 ⇒ 结构与日期过滤都正常、当天窗口确已包含模块类批次（**这条只证明 widened 后不报错且计入非零，不逐条对账**）
       - 回归结果：**待页面回归** —— 报告页 `subpackages/learn/pages/report` 的"当天"三块数字需要人在页面上看（模拟器场景 03 走这条链路，留到本轮全量一起跑）；真机未看。契约未变（无新字段），weapp 不需 `gen:api`、back 不消费该接口（`back/src` 搜 `study_analysis`/`do_question_result` 零命中）
+      - 页面回归为何仍关不掉（2026-09-27 全量后核实）：报告页确实请求了 `study_analysis`（`report/index.tsx:143`），但**没有任何场景断它渲染出的数字** —— 当天三块是纯文本数值，本项目按准则不用文案断言（开发者工具的 `fields` 拿不到 `text`），所以自动化在这条上到顶了。当天数字的证据只有：D 项 IT（2 批/7 题/4 对）+ 两条独立"改窄必红"+ live curl（当天 11 批/76 题/答对 31，空日期全 0）。**人看一眼报告页"当天"三块**才算闭环，本条保持未关闭
       - 遗留（另登记，不在本刀修）：`weapp/src/services/learn.ts:485` 在错题本/收藏的 VO 缺 `questionClassify` 时兜底成 `'knowledge_point'` —— 从错题本重做的模块题批次会被标成知识点，属"标签本身错"，与本次过滤口径不同
     - [x] BF-023 [已修复（自动化 + 接口冒烟 + 开发者工具页面回归 + 真机 RV-3/RV-9 均通过）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
