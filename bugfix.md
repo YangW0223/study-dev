@@ -534,14 +534,16 @@ Bugfix
       - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，需与并行会话协调）；② 在两份快照里指定一份为唯一事实源、另一份由脚本生成，避免靠人记得"重新导出"。本轮只登记，未改任一仓库快照
       - 自动化验证：契约工具跑通两份真实快照（`--base study/docs/api-docs.json --head weapp/api-docs.json`）并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
       - 回归结果：不涉及页面
-    - [ ] BF-021 [已复现（真实 MySQL IT），待核对产品规则] study / 掌握度与知识水平的两个窗口各自少一个过滤条件
+    - [x] BF-021 [口径已定＝维持现状（2026-09-27 拍板），代码行为不改] study / 掌握度与知识水平的两个统计窗口（曾被疑为"各少一个过滤条件"）
       - 环境：2026-09-26；独立 `mysql:8` 容器 + 夹具 v2；`study` HEAD `cb620bb`
       - 现象一（掌握度窗口不分 classify）：`DoQuestionResultInfoMapper.xml` 的 `getStudentKnowledgePointRecentResultStats` 只按 `student_id + course_code` 过滤，**不按 `question_classify`** → 模块练习批次与知识点练习批次混在同一个「最近 3 批」窗口里数（夹具实测 KP-A 的三批是 本次(模块·黄)、X1(知识点·红)、H1(模块·绿)）
       - 现象二（级别窗口不分课程）：同文件 `getQuestionResultInfosByLimit` 只按 `student_id + question_classify + compute_flag` 过滤，**不带 `course_code`** → 夹具里另一课程（cn）的绿色模块批次被数进数学的降级/升级判定，实测绿色批次数 = 3（H1、H2、X-COURSE），若本次是绿色就直接达「同色满 3 条」阈值升档
       - 复现方式：`bash study/scripts/test-report-mysql.sh -o`，夹具 v2 的 `expected.knowledgeLevel.moduleBatchesByColor`（green 3 / yellow 1 / red 1）就是按上述真实行为写死的；`knowledgeLevelAndComputeFlagStayUntouched` 逐颜色核对
-      - 待核对：这两条是「有意按学员总体掌握」还是「漏了过滤条件」。本轮**不改产品代码、也不按猜测改断言**，只把现状钉住并在 IT 里注明；判绿不代表规则正确
+      - 决策（2026-09-27 拍板，两条都"维持现状"）：现象一 = **掌握度窗口刻意混合练习类型**，按学员对该知识点的整体近期表现判定；现象二 = **知识水平是学员级全局单值**（`student_info.knowledge_level` 无课程维度），窗口跨课程与该字段作用域自洽，且它反倒**是分练习类型的**（`question_classify` 由三类策略各自传入）—— 与现象一正好镜像，先前写成"少一个过滤条件"定性偏重了。
+      - 反直觉后果已知晓并接受：学霸学员可能只因为在另一门课刷满 3 批绿/红而升降档；三条策略共享同一个值。要改成按学员×课程需先给知识水平加课程维度（数据模型 + back 学员列表「知识水平」列），不是补一个 `where`。
+      - 落地形式：`DoQuestionResultInfoMapper.xml` 三处（本课程窗口 / 跨课程窗口 / 级别窗口）就地加口径注释并指向规则文档；规则写进 `产品业务逻辑与规则.md` 4.1.1。**SQL 行为、IT 断言、夹具都未改** —— 它们钉的就是被确认为正确的现状。
       - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
-      - 回归结果：待产品核对；不涉及页面（数据口径）
+      - 回归结果：口径类问题，不涉及页面（数据口径）；本条按"已定口径、维持现状"关闭，不再挂"待核对"
     - [ ] BF-022 [已复现（真实 MySQL IT），待核对产品规则] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
       - 环境：同上（夹具 v2 + 独立 MySQL）
       - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
