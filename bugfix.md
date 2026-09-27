@@ -761,6 +761,16 @@ Bugfix
 
 我自己还没验完、但**不需要设备**的一条（别记在人工清单里丢）：
 
-- [ ] 给 `observe.mjs` 加「部分安装」开关（可只关导航包装），用 07 的会话状态跑 A/B，
-      把 BF-009 的必要条件在「会话状态」与「注入的导航包装」之间彻底分开。当前状态见 BF-009
-      「定责实验」与「证据局限」两条：干净会话里挂满注入不复现，还没测的是 07 状态 + 注入的组合。
+- [ ] 用 `E2E_OBSERVE` 把 BF-009 的必要条件在「会话状态」与「注入的导航包装」之间彻底分开。
+      **2026-09-27 更正：开关本身早就在了，缺的是实跑，不用改代码。** `env.mjs` 读
+      `E2E_OBSERVE=modal,dialog,nav,request,chunk,error`（逗号子集、缺省全开、名字写错在进小程序之前就抛，
+      绝不静默按全开跑）；`installObservation(scope)` 按项装、`ctx.observer.uninstall()` 整套撤；
+      「关掉 `nav` 时 `wx.navigateTo` 等保持**原函数身份**」这条由 `../weapp/tests/scripts/e2e/observe.test.ts`
+      （该文件 77 条）钉住。所以剩下的只是两次全量：
+      A 组 `STUDENT_MOBILE=… pnpm e2e`（全开，基线是"每轮 1-2 次降级"），
+      B 组 `E2E_OBSERVE=modal,dialog,request,chunk,error STUDENT_MOBILE=… pnpm e2e`（独独关 nav）。
+      判据：B 组**仍**出现 `automator 导航未生效（BF-009 …）` 的降级 ⇒ 我们自己的导航包装不是必要条件；
+      只有 B 组连续多轮零降级、A 组每轮都有，才把矛头指回注入。
+      **代价先说清**：自然复现只在**完整全量**里出现（1-2 次/轮），此前 `--only=07,09`、`--only=02`、
+      7 个只读场景的长会话全部不复现，所以这一条要两次全量（约 20 分钟、写共享 dev 库），需单独点头。
+      2026-09-27 上午核查：后端 2097 未运行、dev watcher 已停，故本轮未开跑。
