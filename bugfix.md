@@ -522,7 +522,7 @@ Bugfix
         新进程 `error.log` 里 `NoSuchMethodError/NoSuchFieldError` **零新增**（总数仍 243）。⇒ 触发条件（源码用了新方法而
         `~/.m2` 里是旧 jar）当前不成立，本条按"未复现"继续挂着等作者判关闭；**上面「该段目前只在工作树里」那句已过时**，
         那段运维说明现在也在仓库里。
-    - [ ] BF-019 [已复现（只读比对），待拍板] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
+    - [x] BF-019 [已修复（两份快照重导到当前 dev 后端，语义一致）] study / 接口快照：后端仓库自带的 `docs/api-docs.json` 落后于小程序在用的那份，缺 `GET /content/wx/subjects`
       - 环境：2026-09-25 macOS 26.7 arm64；只读比对两份快照文件，未启动后端、未改任何仓库文件
       - 测试数据：`../study/docs/api-docs.json`（mtime 9-17 12:12，154 个 path，无 `/content/wx/subjects`）与 `../weapp/api-docs.json`（mtime 9-22 10:29，155 个 path，有该接口）
       - 前置条件：《三端自动化测试实施方案》第一批 C 实跑契约工具时暴露；`study-dev/AGENTS.md:176` 与 `study/docs/项目结构分析.md:81` 都写明"接口变更后需重新导出覆盖 `study/docs/api-docs.json`"
@@ -531,6 +531,16 @@ Bugfix
       - 实际结果：报 `兼容（1）｜operation 新增｜GET /content/wx/subjects`。**方向不能自动判定** —— 工具按 `--base → --head` 出结论，把哪份当 base 是人给的；结合 mtime 与"weapp 生成客户端里已有该函数"看，落后方是 study 仓库那份
       - 定位与影响：文档/流程一致性缺陷，P3，不影响运行。**回退来源要纠正**：`pnpm gen:api` 的前置脚本 `weapp/scripts/gen-api.mjs:16,25-30` 拉不到后端时回退的是 **weapp 自己的 `api-docs.json`**，不会去读 `study/docs/api-docs.json`，所以这份落后不会直接生成错代码。真实影响是：`study/docs/项目结构分析.md:81` 与 `study-dev/AGENTS.md:176` 都写着"接口变更后重新导出覆盖该文件"，而它已经落后一截 —— 拿它当"后端当前契约"来读或比对的排障会被带偏（本次契约工具的第一份 base 就是这么挑的，才暴露出差异）
       - 证据：`mutation-evidence/C/20260925T234514+0800-field-removal-not-breaking/logs/tool-run-real-snapshot.log`（本次实跑报告原文）
+      - 修复记录（2026-09-27，口径 = 以 dev 后端实时 `/v3/api-docs` 为准）：两份快照都重导为当前后端的导出
+        （study `docs/api-docs.json`；weapp `api-docs.json` 由 `pnpm gen:api` 自己拉取后落盘），
+        语义比对确认两份 `paths` 与 `components.schemas` 完全一致（155 条路径）。顺带量出**两边此前都落后**
+        的一件事：旧快照每条路径都缺 `400` 响应定义（155 条全部如此），所以差异不是"weapp 更新、study 落后"这么简单。
+        weapp 侧生成代码只有 `src/services/gen/types.ts` 新增错误响应类型（纯增，无字段改名），页面代码未动。
+      - 自动化验证：`pnpm typecheck` 干净、`pnpm lint` 干净、`pnpm test` 526 条通过；
+        两份快照 python 语义比对 `True`。
+      - 页面回归：不涉及（文档与生成物，无 UI 变化）。
+      - 后续要求：接口变更后除重启后端、重导 `study/docs/api-docs.json` 之外，也要重导 weapp 的快照
+        （`pnpm gen:api` 已自动做），别让两份再各自漂移。
       - 修复记录：待拍板。两条路：① 起 dev 后端重新导出覆盖 `study/docs/api-docs.json`（会动 study 仓库文件，需与并行会话协调）；② 在两份快照里指定一份为唯一事实源、另一份由脚本生成，避免靠人记得"重新导出"。本轮只登记，未改任一仓库快照
       - 自动化验证：契约工具跑通两份真实快照（`--base study/docs/api-docs.json --head weapp/api-docs.json`）并列出消费点（`weapp/src/services/content.ts:61,65`、`weapp/src/services/gen/wxContentInfoController.ts:47,53`、`back/src/api/course/content.ts:39`）
       - 回归结果：不涉及页面
@@ -740,6 +750,8 @@ Bugfix
       - 证据：`../back/tests/utils/request.spec.ts` 三条 ——「Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住）」「登录用的 encryption() 与 Enc-Flag 走的是同一个约定」「响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场」
       - 定位与影响：back + study 的死代码/陷阱，P3 —— 当前无生产故障。真正在用的加密只有一处：登录显式调 `other.encryption`（`../back/src/api/login/index.ts:8`），它走的是 ① 那条对的路径。风险在将来有人按 `request.ts` 的注释启用 `Enc-Flag`：请求侧会静默改变 body 形状（后端不认识该头，等于把 `{encryption: ...}` 当普通字段收下），响应侧直接抛
       - 修复记录：未定，两个选项待拍板。① 删掉 `Enc-Flag` 与 `data.encryption` 两个分支及 `decryption`，登录保持显式加密；② 把 `decryption` 修成与 `encryption` 互逆（按 ① 的钥匙约定），为将来整包加密留路。选 ① 还是 ② 取决于是否打算把传输加密从"只包密码字段"扩到整包
+      - 决策（2026-09-27）：**本轮挂起，两个选项都不做，代码一行不动**。理由：当前无生产故障、无调用点 = 零暴露面，而 ① 与 ② 的选择取决于"传输加密要不要扩到整包"这个产品/安全决定，代码层面答不了；此时删代码会把一个未定的能力直接关掉。已复现的三条事实（请求侧对、无调用点、响应侧不互逆）与三条测试都留在 `../back/tests/utils/request.spec.ts`，将来真要启用时先读这条再决定，不必重新排查。
+      - 回归结果：不涉及（未改代码）。触发条件写在"风险"里：任何人给请求加 `Enc-Flag` 或让后端产出 `{data.encryption}` 时，本条立刻变成 P1 级不可用。
       - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
       - 回归结果：不涉及页面
     - [x] BF-018 [已修复（测试依赖加载配置），归因曾写错] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都失真 —— 不是组件库不可信，是 vitest 把 element-plus 当外部依赖 require
