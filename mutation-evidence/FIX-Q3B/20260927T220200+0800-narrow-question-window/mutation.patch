@@ -1,0 +1,10 @@
+--- info-fixed.xml	2026-09-27 21:44:25
++++ /tmp/mB.xml	2026-09-27 21:46:41
+@@ -180,6 +180,7 @@
+ 		from do_question_info
+ 		where student_id = #{studentId}
+ 		and course_code = #{courseCode}
++		and question_classify = 'knowledge_point' <!-- MUTATION-CONTROL-B -->
+ 		<if test="date != null and date != ''">
+ 			and date(create_time) = #{date}
+ 		</if>

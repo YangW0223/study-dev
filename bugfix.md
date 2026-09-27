@@ -544,13 +544,15 @@ Bugfix
       - 落地形式：`DoQuestionResultInfoMapper.xml` 三处（本课程窗口 / 跨课程窗口 / 级别窗口）就地加口径注释并指向规则文档；规则写进 `产品业务逻辑与规则.md` 4.1.1。**SQL 行为、IT 断言、夹具都未改** —— 它们钉的就是被确认为正确的现状。
       - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
       - 回归结果：口径类问题，不涉及页面（数据口径）；本条按"已定口径、维持现状"关闭，不再挂"待核对"
-    - [ ] BF-022 [已复现（真实 MySQL IT），待核对产品规则] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
+    - [ ] BF-022 [口径已定＝纳入全部练习类型，代码已改并验完 IT/冒烟；**待页面回归**] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
       - 环境：同上（夹具 v2 + 独立 MySQL）
       - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
-      - 与产品规则的关系：`../study-dev/产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」是不是有意设计，没有文档依据
-      - 待核对：若属有意，就把口径写进产品文档并在两条 SQL 上加注释；若属遗漏，则要放宽 classify 集合并同步 weapp 的报告页/汇总页展示
-      - 自动化验证：夹具 `expected.dailyAggregate`（当天知识点批次 1、题数 2、答对 1）+ `dailyAggregateStaysSeparateFromThisReport`；反向对照 D-3 把 classify 放宽后该条必红（1 变 2），证明这条硬编码确实是被测点
-      - 回归结果：待产品核对 + 待页面回归（汇总页实际展示需人工看）
+      - 与产品规则的关系：`产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」当时没有文档依据。**判为遗漏的关键证据**是同一天里「今日新增错题数」（`getStudentTodayNewErrorCount`，`DoQuestionInfoMapper.xml`）从来不带 classify 过滤，于是会出现"今天错了 2 题却 0 批次、时长 0"
+      - 决策与改动（2026-09-27 拍板口径 B）：两条 SQL 去掉 classify 硬编，当天汇总覆盖该学员该课程当天的**全部**练习类型，与错题数同口径；SQL 内注明规则出处 `产品业务逻辑与规则.md` 4.1.1。「本次报告 vs 当天汇总分离」不变，仍由同一条 IT 的最后一个断言钉
+      - 自动化验证：夹具 `expected.dailyAggregate` 从「1 批 / 2 题 / 1 对」重算为「**2 批 / 7 题 / 4 对**」（X1 知识点批次 + 本次模块批次），IT 用例改名 `dailyAggregateCoversAllClassifies` 且失败文案翻向；两条 SQL **各有一条独立的"改窄必红"对照**（`mutation-evidence/FIX-Q3B/` 两份 record：变异一红在批次数 `expected <2> but was: <1>`、变异二红在题数 `expected <7> but was: <2>`，各自不遮蔽对方）—— 补上了旧归档 D-3 只放宽过批次那条、逐题那条从未被测的盲区。`mvn -o -pl study-biz -am test` 140/140、D 项 IT 6/6；weapp `pnpm test` 526（含新的夹具 SHA pin `094094bf…`，两侧字节一致）
+      - 接口冒烟：dev 后端已重启并带本次改动（PID 83787，21:49 起），`scripts/api-smoke.sh` 15/16（1 条 SSE 需 `CHAPTER_ID` 才跑）；curl 真实登录取 `study_analysis`，当天（math）返回 11 批 / 76 题 / 答对 31、时长 2 分 19 秒，空日期（2026-09-21）返回全 0 ⇒ 结构与日期过滤都正常、当天窗口确已包含模块类批次（**这条只证明 widened 后不报错且计入非零，不逐条对账**）
+      - 回归结果：**待页面回归** —— 报告页 `subpackages/learn/pages/report` 的"当天"三块数字需要人在页面上看（模拟器场景 03 走这条链路，留到本轮全量一起跑）；真机未看。契约未变（无新字段），weapp 不需 `gen:api`、back 不消费该接口（`back/src` 搜 `study_analysis`/`do_question_result` 零命中）
+      - 遗留（另登记，不在本刀修）：`weapp/src/services/learn.ts:485` 在错题本/收藏的 VO 缺 `questionClassify` 时兜底成 `'knowledge_point'` —— 从错题本重做的模块题批次会被标成知识点，属"标签本身错"，与本次过滤口径不同
     - [x] BF-023 [已修复（自动化 + 接口冒烟 + 开发者工具页面回归 + 真机 RV-3/RV-9 均通过）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
       - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
