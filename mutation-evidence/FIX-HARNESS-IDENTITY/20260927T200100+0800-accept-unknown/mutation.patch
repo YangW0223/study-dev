@@ -1,0 +1,12 @@
+--- /tmp/mut-identity-20260927/pristine/login.mjs	2026-09-27 19:57:21
++++ /tmp/mut-identity-20260927/mutant2-login.mjs	2026-09-27 20:00:34
+@@ -320,7 +320,8 @@
+     const verdict = classifySessionProbe(before)
+     if (verdict === VALID) {
+       const identity = classifySessionIdentity(before, config.studentMobile)
+-      if (identity === MATCH) {
++      if (identity === MATCH || identity === UNKNOWN) {
++        // MUTATION-CONTROL-2: 「读不到身份」被当成可以复用（仅用于反向对照，跑完还原）
+         ctx.log(`复用已有登录态（${SESSION_PROBE_PATH} 探测通过且账号匹配），跳过登录`)
+         return
+       }
