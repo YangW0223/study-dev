@@ -1,0 +1,10 @@
+--- /tmp/mut-bf029-030-20260927/pristine/modulePractice.ts	2026-09-27 21:23:10
++++ /tmp/m1.ts	2026-09-27 21:32:26
+@@ -289,6 +289,6 @@
+ ): boolean {
+   const { waitForNextQuestion, questionStreamEnded, streamEndReason, currentIndex, total } = input
+   if (!waitForNextQuestion || !questionStreamEnded || total <= 0) return false
+-  if (streamEndReason !== 'normal' && streamEndReason !== 'network') return false
++  if (streamEndReason !== 'normal') return false // MUTATION-CONTROL-1
+   return currentIndex === total - 1
+ }

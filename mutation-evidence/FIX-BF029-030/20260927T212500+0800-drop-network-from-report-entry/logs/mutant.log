@@ -1,0 +1,67 @@
+$ node scripts/e2e/run.mjs -- --only=15
+[E2E] 截图目录：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=1 个
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 15-module-offline 模块练习取题流中途断网
+  [1] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ✓ 课程详情已加载 .chapter-accordion__chapter-header（33 个）
+  [2] 找模块练习 tab#0 .course-stage-tabs__stage
+  [3] 进入第一个模块 .module-practice-panel__item
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 模块取题 SSE 已建立 GET URL 含 /module_question/
+  · ✓ 首组 5 题来自 mock 推流，断网由 endWith 注入（本场景不验后端真会断）
+  · ✓ 「取题连接已断开，已加载题目可继续作答或提前交卷」提示恰好一次
+  · ✓ 断流后不渲染带重试入口的错误态（那是"一题都没推到"才该出现的） .exercise-page__error（0 个）
+  · ✓ 断流后题面保留，用户不会丢已看到的题 .exercise-question（1 个）
+  · ✓ 取题流在观测记录里落成 failed（settled + 无状态码的失败）
+  · ✓ 第 1 题就绪 .exercise-question（1 个）
+  [4] 第 1 题选 A .exercise-question__option
+  · ✓ 第 1 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 1 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 1 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [5] 点继续进入第 2 题 .exercise-container__immediate-button
+  · ✓ 第 2 题就绪 .exercise-question（1 个）
+  [6] 第 2 题选 A .exercise-question__option
+  · ✓ 第 2 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 2 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 2 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [7] 点继续进入第 3 题 .exercise-container__immediate-button
+  · ✓ 第 3 题就绪 .exercise-question（1 个）
+  [8] 第 3 题选 A .exercise-question__option
+  · ✓ 第 3 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 3 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 3 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [9] 点继续进入第 4 题 .exercise-container__immediate-button
+  · ✓ 第 4 题就绪 .exercise-question（1 个）
+  [10] 第 4 题选 A .exercise-question__option
+  · ✓ 第 4 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 4 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 4 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [11] 点继续进入第 5 题 .exercise-container__immediate-button
+  · ✓ 第 5 题就绪 .exercise-question（1 个）
+  [12] 第 5 题选 A .exercise-question__option
+  · ✓ 第 5 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 5 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 5 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  · ✓ 断流后的逐题提交本轮记到了作答题的 id（5 个）—— 一个都没有时「提交没丢」就是空话，那是场景自己的记账缺口，不给它判过
+  · ✓ 断流后的逐题提交的题目 id 读得到（发出 5 次、可归因 5 次）—— 一次都读不到就得把 /module_question 加进 allowParams，否则行级归因无从建立
+  · ✓ 断流后的逐题提交没有非 2xx 收场的提交（失败 0 次：；客户端断流不得冒成业务接口异常，见 BF-008）
+  · ✓ 断流后的逐题提交至少有一题以 2xx 落库（作答 5 题、发出 5 次、落库 5 次：取消 0、在途 0）—— 只发出不算核对过
+  · ✓ 断流后的逐题提交每题都提交过（缺 ，本轮提交到的 id：e2e-offline-a1、e2e-offline-a2、e2e-offline-a3、e2e-offline-a4、e2e-offline-a5）
+  · ✓ 断流后的逐题提交没有同一题重复提交（重复：）
+  · ✓ 断流后的逐题提交没有答过之外的提交（多出：）
+  · 断流后的逐题提交：5 题各一次，全部 2xx
+  [13] 组末点底部按钮（断流后应为「查看报告」） .exercise-container__immediate-button
+  · ✓ 断流收卷直接进本次报告（BF-030：不再掉回第 1 题回顾态） subpackages/learn/pages/report/index
+  · ✓ 断流收卷只提交一次汇总
+  · 截图 offline-finish
+[E2E] ✓ 15-module-offline 通过（37 条断言、14.9s）
+
+[E2E] ===== 结果汇总 =====
+✓ 15-module-offline      模块练习取题流中途断网        37 条断言｜截图 0 张
+[E2E] 合计 1：通过 1｜失败 0｜数据不足 0｜有缺口 0 个场景｜断言 37 条（各场景之和，不含登录前置）
+[E2E] 通过仅代表开发者工具模拟环境通过，不替代真机回归
+e2e exit=0

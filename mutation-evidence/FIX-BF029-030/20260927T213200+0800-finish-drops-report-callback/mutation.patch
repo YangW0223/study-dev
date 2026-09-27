@@ -1,0 +1,11 @@
+--- /tmp/mut-bf029-030-20260927/pristine/index.tsx	2026-09-27 21:23:10
++++ /tmp/m2.tsx	2026-09-27 21:32:26
+@@ -650,7 +650,7 @@
+       showAllWrongPrompt()
+       return
+     }
+-    void handleSubmitPaper(true, navigateToReport)
++    void handleSubmitPaper(true) // MUTATION-CONTROL-2
+   }, [
+     accumulateTime,
+     handleSubmitPaper,
