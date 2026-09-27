@@ -15,6 +15,7 @@
 
 本目录（`study-dev/`）：小程序接口联调的开发工作区，存放联调文档（如 `小程序联调差距分析.md`）、产品业务规则文档（`产品业务逻辑与规则.md`）、前端学习笔记（`study前端学习笔记/`）与工作区配置。
 
+- `mutation-evidence/`：三端测试反向对照的脱敏归档，按交付项保存基线、变异 diff、失败断言、恢复验证和输入散列；要求与目录格式见 `mutation-evidence/README.md`。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
 - 小程序 AI 功能的两份文档《小程序AI功能接入规则与规划》《AI接口提示词与输出契约》已于 2026-09-20 迁移至 `../study/docs/`（Prompt 集中在 study 后端的 `com.zongdiao.study.biz.common.ai.AiPrompts`，维护规则见 `../study/AGENTS.md`「AI 功能文档与 Prompt 管理」一节），本目录文档中的相关链接均已指向新位置
 
@@ -144,6 +145,7 @@ Bugfix
 - 开发：`npm run dev`
 - 构建：`npm run build`
 - 检查：`npm run check`（ESLint --fix + Prettier）
+- 测试：`npm test`（Vitest；`tests/utils/` 请求层，`tests/views/` 高风险表单；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`）
 
 目录结构（`back/src/`）：
 
