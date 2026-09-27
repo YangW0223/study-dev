@@ -634,14 +634,15 @@ Bugfix
   字符串，否则后端读不到）：
   `printf '\xac\xed\x00\x05t\x00\x06<6位验证码>' | docker exec -i study-redis redis-cli -x SET sms_verification_code:<手机号>`
   然后 `docker exec study-redis redis-cli EXPIRE sms_verification_code:<手机号> 300`。
-- **2026-09-26 22:36 这一轮的现成条件**（重新出码前逐条测过；预览码 `weapp/.e2e-shots/preview-qr5.png`，约 25 分钟过期）：
-  `dist/` 是 `build:weapp:device` 当轮产物，`dist/common.js` 里查得到图标类 `asset-image-fallback__picture`、
-  且整句「图片加载失败」的转义字节已经为 0（兜底定成纯图标）；提示改口的三处文案（请求失败／服务暂时不可用／登录已失效）在产物里；
-  本机地址仍是 en1 `192.168.31.116`，`http://192.168.31.116:2097/v3/api-docs` 43ms 返回 200；
-  `study-minio` 端口映射 `0.0.0.0:9001->9000`，从该地址打根路径返回 403（MinIO 不给列桶，对象 GET 见上面那条实测 200）；
-  后端进程（PID 4332，18:17:25 起）环境里带 `EXTERNAL_HOST=localhost`，所以**新**上传的头像会存成
-  `http://localhost:9001/...` 并被 `resolveAssetUrl` 改写成局域网地址 —— 按死 IP 存进去的历史行不会自愈。
-
+- **2026-09-27 10:16 这一轮的现成条件**：后端已重启（PID 11697，10:14:29 起，环境里带 `EXTERNAL_HOST=localhost`，
+  `/v3/api-docs` 155 条路径与昨天一致；`study-common-core/security` 两个 jar 是 09-26 12:15、
+  `target/classes/application-dev.yml` 与 src 逐字节一致（DeepSeek 生效），**都比进程旧** ⇒ 跑的是含 BF-023/024 修复的字节码）。
+  dev watcher 已用不带变量的 `pnpm dev:weapp` 恢复；只读自检 `--only=17` 11 条绿（11.8s）。
+  本机地址仍是 en1 `192.168.31.116`，`http://192.168.31.116:2097/v3/api-docs` 可达，`study-minio` 映射 `0.0.0.0:9001->9000` 且 health 200。
+  **当前可扫的码是 `weapp/.e2e-shots/preview-qr6-A死图档.png`（10:16 出，约 10:41 过期）**：
+  它是 `WEAPP_ASSET_BASE=http://192.168.31.116:59999` 的 RV-8 **档 A** 产物 —— 图片源站指向死端口、接口仍在 2097，
+  所以手机上所有后端图必然失败（登录、答题、报告都正常），用来验图标兜底与"只给一次重试"，**全程不碰共享容器**。
+  正常态那张（`preview-qr5.png`，09-26 22:36）按 25 分钟口径早已过期；要正常态请另出一张。
 - [x] **RV-1 BF-009 真机是否复现（优先级最高，它决定责任层）** —— **2026-09-26 真机已验：不复现**
   - 前置：已登录；从「我的 → 学习报告」点一条带 action 的建议进知识点页（或直接课程详情点进知识点页），
     确认页面栈里该页是被 `navigateTo` 压进来的。
