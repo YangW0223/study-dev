@@ -1,0 +1,10 @@
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -710,7 +710,6 @@
+     idleTimer = setTimeout(() => {
+       idleTimer = undefined
+       if (closed) return
+       closed = true
+-      task.abort()
+       handlers.onError?.({ errMsg: 'request:fail idle timeout' })
+     }, MODULE_STREAM_IDLE_TIMEOUT_MS)

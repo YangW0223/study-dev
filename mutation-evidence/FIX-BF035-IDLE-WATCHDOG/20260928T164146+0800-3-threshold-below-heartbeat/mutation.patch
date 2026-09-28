@@ -1,0 +1,9 @@
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -670,7 +670,7 @@
+  * 所以「连续 3 帧没收到」= 链路已死，与用户答多久无关。阈值必须 > 2×心跳且 ≤ 60 秒，
+  * 这两个下限由 `tests/services/learn.test.ts` 钉住。
+  */
+-export const MODULE_STREAM_IDLE_TIMEOUT_MS = 60_000
++export const MODULE_STREAM_IDLE_TIMEOUT_MS = 15_000
+ 

@@ -1,0 +1,11 @@
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -708,7 +708,6 @@
+   const armIdleWatch = () => {
+     clearIdleWatch()
+     idleTimer = setTimeout(() => {
+       idleTimer = undefined
+-      if (closed) return
+       closed = true
+       task.abort()
+       handlers.onError?.({ errMsg: 'request:fail idle timeout' })

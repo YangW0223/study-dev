@@ -1,0 +1,8 @@
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -772,7 +772,6 @@
+   })
+ 
+   task.onChunkReceived((res) => {
+-    armIdleWatch()
+     pending = pending.concat(Array.from(new Uint8Array(res.data as ArrayBuffer)))
