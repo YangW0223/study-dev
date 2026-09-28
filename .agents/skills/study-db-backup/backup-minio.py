@@ -2,7 +2,7 @@
 """备份 study 后端 MinIO 文件（图片/视频等）到 sql-backup/<时间戳>/minio/
 用法: bash py.sh backup-minio.py [输出目录]
   不带参数时自动新建 sql-backup/<时间戳>/minio/；一般由 backup-all.sh 统一调用并传入目录
-说明: 只备份后端的 7 个业务桶；Milvus 复用同一 MinIO 实例，其内部桶不在备份范围
+说明: 只备份后端的 8 个业务桶；Milvus 复用同一 MinIO 实例，其内部桶不在备份范围
 """
 import os
 import sys
@@ -13,6 +13,7 @@ from minio import Minio
 SKILL_DIR = os.path.dirname(os.path.abspath(__file__))
 BACKUP_ROOT = os.path.normpath(os.path.join(SKILL_DIR, "..", "..", "..", "sql-backup"))
 
+# 与 study-biz/src/main/resources/application-dev.yml 的 minio.bucket-names 保持一致，新增桶要同步这里
 BUCKETS = [
     "math-video",
     "sys-user-avatar",
@@ -21,6 +22,7 @@ BUCKETS = [
     "question-analysis",
     "course-avatar",
     "content-cover",
+    "student-avatar",
 ]
 
 client = Minio("localhost:9001", access_key="minio", secret_key="R7czTnCHYmpoe36x", secure=False)

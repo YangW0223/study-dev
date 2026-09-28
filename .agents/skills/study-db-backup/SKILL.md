@@ -1,22 +1,23 @@
 ---
 name: study-db-backup
-description: 备份 study 后端的数据库（MySQL study_system + Milvus 题库）到 study-dev/sql-backup/，并说明恢复/导入方法
+description: 备份 study 后端的全部数据（MySQL study_system + Milvus 题库 + MinIO 文件）到 study-dev/sql-backup/，并说明恢复/导入方法
 whenToUse: 当用户要求备份 study 后端数据库、导出数据库快照、或询问数据库如何恢复/导入时
 ---
 
 # study 数据库备份与恢复
 
-study 后端的数据分三部分，**备份缺一不可**：
+study 后端的数据分布在四个存储里，**前三份备份缺一不可**（Redis 不备份，但恢复时要按第 4 步清缓存）：
 
 | 数据 | 存储 | 备份方式 |
 | --- | --- | --- |
-| 业务数据（用户、做题记录、菜单等 30 张表） | MySQL 容器 `study-mysql`，库 `study_system` | `${KIMI_SKILL_DIR}/backup-mysql.sh` |
+| 业务数据（用户、做题记录、菜单等，2026-09-28 实测 36 张表） | MySQL 容器 `study-mysql`，库 `study_system` | `${KIMI_SKILL_DIR}/backup-mysql.sh` |
 | 题目数据 | Milvus（`localhost:19530`，库 `question`，集合 `question_info`），**不在 MySQL** | `${KIMI_SKILL_DIR}/export-milvus.py` |
-| 文件本体（图片/视频等，MySQL 里只存了 URL） | MinIO 容器 `study-minio`，7 个业务桶 | `${KIMI_SKILL_DIR}/backup-minio.py`（经 `py.sh` 执行） |
+| 文件本体（图片/视频等，MySQL 里只存了 URL） | MinIO 容器 `study-minio`，8 个业务桶 | `${KIMI_SKILL_DIR}/backup-minio.py`（经 `py.sh` 执行） |
+| 缓存 / 登录会话 / 验证码 / AI 生成锁 | Redis 容器 `study-redis` | **不备份**，缓存可由 MySQL 重建，见「恢复 / 导入」第 4 步 |
 
-> MinIO 备份只含后端业务桶（math-video、sys-user-avatar、question-content、question-options、question-analysis、course-avatar、content-cover）；Milvus 复用同一 MinIO 实例，其内部桶不备份（题目数据已由 Milvus 导出覆盖）。
+> MinIO 备份只含后端业务桶（math-video、sys-user-avatar、question-content、question-options、question-analysis、course-avatar、content-cover、student-avatar）；Milvus 复用同一 MinIO 实例，其内部桶（如 a-bucket）不备份（题目数据已由 Milvus 导出覆盖）。
 
-备份产物统一输出到 `study-dev/sql-backup/<时间戳>/`（当前项目下），**每次备份新建一个以执行时间命名的目录**，MySQL dump 和 Milvus 导出两个文件放在同一目录里，可多次执行互不覆盖。
+备份产物统一输出到 `study-dev/sql-backup/<时间戳>/`（当前项目下），**每次备份新建一个以执行时间命名的目录**，MySQL dump、Milvus 导出和 `minio/` 文件目录放在一起，可多次执行互不覆盖。
 
 ## 执行备份
 
@@ -61,7 +62,18 @@ bash ${KIMI_SKILL_DIR}/py.sh import-milvus.py --replace ...   # 集合已有数�
 # 3. MinIO 文件：逐桶 mirror 回 MinIO，脚本会先列出备份内容并要求输入 y 确认
 bash ${KIMI_SKILL_DIR}/py.sh restore-minio.py                       # 最新备份
 bash ${KIMI_SKILL_DIR}/py.sh restore-minio.py sql-backup/<时间戳>/minio  # 指定备份
+
+# 4. Redis：清掉恢复前的缓存，否则接口仍返回旧数据（详见下方说明）
+docker exec study-redis redis-cli FLUSHALL
+#    不想踢掉已登录账号时，改成只清缓存前缀（access_token/sms/ai 锁留着）：
+for p in 'knowledge:*' 'dict_item_info:*' 'menu_info:*' 'user_info:*' 'sys_config*' 'captcha:config:*'; do
+  docker exec study-redis redis-cli --scan --pattern "$p" | xargs -n 100 docker exec -i study-redis redis-cli DEL
+done
 ```
+
+**第 4 步是恢复的必需步骤，不能省**（2026-09-28 实测确认）：Redis 里的缓存 value 用 JDK 序列化写入，且 `knowledge:graph:*`、`knowledge:all_tree:*`、`knowledge:al_tree_no_knowledge:*` 这批 key **没有 TTL**（`RedisService.set` 两参重载，见 `study/AGENTS.md` 缓存注意事项与联调文档 D30）。直接 SQL 覆盖 MySQL 不经过接口层，没人会去删这些 key，恢复完前端拉到的还是恢复前的图谱/知识树。字典 `dict_item_info:*`、菜单 `menu_info:*`、系统配置 `sys_config*` 同理。
+
+Redis 本身不作为备份对象。2026-09-28 实测 `redis-cli DBSIZE` = 36，按前缀分组只有：`dict_item_info:*` 18、`knowledge:*` 8、`sms_verification_code:*` 3、`access_token:*` 3、`menu_info:*` 2、`captcha:config:*` 2，**没有只存在 Redis 的业务数据**（`CacheKeyUtil`/`CacheConstant` 定义但当时未出现的 `user_info:*`、`sys_config*` 也都在 MySQL 有对应表；`ai:gen:lock:*` 是瞬态锁）。副作用要说清：**`FLUSHALL` 会让所有账号重新登录**——JWT 本身只是签名指针，`TokenService.getUserInfo` 还要按 `access_token:{类型}:{账号}` 取会话，取不到即 401。
 
 **给他人使用时特别注意**：MySQL 里存的文件 URL 是上传时按导出方的 `EXTERNAL_HOST` 拼好的完整地址（如 `http://192.168.x.x:9001/...`）。接收方恢复后需把自己后端的 `EXTERNAL_HOST` 配成自己的地址，并把库里的旧 host 批量替换掉（涉及 `content_info.cover_image`、`course_info.cover_image`/`home_banner_image`、`video_info.video_url`、`sys_user_info.avatar_url` 等字段），否则文件明明已恢复、前端却按旧 host 访问不到。
 
@@ -76,5 +88,8 @@ pymilvus 环境：所有 python 脚本统一走 `${KIMI_SKILL_DIR}/py.sh` 入口
 ## 环境事实（本地开发环境）
 
 - MySQL：容器 `study-mysql`，root 密码 `R7czTnCHYmpoe36x`，本机端口 3307 → 容器 3306
+- Redis：容器 `study-redis`，本机端口 6380 → 容器 6379；AOF 关闭、只有默认 RDB 快照，**不参与本备份流程**（原因见「恢复 / 导入」第 4 步）
 - MinIO：容器 `study-minio`，S3 API 本机 9001 → 容器 9000，Web 控制台本机 9002；账号 minio / `R7czTnCHYmpoe36x`；备份/恢复脚本用 python minio SDK 连 `localhost:9001`，依赖由 `py.sh` 的 `.venv` 统一管理
 - Milvus：单机版 v2.5.7，本机端口 19530；中间件整体由 `../study/docker-compose.yml` 管理（`docker compose up -d` 启动）
+
+> 历史备份的已知缺口：`student-avatar` 桶是 2026-09-28 才补进 `backup-minio.py` 的清单，此前的备份（`sql-backup/20260819-143811`、`20260820-135452`、`20260902-192438`）里**没有学员头像**，用这些快照恢复后头像文件仍是缺的。空桶（当时 `question-content`/`question-options`/`question-analysis`/`sys-user-avatar` 均为 0 个对象）不生成目录，属正常，不算缺口。
