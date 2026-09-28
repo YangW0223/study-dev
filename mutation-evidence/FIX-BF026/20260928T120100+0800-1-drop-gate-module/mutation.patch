@@ -1,0 +1,9 @@
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/ModuleQuestionServiceImpl.java
+@@ -130,3 +130,3 @@
+ 		}
+-		String sqlTemplate = "array_contains_any(knowledge_point_ids, {}) and " + QuestionUtil.publishedFilter();
++		String sqlTemplate = "array_contains_any(knowledge_point_ids, {}) and " + "question_id != \"\"";
+ 		List<Map<String, Object>> list = milvusService.getQuestions(StrUtil

@@ -1,0 +1,9 @@
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SpecialtyQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SpecialtyQuestionServiceImpl.java
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SpecialtyQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SpecialtyQuestionServiceImpl.java
+@@ -44,3 +44,3 @@
+ 		String sqlTemplate = "question_classify == \"special\" and " + Question.Fields.specialty_name +
+-			" == \"{}\" and " + QuestionUtil.publishedFilter();
++			" == \"{}\" and " + "question_id != \"\"";
+ 		String filter = StrUtil.format(sqlTemplate, specialtyName);

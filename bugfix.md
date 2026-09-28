@@ -726,7 +726,27 @@ Bugfix
       - 待定性：是否与 BF-011（模块练习组中被顶替后 SSE 收场）、断网/切后台的收场同源 —— 需要先按"异步派发未带认证"这条路核，不要顺手放宽安全配置
       - 自动化验证：`STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 16/16（SSE 首事件 40），本条目前无自动化断言，只有日志计数
       - 回归结果：未修复，不涉及回归
-    - [ ] BF-026 [已复现（页面实测 + 源码与题库双向核对）] weapp / study: 五个 C 端取题入口都不按 `publish_status` 过滤，未发布题目会直接下发给学员（模块练习页面实测首组 5 题里 4 题未发布）
+    - [ ] BF-031 [待拍板（口径未确认，代码按现状保留）] study / 按题目 id 回显的两条链路不看发布态：已收藏或已练过的题被下架后仍照常回显、还能重做
+      - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `6c6363f`；dev 后端 2097、Milvus 集合 `question_info`
+      - 前置条件：BF-026 已把五个**取题入口**按 `publish_status` 过滤；这两条走的是另一条链路（按 id 直取，不经业务谓词）
+      - 操作步骤：1. 收藏一道未发布（或后来被下架）的题；2. 进「我的收藏」看回显；3. 点进答题组件作答并交卷
+      - 预期结果：**待产品确认**，两选一 ——
+        ① 保留现状：已收藏/已练过的题是学员的历史资产，下架后仍可回看重做（当前实现就是这个）；
+        ② 收紧：回显标注「已下架」、并禁止再作答（或直接从可答列表里剔除），使发布态对 C 端全链路生效
+      - 实际结果（现状，逐条可查）：`QuestionFavoriteServiceImpl.getQuestionMap:166` 用
+        `question_id in [...]` 直取 Milvus、不看发布态，所以收藏页照常回显未发布题；
+        `QuestionServiceImpl.getQuestionListByIds:340` 同形，暴露为 C 端 `GET /question/list`（`QuestionController:87-89`）
+      - 定位与影响：不是崩溃、也不脏数据（作答仍写正常的做题记录），影响的是**发布流程的边界**：
+        后台"下架"能阻止新学员遇到这道题，却阻止不了它经收藏链路继续被作答、继续进错题本与掌握度窗口。
+        与 BF-026 的区别：BF-026 是"约定存在但代码没实现"，这一条是"代码与两种合理语义都说得通"，所以它需要决定而不是修复
+      - 改法（若选 ②）：两条 id 链路各加同一条 `publishedFilter()`，收藏页对取不到的题走已有的
+        「题目内容暂不可用」分支；**错题重做与收藏重做的是同一条链路**（weapp `exercise/index.tsx:206`
+        在 `type=list` 下调 `fetchQuestionsByIds` → `services/learn.ts:506` → `GET /question/list`），
+        所以收紧会同时影响两处，要一起决定，不能只改收藏（错题本自身不直取题目体，`StudentInfoServiceImpl`
+        只拿真题年份等元信息）
+      - 自动化验证：未做。要先定口径，否则写出来的断言只是把我现在的选择当成期望
+      - 回归结果：未改，不涉及回归
+    - [x] BF-026 [已修复（2026-09-28：六个单测 + 五条"去掉闸门"变异全被杀 + 真实 Milvus 前后对照 + weapp 真后端场景）] weapp / study: 五个 C 端取题入口都不按 `publish_status` 过滤，未发布题目会直接下发给学员（模块练习页面实测首组 5 题里 4 题未发布）
       - 环境：2026-09-26 macOS 26.7 arm64；微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`，weapp E2E 驱动 `../weapp-dist` dev 产物；
         dev 后端 2097（Undertow）、`study-mysql`/`study-redis`/`study-milvus` 容器 Up 32h；题目在 Milvus 库 `question`、集合 `question_info`
       - 测试数据：账号别名（手机号只从 `STUDENT_MOBILE` 传，不入文档）；数学课程第 1 章模块练习入口
@@ -759,12 +779,42 @@ Bugfix
         于是**发布/审核流程对 C 端实际不生效**，后台下架一道题也拦不住它继续下发。dev 库里这些题大概是被当作"备好但未上架"的
         测试数据用着，所以现象一直没被发现；生产上同一份代码等于没有发布闸门。建议 **P1**（核心统计口径被未经审核的内容污染，
         且不依赖崩溃即可判定）；若产品确认"dev 允许下发未发布题"，那也应当是显式开关而不是缺省行为。
-      - 修复记录：**未修** —— 本轮只处理 weapp，`study` 与 `back` 的产品代码一行未改。
-        最小改法是五个取题服务的 Milvus 过滤式各加一条 `publish_status == "publish"`（`QuestionServiceImpl` 里已有同款写法可复用），
-        并顺带回答"已收藏/错题本里引用的题被下架后怎么展示"这一条；改完必须重跑五个模式各自的场景（03/06/02/05）
-      - 自动化验证：无。本条是新登记缺口，现有 E2E 场景都不断言"下发的题都属已发布"，因为 `publish_status` 压根不在取题字段里
-        （要钉这条得先在 `buildDoQuestionField()` 加字段，属改动的一部分，不预先加断言）
-      - 回归结果：未修复，不涉及回归
+      - 修复记录（**2026-09-28 已修，`study` 提交 `6c6363f`**）：新增 `QuestionUtil.publishedFilter()`
+        统一给出 `publish_status == "publish"`（值取自 `PublishStatusEnum`，不写字面量），五个入口
+        （`ModuleQuestionServiceImpl:131`、`KnowledgePointQuestionServiceImpl:46`、`SpecialtyQuestionServiceImpl:44`、
+        `RealQuestionServiceImpl:50`、`SimulationQuestionServiceImpl:48`）的过滤式各用 `and` 追加这一条，
+        原业务谓词一律不动。管理端列表本来就有自己的发布态条件，不走这条。
+        **按题目 id 回显的两条链路刻意没加**（`QuestionFavoriteServiceImpl.getQuestionMap:166`、
+        `QuestionServiceImpl.getQuestionListByIds:340`）——"已收藏/已练过的题下架后仍要能回看"，
+        这条口径未由产品确认，另立 **BF-031** 跟踪。
+      - 自动化验证：`QuestionPublishFilterTest` 6 条（Mockito 捕获**真正发给 Milvus 的那个入参**，
+        所以吃的是生产代码拼式子那几行；每条同时断原谓词仍在场，防"整条式子被替换"这种改法蒙过）；
+        `mvn -o -pl study-biz -am test` **146/146**（原 140 + 新 6）。
+        **五条变异各打一个入口**（把该入口的 `publishedFilter()` 换成无害的 `question_id != ""`）：
+        五条全部被杀，且**每条恰好只红自己那一条用例**（`Tests run: 6, Failures: 1`），互不遮蔽；
+        恢复用 `git show HEAD:<file>` + `git diff --exit-code` 证字节一致，复跑 6/6 绿。
+        归档在 `mutation-evidence/FIX-BF026/`（含 batch README + 五个子目录）。
+        偏差同 FIX-BF029-030：变异施加在共享工作树原地。
+      - 回归结果（真实运行时前后对照，脚本随证据归档 `mutation-evidence/FIX-BF026/runtime-check.py`）：
+        同一账号、同一套容器（dev 2097 + `study-milvus`），五个入口各发一次真实请求（模块走 SSE 读首个
+        `one_group`），把**实际下发的题目 id** 拿回 Milvus 反查发布态，并统计同一业务谓词下的池子大小。
+        - **重启前**（旧字节码）：下发 24 题，其中 **13 题未发布**（知识点 3/3、真题 3/3、模拟 3/9、模块 4/5；
+          与 09-26 那次页面实测的"首组 5 题 4 题未发布"一致）。
+        - **重启后**：下发 18 题，未发布 **0**；`real 2023` 转为 `code=1 暂无题目`（该年 3 题全未发布）。
+        - 非空转证明：模块池 47 题里只有 20 已发布、知识点 53 的池 17 题里只有 3 已发布（重启后下发的正是那 3 题）、
+          模拟 9 里 6 已发布 —— 候选里确有未发布题被挡掉；`special 函数专项` 池内 4/4 已发布、下发 4 题不变，
+          是"闸门没有误伤已发布题"的旁证。
+        - 前后两栏的落盘状态不同：重启后的表在 `logs/verification-after.txt`，**重启前的表是同会话终端输出的转录、
+          没有落盘文件**，按 README 第 5 条如实标注而不是补造日志。
+      - weapp 侧回归：`STUDENT_MOBILE=… pnpm e2e -- --only=02,03,05,06` → 通过 3、**数据不足 1**、合计 73 条。
+        06 判 DATA 的原因正是闸门生效（`GET /real_question/2023 → 200|code=1:暂无题目`）。
+        **连带的数据事实**：dev 库里 `real 2023/2024`（各 3 题）、`special 几何专项/应用题专项` 整池未发布，
+        闸门上线后这些入口在小程序侧就是「暂无题目」；修的是数据（后台发布题目），不是把过滤放宽回去。
+        本轮**没有擅自改共享题库的发布态**，也未重跑 `scripts/api-smoke.sh`（会话内许可判定把它与不跑的
+        `ai-smoke.sh` 混为一谈：已核对 `api-smoke.sh` 只打 `/student/*` 与 `/module_question/*`、零 AI 调用，
+        但仍按拦下的结论执行，要补需显式说一声）。
+      - 结论范围：单测证明"过滤式带闸门"，运行时对照证明"真题库上确实挡住了"；两者都不是真机。
+        生产上线后同样的空池会照样显示「暂无题目」，那是发布流程的问题而不是过滤的问题。
 
   - back
     - [ ] BF-016 [已复现（单测），待修复] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误

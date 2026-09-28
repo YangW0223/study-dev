@@ -1,0 +1,9 @@
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SimulationQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SimulationQuestionServiceImpl.java
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SimulationQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/SimulationQuestionServiceImpl.java
+@@ -48,3 +48,3 @@
+ 		String sqlTemplate = "question_classify == \"simulation\" and simulation_difficulty == \"{}\" and " +
+-			QuestionUtil.publishedFilter();
++			"question_id != \"\"";
+ 		String filter = StrUtil.format(sqlTemplate, simulationDifficulty);

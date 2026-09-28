@@ -1,0 +1,36 @@
+WARNING: A Java agent has been loaded dynamically (/Users/yang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.12/byte-buddy-agent-1.14.12.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.574 s <<< FAILURE! -- in com.zongdiao.study.biz.study.question.service.QuestionPublishFilterTest
+[ERROR] com.zongdiao.study.biz.study.question.service.QuestionPublishFilterTest.知识点练习取题只下发已发布题 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 知识点练习 的过滤式没带发布闸门，未发布题照样会下发：knowledge_point_ids == [53] and question_id != "" ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zongdiao.study.biz.study.question.service.QuestionPublishFilterTest.assertGated(QuestionPublishFilterTest.java:82)
+	at com.zongdiao.study.biz.study.question.service.QuestionPublishFilterTest.知识点练习取题只下发已发布题(QuestionPublishFilterTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] Failures: 
+[ERROR]   QuestionPublishFilterTest.知识点练习取题只下发已发布题:121->assertGated:82 知识点练习 的过滤式没带发布闸门，未发布题照样会下发：knowledge_point_ids == [53] and question_id != "" ==> expected: <true> but was: <false>
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project study-biz: There are test failures.
+[ERROR] 
+[ERROR] See /Users/yang/Desktop/Projects/emab/study/study-biz/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :study-biz

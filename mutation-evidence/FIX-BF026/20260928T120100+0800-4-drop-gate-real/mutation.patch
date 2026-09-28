@@ -1,0 +1,9 @@
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/RealQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/RealQuestionServiceImpl.java
+--- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/RealQuestionServiceImpl.java
++++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/RealQuestionServiceImpl.java
+@@ -50,3 +50,3 @@
+ 		String sqlTemplate = "question_classify == \"real\" and real_year == \"{}\" and " +
+-			QuestionUtil.publishedFilter();
++			"question_id != \"\"";
+ 		String filter = StrUtil.format(sqlTemplate, realYear);
