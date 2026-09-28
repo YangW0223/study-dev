@@ -1,0 +1,10 @@
+--- a/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
++++ b/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
+@@ -168,7 +168,4 @@
+ 	 */
+ 	private String describeFieldError(FieldError fieldError) {
+-		if (StrUtil.contains(fieldError.getCode(), "typeMismatch")) {
+-			return "参数 " + fieldError.getField() + " 格式不正确";
+-		}
+ 		return fieldError.getDefaultMessage();
+ 	}

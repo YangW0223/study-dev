@@ -646,7 +646,7 @@ Bugfix
            "修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
       - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
         ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
-    - [ ] BF-024 [修复中（四类分支已加，自动化 + curl + 开发者工具页面回归 + 真机 RV-9 均通过；第 ① 项未改、第 ③ 项已实现）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+    - [ ] BF-024 [修复中（四类分支已加 + 第 ① 项已改口中文（2026-09-28）；自动化 + curl + 开发者工具页面回归 + 真机 RV-9 均通过；第 ③ 项已实现）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
       - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
       - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
@@ -668,8 +668,18 @@ Bugfix
         3. `NoResourceFoundException` → **404** +「接口不存在」；
         4. `HttpRequestMethodNotSupportedException` → **405** +「请求方法不支持」；
         另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」（这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例）。
-        第 ① 项（查询串日期格式错回英文原文）**未改**：它走 `BindException` 的字段消息，要动的是消息组装而非新增分支。
-      - 自动化验证：`mvn -o -pl study-biz -am test` 136/136；`WebParamAndEnvelopeTest` 15→16 条（新增 verb 用错那条），
+        第 ① 项（查询串日期格式错回英文原文）**已于 2026-09-28 改掉**（`study` 提交 `61dc386`）：
+        它走 `BindException` 的字段消息，所以动的是消息组装而不是新加分支 ——
+        `GlobalExceptionHandler.spliceBindExceptionInfo` 现在按字段错误调 `describeFieldError`：
+        `code` 含 `typeMismatch` 时回 **「参数 {field} 格式不正确」**（与 query/路径变量那条同话术），
+        其余校验失败仍原样用 DTO 上声明的中文消息。
+        两条变异分别守两个方向的错法：**丢掉这个判据**（回到英文原文，红 1 条）与
+        **过度收口**（所有字段错误都改成「参数 X 格式不正确」，把必填/枚举的中文消息吃掉，红 3 条）；
+        归档在 `mutation-evidence/FIX-BF024-1-bind-typemismatch/`。
+        真实容器复核（12:28 重启后 curl，见该目录 `runtime-curl-check.txt`）：
+        `startDate=2026-13-45` → 400「参数 startDate 格式不正确」、缺 `courseCode` → 400「课程编码不能为空」、
+        `knowledgePointId=abc` → 400「参数 knowledgePointId 格式不正确」，三条都可整体解析且不含原文/内部类型名。
+      - 自动化验证：`mvn -o -pl study-biz -am test` 136/136（2026-09-28 第①项后为 **146/146**，同一天 BF-026 的 6 条也在里面）；`WebParamAndEnvelopeTest` 15→16 条（新增 verb 用错那条；第①项又把这 16 条里的日期那条由断现状翻成断期望，条数不变），
         五条原"按现状钉住"的断言已逐条翻成期望形状（400/404/405 + 固定话术 + 断响应体**不含** `com.zongdiao`/异常原文）。
         反向对照 6 条全部杀住在目标断言（`mutation-evidence/FIX-BF023-024/`）：把兜底改回原文、逐个删掉四个新分支的注解行、以及在过滤器里重造"两处写"
       - 证据局限：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；真实请求未登录时同类收场是 401（B 项）。
