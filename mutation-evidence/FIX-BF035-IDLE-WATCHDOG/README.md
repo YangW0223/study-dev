@@ -7,8 +7,22 @@
 ## 问题从哪来
 
 2026-09-28 真机 RV-11（飞行模式掐模块取题流）：用户等了近三分钟页面上**什么都没发生** —— 没有断流提示、
-按钮状态不变。同期后端 dev 日志里那条连接 20–40 秒内就被 Undertow 判死了（`UT005023: Failed to process
-request … /module_question/…`，16:02:16 与 16:02:56 两次）。差别在于：
+按钮状态不变。同期后端 dev 日志（`/tmp/study-dev-restart.log`，那台进程 13:34:27–16:24:37）显示服务端
+**下一次心跳就写不出去**：
+
+```text
+16:02:56.142 DEBUG [e-sse-heartbeat] ModuleQuestionServiceImpl :
+  模块题推送失败，客户端可能已断开（学员 33）：AsyncRequestNotUsableException:
+  ServletOutputStream failed to flush: Broken pipe
+```
+
+（同一形态在 13:38:18.454 也出现过一次，学员 37。）紧跟在后面的
+`UT005023: Exception handling request to /module_question/1/study_grass` **不是**死亡判据 —— 它的
+`Caused by` 是 `AccessDeniedException: Access Denied` + "response is already committed"，即链路已死之后
+async 重 dispatch 撞上的下游症状；本批初稿一度把它写成死亡证据，已随这条注释一并更正。
+归因依据是**时间窗**（16:02:56 落在用户报"飞行模式后没提示"的那次操作窗口内），不是学员 id 比对。
+
+差别在于：
 
 - 后端有心跳写失败的死亡检测，客户端**没有任何**空闲检测；
 - 这条流的请求超时被 BF-028 抬到 `101 * 60_000`（为了不被"学员在一道题上想久了"误判断流），
@@ -22,9 +36,12 @@ request … /module_question/…`，16:02:16 与 16:02:56 两次）。差别在�
 
 ## 输入身份
 
-- `weapp` HEAD：`238d8fe`（本批 WIP 未提交部分 = 看门狗代码 + 6 条用例，落库提交见 `git -C weapp log`）
-- 被变异文件 `src/services/learn.ts` SHA-256
+- `weapp` HEAD：`238d8fe`（变异跑完之后才落库为 `85078b1`，所以基线本身是 WIP 状态，见下方「恢复」）
+- 被变异文件 `src/services/learn.ts` 在**三次运行时**的字节 SHA-256
   `1c58e091a66f49e652c5d2eaec4bdc7e4f06d406aa7389a577e66e9c3e8b68d0`
+- 更正这段引证之后（17:04:20，只改文件头注释、逻辑零变化）该文件 SHA-256 变为
+  `f0627c83b2bd3ca4806c9a51ed0f10032ddab3b35f2200a1ae87d312e9c14232`；`git diff` 只有注释行，
+  四条变异的红/绿结论与该次更正无关，复跑基线仍是 35 绿
 - 用例文件 `tests/services/learn.test.ts` SHA-256
   `40e897f7958b1b46225f2a108ea553cc5c90076b4002e0dc09cc07cb4086b3fa`
 - 无夹具参与；不读写后端与数据库（全 fake timers + mock `Taro.request`）
@@ -63,7 +80,11 @@ request … /module_question/…`，16:02:16 与 16:02:56 两次）。差别在�
 ## 恢复
 
 批级 `logs/restored.log`：16:42:13 复跑 `Tests 35 passed (35)`，退出码 0；
-`cmp src/services/learn.ts /tmp/bf035-learn-fixed.ts` 通过，文件 SHA-256 与「输入身份」记的一致。
+`cmp src/services/learn.ts /tmp/bf035-learn-fixed.ts` 通过，文件 SHA-256 与「输入身份」记的
+`1c58e091…` 一致（这份 `/tmp` 副本已随 17:04 的注释更正作废，新的对账基准是
+`/tmp/bf035-learn-fixed-v2.ts` = `f0627c83…`）。
+17:05:02 又按新字节复跑一次同命令：`Tests 35 passed (35)`，`eslint` 与 `tsc --noEmit` 均通过。
+教训照旧：**恢复基准要从 git 取，不要长期依赖 `/tmp`**（09-27 那次 `/tmp` pristine 副本被清导致工作树带变异过夜）。
 
 ## 这条变异集**没有**覆盖什么
 
