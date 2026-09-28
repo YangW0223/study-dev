@@ -817,7 +817,7 @@ Bugfix
         生产上线后同样的空池会照样显示「暂无题目」，那是发布流程的问题而不是过滤的问题。
 
   - back
-    - [ ] BF-016 [已复现（单测），待修复] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
+    - [x] BF-016 [已修复（2026-09-28：两条变异各红自己那条用例、互不遮蔽；back 全量 21 条 + `npm run check` 绿；**页面离线复测待做**）] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
       - 编号说明：本应叫 BF-014/015，但 2026-09-25 有若干条「文件已被修改」通知里贴出的 `bugfix.md` 内容声称 014/015 已被占用，而磁盘上的真实文件只到 BF-013（`grep -c BF-014 bugfix.md` = 0）。为避免与并行编辑者撞号，这里从 016 起，留出 014/015 给那位编辑者。
       - 环境：2026-09-25 macOS；back HEAD `77f12cc`（工作树仅本次改动）；Vitest 2.1.9 + jsdom 26，跑真实 `src/utils/request.ts`，只把 axios 适配层换成可控实现
       - 测试数据：任意 GET（`/whoami`）；构造 axios 网络错误形状 `{ isAxiosError: true, code: 'ERR_NETWORK', message: 'Network Error' }`，**没有** `response`
@@ -825,11 +825,25 @@ Bugfix
       - 操作步骤：1. 让请求以网络层错误收场（断网 / 超时 / DNS 失败 / 请求被取消）；2. 看调用方 `catch` 到的对象
       - 预期结果：拿到原始网络错误（可判 `code === 'ERR_NETWORK'`），页面能提示「网络异常，请稍后重试」
       - 实际结果：`src/utils/request.ts:64` 直接读 `error.response.status`，而网络层失败的错误对象没有 `response` → 抛 `TypeError: Cannot read properties of undefined (reading 'status')`；业务码、网络码全丢，调用方无从区分"断网"和"后端返回了奇怪的东西"
-      - 证据：`../back/tests/utils/request.spec.ts` 的「网络层失败（无 error.response）当前以二次 TypeError 收场 —— 已知缺陷」一条 —— 它**按当前坏着的样子**断言，修复者必须显式改掉这条期望，不能改测试迁就
+      - 证据：原用例「网络层失败（无 error.response）当前以二次 TypeError 收场 —— 已知缺陷」按"当前坏着的样子"断言；
+        2026-09-28 修复时**显式翻向**为期望行为那条（见下面自动化验证），没有靠删用例蒙过去
       - 定位与影响：back 前端，P2。影响面是所有走 `request()` 的调用方（列表查询、表单保存、上传）在弱网或后端不可达时的提示与重试逻辑；不影响数据正确性
-      - 修复记录：未修。最小改法：`const status = Number(error.response?.status) || 200;` 并在没有 `response` 时 `Promise.reject(error)`（透传网络错误）而不是 `error.response.data`；401 的确认框分支保持不变
-      - 自动化验证：已由上述用例钉住现状；修复时把该用例改成断「网络错误可识别」，并补一条「401 与断网互不污染」
-      - 回归结果：待修复后回归。back 没有页面自动化，需人工在浏览器 devtools 里切离线复测一次
+      - 修复记录（**2026-09-28 已修，`back` 提交 `1f23db7`**）：按原最小改法落地两处 ——
+        ① `const status = Number(error.response?.status) || 200;`（网络层失败时 `response` 不存在，直接读会抛）；
+        ② 结尾 `Promise.reject(error.response ? error.response.data : error)`，没有响应时把**原始网络错误**透传，
+        调用方因此能判 `code === 'ERR_NETWORK'`。401 的确认框分支与原注释保持不动。
+      - 自动化验证：`tests/utils/request.spec.ts` 由 12 → **13 条**，back 全量 20 → **21 条**全绿；
+        新断言是「网络层失败把原始网络错误透传」（断 `not.toBeInstanceOf(TypeError)` +
+        `toMatchObject({isAxiosError, code: 'ERR_NETWORK', message})` + 不许弹重新登录），
+        另加一条对照用例「有响应时仍只透传 `response.data`」，确保这次改动没把 5xx/401 那两条路径带偏。
+        **反向对照两条**（各自只红自己那一条用例，`Tests 1 failed | 12 passed`）：
+        变异一 = 把 `?.status` 改回 `.status` → 读数 `TypeError: …(reading 'status')`；
+        变异二 = 把 `reject` 那行改回 `error.response.data` → 读数 `TypeError: …(reading 'data')`。
+        归档在 `mutation-evidence/FIX-BF016/`（两个子目录，含 patch 与三份日志；恢复用 `cmp` 逐字节核对）。
+        `npm run check`（`eslint --fix` + `prettier --write`）跑完对已提交文件无改动。
+      - 回归结果：单测层面闭环。**back 没有页面自动化**，"浏览器 devtools 切离线 → 页面提示网络异常"
+        这条人工复测仍未做（本条因此不写成已回归）；调用方各页面拿到 `ERR_NETWORK` 后具体提示什么，
+        属各页面自己的分支，本条没覆盖也不在范围内。
     - [ ] BF-017 [已复现（单测），死分支待拍板] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
       - 环境：同 BF-016
       - 测试数据：`VITE_PWD_ENC_KEY`（值不复制进本文档，取自 `../back/.env` 与 `../study/study-api/.../AesUtil.java`，两处已一致）

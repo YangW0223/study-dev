@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/utils/request.spec.ts (13 tests | 1 failed) 15ms
+   × back 请求层：响应侧 > 网络层失败（无 error.response）把原始网络错误透传给调用方 3ms
+     → expected TypeError: Cannot read properties of unde… to not be an instance of TypeError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 网络层失败（无 error.response）把原始网络错误透传给调用方
+AssertionError: expected TypeError: Cannot read properties of unde… to not be an instance of TypeError
+ ❯ tests/utils/request.spec.ts:215:23
+    213|     networkFails();
+    214|     const error = await run("get", "/whoami").catch((caught) => caught…
+    215|     expect(error).not.toBeInstanceOf(TypeError);
+       |                       ^
+    216|     expect(error).toMatchObject({ isAxiosError: true, code: "ERR_NETWO…
+    217|     // 没响应就没有状态码，不该被当成 401 去弹"重新登录"
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  12:22:33
+   Duration  653ms (transform 237ms, setup 31ms, collect 278ms, tests 15ms, environment 114ms, prepare 33ms)
+

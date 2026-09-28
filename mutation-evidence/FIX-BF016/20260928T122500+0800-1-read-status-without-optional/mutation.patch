@@ -1,0 +1,9 @@
+--- a/src/utils/request.ts
++++ b/src/utils/request.ts
+@@ -64,5 +64,5 @@
+   // 网络层失败（断网、超时、DNS、请求被取消）时 axios 不给 `response`：
+   // 这里必须先可选取，否则读 `.status` 抛出的 TypeError 会顶掉原始网络错误，调用方拿不到可识别的失败原因（BF-016）
+-  const status = Number(error.response?.status) || 200;
++  const status = Number(error.response.status) || 200;
+   if (status === 401) {
+     useMessageBox()
