@@ -1,4 +1,4 @@
-# FIX-BF035 / 变异 4：no-abort-on-fire（**被杀**）
+# FIX-BF036 / 变异 4：no-abort-on-fire（**被杀**）
 
 - 交付项：weapp 模块取题流的**空闲看门狗**（`src/services/learn.ts`）
 - 证据用途：实际交付的反向对照

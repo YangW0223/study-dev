@@ -1,6 +1,6 @@
-# FIX-BF035 / 变异 1：no-rearm-on-chunk（**被杀**）
+# FIX-BF036 / 变异 1：no-rearm-on-chunk（**被杀**）
 
-- 交付项：weapp 模块取题流的**空闲看门狗**（`src/services/learn.ts`，真机 RV-11 暴露的 BF-035）
+- 交付项：weapp 模块取题流的**空闲看门狗**（`src/services/learn.ts`，真机 RV-11 暴露的 BF-036）
 - 证据用途：实际交付的反向对照
 - 执行者、时间：Qoder agent，2026-09-28 16:41–16:42 +0800
 - 结论：**1 条失败（`Tests 1 failed | 34 passed (35)`）：`心跳按 20 秒一帧到达时跑满 5 分钟也不误判`**
