@@ -1,0 +1,65 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/yang/Desktop/Projects/emab/weapp[39m
+
+ [31m❯[39m tests/services/learn.test.ts [2m([22m[2m29 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 8[2mms[22m[39m
+     [32m✓[39m 请求路径带 chapterId/level，携带登录 token[32m 1[2mms[22m[39m
+     [32m✓[39m 取题请求显式覆盖后端 100 分钟会话并留 1 分钟收尾余量（BF-028）[32m 0[2mms[22m[39m
+     [32m✓[39m 连续心跳不结束取题，之后的分组仍能正常接收[32m 0[2mms[22m[39m
+     [32m✓[39m 真实请求超时仍透传错误，后续关闭回调不重复收场[32m 0[2mms[22m[39m
+     [32m✓[39m one_group 事件解析为练习页渲染结构[32m 0[2mms[22m[39m
+     [32m✓[39m end 事件透传文案并标记关闭，success 兜底不再回调 onClose[32m 0[2mms[22m[39m
+     [32m✓[39m session_replaced 事件透传并标记关闭（页面静默结束，不弹提示）[32m 0[2mms[22m[39m
+     [32m✓[39m 未收到 end/session_replaced 时服务端关闭走 onClose 兜底[32m 0[2mms[22m[39m
+     [32m✓[39m chunk 在任意字节位置被切断也能拼回完整事件（按 0x0A0x0A 跨包扫描）[32m 0[2mms[22m[39m
+     [32m✓[39m 中文在多字节边界被切开时不乱码（字节缓冲后整块解码）[32m 0[2mms[22m[39m
+     [32m✓[39m 一个 chunk 里含多个事件块时按序全部下发[32m 0[2mms[22m[39m
+     [32m✓[39m 服务端关闭前冲刷尾部残包（最后一块没有结尾空行也不丢）[32m 0[2mms[22m[39m
+     [32m✓[39m one_group 的 JSON 残缺时只跳过这一包，后续事件照常解析[32m 0[2mms[22m[39m
+     [32m✓[39m 页面卸载调用 disconnect 后，服务端回调不再触发 onClose/onError[32m 0[2mms[22m[39m
+     [32m✓[39m 调用生成 API，静默失败并放宽 AI 请求超时，交给页面展示失败态[32m 0[2mms[22m[39m
+     [32m✓[39m 请求 POST /do_question_result/ai_advice，失败由页面处理[32m 0[2mms[22m[39m
+     [32m✓[39m 调用错题本 AI 复盘接口，静默失败并放宽 AI 请求超时[32m 0[2mms[22m[39m
+     [32m✓[39m 调用生成 API，静默失败并放宽 AI 请求超时[32m 0[2mms[22m[39m
+     [32m✓[39m fetchSpecialtyNames 带 courseCode 时拼 query，不带时不拼[32m 0[2mms[22m[39m
+     [32m✓[39m fetchSpecialtyQuestions 带 courseCode 时拼 query[32m 0[2mms[22m[39m
+     [32m✓[39m fetchRealYears 带 courseCode 时拼 query，不带时不拼[32m 0[2mms[22m[39m
+     [32m✓[39m fetchRealQuestions 带 courseCode 时拼 query[32m 0[2mms[22m[39m
+     [32m✓[39m fetchSimulationQuestions 带 courseCode 时拼 query[32m 0[2mms[22m[39m
+     [32m✓[39m 默认只带 courseCode，silent 请求[32m 0[2mms[22m[39m
+     [32m✓[39m startDate/endDate/sortOrder 拼到 query[32m 0[2mms[22m[39m
+     [32m✓[39m 空列表不发请求[32m 0[2mms[22m[39m
+     [32m✓[39m 逗号拼接 id，结果按入参顺序重排[32m 0[2mms[22m[39m
+     [32m✓[39m 超过 100 个 id 自动分批，响应缺题时跳过[32m 0[2mms[22m[39m
+[31m     [31m×[31m 练习类型由映射层收口：有值原样、缺失与空串兜底并告警[39m[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/services/learn.test.ts[2m > [22mfetchQuestionsByIds[2m > [22m练习类型由映射层收口：有值原样、缺失与空串兜底并告警
+[31m[1mAssertionError[22m: expected [ 'module', 'knowledge_point', '' ] to deeply equal [ 'module', 'knowledge_point', …(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "module",[22m
+[2m    "knowledge_point",[22m
+[32m-   "knowledge_point",[39m
+[31m+   "",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/services/learn.test.ts:[2m476:55[22m[39m
+    [90m474|[39m     [35mconst[39m list [33m=[39m [35mawait[39m [34mfetchQuestionsByIds[39m([[32m'm-1'[39m[33m,[39m [32m'm-2'[39m[33m,[39m [32m'm-3'[39m])
+    [90m475|[39m
+    [90m476|[39m     [34mexpect[39m(list[33m.[39m[34mmap[39m((item) [33m=>[39m item[33m.[39mquestionClassify))[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                                                       [31m^[39m
+    [90m477|[39m       [32m'module'[39m[33m,[39m
+    [90m478|[39m       [32m'knowledge_point'[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m28 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 14:34:23
+[2m   Duration [22m 135ms[2m (transform 30ms, setup 0ms, import 40ms, tests 8ms, environment 0ms)[22m
+

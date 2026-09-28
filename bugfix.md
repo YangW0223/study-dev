@@ -482,6 +482,7 @@ Bugfix
         归档在 `mutation-evidence/FIX-BF029-030/20260927T213200+0800-finish-drops-report-callback/`）。
         原因是 15 的断流发生在答题之前，页面从没进过等待态，走不到那条路径 —— 上一轮写的
         "修法落地时要把这条断言补进 15 或 14"这条缺口**仍然没补**，只是这次是量出来的。
+        **同日全量内复证**：15 在 19 场景那一轮里同样 72 条绿；它现在**结束在报告页**（以前结束在练习页），所以紧随其后的 16 开局第一步 automator 不生效、走页面内 `wx.reLaunch` 兜底 —— 本轮 14/15/16 各记一次同签名降级，只降级不判红。这是 BF-030① 那条改动带来的**新现场**，不是回归。
         补法（下一步）：15 加第二子流程 —— 推流规则不带 `endWith`（流保持活着）→ 答完首组 →
         组末点「继续」进等待态 → 用现有 `pushStreamChunks` 补一条 `no_find_question`/`empty` →
         断收卷且落在报告页；不需要新造 harness 能力。
@@ -602,7 +603,7 @@ Bugfix
         ②③ 是 mock 驱动的双向对照，分别堵"卡片恒渲染"与"卡片恒不渲染"两种假绿。
         **仍未自动化的仍是那三个数字本身**（45% / 20 题 / 对 9 / 错 11），文本读取的限制没变，继续靠人眼与 curl 对齐。
       - 顺带一个入口事实：全仓跳报告页只有一处且带 `scope=attempt`（`ExerciseContainer/index.tsx:609`），而这张卡要求 `!isCurrentAttempt` —— **正常点击路径看不到它**，本次是用开发者工具的自定义编译模式（启动页面 `subpackages/learn/pages/report/index` + 启动参数 `courseCode=math`）打开的。「当天累计视图没有 UI 入口」另列为待确认项，不在本条修。
-      - 遗留（另登记，不在本刀修）：`weapp/src/services/learn.ts:485` 在错题本/收藏的 VO 缺 `questionClassify` 时兜底成 `'knowledge_point'` —— 从错题本重做的模块题批次会被标成知识点，属"标签本身错"，与本次过滤口径不同
+      - 遗留（**2026-09-28 已收口，weapp `238d8fe`**）：`weapp/src/services/learn.ts` 在题目 VO 缺 `questionClassify` 时兜底成 `'knowledge_point'`。**先说清当天实测**：这个"缺"在现有链路上不成立 —— `GET /question/list` 返回里带 `questionClassify: "module"`、错题本 VO 17 条是 `module×16 / special×1`、Milvus 275 题里空 classify 为 **0 条**，所以当初那句"重做的模块题会被标成知识点"是**从默认值推出来的后果，不是量到的现象**。但旧写法有一个真缺口：`??` 只挡 `null/undefined`，**空串会原样提交**，而后端 `do_question_result.classify` 是必填 （E 切片里就断过 400「题目分类不能为空」），于是一次缺失变成整次练习汇总保存失败。改法：新增纯函数 `src/utils/questionClassify.ts`（trim 后为空 → 兜底 + 打一条带题目 id 的 `console.warn`），映射层与 `ExerciseContainer` 的汇总提交、报告快照三处统一走它，去掉两个各自为政的默认值（`'knowledge_point'` 与 `''`）。三条变异均被杀（`mutation-evidence/FIX-BF021-CLASSIFY-FALLBACK/`）：去掉 trim → 红 2 条；删掉 warn → 红 4 条（"返回什么"照过、"可不可见"全红，两件事被分开钉住）；**把映射层改回旧写法 → 只红 1 条**，读数 `expected [ 'module', 'knowledge_point', '' ]` —— 第三个空串就是被放行的那道题，这条最值钱，因为纯函数自己绿不等于页面真的在用它。单测 523 → 546（本批 +6）。**未跑 E2E**：真实数据零行为差异，且当时另一会话的 `pnpm dev:weapp` 正持有 `../weapp-dist`（见 weapp AGENTS.md 新增的单点资源规矩）。
     - [x] BF-023 [已修复（自动化 + 接口冒烟 + 开发者工具页面回归 + 真机 RV-3/RV-9 均通过）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
       - 前置条件：token 结构合法、claims 与真实学员完全一致（同手机号、同 `token_type`），只是用另一个密钥签名；Redis 里该学员的会话**确实存在**（先由真 token 写入），所以挡下它的只可能是签名校验
@@ -837,7 +838,8 @@ Bugfix
           是"闸门没有误伤已发布题"的旁证。
         - 前后两栏的落盘状态不同：重启后的表在 `logs/verification-after.txt`，**重启前的表是同会话终端输出的转录、
           没有落盘文件**，按 README 第 5 条如实标注而不是补造日志。
-      - weapp 侧回归：`STUDENT_MOBILE=… pnpm e2e -- --only=02,03,05,06` → 通过 3、**数据不足 1**、合计 73 条。
+      - weapp 侧回归（定向）：`STUDENT_MOBILE=… pnpm e2e -- --only=02,03,05,06` → 通过 3、**数据不足 1**、合计 73 条。
+        **同日补单轮全量（12:28 重启后的后端；`../weapp-dist` 是 11:23 构建的，其 `src` 与当时 HEAD `82aa505` 一致 —— 11:23 之后只动过 `scripts/e2e/`，不进产物）**：`STUDENT_MOBILE=… pnpm e2e` → **19 场景 17 通过 / 0 失败 / 2 数据不足、502 条**，一条红都没有（日志 `/tmp/e2e-full-20260928.log`）。闸门对场景的可见影响只有一处：**03 由 59 条降到 39 条** —— 模块池 47 题里只有 20 题已发布，加上服务端按学员排除已做题，本轮只推了 2 组 10 题（上午是 4 组 20 题）；判据本身没变。这条口径已写进 `../weapp/doc/test-cases.md` §0（以后条数掉了先查题池，别当回归查）。
         06 判 DATA 的原因正是闸门生效（`GET /real_question/2023 → 200|code=1:暂无题目`）。
         **连带的数据事实**：dev 库里 `real 2023/2024`（各 3 题）、`special 几何专项/应用题专项` 整池未发布，
         闸门上线后这些入口在小程序侧就是「暂无题目」；修的是数据（后台发布题目），不是把过滤放宽回去。

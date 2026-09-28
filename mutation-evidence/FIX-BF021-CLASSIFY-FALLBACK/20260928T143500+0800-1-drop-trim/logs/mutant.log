@@ -1,0 +1,51 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/Users/yang/Desktop/Projects/emab/weapp[39m
+
+ [31m❯[39m tests/utils/questionClassify.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 5[2mms[22m[39m
+     [32m✓[39m 后端给了类型就原样用，不兜底也不告警[32m 1[2mms[22m[39m
+[31m     [31m×[31m 两侧空白不算缺失：去掉空白后仍是有效类型[39m[32m 3[2mms[22m[39m
+     [32m✓[39m 字段缺失时兜底成知识点，并告警一次且带上题目 id[32m 0[2mms[22m[39m
+[31m     [31m×[31m 空串和纯空格也算缺失（旧写法会把空串原样提交换回 400）[39m[32m 0[2mms[22m[39m
+     [32m✓[39m 读不到题目 id 时告警也要指认出"是哪道题缺字段"，不能打一条没有主体的话[32m 0[2mms[22m[39m
+ [32m✓[39m tests/services/learn.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/utils/questionClassify.test.ts[2m > [22mresolveQuestionClassify[2m > [22m两侧空白不算缺失：去掉空白后仍是有效类型
+[31m[1mAssertionError[22m: expected '  real  ' to be 'real' // Object.is equality[39m
+
+Expected: [32m"real"[39m
+Received: [31m"[7m  [27mreal[7m  [27m"[39m
+
+[36m [2m❯[22m tests/utils/questionClassify.test.ts:[2m32:56[22m[39m
+    [90m 30|[39m
+    [90m 31|[39m   [34mit[39m([32m'两侧空白不算缺失：去掉空白后仍是有效类型'[39m[33m,[39m () [33m=>[39m {
+    [90m 32|[39m     [34mexpect[39m([34mresolveQuestionClassify[39m([32m'  real  '[39m[33m,[39m [32m'q-3'[39m))[33m.[39m[34mtoBe[39m([32m'real'[39m)
+    [90m   |[39m                                                        [31m^[39m
+    [90m 33|[39m     [34mexpect[39m(warn)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+    [90m 34|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/utils/questionClassify.test.ts[2m > [22mresolveQuestionClassify[2m > [22m空串和纯空格也算缺失（旧写法会把空串原样提交换回 400）
+[31m[1mAssertionError[22m: expected '   ' to be 'knowledge_point' // Object.is equality[39m
+
+Expected: [32m"knowledge_point"[39m
+Received: [31m"   "[39m
+
+[36m [2m❯[22m tests/utils/questionClassify.test.ts:[2m50:51[22m[39m
+    [90m 48|[39m   [34mit[39m([32m'空串和纯空格也算缺失（旧写法会把空串原样提交换回 400）'[39m[33m,[39m () [33m=>[39m {
+    [90m 49|[39m     expect(resolveQuestionClassify('', 'q-6')).toBe(FALLBACK_QUESTION_…
+    [90m 50|[39m     expect(resolveQuestionClassify('   ', 'q-7')).toBe(FALLBACK_QUESTI…
+    [90m   |[39m                                                   [31m^[39m
+    [90m 51|[39m     [34mexpect[39m(warn)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)
+    [90m 52|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m32 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 14:33:43
+[2m   Duration [22m 148ms[2m (transform 80ms, setup 0ms, import 108ms, tests 10ms, environment 0ms)[22m
+

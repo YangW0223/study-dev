@@ -1,0 +1,9 @@
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -484,5 +484,5 @@
+     easyWrongAnswer: vo.easyWrongAnswer ?? undefined,
+     knowledgePointNames: vo.knowledgePointNames ?? undefined,
+-    questionClassify: resolveQuestionClassify(vo.questionClassify, vo.questionId),
++    questionClassify: vo.questionClassify ?? 'knowledge_point',
+     questionType: vo.questionType ?? '1',
+     questionDifficulty: vo.questionDifficulty ?? '1',
