@@ -1042,9 +1042,10 @@ Bugfix
         证明聚合集合取题这条链在三种树形下都走通。
         **仍未坐实**：这两条入口"修复前确实 500"仍是代码推演（崩溃点与 `IN ()` 渲染已实测，
         异常按同步调用传播到 500 属推断），要证需把字节码回退再重启一次。
-        **未做**：微信开发者工具/真机页面回归（BF-033 分流后图谱点节应落课程详情，需前端产物重建后看）。
-        因此本条**不勾关闭**
-    - [ ] BF-033 [已拍板（2026-09-28 用户选**方案乙**：章/节不进知识点页，改跳课程详情并展开到该章/节；实施中）] weapp / study: 知识点页接受非知识点 id —— 只有 AI 建议拦「当前数据不是知识点」，`study_knowledge_point` 对章/节静默 200
+        **未做**：~~微信开发者工具/真机页面回归（BF-033 分流后图谱点节应落课程详情，需前端产物重建后看）~~
+        → **2026-09-28 更新**：该链路已由 weapp 场景 `22-graph-section-focus` 在模拟器覆盖（两轮绿 + 反向对照红，
+        见 BF-033），真机仍未验；本条仍因上面「未坐实」一项**不勾关闭**
+    - [x] BF-033 [回归通过（2026-09-28，开发者工具模拟器；真机未验）] weapp / study: 知识点页接受非知识点 id —— 只有 AI 建议拦「当前数据不是知识点」，`study_knowledge_point` 对章/节静默 200
       - 环境：同 BF-032
       - 前置条件：从「知识图谱」tab 点一个章或节
       - 操作步骤：1. 图谱点「特殊的平行四边形」(`47`)；2. 看知识点页三个请求各自的表现；3. 点页面「去练习」
@@ -1068,11 +1069,19 @@ Bugfix
         - [x] **选 2 的形态** —— 前端图谱入口按类型分流，章/节不进知识点页。判据用 `size` 反推类型
           （`KnowledgeMapstruct:51-65` 里 size 是类型的确定性映射，今天可靠；语义上是间接判据，
           故抽成 `../weapp/src/utils/graphNodeNav.ts` 一个纯函数并单测钉住，将来要换判据只动这一处）
-        - [ ] 落点页**不新建**，复用课程详情：图谱点章/节 → `detail?courseCode=..&focusChapterId=..&focusSectionId=..`，
-          详情页把这两个参数种子化进 `expandedChapters` / `expandedSections`（现为 `useState<number[]>([])`）
+        - [x] 落点页**不新建**，复用课程详情：图谱点章/节 → `detail?courseCode=..&focusChapterId=..&focusSectionId=..`，
+          详情页把这两个参数种子化进 `expandedChapters` / `expandedSections`（~~现为 `useState<number[]>([])`~~
+          **2026-09-28 已实施**：解析抽成 `../weapp/src/utils/graphNodeNav.ts` 的 `parseTreeFocus`，
+          `detail/index.tsx` 以 `useState(() => treeFocus.chapters/sections)` 种子化）
         - [x] 依赖 **BF-034**（**2026-09-28 已修复并回归通过关闭**）：两层章在详情页渲染不出知识点行，不修的话乙的落点对那 18 个章是空的
-        - [ ] E2E：`../weapp/scripts/e2e/scenarios/` 现无场景覆盖"图谱点节"这条链路，按 `weapp/AGENTS.md`
-          「改页面链路/路由参数…没有则新增场景文件」需补一条，选择器进 `selectors.mjs`
+        - [x] E2E：~~`../weapp/scripts/e2e/scenarios/` 现无场景覆盖"图谱点节"这条链路，按 `weapp/AGENTS.md`
+          「改页面链路/路由参数…没有则新增场景文件」需补一条，选择器进 `selectors.mjs`~~
+          **2026-09-28 已补 `22-graph-section-focus`**（选择器进 `selectors.mjs` 的 `S.knowledge`）：
+          服务层探测 `GET /knowledge/graph` 最小形状（graph-shape.mjs）→ 切到 math tab →
+          网格+邻域自适应试探画布触点，命中节后断路由参数 ∈ 探测清单且 `group` 匹配、
+          `.chapter-accordion__collapse.is-open` exactly 2。`--only=22` 两轮绿（各 5 条，试探 7 次命中节 47/章 14）；
+          **反向对照**：把详情页 `useState(() => treeFocus.chapters)` 改哑成 `useState([])` →
+          红在「恰好展开目标章与目标节」（实际 1｜预期 2），还原后复绿。详情见 `../weapp/doc/test-cases.md` §1 22
       - 未采纳但留档的候选（不再重推，将来要收紧后端契约时回来看）：
         - 选 1 后端补类型校验（`getStudentStudyKnowledgePointInfo:403-407` 加与 AI 建议同一句「当前数据不是知识点」）——
           乙做完后这条的必要性下降（前端不再传错 id），但**接口本身仍对任意 id 返回 200**，直接打接口仍能绕过
@@ -1083,8 +1092,13 @@ Bugfix
         `152/153/108/109/110/111` 与 `74–78` **全部 0 题**（正控制 `[53]` → 50 条，证明 `array_contains_any` 过滤式有效）。
         所以这些知识点页点「去练习」必落「暂无题目」（`HTTP 200 + code=1`，`KnowledgePointQuestionServiceImpl:46-50`），
         修完 BF-032 也不会变，要补的是绑题数据。
-      - 自动化验证：未做（口径已定，见上；分流判据与详情页 focus 参数按 `weapp/AGENTS.md` 需配套纯逻辑单测）
-      - 回归结果：未改，不涉及回归
+      - 自动化验证：~~未做~~ **2026-09-28 已做**：分流判据与 focus 参数解析由 `../weapp/src/utils/graphNodeNav.ts`
+        纯函数承担（`resolveGraphNodeKind`/`buildGraphNodeNav`/`parseTreeFocus`，`tests/utils/graphNodeNav.test.ts` 14 条）；
+        harness 侧新增 `tests/scripts/e2e/graph-shape.test.ts` 17 条 + `context.test.ts` 补 `back()` 页面内
+        `wx.reLaunch` 第二兜底 2 条；全量 `pnpm test` **601 条 / 42 文件**、`pnpm lint`、`pnpm typecheck` 全绿
+      - 回归结果：2026-09-28 场景 22（开发者工具模拟器）两轮定向绿各 5 条断言 + 一次反向对照红（哑改章展开
+        种子 → is-open 1 vs 2）+ 还原复绿，见上「E2E」条；归因探针 `probes/bf033-knowledge-nav.mjs` 保留可复跑。
+        **真机未验**：画布触点与 force 布局在真机上的行为未回归，真机验证前本条证据以模拟器为准
     - [x] BF-034 [回归通过（2026-09-28）] weapp / 课程详情(数学)：两层章（章直挂知识点）在知识树里被当成"小节"渲染，展开后一个知识点行都没有；知识点节点的 `knowledgePointCount` 又被按聚合语义误读
       - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `3722651`；weapp 当前工作区；dev 后端 2097
       - 测试数据：数学课 18 个两层章（`knowledge_type='chapter'` 且子节点全是 `knowledge_point`），
