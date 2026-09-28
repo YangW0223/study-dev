@@ -558,15 +558,18 @@ Bugfix
       - 落地形式：`DoQuestionResultInfoMapper.xml` 三处（本课程窗口 / 跨课程窗口 / 级别窗口）就地加口径注释并指向规则文档；规则写进 `产品业务逻辑与规则.md` 4.1.1。**SQL 行为、IT 断言、夹具都未改** —— 它们钉的就是被确认为正确的现状。
       - 自动化验证：IT 6/6；反向对照 D-2（删掉掌握度课程过滤 → KP-A 总批次数 5 变 6 必红）已证该过滤真的在起作用
       - 回归结果：口径类问题，不涉及页面（数据口径）；本条按"已定口径、维持现状"关闭，不再挂"待核对"
-    - [ ] BF-022 [口径已定＝纳入全部练习类型，代码已改并验完 IT/冒烟；**待页面回归**] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
+    - [ ] BF-022 [口径已定并实施；IT + 两条变异 + 接口冒烟 + 模拟器页面回归均通过，**待真机**] study / 当天汇总 `study_analysis` 把 classify 硬编成 `knowledge_point`，模块/专项/模拟/真题完全不进当天汇总
       - 环境：同上（夹具 v2 + 独立 MySQL）
       - 现象：`getStudentDoQuestionResultInfos` 与 `getStudentDoQuestionInfos` 两条 SQL 都写死 `question_classify = 'knowledge_point'` → 当天汇总只看得到知识点练习；本次模块练习完全不出现在 批次数 / 学习时长 / 答题率 里
       - 与产品规则的关系：`产品业务逻辑与规则.md` 与 bugfix.md 的 TODO 记录都写明「本次报告按本次快照展示，和当天历史汇总分离」——「分离」满足了，但「模块练习压根不进当天汇总」当时没有文档依据。**判为遗漏的关键证据**是同一天里「今日新增错题数」（`getStudentTodayNewErrorCount`，`DoQuestionInfoMapper.xml`）从来不带 classify 过滤，于是会出现"今天错了 2 题却 0 批次、时长 0"
       - 决策与改动（2026-09-27 拍板口径 B）：两条 SQL 去掉 classify 硬编，当天汇总覆盖该学员该课程当天的**全部**练习类型，与错题数同口径；SQL 内注明规则出处 `产品业务逻辑与规则.md` 4.1.1。「本次报告 vs 当天汇总分离」不变，仍由同一条 IT 的最后一个断言钉
       - 自动化验证：夹具 `expected.dailyAggregate` 从「1 批 / 2 题 / 1 对」重算为「**2 批 / 7 题 / 4 对**」（X1 知识点批次 + 本次模块批次），IT 用例改名 `dailyAggregateCoversAllClassifies` 且失败文案翻向；两条 SQL **各有一条独立的"改窄必红"对照**（`mutation-evidence/FIX-Q3B/` 两份 record：变异一红在批次数 `expected <2> but was: <1>`、变异二红在题数 `expected <7> but was: <2>`，各自不遮蔽对方）—— 补上了旧归档 D-3 只放宽过批次那条、逐题那条从未被测的盲区。`mvn -o -pl study-biz -am test` 140/140、D 项 IT 6/6；weapp `pnpm test` 526（含新的夹具 SHA pin `094094bf…`，两侧字节一致）
       - 接口冒烟：dev 后端已重启并带本次改动（PID 83787，21:49 起），`scripts/api-smoke.sh` 15/16（1 条 SSE 需 `CHAPTER_ID` 才跑）；curl 真实登录取 `study_analysis`，当天（math）返回 11 批 / 76 题 / 答对 31、时长 2 分 19 秒，空日期（2026-09-21）返回全 0 ⇒ 结构与日期过滤都正常、当天窗口确已包含模块类批次（**这条只证明 widened 后不报错且计入非零，不逐条对账**）
-      - 回归结果：**待页面回归** —— 报告页 `subpackages/learn/pages/report` 的"当天"三块数字需要人在页面上看（模拟器场景 03 走这条链路，留到本轮全量一起跑）；真机未看。契约未变（无新字段），weapp 不需 `gen:api`、back 不消费该接口（`back/src` 搜 `study_analysis`/`do_question_result` 零命中）
-      - 页面回归为何仍关不掉（2026-09-27 全量后核实）：报告页确实请求了 `study_analysis`（`report/index.tsx:143`），但**没有任何场景断它渲染出的数字** —— 当天三块是纯文本数值，本项目按准则不用文案断言（开发者工具的 `fields` 拿不到 `text`），所以自动化在这条上到顶了。当天数字的证据只有：D 项 IT（2 批/7 题/4 对）+ 两条独立"改窄必红"+ live curl（当天 11 批/76 题/答对 31，空日期全 0）。**人看一眼报告页"当天"三块**才算闭环，本条保持未关闭
+      - 回归结果：**页面回归通过（2026-09-28 上午，微信开发者工具，人眼对齐 curl 数字）**。判别用例是"当天只有模块练习、没有任何知识点练习"：跑 `--only=03`（真后端、写 20 题 + 1 批次）后，页面显示 正确率 **45%**、答题概况 **20/20 题已作答、对 9、错 11、未答 0、用时 40 秒**、「知识点掌握情况 / 当天课程累计」卡**出现**且为 **掌握 0 / 一般 0 / 薄弱 1**（色条整条红）—— 与 `study_analysis` 的 curl 返回逐位一致；同一天该号知识点练习记录为 0 条，所以这些数字**只可能来自模块批次**，即口径 B 真的生效。跨页一致性同时成立：错题本页「今日新增错题」= **11** = 报告页「答错 11」，修复前这里是"错 11 题但当天 0 批次 / 0 题 / 用时 0 秒"。
+      - 空态与反证也已看过：当天无记录时（09-28 早上跑 03 之前）页面三块全 0、掌握卡不渲染，与后端返回的全 0 一致 ⇒ widened 没有把历史或别的日期算进来，日期过滤正常。
+      - 仍待：真机侧未看（数字与卡片在真机上的排版/可读性），继续挂**待真机回归**。契约未变（无新字段），weapp 不需 `gen:api`、back 不消费该接口（`back/src` 搜 `study_analysis`/`do_question_result` 零命中）
+      - 这条为什么只能人看（2026-09-27 核实、09-28 由人眼完成）：报告页确实请求了 `study_analysis`（`report/index.tsx:143`），但三块数字是**纯文本数值**，本项目按准则不用文案断言（开发者工具的 `fields` 拿不到 `text`），所以常规场景断不了具体数字。可自动化的替代是断**「当天课程累计」卡是否出现**（`.learn-report__mastery-card`，渲染条件 `masteryTotal > 0` 就是批次数）—— 把 SQL 改窄回去、在「当天只有模块练习」的课上这张卡会消失，可以红；登记为待办，尚未做成探针。
+      - 顺带一个入口事实：全仓跳报告页只有一处且带 `scope=attempt`（`ExerciseContainer/index.tsx:609`），而这张卡要求 `!isCurrentAttempt` —— **正常点击路径看不到它**，本次是用开发者工具的自定义编译模式（启动页面 `subpackages/learn/pages/report/index` + 启动参数 `courseCode=math`）打开的。「当天累计视图没有 UI 入口」另列为待确认项，不在本条修。
       - 遗留（另登记，不在本刀修）：`weapp/src/services/learn.ts:485` 在错题本/收藏的 VO 缺 `questionClassify` 时兜底成 `'knowledge_point'` —— 从错题本重做的模块题批次会被标成知识点，属"标签本身错"，与本次过滤口径不同
     - [x] BF-023 [已修复（自动化 + 接口冒烟 + 开发者工具页面回归 + 真机 RV-3/RV-9 均通过）] study / 伪造签名 token 的 401 被写两段 JSON，且把 JWT 库异常原文当 `msg` 回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `cb620bb` + 未提交的 IT 改动；独立 `redis:7` 容器 + `@WebMvcTest` 真实过滤链
