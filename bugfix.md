@@ -1070,7 +1070,7 @@ Bugfix
           故抽成 `../weapp/src/utils/graphNodeNav.ts` 一个纯函数并单测钉住，将来要换判据只动这一处）
         - [ ] 落点页**不新建**，复用课程详情：图谱点章/节 → `detail?courseCode=..&focusChapterId=..&focusSectionId=..`，
           详情页把这两个参数种子化进 `expandedChapters` / `expandedSections`（现为 `useState<number[]>([])`）
-        - [ ] 依赖 **BF-034**：两层章在详情页渲染不出知识点行，不修的话乙的落点对那 18 个章是空的
+        - [x] 依赖 **BF-034**（**2026-09-28 已修复并回归通过关闭**）：两层章在详情页渲染不出知识点行，不修的话乙的落点对那 18 个章是空的
         - [ ] E2E：`../weapp/scripts/e2e/scenarios/` 现无场景覆盖"图谱点节"这条链路，按 `weapp/AGENTS.md`
           「改页面链路/路由参数…没有则新增场景文件」需补一条，选择器进 `selectors.mjs`
       - 未采纳但留档的候选（不再重推，将来要收紧后端契约时回来看）：
@@ -1085,7 +1085,7 @@ Bugfix
         修完 BF-032 也不会变，要补的是绑题数据。
       - 自动化验证：未做（口径已定，见上；分流判据与详情页 focus 参数按 `weapp/AGENTS.md` 需配套纯逻辑单测）
       - 回归结果：未改，不涉及回归
-    - [ ] BF-034 [已复现（源码 + DB 实测；页面表现待回归）] weapp / 课程详情(数学)：两层章（章直挂知识点）在知识树里被当成"小节"渲染，展开后一个知识点行都没有；知识点节点的 `knowledgePointCount` 又被按聚合语义误读
+    - [x] BF-034 [回归通过（2026-09-28）] weapp / 课程详情(数学)：两层章（章直挂知识点）在知识树里被当成"小节"渲染，展开后一个知识点行都没有；知识点节点的 `knowledgePointCount` 又被按聚合语义误读
       - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `3722651`；weapp 当前工作区；dev 后端 2097
       - 测试数据：数学课 18 个两层章（`knowledge_type='chapter'` 且子节点全是 `knowledge_point`），
         例：章 5「分式及其运算」直挂 1 个知识点、章 25「排列组合解题策略」直挂 12 个（2026-09-28 SQL 实测）
@@ -1112,13 +1112,42 @@ Bugfix
           本条是**前端树形映射**不兼容两层，两者同根（树形不规则）但不同落点、互不覆盖。
       - 定位与影响：weapp 映射层（后端树形本身没错，且已能兼容），**P2**；是 BF-033 方案乙的**前置依赖** ——
         不修它，乙把章/节导向课程详情后，那 18 个章的落点是空的
-      - 改法（建议，未实施）：`toChapters` 在把章的直接子节点当小节前先判"`children` 是否为空"，
+      - 改法（~~建议，未实施~~ **2026-09-28 已实施**）：`toChapters` 在把章的直接子节点当小节前先判"`children` 是否为空"，
         空则按知识点行渲染；`meta` 里对知识点节点不读 `knowledgePointCount`（语义不同）。
         判据同样脆弱（靠"有没有子节点"反推类型），彻底解法是 BF-033 未采纳的选 3（树 VO 加 `knowledgeType`），
         届时图谱与树两处判据可以一起换
-      - 自动化验证：未做。`toChapters` 现在是页面文件里的局部函数，要按 `weapp/AGENTS.md`「组件中的纯逻辑应抽到
-        `src/utils/` 后再测」抽出去才能进 `tests/`
-      - 回归结果：未改，不涉及回归
+      - 修复记录（2026-09-28，weapp）：`toChapters`/`formatDuration` 从页面文件抽到新纯模块
+        `../weapp/src/utils/knowledgeTree.ts`（含 `Chapter`/`ChapterSection`/`KnowledgePoint` 视图模型类型，
+        `Chapter` 新增 `points` 字段放两层章的直属知识点行）；章的直接子节点 `children` 为空 → 进 `chapter.points`，
+        否则按小节进 `sections`；章 meta 在两层章下数知识点（"N 知识点 · 已练习 x/y · 已掌握 z"），三层章与空章口径不变；
+        章级回退统计（无后端 progress 时）把直属知识点计入已练习/已掌握。`ChapterAccordion` 提取 `PointRow`
+        共用渲染，章直属知识点与小节知识点同视觉层级（`.chapter-accordion__section` + `__points` 缩进），
+        「继续上次」查找与章图标 hasData 都覆盖 `chapter.points`；`detail/index.tsx` 与 `ModulePracticePanel`
+        的类型改从 utils 引。后端与接口契约零改动（树本来就下发了这些节点），study/back 不涉及
+      - 自动化验证：`tests/utils/knowledgeTree.test.ts` 新增 8 条（三层结构/meta 不变、两层章出知识点行、
+        章 meta 数知识点、progress 缺失回退含直属知识点、混合章分流、空章口径不变、"空小节误判成知识点行"
+        这一已接受脆弱点钉死）；全量 `pnpm test` **568 条 / 40 文件**（560 → 568）、`pnpm lint`、
+        `pnpm typecheck` 全绿。变异验证（本地即时做，未归档）：把"判 children 空"改哑成一律按小节 →
+        5 条当场红（三层不变/空章/格式 3 条不红，符合预期），还原后全绿。测试数据另踩到一个类型坑：
+        gen 类型里 `recentMasteryLevel` 是大写枚举联合，但后端 `KnowledgePointMasteryLevelEnum` 走
+        `IDictEnum` 序列化、运行时值是小写，测试按运行时形状造数据（文件头有注释）
+      - 回归结果（2026-09-28，全部执行完毕，关闭）：
+        - 自动化：`pnpm test` 582 条 / 41 文件、`pnpm lint`、`pnpm typecheck` 全绿
+          （新增的 `tests/scripts/e2e/tree-shape.test.ts` 14 条钉场景 21 的探测与聚合口径）
+        - E2E 场景 02（课程导航主链路，覆盖章节树渲染）通过：14 条断言、30.3s
+        - **新增 E2E 场景 `21-two-layer-chapter`（5 条断言）两轮定向绿**：33 章头、
+          小节头总数 = 21（与接口结构一致）、知识点行总数含 82 个两层章直属知识点、
+          点首个两层章（章 id 2）的直属知识点行落地知识点页。对账数据走
+          `scripts/e2e/tree-shape.mjs` 的服务层探测（`wx.request` 自带 token 取
+          `knowledge_tree`，只回「每章各直接子节点的子节点数」最小形状）——观测层留存体
+          有 12000 字符截断装不下数学课的树（第二版场景因此误报 DATA 作废），
+          手风琴折叠又是纯 CSS 撑不出展开差量（第一版因此作废）
+        - **反向对照做过**：把 `knowledgeTree.ts` 的 `children.length > 0` 判定改哑成恒真
+          （全按小节渲染）→ 场景 21 红在「小节头总数」（实际 103、预期 21，103 = 21 真小节 +
+          82 个被渲染成假小节的直属知识点）；还原后复绿（5 条）
+        - 页面回归：用户真机调试截图确认 —— 章 25「排列组合解题策略」渲染 12 行直属知识点、
+          章 meta「12 知识点 · 已练习 0/12 · 已掌握 0 | 72 分钟」、三层章（集合/函数）渲染不变、
+          「继续上次」入口正常
     - [ ] BF-035 [已复现（HTTP 实测 + error.log 三条 NPE 堆栈）] study / 学员侧三个按知识 id 查询的接口传不存在的 id 时 NPE → 500「系统繁忙」，而同族的 AI 建议接口回的是业务错误
       - 环境：2026-09-28 13:36 macOS 26.7 arm64；`study` HEAD `3722651` + BF-032 修复；dev 后端 2097（重启后 pid 62424）
       - 测试数据：学员 33 别名（手机号不入文档）；`knowledgeId=999999`（库里不存在的 id）
