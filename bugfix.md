@@ -846,6 +846,168 @@ Bugfix
         但仍按拦下的结论执行，要补需显式说一声）。
       - 结论范围：单测证明"过滤式带闸门"，运行时对照证明"真题库上确实挡住了"；两者都不是真机。
         生产上线后同样的空池会照样显示「暂无题目」，那是发布流程的问题而不是过滤的问题。
+    - [ ] BF-032 [已修复（2026-09-28：7 条单测 + 两条变异各红自己该红的 + 153/153 全量绿 + **重启后 HTTP 实测通过**；**页面回归未做，故不关闭**）] study / 知识图谱·节与两层章 → 学习明细 500：`getKnowledgePointIds` 把空集合拼进 `IN ()`
+      - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `6a76fa9`；dev 后端 2097（Undertow）、`study-mysql`/`study-redis`/`study-milvus`/`study-minio` 全 Up；日志 `study-biz/logs/error.log`
+      - 测试数据：数学课 `courseCode=math`。用户实点两个 —— `14`「四边形」`type=chapter`（子节点 = `47` 一个节 + `152` 角度关系、`153` 平行四边形 两个知识点）→ **200**；`47`「特殊的平行四边形」`type=node`（子节点 `108` 矩形、`109` 菱形、`110` 正方形、`111` 梯形，全是 `knowledge_point`）→ **500**。另 `37`「多项式的因式分解」`type=node`（子节点 74–78 全知识点）→ 500
+      - 前置条件：学员登录态；`knowledge_info` 里三种树形并存（章→节→知识点 / 章直挂知识点 / 章混挂）
+      - 操作步骤：1. 小程序底部「知识图谱」tab 选数学；2. 点一个中蓝色的节（如「特殊的平行四边形」）；3. 看 `GET /student/study_details/{id}` 的状态码与 `error.log`
+      - 预期结果：返回该节点下知识点的汇总（47 应为 `knowledgePointCount=4`）；任何树形都不该出现 SQL 语法错
+      - 实际结果：`HTTP 500`；页面「所属章节名」为空、AI 建议卡不可用，而节被当成知识点渲染出来
+      - 证据：
+        - 日志：`error.log` `2026-09-28 11:39:28.490`（另 11:39:09.267 同形），SQL 原文
+          `SELECT ... FROM knowledge_info WHERE (parent_id IN ())`，异常 `BadSqlGrammarException` /
+          `SQLSyntaxErrorException ... near '))'`；
+        - 调用链：`StudentInfoController.java:155` → `StudentInfoServiceImpl.getStudentStudyDetails:394` →
+          `buildStudentKnowledgePointStatisticsInfo:1117` → `KnowledgeInfoServiceImpl.getKnowledgePointIds:413`
+          （语句起于 413，`.in(...)` 在 414）；
+        - 触发规则（2026-09-28 实测计数）：知识点 200 个走 `:390` 按类型早退 → 安全；章 41 个中 23 个带节 → 安全、
+          **18 个"章直挂知识点"必炸**；节 41 个 → **全部必炸**（节的孩子按定义是知识点，`nodeIds` 必空）；合计 **59 个 id**。
+          `chapter_no_children = 0`，所以 `:398` 那条"子节点为空就早退"的兜底在这份库里从没被走到过；
+        - 归因排除：**不是"该知识点下没数据"**。反例在同一棵树上 —— `74` 既无子节点、Milvus 里也 0 题，传它走 `:390` 早退 → 200；
+          同为"空"，200 与 500 的差别只在**传进去那一层的 `knowledge_type`**；
+        - 溯源：`git blame` 显示语句主体在 `682a720b`（2026-01-07，当时还在 `metadata` 包路径下），`.in` 行最后由
+          `26b52b36`（2026-03-19）改动 —— **不是新回归**；
+        - 覆盖：`getKnowledgePointIds` 零测试覆盖（`study-biz/src/test` 里只有 `QuestionPublishFilterTest` mock 过它）。
+      - 定位与影响：后端 `study-biz` 知识树查询，**P1**。同一方法另有第二个调用点 `ModuleQuestionServiceImpl.java:125`
+        （模块取题 SSE `GET /module_question/{chapterId}/{level}`），按同一规则那 59 个 id 走模块取题也该炸。
+        **入口已确认可达**（2026-09-28）：`../weapp/src/subpackages/learn/pages/detail/components/ModulePracticePanel/index.tsx:23`
+        用 `chapter.id`（= 章 id，含那 18 个两层章）拼 `exercise?type=module&chapterId=`，
+        练习页 `exercise/index.tsx:180` 读出来直连 `connectModuleQuestionStream` → 该接口；
+        **修复后该入口已实测正常**（`/module_question/5/study_grass` 与 `/14/` 回 `empty 暂无题目`，见下方回归结果）；
+        但**修复前它是否真的 500 仍是推断**（崩溃点与 `IN ()` 渲染已实测，传播到 500 属推断）。
+        这条入口的存在也说明：**本条与 BF-033 选哪个方案无关**，图谱分流管不到模块取题。
+      - 改法（**2026-09-28 已实施**，不依赖口径决策）：`KnowledgeInfoServiceImpl.java:412-416` 用
+        `if (CollUtil.isNotEmpty(nodeIds)) { ... }` **整段跳过**第二层查询。**注意不能图省事写成
+        `.in(CollUtil.isNotEmpty(nodeIds), KnowledgeInfo::getParentId, nodeIds)`** —— MyBatis-Plus 在
+        `condition=false` 时是把整个子句丢掉，那条查询会退化成无 WHERE 的全表捞，不报错但统计数与掌握度全错；
+        这一条由变异 2 实测钉住（见下方归档）。**改完那 59 个 id 的结果不只是不报错，而是语义正确**：
+        47 → `[108..111]`、37 → `[74..78]`、14 → 直接子知识点 `152/153` + 节 47 的四个孙子共 6 个
+        （三条均已于 2026-09-28 重启后 HTTP 实测，见下方回归结果）。所以不需要先定"两层章怎么算"的口径。
+      - 关联：入口与收场问题另见 BF-033（本条只修 500，修完知识点页仍会把节当知识点展示）
+      - 自动化验证（2026-09-28）：新增 `study-biz/src/test/.../knowledge/service/KnowledgePointIdsShapeTest.java`
+        7 条 —— 三种树形各一条（断**返回的 id 集合**与**真实发出的查询次数**，不只断"不抛异常"）、
+        知识点早退、不存在 id、MP 空集合/条件参数行为、lambda 与字符串写法对照。
+        `list()` 的桩被刻意写成"会拒绝坏 SQL 的数据库"：片段含 `IN ()` 或不含 `parent_id` 就直接抛，
+        否则「返回值碰巧对但顺带捞全表」这种改法照样绿。
+        `mvn -o -pl study-biz -am test` → **153/153**（原 146 + 新 7）BUILD SUCCESS。
+        **两条变异都被杀**（各红且只红跨节/两层章那两条，其余 5 条照常绿）：
+        ① 去掉守卫 → 读数含真实渲染出的 `(parent_id IN ())`，与线上 error.log 逐字一致；
+        ② 改成 `.in(condition, ...)` → 读数是空 WHERE。归档 `mutation-evidence/FIX-BF032/`（批次 README + 两个子目录）。
+        偏差同 `FIX-BF026`：变异施加在共享工作树原地，恢复判据用与修复版快照的 `cmp`（修复未提交，不能用 `git checkout`）。
+      - 回归结果（**2026-09-28 13:34 重启 dev 后端后 HTTP 实测通过**，学员 33 别名 / 手机号不入文档，
+        验证码按 `scripts/api-smoke.sh` 的写法直写 `study-redis`）：
+        `GET /student/study_details/{id}` 全部 `HTTP 200 code=0`，且**返回的知识点数与树形一致** ——
+        47（节）→ `chapter=四边形 node=特殊的平行四边形 知识点数=4`；37（节）→ 5；
+        **14（混挂章）→ 6**（原先"按代码推演未实测"的那条现已实测成立：直属知识点 152/153 + 节 47 的四个孙子）；
+        5（两层章）→ 1；109（知识点）→ 1。重启后（13:34 起）`error.log` 里 `parent_id IN ()` **零命中**。
+        第二调用点也实测：`GET /module_question/5/study_grass`（两层章）与 `/14/` 都回
+        `event:empty / 暂无题目`（不再是 500），对照 `/1/` 正常下发 `one_group` ——
+        证明聚合集合取题这条链在三种树形下都走通。
+        **仍未坐实**：这两条入口"修复前确实 500"仍是代码推演（崩溃点与 `IN ()` 渲染已实测，
+        异常按同步调用传播到 500 属推断），要证需把字节码回退再重启一次。
+        **未做**：微信开发者工具/真机页面回归（BF-033 分流后图谱点节应落课程详情，需前端产物重建后看）。
+        因此本条**不勾关闭**
+    - [ ] BF-033 [已拍板（2026-09-28 用户选**方案乙**：章/节不进知识点页，改跳课程详情并展开到该章/节；实施中）] weapp / study: 知识点页接受非知识点 id —— 只有 AI 建议拦「当前数据不是知识点」，`study_knowledge_point` 对章/节静默 200
+      - 环境：同 BF-032
+      - 前置条件：从「知识图谱」tab 点一个章或节
+      - 操作步骤：1. 图谱点「特殊的平行四边形」(`47`)；2. 看知识点页三个请求各自的表现；3. 点页面「去练习」
+      - 预期结果：**已定（2026-09-28 用户拍板，方案乙）** —— 知识点页只服务知识点；图谱点章/节改跳课程详情页
+        并展开到该章/节（那里本来就有"章/节 → 知识点列表 + 聚合 meta"），AI 建议、去练习、视频、难度**全部留在知识点粒度**。
+        准确表述是**接口契约零改动**（不新增字段、不改响应结构与状态码语义，因此无需清图谱缓存、无需重导
+        `api-docs.json` / `pnpm gen:api`，back 侧不涉及）；**不等于后端零改动** —— BF-032 那一行守卫是独立缺陷修复，
+        甲/乙哪个方案都替代不了它（模块取题那条入口传章 id，分流管不到；线上旧包也仍会传节 id）
+      - 实际结果（现状）：`study_knowledge_point/47` → **200**，导航栏标题被渲染成节名（`StudentInfoServiceImpl:403-407`
+        只 `getById` 取名、无类型校验）；`knowledge_point_ai_advice/47` → ApiException「当前数据不是知识点」
+        （`KnowledgePointAiAdviceService.java:97`，日志 11:39:09.199 与 11:39:28.483）；`study_details/47` → 500（BF-032）。
+        同一页三种收场，用户读成"后端坏了 + AI 不可用"
+      - 证据：入口 `../weapp/src/pages/knowledge/index.tsx:128` 把任意图节点 id 原样拼进
+        `/subpackages/learn/pages/point/index?id=`；页面 `point/index.tsx:66-84` 三个请求并发、各自 `.catch(() => {})` 静默兜底；
+        图谱 VO `KnowledgeGraphNodeVo` 无类型字段（只有 `id/label/size/fill/group/explanation`），但 `size` 由类型映射而来
+        （`study-api/.../knowledge/mapstruct/KnowledgeMapstruct.java:39,51-65`：chapter→120、node→100、knowledge_point→80、默认 60），
+        `group` 实测是所属章 id（`KnowledgeInfoServiceImpl:117`）
+      - 定位与影响：跨端，主落点在后端契约（三条接口对同一非法入参给三种答案）。**P2** —— 本身不崩（500 那半在 BF-032），
+        但它把 BF-032 暴露给用户，且节 id 会继续往下传：`point/index.tsx:112` 的「去练习」带着 `kpId=47` 打知识点取题接口
+      - 拍板结果与实施方案（方案乙，2026-09-28）：
+        - [x] **选 2 的形态** —— 前端图谱入口按类型分流，章/节不进知识点页。判据用 `size` 反推类型
+          （`KnowledgeMapstruct:51-65` 里 size 是类型的确定性映射，今天可靠；语义上是间接判据，
+          故抽成 `../weapp/src/utils/graphNodeNav.ts` 一个纯函数并单测钉住，将来要换判据只动这一处）
+        - [ ] 落点页**不新建**，复用课程详情：图谱点章/节 → `detail?courseCode=..&focusChapterId=..&focusSectionId=..`，
+          详情页把这两个参数种子化进 `expandedChapters` / `expandedSections`（现为 `useState<number[]>([])`）
+        - [ ] 依赖 **BF-034**：两层章在详情页渲染不出知识点行，不修的话乙的落点对那 18 个章是空的
+        - [ ] E2E：`../weapp/scripts/e2e/scenarios/` 现无场景覆盖"图谱点节"这条链路，按 `weapp/AGENTS.md`
+          「改页面链路/路由参数…没有则新增场景文件」需补一条，选择器进 `selectors.mjs`
+      - 未采纳但留档的候选（不再重推，将来要收紧后端契约时回来看）：
+        - 选 1 后端补类型校验（`getStudentStudyKnowledgePointInfo:403-407` 加与 AI 建议同一句「当前数据不是知识点」）——
+          乙做完后这条的必要性下降（前端不再传错 id），但**接口本身仍对任意 id 返回 200**，直接打接口仍能绕过
+        - 选 3 图谱 VO 加 `knowledgeType` 字段 —— 判据最干净，代价是清 Redis 图谱缓存（`knowledge:graph:{courseCode}`，
+          JDK 序列化那个坑，见 `../study/AGENTS.md`）+ 重启 + 重导 `api-docs.json` + `pnpm gen:api`
+      - 数据事实（不属本条代码缺陷，也不计入 BF-032 的验收）：2026-09-28 实测 Milvus `question_info` 共 275 题、
+        只引用到 **46 个知识点**，而 `knowledge_info` 里 `knowledge_point` 有 200 个 —— 用户实点的这条链上
+        `152/153/108/109/110/111` 与 `74–78` **全部 0 题**（正控制 `[53]` → 50 条，证明 `array_contains_any` 过滤式有效）。
+        所以这些知识点页点「去练习」必落「暂无题目」（`HTTP 200 + code=1`，`KnowledgePointQuestionServiceImpl:46-50`），
+        修完 BF-032 也不会变，要补的是绑题数据。
+      - 自动化验证：未做（口径已定，见上；分流判据与详情页 focus 参数按 `weapp/AGENTS.md` 需配套纯逻辑单测）
+      - 回归结果：未改，不涉及回归
+    - [ ] BF-034 [已复现（源码 + DB 实测；页面表现待回归）] weapp / 课程详情(数学)：两层章（章直挂知识点）在知识树里被当成"小节"渲染，展开后一个知识点行都没有；知识点节点的 `knowledgePointCount` 又被按聚合语义误读
+      - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `3722651`；weapp 当前工作区；dev 后端 2097
+      - 测试数据：数学课 18 个两层章（`knowledge_type='chapter'` 且子节点全是 `knowledge_point`），
+        例：章 5「分式及其运算」直挂 1 个知识点、章 25「排列组合解题策略」直挂 12 个（2026-09-28 SQL 实测）
+      - 前置条件：已登录；课程详情 → 知识点 tab（树来自 `GET /student/knowledge_tree/{courseCode}`）
+      - 操作步骤：1. 进数学课程详情；2. 展开「分式及其运算」；3. 看该章下有没有可点的知识点行
+      - 预期结果：那 1 个知识点作为可点行出现（与三层章下的知识点行一致）
+      - 实际结果（**代码推演，未做页面回归**）：后端 `TreeUtil.build`（`study-api/.../common/util/TreeUtil.java:26-40`）
+        严格按 `parentId` 挂，知识点于是成为章的**直接子节点**；weapp `toChapters`
+        （`../weapp/src/subpackages/learn/pages/detail/index.tsx:46`，取 children 当小节在 `:48-49`）
+        把 `chapterNode.children` 一律当小节、再取 `sectionNode.children` 当知识点 → 这个"假小节"的 `points` 为空 → 展开后没有任何知识点行，
+        学员从详情页进不去这些知识点
+      - 证据：
+        - 树 VO 无类型判据：`StudentKnowledgePointTreeVo` 只有 `progress` / `videoDuration`
+          （继承 `TreeNode` 的 `id/parentId/nodeName/sort/status/disabled/children`），**没有 `knowledgeType`**，
+          所以前端目前只能靠"`children` 为空即知识点"反推；
+        - `knowledgePointCount` 按节点类型分义（**后端 VO 注释是写明了的**，
+          `StudentKnowledgePointProgressVo:29`「历史累计结果总数（知识点节点兼容字段）；聚合节点表示知识点总数」），
+          错在 weapp 只按聚合语义读：知识点分支 `StudentInfoServiceImpl:481-482` 塞的是
+          `stats.getResultCount()`（该知识点历史做题结果数），章/节分支 `:515`（值来自 `:496`
+          `descendantPointIds.size()`）塞的是下面知识点个数；weapp `detail/index.tsx:62` 一律按
+          "小节下知识点数"读 → 假小节的 meta 会把"做过 3 次题"显示成"3 知识点"，
+          而"已练习 0/N · 已掌握 0"两个字段在知识点节点上根本没填；
+        - 与 BF-032 的关系：BF-032 的守卫让**后端聚合**兼容两层形状（`getKnowledgePointIds` 对两层章返回其直属知识点），
+          本条是**前端树形映射**不兼容两层，两者同根（树形不规则）但不同落点、互不覆盖。
+      - 定位与影响：weapp 映射层（后端树形本身没错，且已能兼容），**P2**；是 BF-033 方案乙的**前置依赖** ——
+        不修它，乙把章/节导向课程详情后，那 18 个章的落点是空的
+      - 改法（建议，未实施）：`toChapters` 在把章的直接子节点当小节前先判"`children` 是否为空"，
+        空则按知识点行渲染；`meta` 里对知识点节点不读 `knowledgePointCount`（语义不同）。
+        判据同样脆弱（靠"有没有子节点"反推类型），彻底解法是 BF-033 未采纳的选 3（树 VO 加 `knowledgeType`），
+        届时图谱与树两处判据可以一起换
+      - 自动化验证：未做。`toChapters` 现在是页面文件里的局部函数，要按 `weapp/AGENTS.md`「组件中的纯逻辑应抽到
+        `src/utils/` 后再测」抽出去才能进 `tests/`
+      - 回归结果：未改，不涉及回归
+    - [ ] BF-035 [已复现（HTTP 实测 + error.log 三条 NPE 堆栈）] study / 学员侧三个按知识 id 查询的接口传不存在的 id 时 NPE → 500「系统繁忙」，而同族的 AI 建议接口回的是业务错误
+      - 环境：2026-09-28 13:36 macOS 26.7 arm64；`study` HEAD `3722651` + BF-032 修复；dev 后端 2097（重启后 pid 62424）
+      - 测试数据：学员 33 别名（手机号不入文档）；`knowledgeId=999999`（库里不存在的 id）
+      - 前置条件：已登录
+      - 操作步骤：1. `GET /student/study_details/999999`；2. 同法打 `study_knowledge_point/999999`、
+        `study_graph/999999/true`、`knowledge_point_ai_advice/999999` 作对照
+      - 预期结果：与同族 AI 建议接口一致 —— `HTTP 200 + code=1 + msg=知识点不存在`（业务错误，前端可提示）
+      - 实际结果：前三个都是 `HTTP 500 {"code":1,"msg":"系统繁忙，请稍后重试"}`；只有 AI 建议那条正常回业务错误
+      - 证据（`error.log` 三条堆栈，逐字）：
+        - `Cannot invoke "KnowledgeInfo.getParentId()" because "knowledgeInfo" is null`
+          at `StudentInfoServiceImpl.getStudentStudyDetails(StudentInfoServiceImpl.java:388)`
+        - `Cannot invoke "KnowledgeInfo.getKnowledgeName()" because "knowledgeInfo" is null`
+          at `StudentInfoServiceImpl.getStudentStudyKnowledgePointInfo(StudentInfoServiceImpl.java:407)`
+        - `Cannot invoke "KnowledgeInfo.getCourseCode()" because the return value of "java.util.List.get(int)" is null`
+          at `StudentInfoServiceImpl.getStudentStudyGraphInfo(StudentInfoServiceImpl.java:362)`
+        - 对照：`KnowledgePointAiAdviceService:91-95` 有 `knowledgePointId == null` 与 `knowledgeInfo == null`
+          两道判空并抛 `ApiException("知识点不存在")` —— **判空在本仓库是既有约定**，
+          且 `KnowledgeInfoServiceImpl.getKnowledgePointIds:386-389` 自己也做了 `ObjectUtil.isNull → 返回空列表`，
+          这三条属漏写而非口径分歧
+      - 定位与影响：后端 `study-biz` 学员侧查询，**P3** —— 正常 UI 走不到（图谱/树/报告下发的 id 都在库内），
+        只有脏数据、节点被删后仍有入口残留、或直接打接口才会命中；命中后前端只能显示"系统繁忙"，
+        且每次都在 error.log 里堆一条 500 噪音（与 BF-025 同类危害：冲淡日志）
+      - 改法（未实施）：三处各补一条与 AI 建议同形的判空并抛 `ApiException("知识点不存在")`；
+        `getStudentStudyGraphInfo:362` 那条要判的是"列表里第一个元素为 null"，不能只判列表非空
+      - 自动化验证：未做
+      - 回归结果：未改，不涉及回归
 
   - back
     - [x] BF-016 [已修复（2026-09-28：两条变异各红自己那条用例、互不遮蔽；back 全量 21 条 + `npm run check` 绿；**页面离线复测待做**）] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误

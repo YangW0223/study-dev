@@ -1,0 +1,6 @@
+java.lang.AssertionError: 空集合被拼进了 IN ()，MySQL 会报 SQLSyntaxErrorException（BF-032 原症状）：(parent_id IN ())
+	at com.zongdiao.study.biz.study.knowledge.service.KnowledgePointIdsShapeTest.lambda$setUp$2(KnowledgePointIdsShapeTest.java:122)
+	at com.zongdiao.study.biz.study.knowledge.service.KnowledgePointIdsShapeTest.两层章直挂知识点时同样只发一次查询(KnowledgePointIdsShapeTest.java:156)
+[ERROR]   KnowledgePointIdsShapeTest.两层章直挂知识点时同样只发一次查询:156->lambda$setUp$2:122 空集合被拼进了 IN ()，MySQL 会报 SQLSyntaxErrorException（BF-032 原症状）：(parent_id IN ())
+[ERROR]   KnowledgePointIdsShapeTest.节下全是知识点时不再发第二层查询:148->lambda$setUp$2:122 空集合被拼进了 IN ()，MySQL 会报 SQLSyntaxErrorException（BF-032 原症状）：(parent_id IN ())
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
