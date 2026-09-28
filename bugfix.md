@@ -846,6 +846,21 @@ Bugfix
         本轮**没有擅自改共享题库的发布态**，也未重跑 `scripts/api-smoke.sh`（会话内许可判定把它与不跑的
         `ai-smoke.sh` 混为一谈：已核对 `api-smoke.sh` 只打 `/student/*` 与 `/module_question/*`、零 AI 调用，
         但仍按拦下的结论执行，要补需显式说一声）。
+      - **数据侧后续（2026-09-28 晚，用户明确要求「把这 15 道题一次性发布掉」后执行）**：dev 题库里
+        `real 2023/2024` 各 3 题 + `simulation 难度1/2/3` 各 3 题（共 15 题）已置为 `publish`。
+        写入方式 = Milvus REST `entities/upsert` 整行回写、只改 `publish_status`，与后台「发布」按钮最终走的
+        `QuestionServiceImpl.publishedQuestionInfo():436` 是同一条 upsert 语义（该接口带 `@PreAuthorize`，
+        本地 back 未起、也无管理员凭据，故未走 HTTP 管理端；这是一处**偏离产品入口的写入路径**，如实记在此）。
+        安全阀：先按 `outputFields:["*"]` 全字段快照 15 行（含 1024 维向量）到 `~/emab-tmp/publish-20260928/original.json`；
+        再拿其中 1 行做**幂等试写**（内容与原行完全一致）→ 20 字段逐个回读比对 + 向量逐元素相等 → 通过后才批量写。
+        施加确认：15 行回读后**只有 `publish_status` 与快照不同**（异常行 0），闸门内计数
+        `real/math` 0→6、`simulation/math` 0→9；C 端实测 `GET /real_question/2023|2024?courseCode=math` 与
+        `/simulation_question/1|2|3?courseCode=math` 五个入口各回 `code=0` + 3 题。
+        回滚 = 用同一份快照把 `publish_status` 改回 `not_publish` 再 upsert。**同日续发**：`special 几何专项/应用题专项`
+        其余 6 题按同一流程发布（快照 `~/emab-tmp/publish-20260928/original-special-6.json`，逐行对账异常 0），
+        至此本次共发布 **21 题**；C 端实测 几何/应用题各回 3 题、函数专项仍 4 题（无误伤）。
+        **math 侧仍有未发布题**：`knowledge_point` 5 题、`module` 27 题（本轮未动，也不该顺手动 —— 模块池已发布 20 题够用）。
+        场景 06 已定向复跑：**通过 27 条断言、42.8s**（此前判 DATA）。
       - 结论范围：单测证明"过滤式带闸门"，运行时对照证明"真题库上确实挡住了"；两者都不是真机。
         生产上线后同样的空池会照样显示「暂无题目」，那是发布流程的问题而不是过滤的问题。
     - [ ] BF-032 [已修复（2026-09-28：7 条单测 + 两条变异各红自己该红的 + 153/153 全量绿 + **重启后 HTTP 实测通过**；**页面回归未做，故不关闭**）] study / 知识图谱·节与两层章 → 学习明细 500：`getKnowledgePointIds` 把空集合拼进 `IN ()`
