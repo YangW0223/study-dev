@@ -989,7 +989,7 @@ Bugfix
            "修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
       - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
         ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
-    - [ ] BF-024 [修复中（四类分支已加 + 第 ① 项已改口中文（2026-09-28）；自动化 + curl + 开发者工具页面回归 + 真机 RV-9 均通过；第 ③ 项已实现；**第 ② 项 2026-09-29 拍板「暂不处理」，可达性已查实为不可达**）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+    - [x] BF-024 [回归通过（2026-09-29 关闭：四类 + 两个补充分支**每条都有用例与反向对照**；① 日期原文 09-28 已修、今天复测确认；② 拍板「暂不处理」并写 reopen 条件；③ 前端分状态码 09-26 已实现；今天补掉 `MissingServletRequestParameter` 那格"无触发点、未立用例"的空白，全量 172/172）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
       - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
       - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
@@ -1010,7 +1010,18 @@ Bugfix
         2. `MethodArgumentTypeMismatchException` → **400** +「参数 {name} 格式不正确」（只带参数名，不再带 Spring 的类型转换原文）；
         3. `NoResourceFoundException` → **404** +「接口不存在」；
         4. `HttpRequestMethodNotSupportedException` → **405** +「请求方法不支持」；
-        另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」（这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例）。
+        另补 `MissingServletRequestParameterException` → 400 +「缺少必填参数 {name}」
+        （当时写的是「这批控制器里没有 `required=true` 的裸参数，暂无触发点，未立用例」——
+        **2026-09-29 复查该前提不成立**：`StudentInfoController:238` 的 `error_book_ai_advice(@RequestParam String courseCode)`、
+        `QuestionController:88` 的 `/question/list(@RequestParam List<String> questionIds)`、
+        `StudentInfoController:344` 的 `POST /student/avatar(@RequestParam("file") MultipartFile)` 三处都是必填裸参数，
+        这条分支一直在被真实调用，只是从没被证过。补用例 + 变异归档 `mutation-evidence/FIX-BF024-2-missing-param-case/`：
+        切片 `GET /student/error_book_ai_advice`（不带参数）→ 断 400 + 逐字节
+        `{"code":1,"data":null,"msg":"缺少必填参数 courseCode"}` + 不含 Spring 原文 +
+        `verifyNoInteractions(errorBookAiAdviceService)`（少传参数不得变成一次真花钱的 AI 请求）；
+        **变异**摘掉该分支两个注解 → 只红这一条，读数 `{"msg":"系统繁忙，请稍后重试"} ==> expected: <400> but was: <500>`
+        —— 正是本条病灶的原始形状；恢复按快照 `cmp` + SHA（`eceb613…b398c`），全量 **172/172**。
+        live curl 复核（PID 44497，未重启）：`error_book_ai_advice` 与 `/question/list` 均 400「缺少必填参数 X」。
         第 ① 项（查询串日期格式错回英文原文）**已于 2026-09-28 改掉**（`study` 提交 `61dc386`）：
         它走 `BindException` 的字段消息，所以动的是消息组装而不是新加分支 ——
         `GlobalExceptionHandler.spliceBindExceptionInfo` 现在按字段错误调 `describeFieldError`：
@@ -1052,8 +1063,11 @@ Bugfix
         `error.log` 里 `NoSuchMethodError/NoSuchFieldError` 计数仍为 243（**零新增**，即 BF-013 那种类不匹配没复发），
         新增的 145 行全部是冒烟脚本自己的负面用例（坏 token、验证码错误、三条参数绑定异常）。
         **AI 类接口本轮仍未实跑**（要花额度并写共享库，等用户点头再跑 `ai-smoke.sh`）。
-        剩余项：① 日期原文（未处理，仍会把 Spring 的日期转换原文回给客户端）；
-        ② **`ConstraintViolationException` 已拍板「暂不处理」（2026-09-29，用户选定）** —— 这次不是按"假设分支"下结论，
+        ~~剩余项：① 日期原文（未处理，仍会把 Spring 的日期转换原文回给客户端）~~
+        → **这句是 2026-09-29 我写错的，当场撤回**：① 早在 2026-09-28 就随 `61dc386` 修掉了（上面「两条变异」那段即它的证据），
+        今天再按原步骤复测确认线上行为 —— `GET /student/error_book?courseCode=math&startDate=2026-13-45` →
+        **HTTP 400 `{"code":1,"msg":"参数 startDate 格式不正确,课程编码不能为空"}`**，英文原文（`Failed to convert property value…java.time.LocalDate…`）已不再出现。
+        剩余项只有 ②：**`ConstraintViolationException` 已拍板「暂不处理」（2026-09-29，用户选定）** —— 这次不是按"假设分支"下结论，
         而是先把可达性查实：全仓（`study-api`/`study-biz`/`study-common`）**没有任何类级 `@Validated`**
         （`@Validated` 全部是 `@Validated @RequestBody DTO` 那种参数级用法，失败走 `MethodArgumentNotValidException`/`BindException`，
         两条都已有专属分支）、**没有手工 `Validator`/`Validation.buildDefaultValidatorFactory()` 调用**、
@@ -1077,6 +1091,14 @@ Bugfix
         `tests/services/request.test.ts` 原「非 2xx 一律网络异常」一条改判为期望行为并补 4 条（4xx 透传、超长不透传、
         body 是字符串/null 不崩、401 仍走清态分支）。**变异 7 个全部被杀**：4xx 不透传 msg、去掉长度上限、
         边界写成 `<`、5xx 也透传、不 trim、`request.ts` 退回固定「网络异常（状态码）」、`pickMsg` 不做类型守卫
+      - **关闭判据（2026-09-29）**：本条列出的四类 + 两个补充分支现在**每一条都有用例、每一条都有反向对照**，
+        三项遗留里 ① 已修（09-28，今天复测确认）、③ 前端分状态码已实现（09-26，15 条页面断言 + 7 个变异）、
+        ② 拍板「暂不处理」并写了 reopen 触发条件；今天再补上最后一格空白 —— `MissingServletRequestParameterException`
+        从"无触发点、未立用例"变成"三处真实必填参数 + 切片用例 + 变异被杀 + live curl"。
+        全量 `mvn -o -pl study-biz -am test` → **172/172**；`scripts/api-smoke.sh`（`CHAPTER_ID=1`）**16/16**，
+        三条参数负面（`error_book` 缺 `courseCode`、空 body 的 `POST /module_question` 与 `POST /do_question`）仍是 400。
+        **保留的证据局限（不作为不关的理由，写清楚）**：切片显式排掉安全链，这些收场是"鉴权通过之后"的形状；
+        未登录时同类请求的真实收场是 401（B 项，另条跟踪）。404 那条的可达性只核到"路径存在"，方法与 query 未纳入。
     - [x] BF-025 [已修复（2026-09-29：根因定在 `OncePerRequestFilter` 默认跳过 ASYNC 派发；3 条单测 + 变异被杀；复现命令下 `UT005023` 由 +2 变 +0，api-smoke 三轮 16/16、真客户端场景 10 通过 35 条）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
       - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）

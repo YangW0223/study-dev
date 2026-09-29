@@ -1,0 +1,29 @@
+diff --git a/study-biz/src/test/java/com/zongdiao/study/biz/web/WebParamAndEnvelopeTest.java b/study-biz/src/test/java/com/zongdiao/study/biz/web/WebParamAndEnvelopeTest.java
+index ca53011..c1d8e09 100644
+--- a/study-biz/src/test/java/com/zongdiao/study/biz/web/WebParamAndEnvelopeTest.java
++++ b/study-biz/src/test/java/com/zongdiao/study/biz/web/WebParamAndEnvelopeTest.java
+@@ -320,6 +320,24 @@ class WebParamAndEnvelopeTest {
+ 			.andExpect(jsonPath("$.msg").value("知识点不存在"));
+ 	}
+ 
++	@Test
++	@DisplayName("缺必填 query 参数：400 +「缺少必填参数 courseCode」，不再掉进 500")
++	void missingRequiredParamIsHttp400WithParamName() throws Exception {
++		/*
++		 * BF-024 的修复记录里这条一直挂着「这批控制器里没有 required=true 的裸参数，暂无触发点，未立用例」，
++		 * 2026-09-29 复查发现该说法**不成立**：`StudentInfoController:238` 的
++		 * `GET /student/error_book_ai_advice(@RequestParam String courseCode)` 就是必填裸参数
++		 * （另有 `/question/list` 的 `questionIds`、`/student/avatar` 的 `file`），少传即抛
++		 * `MissingServletRequestParameterException`。分支一直没人证过"接得住"，这条把那个空白清掉。
++		 */
++		MvcResult result = mockMvc.perform(get("/student/error_book_ai_advice")).andReturn();
++		String body = bodyOf(result);
++		assertEquals(400, result.getResponse().getStatus(), "缺必填参数的收场状态码：" + body);
++		assertEquals("{\"code\":1,\"data\":null,\"msg\":\"缺少必填参数 courseCode\"}", body);
++		assertFalse(body.contains("Required request parameter"), "Spring 原文又回给客户端了：" + body);
++		verifyNoInteractions(errorBookAiAdviceService);
++	}
++
+ 	@Test
+ 	@DisplayName("请求体不是合法 JSON：400 + 固定话术，不再掉成 500")
+ 	void malformedJsonBody() throws Exception {

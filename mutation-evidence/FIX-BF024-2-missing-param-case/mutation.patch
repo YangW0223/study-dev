@@ -1,0 +1,6 @@
+--- a/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
++++ b/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
+@@ -80,2 +80,1 @@
+-	@ExceptionHandler(MissingServletRequestParameterException.class)
+-	@ResponseStatus(HttpStatus.BAD_REQUEST)
++		// 变异：摘掉本分支的两个注解（等价于没有接住这个异常）
