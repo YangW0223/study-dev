@@ -1,0 +1,22 @@
+--- a/src/subpackages/learn/pages/detail/components/LearningPathCard/index.scss
++++ b/src/subpackages/learn/pages/detail/components/LearningPathCard/index.scss
+@@ -11,6 +11,7 @@
+ .learning-path-card {
+   // 路径图与通知上下排布，正文自然撑高整张卡片。
+   position: relative;
++  aspect-ratio: 656 / 394;  // BF-006 变异：恢复旧的固定比例
+   width: calc(100% - 64px);
+   margin: 24px 32px 0;
+   border-radius: 24px;
+@@ -140,7 +141,10 @@
+ 
+   // 位于路径图下方，禁止绝对贴底或截断正文。
+   &__notice {
+-    position: relative;
++    position: absolute;
++    bottom: 13px;
++    left: 20px;
++    right: 20px;  // BF-006 变异：通知改回绝对贴底（旧缺陷形状）
+     z-index: 2;
+     margin: 0 20px;
+     padding: 16px 0 20px;
