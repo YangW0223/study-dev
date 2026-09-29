@@ -893,7 +893,7 @@ Bugfix
         `tests/services/request.test.ts` 原「非 2xx 一律网络异常」一条改判为期望行为并补 4 条（4xx 透传、超长不透传、
         body 是字符串/null 不崩、401 仍走清态分支）。**变异 7 个全部被杀**：4xx 不透传 msg、去掉长度上限、
         边界写成 `<`、5xx 也透传、不 trim、`request.ts` 退回固定「网络异常（状态码）」、`pickMsg` 不做类型守卫
-    - [ ] BF-025 [已复现（既有日志统计）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
+    - [x] BF-025 [已修复（2026-09-29：根因定在 `OncePerRequestFilter` 默认跳过 ASYNC 派发；3 条单测 + 变异被杀；复现命令下 `UT005023` 由 +2 变 +0，api-smoke 三轮 16/16、真客户端场景 10 通过 35 条）] study / 模块练习 SSE 客户端提前断开时，error.log 打 ERROR 级 AccessDenied 堆栈
       - 环境：2026-09-26 macOS 26.7 arm64；`study` HEAD `fa9fede`；dev 后端（Undertow）+ 独立容器 mysql/redis/milvus/minio 全部 Up
       - 前置条件：`GET /module_question/{chapterId}/{knowledgeLevel}` 是 SSE 长连接；冒烟脚本 `SSE_FIRST_EVENT` 只读首个事件就退出（等价于用户在题目加载中途关页面）
       - 操作步骤：1. 建立 SSE；2. 收到首个 `one_group` 后立即关闭连接；3. 看 `study-biz/logs/error.log`
@@ -904,9 +904,44 @@ Bugfix
       - 定位与影响：`study-common-security` 的链 + Spring Security 异步派发；环境噪音类，P3。危害是把 error.log 冲淡：
         实测历史计数 `error.log` 里 `UT005023` 共 **392 条**，分布在 09-02（102）、09-22（46）、09-23（92）等，**全部**落在 `/module_question/*` 上；
         本轮 BF-023/024 修改（12:16 重启）之后只新增 2 条，与"每次 SSE 早断 = 2 条"的历史比率一致，**不是这次改动引入的回归**
-      - 待定性：是否与 BF-011（模块练习组中被顶替后 SSE 收场）、断网/切后台的收场同源 —— 需要先按"异步派发未带认证"这条路核，不要顺手放宽安全配置
-      - 自动化验证：`STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 16/16（SSE 首事件 40），本条目前无自动化断言，只有日志计数
-      - 回归结果：未修复，不涉及回归
+      - 定性（**2026-09-29 已定，原"待定性"作废**）：与 BF-011 / 断网切后台**不同源**，根因在过滤器层 ——
+        `TokenAuthenticationFilter extends OncePerRequestFilter`，而**基类的 `shouldNotFilterAsyncDispatch()` 默认返回 `true`**，
+        即 token 解析在 ASYNC 派发上不跑；可 `FilterChainProxy`（Spring Security 6.2）默认**会**过滤 ASYNC 派发。
+        于是 SSE 的异步派发走到安全链上时上下文没有认证 → `AccessDeniedException`；此时响应已提交，
+        `ExceptionTranslationFilter:144` 只能把它包成 `ServletException("…because the response is already committed")`，
+        容器按 ERROR 打整段堆栈。客户端每次提前断开 = 2 条，与历史比率完全吻合。
+        顺带否掉一个看似合理的改法：在自定义 `AccessDenieEventHandle` 里判 `response.isCommitted()` **没用** ——
+        Spring 是在**调用 handler 之前**就因为已提交而抛异常的，我们的 handler 根本没被问到。
+      - 修复记录（**2026-09-29**）：`TokenAuthenticationFilter` 覆写 `shouldNotFilterAsyncDispatch()` 返回 `false`，
+        让异步派发用同一个 `Authorization` 头重新认证。**这是补上原本缺失的认证，不是放宽闸门**：
+        没新增 `permitAll`、没动 `authorizeHttpRequests`，解析不出用户的请求照旧保持匿名（有专门一条用例钉住）。
+        注释里写明了症状与机制，免得后来者把它当"多余开关"删掉。
+        改了 `study-common-security`（跨模块 jar）⇒ 按 `study/AGENTS.md` 先
+        `mvn -o install -pl study-common/study-common-security -DskipTests`（新 jar 13:23，
+        `javap` 确认类里有 `shouldNotFilterAsyncDispatch()`）再重启，否则会撞 BF-013 那个"源码新方法 + jar 旧"的坑。
+      - 自动化验证：新增 `study-biz/src/test/java/com/zongdiao/study/common/security/filter/TokenAuthenticationFilterAsyncDispatchTest.java`
+        **3 条**（同包以便调 protected 方法；用 `MockHttpServletRequest.setDispatcherType(ASYNC)` 造派发，
+        并把断言放进 `FilterChain` 里记录"链上那一刻有没有认证"）：异步派发仍执行认证、普通 REQUEST 派发行为不变、
+        **无 token 的异步派发不得凭空造出认证**。`mvn -o -pl study-biz -am test` **165/165**（改前 162 + 本批 3）。
+        **反向对照 1 个**（`../study-dev/mutation-evidence/FIX-BF025/`）：删掉这个覆写（= 回到基类默认跳过）→
+        红在主用例，读数逐字 `BF-025 的根因就是异步派发时这里为空 —— 安全链因此判 Access Denied ==> expected: not <null>`；
+        第三条用例在变异下报 Mockito `UnnecessaryStubbing` ERROR（stub 没被消费），形态是 Errors 而不是 Failures，
+        record 里注明 —— 它同样证明"链上根本没执行到 doFilterInternal"。恢复用 `cmp` + 散列（不用 `git checkout`，修复未提交）。
+      - 回归结果（**2026-09-29，判据是日志计数而不是"看页面"**）：
+        - 复现命令固化：`STUDENT_MOBILE=… CHAPTER_ID=1 KNOWLEDGE_LEVEL=study_grass bash scripts/api-smoke.sh`
+          —— 其中 `SSE_FIRST_EVENT` 读首事件即退出，等价于用户中途关页面。**修复前实测 +2**（12:4x 与 13:1x 两次都对上）。
+        - 重启（新 java PID 44497，13:24:15 起，带 `EXTERNAL_HOST=localhost`）之后连跑三轮：**568 → 568 → 568 → 568，新增 0**，
+          且 `api-smoke` 三轮都是**通过 16 / 失败 0**、`SSE_FIRST_EVENT` 照常收到首事件（40 号一组的 `one_group`）。
+        - 真客户端那一半：`STUDENT_MOBILE=… pnpm e2e -- --only=10` → **通过 35 条、24.8s**，
+          场景收尾小程序自己 `task.abort()` 断流，`UT005023` 仍 **+0**。
+          `error.log` 里今天最后一条 `UT005023` 是 **12:48:56**，重启之后**零新增**。
+        - 副作用自查：`NoSuchMethodError/NoSuchFieldError` 计数 **243 → 243（零新增）**；
+          今天全天 **0 条「系统繁忙」**（BF-035 的三条收场也复测过）；
+          视频进度推送那条同源链路（`VideoInfoServiceImpl` 的 SSE，BF-008 一起收口过）本轮没有现场可跑，只有编译与单测保证。
+        - 判读补充（顺手清掉一个误读）：`error.log` 里 `全局异常信息=doQuestionResults is null`（今天 14 条，线程 `[main]`）
+          **不是线上缺陷**，是 `WebParamAndEnvelopeTest.unexpectedExceptionKeepsRawMessageOutOfResponse()`
+          故意抛的这个 NPE，用来断"异常原文不许进响应体"（BF-024 的用例），兜底把它打进 `log.error` 属预期行为。
+          以后在 `error.log` 看到这句 + `[main]` 线程，先怀疑测试跑过，不要去查接口。
     - [x] BF-031 [已拍板：**A 维持现状**（2026-09-28 用户选定，代码一行未改）] study / 按题目 id 回显的两条链路不看发布态：已收藏或已练过的题被下架后仍照常回显、还能重做
       - 环境：2026-09-28 macOS 26.7 arm64；`study` HEAD `6c6363f`；dev 后端 2097、Milvus 集合 `question_info`
       - 前置条件：BF-026 已把五个**取题入口**按 `publish_status` 过滤；这两条走的是另一条链路（按 id 直取，不经业务谓词）
