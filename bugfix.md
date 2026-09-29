@@ -989,7 +989,7 @@ Bugfix
            "修复前在 Undertow 下是否同样发出两段"**没有回退验证** —— 那需要重编译旧版本再重启一次，本轮只证明修复后是单段可解析。
       - 剩余缺口：① `LogoutSuccessEventHandler` 的 401 分支无用例（`@WebMvcTest` 切片不含 logout 过滤器链，B 项 IT 也没打 `/logout`）；
         ② 过期 token（`ExpiredJwtException`）与伪造签名共用同一 catch，行为随本修复一起改变，但仍未单独立用例
-    - [ ] BF-024 [修复中（四类分支已加 + 第 ① 项已改口中文（2026-09-28）；自动化 + curl + 开发者工具页面回归 + 真机 RV-9 均通过；第 ③ 项已实现）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
+    - [ ] BF-024 [修复中（四类分支已加 + 第 ① 项已改口中文（2026-09-28）；自动化 + curl + 开发者工具页面回归 + 真机 RV-9 均通过；第 ③ 项已实现；**第 ② 项 2026-09-29 拍板「暂不处理」，可达性已查实为不可达**）] study / 全局异常处理漏了 Spring MVC 自身的四类失败：全被判 500，还把内部原文回给客户端
       - 环境：2026-09-26 macOS 26.7 arm64；`study` 切片本体落在 `e7eaf19`；`study-biz` 的 `web/WebParamAndEnvelopeTest`（`@WebMvcTest` 切片，无容器，默认 `mvn test` 即执行）
       - 前置条件：`GlobalExceptionHandler` 只有 6 个分支（`Exception`/`ApiException`/`BindException`/`MethodArgumentNotValid`/`IllegalArgumentException`/`AccessDeniedException`）；Spring MVC 自己抛的那批没人接，统一掉进 `handleGlobalException(Exception)`，而它 `return R.failed(e.getLocalizedMessage())`
       - 操作步骤与实测（四条都来自同一次切片运行，响应体逐字节照抄）：
@@ -1052,7 +1052,19 @@ Bugfix
         `error.log` 里 `NoSuchMethodError/NoSuchFieldError` 计数仍为 243（**零新增**，即 BF-013 那种类不匹配没复发），
         新增的 145 行全部是冒烟脚本自己的负面用例（坏 token、验证码错误、三条参数绑定异常）。
         **AI 类接口本轮仍未实跑**（要花额度并写共享库，等用户点头再跑 `ai-smoke.sh`）。
-        剩余项：① 日期原文、② `ConstraintViolationException` 未加处理（`study-common-core` 不依赖 validation starter，不为一假设分支引依赖）
+        剩余项：① 日期原文（未处理，仍会把 Spring 的日期转换原文回给客户端）；
+        ② **`ConstraintViolationException` 已拍板「暂不处理」（2026-09-29，用户选定）** —— 这次不是按"假设分支"下结论，
+        而是先把可达性查实：全仓（`study-api`/`study-biz`/`study-common`）**没有任何类级 `@Validated`**
+        （`@Validated` 全部是 `@Validated @RequestBody DTO` 那种参数级用法，失败走 `MethodArgumentNotValidException`/`BindException`，
+        两条都已有专属分支）、**没有手工 `Validator`/`Validation.buildDefaultValidatorFactory()` 调用**、
+        两处 `@Valid` 只是 DTO 嵌套字段。而 `ConstraintViolationException` 只由**方法级校验**（类上 `@Validated` +
+        单个参数上的约束）抛出 —— 也就是这条分支在当前代码里**不可达**。
+        另外 `study-common-core/pom.xml` 里**没有** validation 依赖（应用运行期那把校验器是 `study-api` 的
+        `spring-boot-starter-validation` 传递进来的），所以补这条分支还得先给 core 加一条 compile 依赖 ——
+        不为一个不可达分支付这个代价，故记**暂不处理**。
+        **重新打开的触发条件（写进 `../study/AGENTS.md`）**：任何人给某个类加方法级 `@Validated`、或引入手工 `Validator`
+        时，必须同时补 `@ExceptionHandler(ConstraintViolationException.class)` → 400 + 只带字段名的中文提示，
+        否则参数校验失败会掉进 `Exception` 兜底变成 500「系统繁忙」—— 正是本条当初要修的那个形状。
       - 上面「证据局限」里那条**前端侧还有一层未做**（4xx 与 5xx 分开提示）已于 2026-09-26 用户点头后做完，
         改的是 weapp、`study` 一行未动：判据抽成纯函数 `describeHttpError`（`../weapp/src/utils/httpError.ts`）——
         4xx 优先透传后端 `msg`，拿不到、或**超过 40 字**时回落「请求失败（状态码）」；5xx 才是
@@ -1629,7 +1641,7 @@ Bugfix
       - 回归结果：单测层面闭环。**back 没有页面自动化**，"浏览器 devtools 切离线 → 页面提示网络异常"
         这条人工复测仍未做（本条因此不写成已回归）；调用方各页面拿到 `ERR_NETWORK` 后具体提示什么，
         属各页面自己的分支，本条没覆盖也不在范围内。
-    - [ ] BF-017 [已复现（单测），死分支待拍板] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
+    - [x] BF-017 [已拍板：**维持挂起**（2026-09-27 首拍、2026-09-29 复述确认），两个选项都不做、行为零变化；本次只把"启用即撞"从台账搬进代码注释] back + study：全局请求层的加解密两个分支既无调用点、解密实现又与加密不互逆
       - 环境：同 BF-016
       - 测试数据：`VITE_PWD_ENC_KEY`（值不复制进本文档，取自 `../back/.env` 与 `../study/study-api/.../AesUtil.java`，两处已一致）
       - 前置条件：`back/src/utils/request.ts` 的 `Enc-Flag` 请求分支与 `data.encryption` 响应分支
@@ -1640,9 +1652,16 @@ Bugfix
       - 定位与影响：back + study 的死代码/陷阱，P3 —— 当前无生产故障。真正在用的加密只有一处：登录显式调 `other.encryption`（`../back/src/api/login/index.ts:8`），它走的是 ① 那条对的路径。风险在将来有人按 `request.ts` 的注释启用 `Enc-Flag`：请求侧会静默改变 body 形状（后端不认识该头，等于把 `{encryption: ...}` 当普通字段收下），响应侧直接抛
       - 修复记录：未定，两个选项待拍板。① 删掉 `Enc-Flag` 与 `data.encryption` 两个分支及 `decryption`，登录保持显式加密；② 把 `decryption` 修成与 `encryption` 互逆（按 ① 的钥匙约定），为将来整包加密留路。选 ① 还是 ② 取决于是否打算把传输加密从"只包密码字段"扩到整包
       - 决策（2026-09-27）：**本轮挂起，两个选项都不做，代码一行不动**。理由：当前无生产故障、无调用点 = 零暴露面，而 ① 与 ② 的选择取决于"传输加密要不要扩到整包"这个产品/安全决定，代码层面答不了；此时删代码会把一个未定的能力直接关掉。已复现的三条事实（请求侧对、无调用点、响应侧不互逆）与三条测试都留在 `../back/tests/utils/request.spec.ts`，将来真要启用时先读这条再决定，不必重新排查。
-      - 回归结果：不涉及（未改代码）。触发条件写在"风险"里：任何人给请求加 `Enc-Flag` 或让后端产出 `{data.encryption}` 时，本条立刻变成 P1 级不可用。
-      - 自动化验证：三条用例已把现状钉住；无论选哪条路，第三条都会红，属于"必须显式改期望"的用例
-      - 回归结果：不涉及页面
+      - **决策复述（2026-09-29，用户拍板：维持挂起）**：再次问"要不要把传输加密从只包密码字段扩到整包"，答复是**维持挂起**，
+        ① ② 两个选项都不做。但挂起不等于无人看守 —— 原来"启用即撞"只写在台账里，改代码的人不会先翻台账，
+        所以本次只加**两处指针注释**（行为零变化）：`../back/src/utils/request.ts` 的 `Enc-Flag` 请求分支
+        （写明"全仓零调用点 + 后端不读该头，加头等于把 body 静默换成 `{encryption:...}`"）与
+        `data.encryption` 响应分支（写明"`decryption` 与 `encryption` 不互逆、走到必抛 `Malformed UTF-8 data`、
+        断言不许改、先看 BF-017"）。验证：`npx eslint ./src/utils/request.ts` 0 error、`npm test` **21/21** 通过（注释改动，用例数不变）。
+        重新打开的触发条件不变：任何人给请求加 `Enc-Flag`、或让后端产出 `{data.encryption}` 时，本条立刻升 P1。
+      - 回归结果：不涉及页面 —— 行为零变化（只加了两处指针注释，两个分支依旧无人调用）。
+        触发条件写在上面"决策复述"里：任何人给请求加 `Enc-Flag`、或让后端产出 `{data.encryption}` 时，本条立刻升 P1。
+      - 自动化验证：三条用例已把现状钉住；无论将来选 ① 还是 ②，第三条都会红，属于"必须显式改期望"的用例
     - [x] BF-018 [已修复（测试依赖加载配置），归因曾写错] back / 测试环境：jsdom 下 element-plus 表单校验两个方向都失真 —— 不是组件库不可信，是 vitest 把 element-plus 当外部依赖 require
       - 环境：2026-09-25 首记，2026-09-26 复查；back HEAD `8509db6` → 工作树；vitest 2.1.9 + jsdom 26.1.0 + element-plus 2.14.0（版本全程未动）
       - 原现象（当时的最小表）：空必填整表 `formRef.validate()` 反而 resolve（假绿）；填值后字段级 `fields[0].validate('')` 反而 reject（假红）；填值后整表 resolve 正常
