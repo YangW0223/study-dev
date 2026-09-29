@@ -40,10 +40,18 @@
 
 1. 第一次改哑（无字面量）→ 跑 `--only=14` **仍然 47 条全绿**。绿本身无法定论：
    产物可能根本没吃到改动（陈旧产物只会维持绿）。
-2. 于是换成带 ASCII 哨兵 `'BF004MUTANTMARKER'` 的等价改法，轮询 `../weapp-dist` **8 分钟零命中**；
-   同期 `subpackages/learn/pages/exercise/index.js`（含 `exercise-container__immediate-button`，就是
-   `ExerciseContainer` 编进去的那个文件）**mtime 从 11:03 前进到 11:23**、15 分钟内有 58 个产物文件被重写。
-   ⇒ **mtime 新、内容旧**：这就是 `weapp/AGENTS.md` 记过的"静默陈旧"形态，只是发生在共享 watch 上。
+2. 于是换成带哨兵的等价改法，第一次用字符串字面量比较 `'BF004MUTANTMARKER' === 'BF004MUTANTMARKER'`，
+   轮询 `../weapp-dist` **8 分钟零命中**；同期 `subpackages/learn/pages/exercise/index.js`
+   （含 `exercise-container__immediate-button`，就是 `ExerciseContainer` 编进去的那个文件）mtime 从
+   11:03 前进到 11:23、15 分钟内有 58 个产物文件被重写。当时据此写成"mtime 新、内容旧 = 静默陈旧"，
+   **这个归因是过早下的，且判据本身有缺陷**：那种哨兵里的字面量会被 SWC/babel **常量折叠**掉，
+   产物查不到属正常，零命中不能证明"没吃到改动"。
+3. 11:3x 换**不可折叠哨兵**复验（在 `ExerciseContainer` 模块顶层加
+   `globalThis.__BF004SENTINEL77__ = 'BF004SENTINEL77'` —— 对全局赋值有副作用，优化不掉），
+   3 分钟内产物仍**零命中**。⇒ 结论回到"这台共享 watch 不吃我的写入"，
+   但**归因不是 webpack 缓存陈旧**，而是 watch 侧对新改动没有产生可观测的产物变化；
+   两种说法的区别要说清，因为处置不同：前者清自己的缓存桶即可，后者必须对方重启 watch 才行。
+   这轮实验同时留下一条通用判据，已写进 `weapp/AGENTS.md`：哨兵必须不可折叠，只看 mtime 不算数。
 3. 持有构建的是**另一会话的 `pnpm dev:weapp --watch`**（PID 10359，无 `WEAPP_DIST` 覆盖）。
    按同一份约定，不能清整个 `node_modules/.cache/webpack`（会连别人的 dev 桶一起撞裂），
    也不能在同桶上再跑一次一次性 `taro build`；不去 kill 对方的进程。
@@ -59,6 +67,17 @@
   两条的断言条数与 09-25/09-26 的记录逐条一致。日志：`logs/page-12-14.log`。
 - **诚实边界**：12/14 这轮绿是在**抽函数之前**的已提交产物上拿到的；抽函数是行为等价重构，
   改完后**没有**在同一产物上复跑（复跑只会量到旧代码，反而更像证据）。等构建权归一后应补一次 `--only=12,14`。
+
+## 偏差（如实记）
+
+- 变异施加在纯函数文件原地（node 侧 `vitest`，不涉及产物），每次恢复后 `cmp` + 散列核对，五个变异都恢复到
+  `modulePractice.ts` = `bfb4c666…`。
+- **一次自己造成的事故已修正**：哨兵实验的 `trap` 恢复指向**早于本次重构**的 `ExerciseContainer` 快照，
+  实验结束时把已提交的重构（HEAD `2791fb8`）从工作树里抹掉了 —— 散列/`cmp` 只保证"回到那份快照"，
+  不保证"回到当前应有状态"。发现后按 `git checkout -- <file>` 从 HEAD 取回，复跑 `pnpm test` 606 条绿，
+  并确认该文件不再出现在 `git status` 里。规矩已写进 `weapp/AGENTS.md`。
+- BF-003 的场景 23 首跑把自己的分流错读成前端回归（`no_find_question` 早于比较点落进流里），
+  第二轮才修成 DATA —— 记在这里，免得后来者把那次 FAIL 当成 BF-003 的复现证据。
 
 ## 结论范围
 

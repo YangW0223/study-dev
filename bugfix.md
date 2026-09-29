@@ -78,13 +78,17 @@ Bugfix
           改完没在同一产物上复跑（复跑只会量到旧代码，见下一条）。构建权归一后应补一次 `--only=12,14`。
         - **页面级变异今天试过、作废**，原因记在这里免得后来者重踩：把 `ExerciseContainer:490` 那条
           `reportCallback = reportAfterSaveRef.current ?? afterSave` 改哑后跑 14 **仍 47 条全绿**——绿本身不可信；
-          于是加 ASCII 哨兵 `'BF004MUTANTMARKER'` 重做，**轮询 `../weapp-dist` 8 分钟零命中**，而同期含
-          `ExerciseContainer` 的 `subpackages/learn/pages/exercise/index.js` mtime 从 11:03 前进到 11:23、
-          15 分钟内有 58 个产物文件被重写 ⇒ **mtime 新、内容旧**（`weapp/AGENTS.md` 记过的"静默陈旧"形态，
-          这次发生在共享 watch 上）。持有构建的是另一会话的 `pnpm dev:weapp --watch`（PID 10359），
+          第一次加字符串字面量哨兵 `'BF004MUTANTMARKER'` 轮询产物 8 分钟零命中，**但这个判据是错的**：
+          那种写法里的字面量会被 SWC/babel 常量折叠掉，查不到属正常，据此说的"mtime 新、内容旧 = 静默陈旧"
+          是过早归因。11:3x 换**不可折叠哨兵**（模块顶层 `globalThis.__BF004SENTINEL77__ = 'BF004SENTINEL77'`，
+          对全局赋值有副作用、优化不掉）复验，3 分钟内 `../weapp-dist` 仍零命中（同期该目录有 58 个产物文件被重写、
+          目标页 mtime 照常前进）⇒ 站得住的结论只有一句：**这台共享 watch 不吃我的写入**，
+          页面级变异在此刻做不了。两种归因的处置不同（陈旧要清自己的缓存桶，watch 不响应必须对方重启），
+          所以这里把走过的弯路原样记下。持有构建的是另一会话的 `pnpm dev:weapp --watch`（PID 10359），
           按同一约定不能清整个 webpack 缓存桶、不能再跑一次性构建、也不去 kill 别人的进程。
-          ⇒ 判读口径：**共享产物归别人持有时，页面级变异两侧都不可信**（绿是假绿）。本轮源码每次实验后
-          按散列恢复（`73e3099…`），产物始终没被写进变异，另一会话未受影响。
+          ⇒ 判读口径：**确认吃不到改动时，绿无效、红也不可信**（无法证明红不是另一份改动带来的），整轮按作废处理，
+          不要写成"变异存活"。本轮源码每次实验后都按散列恢复（`73e3099…`），产物始终没被写进变异，
+          另一会话未受影响。补跑 12/14 与页面级变异都要等构建权归一（对方重启 watch）之后再做。
       - 状态：**回归通过（模拟器 + 纯函数层五个变异；真机未验，原现象在模拟器即可复现、走同一段前端代码）**
     - [ ] BF-005 [E2E 回归通过，真机待验] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
       - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
@@ -655,7 +659,26 @@ Bugfix
       - 定位与影响：后端组状态机原 bug已修复；当前页面未追加是题库数据不足（同时属于题库发布数据问题），不是 SSE 拼接或前端追加问题；P1
       - 修复记录：2026-09-02，`DoModelQuestionDto` 以 `currentGroupIndex` 作为唯一组位置，移除 `skipGroupCount` 的重复计算（study commit `f5d4301`）；weapp 在收到 `no_find_question` 时新增“当前题目不足，练习提前结束”提示，并将正常结束时最后一题下方按钮改为“查看报告”，未保存完成时仍先保存结果。查看报告保存后未跳转的问题另记 BF-004。已有 `shouldKeepFourthGroupAfterSkippingSecondGroup` 单测。无接口契约变化，back 不涉及；补题前快照见 `sql-backup/20260902-192438/`
       - 自动化验证：`mvn -pl study-biz -am -Dtest=DoModelQuestionDtoTest -Dsurefire.failIfNoSpecifiedTests=false test` 通过；后端 `/v3/api-docs` 返回 200；Milvus 补题后策略库存校验通过；weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；页面回归待执行
-      - 回归结果：代码与题库数据校验通过；补题后的微信开发者工具完整回归待执行
+      - 回归结果：代码与题库数据校验通过；~~补题后的微信开发者工具完整回归待执行~~ → **2026-09-29 已把这条走位固化成 E2E 场景 23，首跑判 DATA（不是回归，也不是通过）**
+        - 新场景 `../weapp/scripts/e2e/scenarios/23-module-skip-group-continues.mjs`（已常驻 `scenarios/index.mjs`，排在 19 之后、09 之前）：
+          第一组 5 题全对 → 组末「继续」→ 后端判跳组并下发第三组；第三组答满 5 题但部分错（3 对 2 错）
+          → 再点一次组末「继续」→ 断言第三个分组到达、页面追加到 15 题。**只走一次组末的 10/12/14 碰不到这个形状**，
+          这正是 BF-003 当年"第二次组末决策误判无后续组"的复现要件。
+        - 两轮实跑（真后端、数学第 1 章、测试号学员 33）：第一轮报 FAIL —— 是我的**分流写错**：
+          判据比的是"新增结束事件数"，而 `no_find_question` 常常紧跟第三组下发就落进流里，
+          于是库存不足被读成前端回归。改成"流里出现过结束事件即 DATA"后第二轮正确落 `◌ 测试数据不足`，
+          事件序列 `one_group → one_group_question_all_success → one_group → no_find_question`，
+          DATA 之前 44 条断言已过、23.5s。教训与 §1 23 一起写进 `../weapp/doc/test-cases.md`。
+        - **为什么这条不能算回归通过**：原缺陷与正确行为在页面上长得一模一样（都是 `no_find_question` + 提前结束 + 查看报告），
+          **只有库存足量时才能区分**。当前 dev 库在该账号 `knowledge_level` 下只剩 3 组可用（跳组消耗两个组次，
+          3 个显示分组需 15 道、第四组还要 5 道，合计 ≥20）。⇒ 关闭本条的前置是**按当前知识水平为每个预期分组补足 ≥20 道已发布可匹配题**
+          （补题前按 `study-db-backup` 备份；补题是数据动作，不是代码缺陷，另见 §八 的题库缺口）。
+        - 顺带拿到的两条真后端证据（**属其它条目，不计进本条**）：① 跳组本身成立 —— `all_success` 之后确实来了新的
+          `one_group`，且「跳组后页面应有两个完整分组共 10 题」断言通过；② 库存不足触发自然收卷时**一次点击直接进本次报告**
+          （`scope=attempt&total=10&correct=7&answered=10`）—— 补强 BF-004/BF-030 的落点，且是真后端。
+        - 后端侧不变：`ModuleGroupDecisionTest` / `ModuleQuestionGroupFlowTest` 仍钉着"第一组全对 + 第三组部分答对 →
+          继续尝试下发第 4 组"，那是本条原缺陷的直接证据；页面这一半等数据。
+        - 写库代价：两轮各写 10 道逐题作答，自然收卷各落一个练习批次（该账号当天汇总与掌握度窗口受影响）。
     - [x] BF-008 [回归通过] study / 课程详情(数学)/模块练习 SSE：客户端断开后的写入把断流冒成业务接口异常
       - 环境：2026-09-22 macOS，dev profile、端口 2097（Undertow + Spring MVC `SseEmitter`）；触发端为微信开发者工具 `2.01.2510290` + 基础库 `3.17.3`，由 weapp E2E（`../weapp/scripts/e2e/`）驱动 `weapp-dist` dev 产物
       - 测试数据：数学课程（`courseCode=math`）模块章节；测试账号别名，不记录手机号、token
