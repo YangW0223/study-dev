@@ -1,0 +1,22 @@
+--- /tmp/bf035-work/orig.java	2026-09-28 23:23:29
++++ /tmp/bf035-work/M3-drop-graph-guard.java	2026-09-28 23:23:30
+@@ -385,6 +385,9 @@
+ 	public StudentStudyDetailsVo getStudentStudyDetails(Long knowledgeId) {
+ 		StudentStudyDetailsVo vo = new StudentStudyDetailsVo();
+ 		KnowledgeInfo knowledgeInfo = knowledgeInfoService.getById(knowledgeId);
++		if (ObjectUtil.isNull(knowledgeInfo)) {
++			throw new ApiException("知识点不存在");
++		}
+ 		Long parentId = knowledgeInfo.getParentId();
+ 		String knowledgeName = knowledgeInfo.getKnowledgeName();
+ 		String chapterName = ObjectUtil.equals(parentId, CommonConstant.TREE_ROOT_ID) ?
+@@ -403,6 +406,9 @@
+ 	public StudentStudyKnowledgePointVo getStudentStudyKnowledgePointInfo(Long knowledgePointId) {
+ 		StudentStudyKnowledgePointVo vo = new StudentStudyKnowledgePointVo();
+ 		KnowledgeInfo knowledgeInfo = knowledgeInfoService.getById(knowledgePointId);
++		if (ObjectUtil.isNull(knowledgeInfo)) {
++			throw new ApiException("知识点不存在");
++		}
+ 		vo.setKnowledgePointId(knowledgePointId);
+ 		vo.setKnowledgePointName(knowledgeInfo.getKnowledgeName());
+ 		// 知识点难度按 枚举value + 伴生Desc 下发，保持线格式不变

@@ -1,0 +1,24 @@
+--- /tmp/bf035-work/orig.java	2026-09-28 23:23:29
++++ /tmp/bf035-work/M2-drop-knowledge-point-guard.java	2026-09-28 23:23:30
+@@ -354,6 +354,11 @@
+ 			.getKnowledgePoints(knowledgeId, knowledgePointFlag);
+ 		if (CollUtil.isEmpty(knowledgeInfos)) {
+ 			return CollUtil.newArrayList();
++		}
++		// knowledgePointFlag=true 时 getKnowledgePoints 走 CollUtil.newArrayList(getById(id))，
++		// id 不存在会得到只含一个 null 的列表，isEmpty 挡不住
++		if (ObjectUtil.isNull(knowledgeInfos.get(0))) {
++			throw new ApiException("知识点不存在");
+ 		}
+ 
+ 		// 图谱节点颜色与章节树/知识点详情保持同一套最近窗口五档等级规则
+@@ -385,6 +390,9 @@
+ 	public StudentStudyDetailsVo getStudentStudyDetails(Long knowledgeId) {
+ 		StudentStudyDetailsVo vo = new StudentStudyDetailsVo();
+ 		KnowledgeInfo knowledgeInfo = knowledgeInfoService.getById(knowledgeId);
++		if (ObjectUtil.isNull(knowledgeInfo)) {
++			throw new ApiException("知识点不存在");
++		}
+ 		Long parentId = knowledgeInfo.getParentId();
+ 		String knowledgeName = knowledgeInfo.getKnowledgeName();
+ 		String chapterName = ObjectUtil.equals(parentId, CommonConstant.TREE_ROOT_ID) ?

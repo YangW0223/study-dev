@@ -1,0 +1,37 @@
+--- /tmp/bf035-work/orig.java	2026-09-28 23:23:29
++++ /tmp/bf035-work/M4-over-tighten-graph-guard.java	2026-09-28 23:23:30
+@@ -353,8 +353,13 @@
+ 		List<KnowledgeInfo> knowledgeInfos = knowledgeInfoService
+ 			.getKnowledgePoints(knowledgeId, knowledgePointFlag);
+ 		if (CollUtil.isEmpty(knowledgeInfos)) {
+-			return CollUtil.newArrayList();
++			throw new ApiException("知识点不存在");
+ 		}
++		// knowledgePointFlag=true 时 getKnowledgePoints 走 CollUtil.newArrayList(getById(id))，
++		// id 不存在会得到只含一个 null 的列表，isEmpty 挡不住
++		if (ObjectUtil.isNull(knowledgeInfos.get(0))) {
++			throw new ApiException("知识点不存在");
++		}
+ 
+ 		// 图谱节点颜色与章节树/知识点详情保持同一套最近窗口五档等级规则
+ 		Map<Long, KnowledgePointRecentResultStatsVo> recentStatsMap = doQuestionResultInfoService
+@@ -385,6 +390,9 @@
+ 	public StudentStudyDetailsVo getStudentStudyDetails(Long knowledgeId) {
+ 		StudentStudyDetailsVo vo = new StudentStudyDetailsVo();
+ 		KnowledgeInfo knowledgeInfo = knowledgeInfoService.getById(knowledgeId);
++		if (ObjectUtil.isNull(knowledgeInfo)) {
++			throw new ApiException("知识点不存在");
++		}
+ 		Long parentId = knowledgeInfo.getParentId();
+ 		String knowledgeName = knowledgeInfo.getKnowledgeName();
+ 		String chapterName = ObjectUtil.equals(parentId, CommonConstant.TREE_ROOT_ID) ?
+@@ -403,6 +411,9 @@
+ 	public StudentStudyKnowledgePointVo getStudentStudyKnowledgePointInfo(Long knowledgePointId) {
+ 		StudentStudyKnowledgePointVo vo = new StudentStudyKnowledgePointVo();
+ 		KnowledgeInfo knowledgeInfo = knowledgeInfoService.getById(knowledgePointId);
++		if (ObjectUtil.isNull(knowledgeInfo)) {
++			throw new ApiException("知识点不存在");
++		}
+ 		vo.setKnowledgePointId(knowledgePointId);
+ 		vo.setKnowledgePointName(knowledgeInfo.getKnowledgeName());
+ 		// 知识点难度按 枚举value + 伴生Desc 下发，保持线格式不变

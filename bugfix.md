@@ -1162,7 +1162,7 @@ Bugfix
         - 页面回归：用户真机调试截图确认 —— 章 25「排列组合解题策略」渲染 12 行直属知识点、
           章 meta「12 知识点 · 已练习 0/12 · 已掌握 0 | 72 分钟」、三层章（集合/函数）渲染不变、
           「继续上次」入口正常
-    - [ ] BF-035 [已复现（HTTP 实测 + error.log 三条 NPE 堆栈）] study / 学员侧三个按知识 id 查询的接口传不存在的 id 时 NPE → 500「系统繁忙」，而同族的 AI 建议接口回的是业务错误
+    - [x] BF-035 [回归通过（2026-09-28：7 条单测 + 四个变异各红自己该红的 + 重启后 HTTP 实测；2026-09-29 模拟器页面探针 14 条通过；真机未验，理由见回归结果）] study / 学员侧三个按知识 id 查询的接口传不存在的 id 时 NPE → 500「系统繁忙」，而同族的 AI 建议接口回的是业务错误
       - 环境：2026-09-28 13:36 macOS 26.7 arm64；`study` HEAD `3722651` + BF-032 修复；dev 后端 2097（重启后 pid 62424）
       - 测试数据：学员 33 别名（手机号不入文档）；`knowledgeId=999999`（库里不存在的 id）
       - 前置条件：已登录
@@ -1184,10 +1184,75 @@ Bugfix
       - 定位与影响：后端 `study-biz` 学员侧查询，**P3** —— 正常 UI 走不到（图谱/树/报告下发的 id 都在库内），
         只有脏数据、节点被删后仍有入口残留、或直接打接口才会命中；命中后前端只能显示"系统繁忙"，
         且每次都在 error.log 里堆一条 500 噪音（与 BF-025 同类危害：冲淡日志）
-      - 改法（未实施）：三处各补一条与 AI 建议同形的判空并抛 `ApiException("知识点不存在")`；
-        `getStudentStudyGraphInfo:362` 那条要判的是"列表里第一个元素为 null"，不能只判列表非空
-      - 自动化验证：未做
-      - 回归结果：未改，不涉及回归
+      - 修复记录（**2026-09-28 已实施，只动 `StudentInfoServiceImpl`，接口契约零改动**）：三处各补判空并抛
+        `ApiException("知识点不存在")`，话术与同族 AI 建议接口（`KnowledgePointAiAdviceService:91-95`）逐字一致 ——
+        判空在本仓库是既有约定，本条属漏写而不是口径分歧。
+        - `getStudentStudyDetails:387-390`、`getStudentStudyKnowledgePointInfo:413-416`：判 `knowledgeInfoService.getById(id)` 的返回值。
+        - `getStudentStudyGraphInfo:359-363`：判的是**列表首元素为 null**。成因写在代码注释里 ——
+          `KnowledgeInfoServiceImpl.getKnowledgePoints:361-365` 在 `knowledgePointFlag=true` 时走
+          `CollUtil.newArrayList(getById(id))`，ArrayList 允许 null 元素，id 未命中得到「只含一个 null 的列表」，
+          原来的 `CollUtil.isEmpty` 挡不住。这条是本组里最容易以为已经防住的形态。
+        - 未做（有意留）：`study_graph/{id}/false`（按父 id 列子节点）对不存在的 id 仍回 `200 + code=0` + 空数组 ——
+          这条 SQL 区分不出「该节点没有子节点」和「该节点不存在」，硬判要多加一次 `getById`；正常 UI 走不到，
+          残留语义已写进 `产品业务逻辑与规则.md` 3.2。同理，**类型校验**（传章/节 id 也回 200）仍不在本条范围，留在 BF-033 的未采纳候选。
+        - 联动：无新增字段、无路径/状态码语义变化 ⇒ weapp 不需 `pnpm gen:api`、不涉图谱 Redis 缓存清理；
+          `back/src` 搜这三条接口零命中，back 不涉及。学习笔记（`study前端学习笔记/`）只到第 00 课、未描述这三条收场，评估后无需改。
+      - 自动化验证：新增 `study-biz/src/test/.../StudentInfoStudyQueryTest.java` **7 条**（三条负面各钉一处判空；
+        一条钉「空列表仍返回空列表」防过度收口；三条正向对照用真实 id 钉「判空没挡掉正常路径」，
+        其中图谱那条还断到未练习节点上色为 `NOT_STUDY_GREY`）。`mvn -o -pl study-biz -am test`
+        **162/162 通过**（改前 155 + 本批 7），恢复后复跑仍 162/162。
+        **四个变异全部被杀**且各红自己该红的那一条、互不遮蔽（`../study-dev/mutation-evidence/FIX-BF035/`，
+        含 `fix.patch`、`sha256.txt`、四个 `mutation.patch` + `logs/mutant.log` 与全量基线/恢复日志）：
+        ① 删 `study_details` 判空 → 读数 `expected ApiException but was NullPointerException` +
+        `getParentId() … "knowledgeInfo" is null`（与修复前 error.log 逐字相同）；② 删 `study_knowledge_point` 判空 →
+        `getKnowledgeName() …` 同形；③ 删图谱首元素判空 → `getCourseCode() … List.get(int) is null`；
+        ④ **过度收口**（把「空列表返回空列表」改成抛异常）→ 红在「空列表仍返回空列表」那条，
+        形态是 `Errors: 1`（异常在断言之前抛出）而非 `Failures`，已在 record 里说明。
+        变异施加在共享工作树原地（同 `FIX-BF026`/`FIX-BF032` 记过的偏差），恢复判据用与修复版快照的 `cmp` +
+        SHA-256（`9cb0a36d…`），不用 `git checkout`（修复尚未提交，checkout 会连带抹掉）。
+      - 回归结果（2026-09-28，**HTTP 实测**，非页面回归）：
+        - 修复前基线（旧字节码 pid 1721，16:24 起）：三条接口 `id=999999` 各回 `HTTP 500 {"code":1,"msg":"系统繁忙，请稍后重试"}`，
+          对照的 `knowledge_point_ai_advice/999999` 回 `200 + code=1 + 知识点不存在`；23:13:05 `error.log` 落下三条 NPE。
+        - 用户授权后按 `study/AGENTS.md` 的方式重启（`study/` 根 `EXTERNAL_HOST=localhost mvn -o spring-boot:run -pl study-biz`，
+          新 java 23:20:15 起；`target/classes` 的 class 23:19 比 src 新且含新话术）。**带 `EXTERNAL_HOST=localhost` 是必需的**，
+          漏掉会把头像拼成死 IP 写库（见 RV-2 那次的教训）。
+        - 修复后实测：`study_details/999999`、`study_knowledge_point/999999`、`study_graph/999999/true`
+          三条都是 `HTTP 200 + code=1 +「知识点不存在」`；`study_graph/999999/false` 回 `200 + code=0` 空数组（上面记的残留）。
+          正向对照 6 条全 `200 + code=0`：`study_details` 的 55（知识点）/47（节）/14（混挂章）/5（两层章）
+          与 `study_knowledge_point/55`、`study_graph/55/true` —— 即 BF-032 那三种树形没被新判空挡掉。
+        - `STUDENT_MOBILE=… CHAPTER_ID=1 bash scripts/api-smoke.sh` 通过 **16/16**；重启后 `error.log` 里这三类的 NPE
+          计数 **14 → 14（零新增）**，`NoSuchMethodError/NoSuchFieldError` **243 → 243（零新增）**。
+        - **未做**：~~微信开发者工具/真机页面回归~~ → **2026-09-29 上午已补（开发者工具模拟环境，探针方式，零写库）**，
+          见下面「页面回归」条。真机仍未验，理由见该条末尾。
+      - 页面回归（**2026-09-29 开发者工具模拟环境通过，14 条断言、19.1s**）：不需要造脏数据 ——
+        直接用不存在的 id 打开知识点页就能吃到这三条接口里的两条。做法是把判断做成一次性探针
+        `../weapp/scripts/e2e/probes/bf035-invalid-knowledge-id.mjs`（**不登记进常规套件**）：
+        `STUDENT_MOBILE=… pnpm e2e -- --only=17 --probe=probes/bf035-invalid-knowledge-id.mjs`，
+        判定行 `真实 200/200 + code=1（toast「知识点不存在」2 条、服务不可用 0 条）｜mock 500→服务不可用 2 条｜撤 mock→复现 200/200`。
+        三段各管一件事：
+        - **① 真实后端**：`reLaunch` 到 `subpackages/learn/pages/point/index?id=999999` → 断两条请求
+          （`GET /student/study_knowledge_point/999999`、`GET /student/study_details/999999`）都以 **HTTP 200** 收场、
+          响应体 `code=1 + msg=知识点不存在`；页面根节点 `.point-page` 命中 1 个（不白屏）、
+          `ctx.errors()` 零条应用侧未捕获异常；toast 是「知识点不存在」×2 且**不含**「服务暂时不可用」。
+          这就是修复前那个 500 在用户那一侧的对应物被消掉了。
+        - **② 反证（注入成修复前的形状）**：把这两条 mock 成 `HTTP 500 + {"code":1,"msg":"系统繁忙，请稍后重试"}`
+          （23:13 在旧字节码上 curl 抄下的原文），重进一次页面 → 断 toast 里**必须出现**「服务暂时不可用（500）」，
+          并且**不再出现**「知识点不存在」。后半个是"注入真的送达客户端"的判据，
+          防止 ① 里那句"没看到 5xx 话术"其实是恒不出现的空转（`bf009-navigation-guard-coverage` 那轮定过的口径）。
+          ② 不判前端回归，它测的是 `src/utils/httpError.ts` 的 5xx 分支。
+        - **③ 撤 mock**：回到 ① 的形状，顺带证明 ② 的改写可逆、没把会话留在注入状态（`finally` 里也清一次）。
+        - 三处修过的接口里 **`study_graph` 页面覆盖不到**：weapp 全仓对 `GET /student/study_graph/{id}/{flag}`
+          没有调用点（只有生成的 `services/gen/studentInfoController.ts` 里有函数、无人 import），
+          所以那一处只有 curl 证据。这一条限制写在这里，别把"探针绿"读成"三处都验过页面"。
+        - 顺带更正一处口误：本会话先前说"三条请求三条 toast 叠在一起"**不准确**，实测是 **2 条 toast** ——
+          `video/urls`（`learn.ts:117`）与 AI 建议（`learn.ts:81`）都带 `silent: true`，失败只落页面降级
+          （AI 卡片显示「暂不可用」+ 重试入口），不弹 toast。所以"同页多请求失败的提示叠加"这件事的实际规模是 2 条，
+          比登记时估的小；是否仍要合并提示未拍板，暂不另立条目。
+        - 环境注记：本轮探针打在 **10:30:01 起的后端进程**上（我 09-28 23:20 重启那个已被另一会话的重启顶掉），
+          跑的仍是这份未提交的修复源码 —— 判据不靠推断，① 里"真后端回 200 + code=1"本身就是修复生效的直接证据。
+        - **真机未验**：真机上同样没有自然入口能传不存在的 id（图谱/树/报告下发的 id 都在库内），
+          要验得靠真机 mock 或脏数据，成本高于这条 P3 的收益。所以本条按
+          「**单测 + 变异 + HTTP 实测 + 模拟器页面回归通过；真机未验**」关闭，与 BF-033 同一口径。
 
   - back
     - [x] BF-016 [已修复（2026-09-28：两条变异各红自己那条用例、互不遮蔽；back 全量 21 条 + `npm run check` 绿；**页面离线复测待做**）] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
