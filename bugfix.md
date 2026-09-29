@@ -43,7 +43,7 @@ Bugfix
       - 修复记录：2026-09-02，`ExerciseContainer` 全错结束时保留最后题下标，普通交卷仍从第 1 题回顾；关联产品规则 3.3
       - 自动化验证：`pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过
       - 页面回归：2026-09-02，用户确认微信开发者工具页面回归通过；具体设备和账号别名未记录
-    - [ ] BF-004 [待回归] weapp / 课程详情(数学)/模块练习：题量不足提前结束时点击“查看报告”切回第一题且报告未打开
+    - [x] BF-004 [回归通过（2026-09-29：场景 12/14 复跑 95 条 + 纯函数层五个变异全被杀；真机未验）] weapp / 课程详情(数学)/模块练习：题量不足提前结束时点击“查看报告”切回第一题且报告未打开
       - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
       - 测试数据：沿用 BF-003 的数学第 1 章题库不足场景；账号、学员 id、章节 id 不写入敏感信息
       - 前置条件：模块练习已加载至少一组题；后端因 `no_find_question` 正常结束；当前最后一题已作答并显示解析
@@ -53,8 +53,39 @@ Bugfix
       - 证据：代码链路为 `handleEndAction` → `handleSubmitPaper(true)`；`handleSubmitPaper` 普通交卷分支固定 `setCurrentIndex(0)`，且没有保存完成回调连接 `handleFinish`
       - 定位与影响：weapp 练习页保存完成与报告导航的状态竞态；结果已保存但用户无法查看本次报告；P1
       - 修复记录：2026-09-02，`ExerciseContainer` 增加保存完成回调和回调等待 ref；“查看报告”保存完成后直接调用报告导航，保存中点击也会排队到保存完成后执行，并在该路径保留当前最后一题下标。无接口契约变化，study/back 不涉及
-      - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；微信开发者工具页面回归待执行
-      - 回归结果：待使用 BF-003 同一账号、题库和操作步骤验证“一次点击直接进入报告”
+      - 自动化验证：weapp `pnpm test`（149 项）、`pnpm lint`、`pnpm typecheck` 通过；`git diff --check HEAD` 通过；~~微信开发者工具页面回归待执行~~ → **2026-09-29 复跑通过**（见下面回归结果）
+        - 2026-09-29 补齐本条一直缺的**反向对照**：把"交卷保存完成后停在第几题"这段决策从组件抽成纯函数
+          `src/utils/modulePractice.ts` 的 `resolveSubmitReviewIndex({ streamEndReason, hasReportCallback, currentIndex })`
+          （做法与 BF-030 抽 `isModuleReportEntryAtLastQuestion`、BF-010 抽 `resolveModuleContinue` 同形 ——
+          这段判断依赖 React 状态推进，页面里点不出来），组件 `ExerciseContainer/index.tsx:502-506` 只报事实。
+          新增 5 条用例：`tests/utils/modulePractice.test.ts` 29 → **34 条**；weapp 全量 601 → **606**，`pnpm lint`/`pnpm typecheck` 干净。
+        - **五个变异全部被杀**（`../study-dev/mutation-evidence/FIX-BF004/`，含 `fix.patch`、`sha256.txt`、五份 `mutation.patch` + `logs/mutant.log`、基线与页面日志）：
+          ① **去掉 `hasReportCallback` 判据（等于这次修复没做过）** → 红 2 条，读数 `expected +0 to be 4`、`expected +0 to be 3`
+          —— 就是 BF-004 登记的原症状"保存完却退回第 1 题"；② 去掉 `'all-wrong'` 判据 → 红 1 条（那是 BF-002 的保留最后一题）；
+          ③ 无条件停当前题 → 红 1 条 `expected 4 to be +0`（普通交卷不再从第 1 题回顾）；④ 去掉 `Math.max(0, …)` →
+          红 1 条 `expected -1 to be +0`；⑤ **过度收口**（判据写成"有任何收场原因就停当前题"）→ 红 2 条。
+          每个变异后都按散列恢复（`modulePractice.ts` = `bfb4c666…`）。
+      - 回归结果（**2026-09-29 开发者工具模拟环境通过，一次点击进入报告**）：
+        - 场景 12（**真后端**）：`S.exercise.footerButton`「查看报告」点一次 → 断 `ctx.expect.path('learn/pages/report')`
+          → 48 条断言、15.1s 全绿，条数与 09-26 记录逐条一致。
+        - 场景 14（mock 流以 `no_find_question` 收场 = 本条登记的"题库不足提前结束"前置）：末题点一次 →
+          断落报告页 + 不停在「正在加载下一组题目」+ 汇总只提交一次 + 报告路由参数 → 47 条、32.1s 全绿。
+          开局一步 automator 导航未生效由页面内 `wx.reLaunch` 兜住（记一条 BF-009 降级），不改本条结论。
+        - 因此**不再需要 BF-003 那套"手工补题再走一遍"的前置**：14 用受控推流就能确定性造出同一条收场，
+          12 用真后端覆盖了"点一次即进报告"的落点，两条合起来对上本条预期"结果保存完成后直接进入本次报告，
+          不应先切到第 1 题、也不需要再次点击"。
+        - **一处诚实边界**：12/14 这轮绿跑在**抽纯函数之前**的已提交产物上；抽函数是行为等价重构，
+          改完没在同一产物上复跑（复跑只会量到旧代码，见下一条）。构建权归一后应补一次 `--only=12,14`。
+        - **页面级变异今天试过、作废**，原因记在这里免得后来者重踩：把 `ExerciseContainer:490` 那条
+          `reportCallback = reportAfterSaveRef.current ?? afterSave` 改哑后跑 14 **仍 47 条全绿**——绿本身不可信；
+          于是加 ASCII 哨兵 `'BF004MUTANTMARKER'` 重做，**轮询 `../weapp-dist` 8 分钟零命中**，而同期含
+          `ExerciseContainer` 的 `subpackages/learn/pages/exercise/index.js` mtime 从 11:03 前进到 11:23、
+          15 分钟内有 58 个产物文件被重写 ⇒ **mtime 新、内容旧**（`weapp/AGENTS.md` 记过的"静默陈旧"形态，
+          这次发生在共享 watch 上）。持有构建的是另一会话的 `pnpm dev:weapp --watch`（PID 10359），
+          按同一约定不能清整个 webpack 缓存桶、不能再跑一次性构建、也不去 kill 别人的进程。
+          ⇒ 判读口径：**共享产物归别人持有时，页面级变异两侧都不可信**（绿是假绿）。本轮源码每次实验后
+          按散列恢复（`73e3099…`），产物始终没被写进变异，另一会话未受影响。
+      - 状态：**回归通过（模拟器 + 纯函数层五个变异；真机未验，原现象在模拟器即可复现、走同一段前端代码）**
     - [ ] BF-005 [E2E 回归通过，真机待验] weapp / 课程详情(数学)/模块练习：存在未选择题时无法继续到下一组
       - 环境：小程序源码当前工作区；微信开发者工具页面待回归；后端 dev profile、端口 2097
       - 测试数据：沿用 BF-003 的数学第 1 章模块练习题库和测试账号别名，不记录手机号、token

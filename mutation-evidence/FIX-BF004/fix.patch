@@ -1,0 +1,143 @@
+diff --git a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
+index 8b023d4..f62651e 100644
+--- a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
++++ b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
+@@ -16,7 +16,8 @@ import {
+   isModuleReportEntryAtLastQuestion,
+   MODULE_GROUP_SIZE,
+   resolveModuleContinue,
+-  resolveModulePendingProgress
++  resolveModulePendingProgress,
++  resolveSubmitReviewIndex
+ } from '@/utils/modulePractice'
+ import ExerciseAnswer from '../ExerciseAnswer'
+ import ExerciseQuestion, { type ExerciseOption } from '../ExerciseQuestion'
+@@ -500,8 +501,11 @@ export default function ExerciseContainer({
+           submittedRef.current = true
+           setSubmitted(true)
+           // 交卷停表；跳报告时保留当前题，普通交卷从第一题回顾，全错结束保留最后一题
+-          const reviewIndex =
+-            streamEndReason === 'all-wrong' || reportCallback ? Math.max(0, currentIndex) : 0
++          const reviewIndex = resolveSubmitReviewIndex({
++            streamEndReason,
++            hasReportCallback: Boolean(reportCallback),
++            currentIndex
++          })
+           clearInterval(timerRef.current)
+           setSlideDir('')
+           setCurrentIndex(reviewIndex)
+diff --git a/src/utils/modulePractice.ts b/src/utils/modulePractice.ts
+index 36cb054..adb1b38 100644
+--- a/src/utils/modulePractice.ts
++++ b/src/utils/modulePractice.ts
+@@ -290,3 +290,25 @@ export function isModuleReportEntryAtLastQuestion(input: ModuleReportEntryInput)
+   if (streamEndReason !== 'normal' && streamEndReason !== 'network') return false
+   return currentIndex === total - 1
+ }
++
++export interface SubmitReviewIndexInput {
++  /** 取题流的收场原因；没有原因时为 `null`。 */
++  streamEndReason: ModuleStreamEndReason | null
++  /** 保存完成后还要执行报告导航 —— 即用户点的是「查看报告」而不是「交卷后回顾」。 */
++  hasReportCallback: boolean
++  /** 保存完成时用户所在题的下标。 */
++  currentIndex: number
++}
++
++/**
++ * 交卷保存完成后停在第几题。
++ *
++ * 走「查看报告」那条必须停在当前题：紧接着就要跳报告，先回第 1 题会让用户以为这次练习没结束，
++ * 报告也要点第二次才进得去（BF-004）。全错收场同样保留最后一题，那里要在原处展示复习提示
++ * （BF-002）。只有普通交卷回顾才从第 1 题开始。
++ */
++export function resolveSubmitReviewIndex(input: SubmitReviewIndexInput): number {
++  const { streamEndReason, hasReportCallback, currentIndex } = input
++  if (streamEndReason === 'all-wrong' || hasReportCallback) return Math.max(0, currentIndex)
++  return 0
++}
+diff --git a/tests/utils/modulePractice.test.ts b/tests/utils/modulePractice.test.ts
+index c179c4b..78cc5a8 100644
+--- a/tests/utils/modulePractice.test.ts
++++ b/tests/utils/modulePractice.test.ts
+@@ -10,7 +10,8 @@ import {
+   MODULE_STREAM_NOTICE_DISCONNECT,
+   moduleStreamFailureNotice,
+   resolveModuleContinue,
+-  resolveModulePendingProgress
++  resolveModulePendingProgress,
++  resolveSubmitReviewIndex
+ } from '@/utils/modulePractice'
+ 
+ describe('模块练习分组', () => {
+@@ -370,3 +371,70 @@ describe('isModuleReportEntryAtLastQuestion（组末按钮该不该是「查看
+     )
+   })
+ })
++
++describe('交卷保存完成后停在第几题（BF-004）', () => {
++  it('点「查看报告」时停在当前题，不回第 1 题', () => {
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'normal',
++        hasReportCallback: true,
++        currentIndex: 4
++      })
++    ).toBe(4)
++  })
++
++  it('普通交卷回顾仍从第 1 题开始，不受当前题影响', () => {
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'normal',
++        hasReportCallback: false,
++        currentIndex: 4
++      })
++    ).toBe(0)
++  })
++
++  it('全错收场即使没有报告回调也保留最后一题（BF-002）', () => {
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'all-wrong',
++        hasReportCallback: false,
++        currentIndex: 4
++      })
++    ).toBe(4)
++    // 全错但不是最后一题时按当前题停住，不擅自跳到组末
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'all-wrong',
++        hasReportCallback: false,
++        currentIndex: 2
++      })
++    ).toBe(2)
++  })
++
++  it('断流收场与正常收场同等对待：有报告回调就停在当前题（BF-030 口径）', () => {
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'network',
++        hasReportCallback: true,
++        currentIndex: 3
++      })
++    ).toBe(3)
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: null,
++        hasReportCallback: true,
++        currentIndex: 3
++      })
++    ).toBe(3)
++  })
++
++  it('下标还没落地时不返回负数', () => {
++    expect(
++      resolveSubmitReviewIndex({
++        streamEndReason: 'all-wrong',
++        hasReportCallback: true,
++        currentIndex: -1
++      })
++    ).toBe(0)
++  })
++})
