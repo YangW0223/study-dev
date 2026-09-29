@@ -1,0 +1,382 @@
+[
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "下列四个数中，能被 3 整除的是（ ）",
+    "question_options": [
+      {"label": "A", "value": "124"},
+      {"label": "B", "value": "135"},
+      {"label": "C", "value": "206"},
+      {"label": "D", "value": "308"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "能被 3 整除的数，其各位数字之和也能被 3 整除。1+3+5=9 可被 3 整除；1+2+4=7、2+0+6=8、3+0+8=11 均不可。",
+    "knowledge_point_ids": [53],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "6 与 8 的最小公倍数是（ ）",
+    "question_options": [
+      {"label": "A", "value": "14"},
+      {"label": "B", "value": "24"},
+      {"label": "C", "value": "48"},
+      {"label": "D", "value": "12"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "6=2×3，8=2³，最小公倍数取各质因数的最高次幂相乘，即 2³×3=24。48 是公倍数但不是最小的。",
+    "knowledge_point_ids": [55],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "分数 3/4 化成小数是（ ）",
+    "question_options": [
+      {"label": "A", "value": "0.34"},
+      {"label": "B", "value": "0.75"},
+      {"label": "C", "value": "0.8"},
+      {"label": "D", "value": "0.25"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "3÷4=0.75。也可分子分母同乘 25 得 75/100=0.75。",
+    "knowledge_point_ids": [59],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "12 的正因数共有（ ）个",
+    "question_options": [
+      {"label": "A", "value": "4"},
+      {"label": "B", "value": "5"},
+      {"label": "C", "value": "6"},
+      {"label": "D", "value": "8"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "12 的正因数为 1、2、3、4、6、12，共 6 个。也可由 12=2²×3 得 (2+1)×(1+1)=6。",
+    "knowledge_point_ids": [53],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "任意两个连续正整数中，一定成立的是（ ）",
+    "question_options": [
+      {"label": "A", "value": "两个都是质数"},
+      {"label": "B", "value": "至少一个是偶数"},
+      {"label": "C", "value": "至少一个能被 3 整除"},
+      {"label": "D", "value": "两个都是完全平方数"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "连续两整数奇偶性相反，必有一偶。反例：8 与 9 都不是质数（否 A）；8、9 中只有 9 被 3 整除，但 1、2 都不被 3 整除（否 C）；2 不是平方数（否 D）。",
+    "knowledge_point_ids": [58],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "3.1415 保留两位小数的近似值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "3.14"},
+      {"label": "B", "value": "3.15"},
+      {"label": "C", "value": "3.13"},
+      {"label": "D", "value": "3.142"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "保留两位小数看第三位，第三位是 1，小于 5 故舍去，得 3.14。D 是保留三位小数的结果。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "在 0.3、1/3、0.33 三个数中，最大的是（ ）",
+    "question_options": [
+      {"label": "A", "value": "0.3"},
+      {"label": "B", "value": "1/3"},
+      {"label": "C", "value": "0.33"},
+      {"label": "D", "value": "三个数相等"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "统一成小数比较：0.3、1/3≈0.3333…、0.33，故 1/3 最大。",
+    "knowledge_point_ids": [59],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "4",
+    "question_content": "(−2)² 的值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "−4"},
+      {"label": "B", "value": "4"},
+      {"label": "C", "value": "−2"},
+      {"label": "D", "value": "2"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "(−2)²=(−2)×(−2)=4，负数偶次幂为正。注意 −2² 才等于 −4。",
+    "knowledge_point_ids": [60],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "1/2 + 1/3 的结果是（ ）",
+    "question_options": [
+      {"label": "A", "value": "2/5"},
+      {"label": "B", "value": "5/6"},
+      {"label": "C", "value": "1/6"},
+      {"label": "D", "value": "7/12"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "通分到 6：3/6+2/6=5/6。A 是把分子、分母分别相加的典型错误。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "36 与 48 的最大公约数是（ ）",
+    "question_options": [
+      {"label": "A", "value": "6"},
+      {"label": "B", "value": "12"},
+      {"label": "C", "value": "18"},
+      {"label": "D", "value": "24"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "36=2²×3²，48=2⁴×3，公共质因数取最低次幂 2²×3=12。",
+    "knowledge_point_ids": [55],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "一件商品按八折出售是 120 元，它的原价是（ ）元",
+    "question_options": [
+      {"label": "A", "value": "140"},
+      {"label": "B", "value": "150"},
+      {"label": "C", "value": "160"},
+      {"label": "D", "value": "180"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "八折即原价的 80%，原价 = 120÷0.8 = 150 元。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "15² 的值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "205"},
+      {"label": "B", "value": "225"},
+      {"label": "C", "value": "245"},
+      {"label": "D", "value": "255"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "15²=225。可用 (10+5)²=100+100+25 校验。",
+    "knowledge_point_ids": [60],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "(−3)×(−4) 的值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "−12"},
+      {"label": "B", "value": "12"},
+      {"label": "C", "value": "−7"},
+      {"label": "D", "value": "7"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "两负数相乘同号得正，3×4=12。C、D 是把乘法误作加法所得。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "下列数中是质数的是（ ）",
+    "question_options": [
+      {"label": "A", "value": "21"},
+      {"label": "B", "value": "27"},
+      {"label": "C", "value": "29"},
+      {"label": "D", "value": "33"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "21=3×7、27=3³、33=3×11 均为合数；29 只有 1 和自身两个因数。",
+    "knowledge_point_ids": [56],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "5",
+    "question_content": "4、8、12 这三个数的平均数是（ ）",
+    "question_options": [
+      {"label": "A", "value": "8"},
+      {"label": "B", "value": "9"},
+      {"label": "C", "value": "10"},
+      {"label": "D", "value": "12"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "(4+8+12)÷3=24÷3=8。三数等差，平均数即中项 8。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "6",
+    "question_content": "一个自然数除以 5 余 2，除以 3 余 1，满足条件的最小自然数是（ ）",
+    "question_options": [
+      {"label": "A", "value": "7"},
+      {"label": "B", "value": "12"},
+      {"label": "C", "value": "17"},
+      {"label": "D", "value": "22"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "除以 5 余 2 的数为 2、7、12、17、22…，逐个验除以 3 的余数：7÷3 余 1 符合；12 余 0、17 余 2、22 余 1 但大于 7，故最小是 7。",
+    "knowledge_point_ids": [57],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的概念和性质",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "6",
+    "question_content": "一桶水，先用去总量的 2/5，再用去 3 升，这时正好剩下一半。这桶水原来有（ ）升",
+    "question_options": [
+      {"label": "A", "value": "20"},
+      {"label": "B", "value": "25"},
+      {"label": "C", "value": "30"},
+      {"label": "D", "value": "40"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "设原量为 x，则 x−(2/5)x−3=(1/2)x，得 (1/10)x=3，x=30。代入验算：30−12−3=15，恰为一半。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "6",
+    "question_content": "某数先增加 10%，再减少 10%，最后结果是原数的（ ）",
+    "question_options": [
+      {"label": "A", "value": "99%"},
+      {"label": "B", "value": "100%"},
+      {"label": "C", "value": "101%"},
+      {"label": "D", "value": "98%"}
+    ],
+    "question_answer": "A",
+    "question_analysis": "1.1×0.9=0.99，即原数的 99%。减少的 10% 是在较大的数上取的，所以两次变化不能相互抵消。",
+    "knowledge_point_ids": [61],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "7",
+    "question_content": "1/(1/2 + 1/3) 的值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "5/6"},
+      {"label": "B", "value": "6/5"},
+      {"label": "C", "value": "5"},
+      {"label": "D", "value": "1/5"}
+    ],
+    "question_answer": "B",
+    "question_analysis": "先算分母 1/2+1/3=5/6，再取倒数得 6/5。A 是误把分母的和当成结果。",
+    "knowledge_point_ids": [62],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  },
+  {
+    "course_code": "math",
+    "question_classify": "module",
+    "question_type": "1",
+    "question_difficulty": "7",
+    "question_content": "1/(1×2) + 1/(2×3) + 1/(3×4) 的值是（ ）",
+    "question_options": [
+      {"label": "A", "value": "1/4"},
+      {"label": "B", "value": "1/3"},
+      {"label": "C", "value": "3/4"},
+      {"label": "D", "value": "1"}
+    ],
+    "question_answer": "C",
+    "question_analysis": "裂项：1/(n(n+1))=1/n−1/(n+1)，原式=(1−1/2)+(1/2−1/3)+(1/3−1/4)=1−1/4=3/4。",
+    "knowledge_point_ids": [63],
+    "chapter_name": "整数、分数、小数、百分数",
+    "node_name": "实数的运算",
+    "source": "e2e联调种子-BF003"
+  }
+]
