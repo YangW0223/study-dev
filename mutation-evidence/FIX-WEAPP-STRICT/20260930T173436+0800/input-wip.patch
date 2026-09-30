@@ -1,0 +1,1708 @@
+diff --git a/scripts/e2e/args.mjs b/scripts/e2e/args.mjs
+index 53eb4e8..899dbae 100644
+--- a/scripts/e2e/args.mjs
++++ b/scripts/e2e/args.mjs
+@@ -10,7 +10,7 @@ export const PROBE_DIR = 'probes/'
+ 
+ /**
+  * @param {string[]} argv
+- * @returns {{ check: boolean, list: boolean, strict: boolean, gate: boolean, only: string[], probe: string }}
++ * @returns {{ check: boolean, list: boolean, strict: boolean, gate: boolean, isolate: boolean, only: string[], probe: string }}
+  */
+ export function parseArgs(argv) {
+   const args = argv.filter((arg) => arg !== '--')
+@@ -23,6 +23,8 @@ export function parseArgs(argv) {
+     strict: args.includes('--strict'),
+     // 合并门禁档：严格口径减已知缺口基线（KNOWN_GAP_BASELINE），pre-push 用它
+     gate: args.includes('--gate'),
++    // 严格验收默认隔离 IDE 场景；门禁保留共享会话，也可显式 --isolate。
++    isolate: args.includes('--isolate') || (args.includes('--strict') && !args.includes('--gate')),
+     only: only
+       ? only
+           .split(',')
+diff --git a/scripts/e2e/artifacts.mjs b/scripts/e2e/artifacts.mjs
+index a23184d..1f76832 100644
+--- a/scripts/e2e/artifacts.mjs
++++ b/scripts/e2e/artifacts.mjs
+@@ -57,7 +57,8 @@ const slimDialog = (item) => ({
+  *
+  * @param {{scenario: {id: string, name: string}, status: 'fail'|'data', message: string,
+  *   diagnosis?: string[], assertions?: number, warnings?: string[], degradations?: string[],
+- *   evidenceGaps?: string[], requests?: object[], chunks?: string[], dialogs?: object[],
++ *   degradationFamilyCounts?: Record<string, number>, evidenceGaps?: string[],
++ *   requests?: object[], chunks?: string[], dialogs?: object[],
+  *   now?: Date}} input
+  */
+ export function buildFailureArtifact({
+@@ -68,6 +69,7 @@ export function buildFailureArtifact({
+   assertions = 0,
+   warnings = [],
+   degradations = [],
++  degradationFamilyCounts = {},
+   evidenceGaps = [],
+   requests = [],
+   chunks = [],
+@@ -82,6 +84,7 @@ export function buildFailureArtifact({
+     assertions,
+     warnings: [...warnings],
+     degradations: [...degradations],
++    degradationFamilyCounts: { ...degradationFamilyCounts },
+     evidenceGaps: [...evidenceGaps],
+     diagnosis: [...diagnosis],
+     requests: requests.slice(-MAX_REQUESTS).map(slimRequest),
+diff --git a/scripts/e2e/context.mjs b/scripts/e2e/context.mjs
+index 27d416d..6ab83ab 100644
+--- a/scripts/e2e/context.mjs
++++ b/scripts/e2e/context.mjs
+@@ -49,6 +49,14 @@ export class E2eNavigationStuck extends Error {
+ 
+ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+ 
++/**
++ * BF-009/007 导航退化家族的降级标记：`ctx.degrade(kind, detail, { family: NAV_DEGRADE_FAMILY })`
++ * 会把次数记入 `degradationFamilyCounts[family]`，`--gate` 对该族按**每轮计数容差**放行
++ * （容差定义在 report.mjs 的 `KNOWN_GAP_BASELINE.degradationFamily`）。
++ * 不带家族标记的降级 = 未知形态，门禁仍逐场景拦。
++ */
++export const NAV_DEGRADE_FAMILY = 'nav'
++
+ /** 单次跨进程调用上限；防止连接卡死时整轮回归静默挂住。 */
+ export function withTimeout(promise, ms, label) {
+   let timer
+@@ -233,6 +241,8 @@ export class E2eContext {
+     this.warnings = []
+     /** 兜底路径生效的场合（如 navigateBack 不生效改用 reLaunch），不能算成正常通过。 */
+     this.degradations = []
++    /** 按家族计的降级次数（`degrade(kind, detail, { family })`），--gate 按族容差判定。 */
++    this.degradationFamilyCounts = {}
+     /**
+      * 证据缺口：断言跑完了，但**现场证据**没拿到（典型是渲染层通道被 BF-009 钉住，
+      * `screenshot` 30s 不返回）。与 `warnings` 分开记，是因为它既不是"分支没覆盖"
+@@ -272,11 +282,17 @@ export class E2eContext {
+     this.log(`⚠ ${message}`)
+   }
+ 
+-  /** 记一次降级执行并打日志：兜底路径走通了，不代表原行为通过。 */
+-  degrade(kind, detail) {
++  /**
++   * 记一次降级执行并打日志：兜底路径走通了，不代表原行为通过。
++   * `{ family }` 给已知退化家族（BF-009/007 导航族）打标：次数进 `degradationFamilyCounts`，
++   * `--gate` 按族容差放行；不带 family 的降级是未知形态，门禁逐场景拦。
++   */
++  degrade(kind, detail, { family } = {}) {
+     // detail 自己带上"改用…"，这里只拼接，别重复一遍（曾经打成「改用改用页面内…」）
+     const message = `${kind}${detail ? `（${detail}）` : ''}`
+     this.degradations.push(message)
++    if (family)
++      this.degradationFamilyCounts[family] = (this.degradationFamilyCounts[family] ?? 0) + 1
+     this.log(`⚠ 降级执行 ${message}`)
+   }
+ 
+@@ -438,7 +454,8 @@ export class E2eContext {
+         // 页面其实换了、只是 automator 没收到回调 —— BF-009 的另一半，照样要交代
+         this.degrade(
+           'automator 导航回调丢失（BF-009）',
+-          `页面已落到 ${landed}｜${await this.#navEvidence(action)}`
++          `页面已落到 ${landed}｜${await this.#navEvidence(action)}`,
++          { family: NAV_DEGRADE_FAMILY }
+         )
+       }
+       return landed
+@@ -459,7 +476,8 @@ export class E2eContext {
+       if (!stuck()) {
+         this.degrade(
+           'automator 导航未生效（BF-009 路由回调丢失）',
+-          `改用页面内 wx.${action}｜${await this.#navEvidence(action)}`
++          `改用页面内 wx.${action}｜${await this.#navEvidence(action)}`,
++          { family: NAV_DEGRADE_FAMILY }
+         )
+         return landed
+       }
+@@ -535,7 +553,9 @@ export class E2eContext {
+       .map(([key, value]) => `${key}=${encodeURIComponent(String(value ?? ''))}`)
+       .join('&')
+     const url = `/${previous.path}${query ? `?${query}` : ''}`
+-    this.degrade('navigateBack 未生效，疑似 BF-007', `reLaunch 回退到 ${url}`)
++    this.degrade('navigateBack 未生效，疑似 BF-007', `reLaunch 回退到 ${url}`, {
++      family: NAV_DEGRADE_FAMILY
++    })
+     let failure = null
+     try {
+       await this.#navigate('reLaunch', url, from)
+@@ -558,7 +578,8 @@ export class E2eContext {
+       if (landed === previous.path) {
+         this.degrade(
+           'automator reLaunch 未生效（BF-009 会话钉死）',
+-          `改用页面内 wx.reLaunch 回退到 ${url}`
++          `改用页面内 wx.reLaunch 回退到 ${url}`,
++          { family: NAV_DEGRADE_FAMILY }
+         )
+         return landed
+       }
+diff --git a/scripts/e2e/correction.mjs b/scripts/e2e/correction.mjs
+new file mode 100644
+index 0000000..2cd65fb
+--- /dev/null
++++ b/scripts/e2e/correction.mjs
+@@ -0,0 +1,39 @@
++/** 错题订正的同题对账。只用业务标识，不依赖 DOM 文案或列表条数。 */
++export function reconcileCorrection({ question, before, after, submitted, autoRemove }) {
++  const errors = []
++  const questionId = String(question?.questionId ?? '')
++  const doQuestionId = String(submitted?.doQuestionId ?? '')
++  if (!questionId || !doQuestionId) errors.push('题目或订正记录缺少业务 id')
++  if (!Array.isArray(before?.questions) || !Array.isArray(after?.questions)) {
++    errors.push('错题本响应缺少 questions 数组')
++    return errors
++  }
++  const source = before.questions.find((row) => String(row.doQuestionId) === doQuestionId)
++  if (!source || String(source.questionId) !== questionId) {
++    errors.push('订正 doQuestionId 与本次取到的题目不匹配')
++  }
++  if (submitted?.correctionResult !== 'success') errors.push('本次定向答对却未提交 success')
++  if (String(submitted?.correctionAnswer ?? '') !== String(question?.questionAnswer ?? '')) {
++    errors.push('订正答案与本题正确答案不一致')
++  }
++  if (typeof autoRemove !== 'boolean') errors.push('无法确认错题自动移除设置')
++  const remaining = after.questions.filter((row) => String(row.doQuestionId) === doQuestionId)
++  if (autoRemove === true && remaining.length !== 0) errors.push('订正正确后该错题记录仍在列表中')
++  if (autoRemove === false && (remaining.length !== 1 || remaining[0].corrected !== true)) {
++    errors.push('关闭自动移除时该错题记录应保留且标记 corrected=true')
++  }
++  // 本次只订正一条记录，别把误移除其他错题当成同题验证通过。
++  const untouched = before.questions.filter((row) => String(row.doQuestionId) !== doQuestionId)
++  if (
++    untouched.some(
++      (row) =>
++        !after.questions.some(
++          (next) =>
++            String(next.doQuestionId) === String(row.doQuestionId) &&
++            String(next.questionId) === String(row.questionId)
++        )
++    )
++  )
++    errors.push('本次订正误移除了其他错题记录')
++  return errors
++}
+diff --git a/scripts/e2e/env.mjs b/scripts/e2e/env.mjs
+index 782afb8..1e92153 100644
+--- a/scripts/e2e/env.mjs
++++ b/scripts/e2e/env.mjs
+@@ -48,6 +48,8 @@ export const DEFAULTS = Object.freeze({
+ export const FIXTURES = Object.freeze({
+   courseCode: 'math',
+   courseTitle: '数学',
++  /** 首页免费课程导航独立配置；数学当前属于精选课程。 */
++  navigationCourseCode: 'en',
+   /** 掌握程度五档回归用到的知识点 id，见 AGENTS.md「微信开发者工具 E2E 回归」。 */
+   pointStablePass: '55',
+   pointPreliminaryPass: '61',
+diff --git a/scripts/e2e/isolation.mjs b/scripts/e2e/isolation.mjs
+new file mode 100644
+index 0000000..9407341
+--- /dev/null
++++ b/scripts/e2e/isolation.mjs
+@@ -0,0 +1,11 @@
++/**
++ * 场景隔离的正常前置。第一场景使用已校准的连接；后续场景重建连接并重新校准。
++ * 不重跑场景、不改判定、不丢弃之前的缺口；异常恢复仍由 runner 原有路径记降级。
++ */
++export async function prepareIsolatedScenario({ index, phase, reset, calibrate, bootstrap }) {
++  if (index > 0) {
++    await reset()
++    await calibrate()
++  }
++  await bootstrap(phase)
++}
+diff --git a/scripts/e2e/login.mjs b/scripts/e2e/login.mjs
+index 9c0ed8f..0dfbca0 100644
+--- a/scripts/e2e/login.mjs
++++ b/scripts/e2e/login.mjs
+@@ -48,6 +48,21 @@ export async function isLoggedIn(ctx) {
+ /** 探测接口：只读、无参数，后端对无效 token 直接回 HTTP 401（见 study `api-smoke.sh` 的鉴权负面用例）。 */
+ export const SESSION_PROBE_PATH = '/student/current_info'
+ 
++/** 本轮真实探测的完成记录；排除旧记录、mock、在途请求和业务失败。 */
++export function hasCompletedRealSessionProbe(records, afterSeq) {
++  return records.some(
++    (record) =>
++      Number.isInteger(record.seq) &&
++      record.seq > afterSeq &&
++      record.method === 'GET' &&
++      String(record.url).split('?')[0] === SESSION_PROBE_PATH &&
++      !record.mocked &&
++      record.settled === true &&
++      record.statusCode === 200 &&
++      record.code === 0
++  )
++}
++
+ /** 探测的四种结局，语义刻意窄到只回答"这个 token 还能不能用"。 */
+ export const SESSION_PROBE_VERDICTS = Object.freeze({
+   VALID: 'valid',
+diff --git a/scripts/e2e/observe.mjs b/scripts/e2e/observe.mjs
+index f648566..27d29bd 100644
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -572,14 +572,41 @@ export function installObservation(scope) {
+         const business = readBusiness(res)
+         entry.code = business.code
+         entry.msg = business.msg
+-        const allowed = state.responseAllow.some((needle) => entry.url.indexOf(needle) >= 0)
++        // 场景可只留存对账字段：大列表先投影，再沿用 12000 字符上限，不放大内存预算。
++        const allowed = state.responseAllow.find(
++          (rule) => entry.url.indexOf(typeof rule === 'string' ? rule : rule.needle) >= 0
++        )
++        let captured = res && res.data
++        if (allowed && typeof allowed === 'object' && Array.isArray(allowed.pick)) {
++          const pick = (item, keys) => {
++            if (!item || typeof item !== 'object' || Array.isArray(item)) return item
++            const selected = {}
++            for (const key of keys) selected[key] = item[key]
++            return selected
++          }
++          // 非对象响应不猜结构，保留原值让场景报观测缺口。
++          if (captured && typeof captured === 'object' && !Array.isArray(captured)) {
++            const data = captured.data
++            const projected = Array.isArray(data)
++              ? data.map((item) => pick(item, allowed.pick))
++              : pick(data, allowed.pick)
++            if (projected && !Array.isArray(projected) && allowed.itemPick) {
++              for (const [key, keys] of Object.entries(allowed.itemPick)) {
++                if (Array.isArray(projected[key])) {
++                  projected[key] = projected[key].map((item) => pick(item, keys))
++                }
++              }
++            }
++            captured = { code: captured.code, msg: captured.msg, data: projected }
++          }
++        }
+         if (allowed) {
+           cap(
+             state.responses,
+             {
+               url: entry.url,
+               statusCode: entry.statusCode,
+-              body: trim(res && res.data, 12000),
++              body: trim(captured, 12000),
+               at: Date.now()
+             },
+             CAPS.responses
+diff --git a/scripts/e2e/report.mjs b/scripts/e2e/report.mjs
+index a485f9d..5cccbf1 100644
+--- a/scripts/e2e/report.mjs
++++ b/scripts/e2e/report.mjs
+@@ -12,6 +12,8 @@
+  * 参与 `--strict`，因为渲染层通道被 IDE 钉住时一次能带走七八张图，混在一起会把真正的覆盖
+  * 问题淹掉。
+  */
++import { NAV_DEGRADE_FAMILY } from './context.mjs'
++
+ /**
+  * 每个场景「通过」时的断言数下限 —— 疑似空转的绊线。
+  *
+@@ -28,7 +30,7 @@ export const ASSERTION_FLOORS = Object.freeze({
+   '01-auth-guard': 3,
+   '02-course-navigation': 8,
+   '03-module-practice': 15,
+-  '04-mistake-book': 3,
++  '04-mistake-book': 6,
+   '05-favorites': 6,
+   '06-practice-modes': 10,
+   '07-mastery-regression': 21,
+@@ -49,41 +51,39 @@ export const ASSERTION_FLOORS = Object.freeze({
+   '23-module-skip-group-continues': 19
+ })
+ /**
+- * 已知缺口基线：合并门禁（`--gate`）对它**不再红**，出现基线外的缺口才拦。
++ * 已知缺口基线：合并门禁（`--gate`）对它**不再红**，基线外的缺口才拦。
++ *
++ * `--gate` 使用严格账本减已登记基线；`--strict` 保留全部覆盖缺口。
++ * 2026-09-30 补齐 02/07 展示夹具与 04 订正 ID 对账后，告警基线清空。
++ * BF-009/007 导航族容差保留，不能用它宣称严格回归或根因已修复。
+  *
+- * `--strict` 本身是刻意红的（§4：02 档位空转、04 行级归因、07 真实数据档位不足）——
+- * 直接把 strict 挂上 pre-push 会挡住每一次 push，门禁退化成永远被 --no-verify 的噪声。
+- * 所以门禁走 `--gate`：严格口径减这份基线。基线与 §4 已知缺口表对账：
+- * 补齐数据 / 闭掉归因后把对应条目**从这里删掉**，让门禁重新变严；某场景首次出现
+- * BF-009 降级也要先在 §4 登记再扩基线，不许静默放宽。degradations 是间歇形态
+- * （多轮全量里在 05/13/14/15/16/21/22 之间轮换过；21 于 2026-09-30 3.17.4 验收轮首现，
+- * 05 于同日第 3 轮首现（且带一条 BF-007 形态的 navigateBack 兜底），均已按本条规矩在 §4 登记后扩入），
+- * 按场景 id 登记实测出现过的集合。
++ * - `warnings`：按场景枚举，目前为空。补齐数据后把对应条目**从这里删掉**，
++ *   让门禁重新变严；新场景首次出现同类告警也要先在 §4 登记再扩，不许静默放宽。
++ * - `degradationFamily`：BF-009/007 导航退化家族按**族计数容差**放行——该族的降级
++ *   （context.mjs 里带 `NAV_DEGRADE_FAMILY` 标记的 `ctx.degrade`）会在全量里轮换着咬
++ *   「上一个场景结束在被压栈页面」的任意邻居（实测 05/13/14/15/16/21/22 都中过），
++ *   按场景枚举只会跟着一轮轮膨胀，所以改为：每轮 ≤ `maxPerRound` 次不拦（照样逐条
++ *   打印保持 §4 的可见压力），超容差才算新增缺口；**不带家族标记**的降级（未知形态）
++ *   仍逐场景拦。2026-09-30 定责实验④后引入，替换原先的 7 场景枚举。
+  */
+ export const KNOWN_GAP_BASELINE = Object.freeze({
+-  warnings: Object.freeze(['02-course-navigation', '04-mistake-book', '07-mastery-regression']),
+-  degradations: Object.freeze([
+-    '05-favorites',
+-    '13-request-fault',
+-    '14-module-stream-end',
+-    '15-module-offline',
+-    '16-module-session-replaced',
+-    '21-two-layer-chapter',
+-    '22-graph-section-focus'
+-  ])
++  warnings: Object.freeze([]),
++  degradationFamily: Object.freeze({ family: NAV_DEGRADE_FAMILY, maxPerRound: 5 })
+ })
+ 
+ /**
+  * 合并门禁判定（纯函数，进 `pnpm test`）：回归失败、DATA、断言数异常、基线外的
+  * 空转/降级、以及一切前置/校准缺口，都算**新增缺口** → 拦。已知基线内的照样打印
+- * （保持§4 的可见压力），只是不拦 push。
++ * （保持§4 的可见压力），只是不拦 push。降级按「家族标记 + 每轮容差」判定：
++ * 带 `NAV_DEGRADE_FAMILY` 标记的降级合计 ≤ `degradationFamily.maxPerRound` 放行，
++ * 超容差或**不带标记**（未知形态）都算新增缺口。
+  *
+  * @param {{failed: {scenario: {id: string}, message?: string}[], insufficient: {scenario: {id: string}}[],
+  *   vacuity: {scenario: {id: string}, assertions: number, floor: number}[],
+- *   warned: {scenario: {id: string}}[], degraded: {scenario: {id: string}}[],
+- *   extraGaps: string[]}} summary
+- * @param {{warnings: string[], degradations: string[]}} [baseline]
+- * @returns {{ok: boolean, newGaps: string[]}}
++ *   warned: {scenario: {id: string}}[], degraded: {scenario: {id: string}, degradations?: string[], degradationFamilyCounts?: Record<string, number>}[],
++ *   degradationFamilies?: Record<string, number>, extraGaps: string[]}} summary
++ * @param {{warnings: string[], degradationFamily: {family: string, maxPerRound: number}}} [baseline]
++ * @returns {{ok: boolean, newGaps: string[], familyTotal: number, familyLimit: number}}
+  */
+ export function mergeGateVerdict(summary, baseline = KNOWN_GAP_BASELINE) {
+   const newGaps = []
+@@ -98,12 +98,32 @@ export function mergeGateVerdict(summary, baseline = KNOWN_GAP_BASELINE) {
+     if (!baseline.warnings.includes(item.scenario.id))
+       newGaps.push(`空转/未覆盖：${item.scenario.id}`)
+   }
++  const { family, maxPerRound } = baseline.degradationFamily
++  if (!Number.isInteger(maxPerRound) || maxPerRound < 0) {
++    throw new Error('导航退化族每轮容差必须是非负整数')
++  }
++  let familyTotal = 0
+   for (const item of summary.degraded) {
+-    if (!baseline.degradations.includes(item.scenario.id))
+-      newGaps.push(`降级执行：${item.scenario.id}`)
++    const counts = Object.values(item.degradationFamilyCounts ?? {})
++    const degradationCount = (item.degradations ?? []).length
++    // 计数缺失按未标记处理；计数损坏不能把未知降级抵扣掉或让总数比较静默失效。
++    if (
++      counts.some((count) => !Number.isInteger(count) || count < 0) ||
++      counts.reduce((total, count) => total + count, 0) > degradationCount
++    ) {
++      newGaps.push(`降级计数异常：${item.scenario.id}`)
++      continue
++    }
++    const familyCount = item.degradationFamilyCounts?.[family] ?? 0
++    familyTotal += familyCount
++    const unknownCount = degradationCount - familyCount
++    if (unknownCount > 0) newGaps.push(`降级执行：${item.scenario.id}`)
++  }
++  if (familyTotal > maxPerRound) {
++    newGaps.push(`导航退化家族超容差：${family} ${familyTotal} 次（每轮容差 ${maxPerRound}）`)
+   }
+   for (const note of summary.extraGaps) newGaps.push(`前置/校准缺口：${note}`)
+-  return { ok: newGaps.length === 0, newGaps }
++  return { ok: newGaps.length === 0, newGaps, familyTotal, familyLimit: maxPerRound }
+ }
+ 
+ /**
+@@ -114,6 +134,7 @@ export function mergeGateVerdict(summary, baseline = KNOWN_GAP_BASELINE) {
+  * @property {number} [assertions]
+  * @property {string[]} [warnings]
+  * @property {string[]} [degradations]
++ * @property {Record<string, number>} [degradationFamilyCounts] 按家族计的降级次数（如 `{ nav: 1 }`）
+  * @property {string[]} [evidenceGaps]
+  */
+ 
+@@ -150,6 +171,14 @@ export function summarizeRun(
+     floor: floors[item.scenario.id]
+   }))
+   const gapScenarios = new Set([...insufficient, ...warned, ...degraded, ...vacuityResults])
++  /** 按家族聚合的降级次数（如 `{ nav: 6 }`），--gate 的族容差判定吃这个数。 */
++  /** @type {Record<string, number>} */
++  const degradationFamilies = {}
++  for (const item of results) {
++    for (const [family, count] of Object.entries(item.degradationFamilyCounts ?? {})) {
++      degradationFamilies[family] = (degradationFamilies[family] ?? 0) + Number(count ?? 0)
++    }
++  }
+   /**
+    * 证据缺口单列：断言该过的都过了，只是现场（截图）没拿到。它**不进** `gapCount`、
+    * 也不参与 `--strict` 的退出码 —— 否则一轮 IDE 渲染层抖动就能把 8 个场景判成验收失败，
+@@ -167,6 +196,7 @@ export function summarizeRun(
+     gapCount: gapScenarios.size,
+     /** 有缺口的总数：场景内的（DATA/空转/降级）+ 前置步骤的。不含证据缺口。 */
+     gapTotal: gapScenarios.size + extraGaps.length,
++    degradationFamilies,
+     evidenceScenarios: evidence.length,
+     evidenceCount: evidence.reduce((total, item) => total + (item.evidenceGaps ?? []).length, 0),
+     /**
+@@ -180,3 +210,25 @@ export function summarizeRun(
+     exitCode: failed.length > 0 || (strict && gapScenarios.size + extraGaps.length > 0) ? 1 : 0
+   }
+ }
++
++/**
++ * 会话恢复后以重跑结果判场景成败，但首轮已发生的缺口仍属于这一轮。
++ * 不累加首轮通过断言（只统计最终成功尝试），不让重跑把导航族次数与未知形态抹掉。
++ * @param {RunResult} previous
++ * @param {RunResult} recovered
++ * @returns {RunResult}
++ */
++export function mergeRecoveredResult(previous, recovered) {
++  /** @type {Record<string, number>} */
++  const counts = { ...previous.degradationFamilyCounts }
++  for (const [family, count] of Object.entries(recovered.degradationFamilyCounts ?? {})) {
++    counts[family] = (counts[family] ?? 0) + count
++  }
++  return {
++    ...recovered,
++    warnings: [...(previous.warnings ?? []), ...(recovered.warnings ?? [])],
++    degradations: [...(previous.degradations ?? []), ...(recovered.degradations ?? [])],
++    degradationFamilyCounts: counts,
++    evidenceGaps: [...(previous.evidenceGaps ?? []), ...(recovered.evidenceGaps ?? [])]
++  }
++}
+diff --git a/scripts/e2e/run.mjs b/scripts/e2e/run.mjs
+index c2f44a4..9762fb2 100644
+--- a/scripts/e2e/run.mjs
++++ b/scripts/e2e/run.mjs
+@@ -15,6 +15,7 @@ import { existsSync, mkdirSync } from 'node:fs'
+ import { resolve } from 'node:path'
+ import { pathToFileURL } from 'node:url'
+ import { parseArgs, resolveProbePath, selectScenarios } from './args.mjs'
++import { prepareIsolatedScenario } from './isolation.mjs'
+ import { buildFailureArtifact, writeFailureArtifact } from './artifacts.mjs'
+ import {
+   formatCalibrationLine,
+@@ -27,6 +28,7 @@ import {
+   E2eContext,
+   E2eDataError,
+   E2eNavigationStuck,
++  NAV_DEGRADE_FAMILY,
+   sleep,
+   withTimeout
+ } from './context.mjs'
+@@ -38,7 +40,7 @@ import {
+   requireRunConfig,
+   runSelfCheck
+ } from './env.mjs'
+-import { mergeGateVerdict, summarizeRun } from './report.mjs'
++import { mergeGateVerdict, mergeRecoveredResult, summarizeRun } from './report.mjs'
+ import { Observer } from './observe.mjs'
+ import { ensureLoggedIn, logoutIfLoggedIn } from './login.mjs'
+ import { PHASE_ORDER, SCENARIOS } from './scenarios/index.mjs'
+@@ -64,13 +66,15 @@ async function closeQuietly(mp) {
+ }
+ 
+ /** 关掉项目窗口，让下一次 launch 重新起一个模拟器实例。 */
+-function closeProjectWindow(config) {
++function closeProjectWindow(config, { required = false } = {}) {
+   try {
+     execFileSync(config.devtoolsCli, ['close', '--project', config.weappDist], {
+       stdio: 'ignore',
+       timeout: DEFAULTS.callTimeoutMs
+     })
+   } catch (error) {
++    if (required)
++      throw new E2eAssertionError(`场景隔离关闭 IDE 窗口失败：${error.message}`, '前置失败')
+     console.error(`[E2E] cli close 失败（忽略）：${error.message}`)
+   }
+ }
+@@ -173,6 +177,13 @@ async function createSession(automator, config, log, shared) {
+       session.mp = null
+       await closeQuietly(dead)
+     },
++    async fresh() {
++      log('场景隔离：关闭上一场景的 IDE 窗口，重新连接')
++      await session.disconnect()
++      closeProjectWindow(config, { required: true })
++      await sleep(DEFAULTS.launchSettleMs)
++      await session.connect()
++    },
+     async revive(reason, phase) {
+       log(`会话恢复：${reason}`)
+       await session.disconnect()
+@@ -219,7 +230,8 @@ async function runScenario({ session, scenario, recovered = false }) {
+   if (recovered) {
+     ctx.degrade(
+       '开局导航未生效，本场景在重开 IDE 会话后重跑',
+-      '关项目窗口 → 重新 launch → 重新登录'
++      '关项目窗口 → 重新 launch → 重新登录',
++      { family: NAV_DEGRADE_FAMILY }
+     )
+   }
+ 
+@@ -230,6 +242,7 @@ async function runScenario({ session, scenario, recovered = false }) {
+     assertions: ctx.assertions,
+     warnings: [...ctx.warnings],
+     degradations: [...ctx.degradations],
++    degradationFamilyCounts: { ...ctx.degradationFamilyCounts },
+     evidenceGaps: [...ctx.evidenceGaps]
+   })
+   try {
+@@ -286,6 +299,7 @@ async function runScenario({ session, scenario, recovered = false }) {
+           assertions: ctx.assertions,
+           warnings: ctx.warnings,
+           degradations: ctx.degradations,
++          degradationFamilyCounts: { ...ctx.degradationFamilyCounts },
+           evidenceGaps: ctx.evidenceGaps,
+           requests: snap.requests,
+           chunks: snap.chunks,
+@@ -308,7 +322,7 @@ async function runScenario({ session, scenario, recovered = false }) {
+ }
+ 
+ async function main() {
+-  const { check, list, only, strict, gate, probe } = parseArgs(process.argv.slice(2))
++  const { check, list, only, strict, gate, isolate, probe } = parseArgs(process.argv.slice(2))
+   const config = readConfig()
+ 
+   if (check) {
+@@ -364,25 +378,28 @@ async function main() {
+      * 的形式显形，而不是让 23 个场景用各自的红拼谜语。失败项与版本标注一起落在
+      * `calibration.json`，AGENTS.md 的「升级演练」以这一步为第一步。
+      */
+-    const calibration = await runCalibration(session, config, log)
+-    console.log(formatCalibrationLine(calibration))
+-    console.log(`[E2E] 校准记录：${writeCalibrationRecord(config.shotsDir, calibration)}`)
+-    if (calibration.status === 'failed') {
+-      console.error(
+-        '[E2E] ✗ 校准预检未过：断言的根基已不可信，先按上面的失败项修环境/适配，再跑场景'
+-      )
+-      process.exitCode = 1
+-      return
+-    }
+-    if (calibration.degraded.length > 0) {
+-      console.log('[E2E] ⚠ 校准预检存在降级项（见上），本轮照跑，相关契约的结论打折')
++    const calibrateSession = async () => {
++      const calibration = await runCalibration(session, config, log)
++      console.log(formatCalibrationLine(calibration))
++      console.log(`[E2E] 校准记录：${writeCalibrationRecord(config.shotsDir, calibration)}`)
++      if (calibration.status === 'failed') {
++        console.error(
++          '[E2E] ✗ 校准预检未过：断言的根基已不可信，先按上面的失败项修环境/适配，再跑场景'
++        )
++        throw new E2eAssertionError('校准预检未过', '前置失败')
++      }
++      if (calibration.degraded.length > 0) {
++        console.log('[E2E] ⚠ 校准预检存在降级项（见上），本轮照跑，相关契约的结论打折')
++      }
++      /**
++       * 校准的降级也是缺口：预检发现导航兜底生效这类事实，`--strict` 必须知情 —— 否则
++       * 「预检发现契约异常、场景靠兜底跑绿」会伪装成干净通过（与前置步骤缺口进 `runGaps`
++       * 是同一条教训）。截图类证据缺口在 `gapsFromCalibration` 里豁免，与 evidenceGaps 同口径。
++       */
++      runGaps.push(...gapsFromCalibration(calibration))
+     }
+-    /**
+-     * 校准的降级也是缺口：预检发现导航兜底生效这类事实，`--strict` 必须知情 —— 否则
+-     * 「预检发现契约异常、场景靠兜底跑绿」会伪装成干净通过（与前置步骤缺口进 `runGaps`
+-     * 是同一条教训）。截图类证据缺口在 `gapsFromCalibration` 里豁免，与 evidenceGaps 同口径。
+-     */
+-    runGaps.push(...gapsFromCalibration(calibration))
++    await calibrateSession()
++    if (isolate) log('执行策略：每个场景使用独立 IDE 会话，场景内降级仍记严格缺口')
+ 
+     const byPhase = PHASE_ORDER.map((phase) => ({
+       phase,
+@@ -414,12 +431,28 @@ async function main() {
+           collectGaps(await session.bootstrap(scenario, action, describe), describe)
+         }
+       }
+-      if (group.phase === 'guest') {
+-        await bootstrap({ id: 'bootstrap', name: '初始化' }, logoutIfLoggedIn, '退出登录')
+-      } else {
+-        await bootstrap({ id: 'login', name: '登录' }, (ctx) => ensureLoggedIn(ctx, config), '登录')
++      const enterPhase = async (phase) => {
++        if (phase === 'guest') {
++          await bootstrap({ id: 'bootstrap', name: '初始化' }, logoutIfLoggedIn, '退出登录')
++        } else {
++          await bootstrap(
++            { id: 'login', name: '登录' },
++            (ctx) => ensureLoggedIn(ctx, config),
++            '登录'
++          )
++        }
+       }
++      if (!isolate) await enterPhase(group.phase)
+       for (const scenario of group.scenarios) {
++        if (isolate) {
++          await prepareIsolatedScenario({
++            index: results.length,
++            phase: group.phase,
++            reset: () => session.fresh(),
++            calibrate: calibrateSession,
++            bootstrap: enterPhase
++          })
++        }
+         const first = await runScenario({ session, scenario })
+         if (!first.stuck) {
+           results.push(first)
+@@ -438,7 +471,9 @@ async function main() {
+           results.push(first)
+           continue
+         }
+-        results.push(await runScenario({ session, scenario, recovered: true }))
++        results.push(
++          mergeRecoveredResult(first, await runScenario({ session, scenario, recovered: true }))
++        )
+       }
+     }
+   } finally {
+@@ -505,12 +540,15 @@ async function main() {
+   if (gate) {
+     // 门禁判定在账本之后：基线内缺口照样打印（保持 §4 的可见压力），只是不拦 push
+     const verdict = mergeGateVerdict(summary)
++    console.log(
++      `[E2E] BF-009/007 导航退化族：${verdict.familyTotal} 条降级记录 / 每轮容差 ${verdict.familyLimit} 条（按记录计数，跨场景合计）`
++    )
+     for (const line of verdict.newGaps) console.log(`[E2E] ✗ 合并门禁新增缺口：${line}`)
+     if (verdict.ok) {
+-      console.log('[E2E] ✓ 合并门禁通过：失败 0、断言数异常 0、缺口全部在已知基线内')
++      console.log('[E2E] ✓ 合并门禁通过：失败 0、断言数异常 0、缺口均在已知基线或族容差内')
+     } else {
+       console.log(
+-        `[E2E] ✗ 合并门禁未过：${verdict.newGaps.length} 项基线外缺口；确属新已知形态时先登记 §4 再扩 KNOWN_GAP_BASELINE`
++        `[E2E] ✗ 合并门禁未过：${verdict.newGaps.length} 项新增缺口或超容差；先排查并登记 §4，BF-009/007 轮换场景无需扩基线`
+       )
+     }
+     process.exitCode = verdict.ok ? 0 : 1
+diff --git a/scripts/e2e/scenarios/02-course-navigation.mjs b/scripts/e2e/scenarios/02-course-navigation.mjs
+index df40178..fbb4b62 100644
+--- a/scripts/e2e/scenarios/02-course-navigation.mjs
++++ b/scripts/e2e/scenarios/02-course-navigation.mjs
+@@ -14,6 +14,9 @@ import { expectTreeMasteryInvariants, questionLanding } from '../entry.mjs'
+ /** 一个知识点没配题不算回归，最多再试几个 */
+ const MAX_POINT_TRIES = 5
+ 
++export const isConfiguredCourse = (route, courseCode) =>
++  route.path.includes('learn/pages/detail') && route.options.courseCode === courseCode
++
+ export default {
+   id: '02-course-navigation',
+   name: '课程导航主链路',
+@@ -27,10 +30,19 @@ export default {
+     // 读不到文案，就逐张试点、看落地路由，命中即停。
+     await ctx.tapUntil(
+       S.home.card,
+-      async () => (await ctx.currentPath()).includes('learn/pages/detail'),
+-      { attempts: 8, label: '找免费课程卡片', restore: () => ctx.back() }
++      async () => isConfiguredCourse(await ctx.route(), ctx.config.fixtures.navigationCourseCode),
++      {
++        attempts: await ctx.count(S.home.card),
++        label: '找配置指定的免费课程卡片',
++        restore: () => ctx.back()
++      }
+     )
+     await ctx.expect.path('learn/pages/detail', { label: '落地课程详情' })
++    ctx.expect.equal(
++      (await ctx.route()).options.courseCode,
++      ctx.config.fixtures.navigationCourseCode,
++      '首页点击进入配置指定的课程，避免其他测试课程改变测试数据范围'
++    )
+ 
+     // 章节默认全部折叠，知识点行只在展开后可见
+     const expandTree = async () => {
+@@ -49,7 +61,7 @@ export default {
+     const pointCount = await expandTree()
+     await ctx.shot('detail-tree')
+ 
+-    // 章节树只展开了第一个小节，dev 数据下这一节常常只有一个档位，
++    // 章节树只展开了配置指定课程的第一个小节，缺少代表性数据时仍须告警，
+     // 不变式会空转（函数自己会打 ⚠）；整章 103 个小节都展开的多档校验在 07。
+     await expectTreeMasteryInvariants(ctx, { label: '首个小节' })
+ 
+diff --git a/scripts/e2e/scenarios/04-mistake-book.mjs b/scripts/e2e/scenarios/04-mistake-book.mjs
+index 0b94987..1973ad1 100644
+--- a/scripts/e2e/scenarios/04-mistake-book.mjs
++++ b/scripts/e2e/scenarios/04-mistake-book.mjs
+@@ -7,7 +7,8 @@
+  */
+ import { S, detailUrl } from '../selectors.mjs'
+ import { E2eDataError, sleep } from '../context.mjs'
+-import { requestOutcome } from '../entry.mjs'
++import { moduleCorrectIndex, requestOutcome } from '../entry.mjs'
++import { reconcileCorrection } from '../correction.mjs'
+ 
+ /** 精确到方法+完整路径：子串 `error_book` 会同时命中 `/student/error_book_ai_advice`。 */
+ const ERROR_BOOK_API = { method: 'GET', path: '/student/error_book' }
+@@ -16,6 +17,16 @@ export default {
+   id: '04-mistake-book',
+   name: '错题本筛选与订正刷新',
+   phase: 'auth',
++  allowParams: ['/do_question_correction'],
++  allowResponses: [
++    {
++      needle: '/student/error_book?',
++      pick: ['questions'],
++      itemPick: { questions: ['questionId', 'doQuestionId', 'corrected'] }
++    },
++    { needle: '/question/list?', pick: ['questionId', 'questionAnswer', 'questionOptions'] },
++    { needle: '/student/current_info', pick: ['errorAutoRemove'] }
++  ],
+ 
+   async run(ctx) {
+     const { courseCode, courseTitle } = ctx.fixtures
+@@ -42,6 +53,16 @@ export default {
+     })
+     await sleep(600)
+ 
++    const bookBefore = await ctx.response('/student/error_book?')
++    await ctx.expect.equal(bookBefore?.code, 0, '筛选后的错题本业务响应成功')
++    const current = await ctx.response('/student/current_info')
++    await ctx.expect.equal(current?.code, 0, '错题移除设置读取成功')
++    await ctx.expect.ok(
++      current?.data && typeof current.data === 'object',
++      '错题移除设置响应结构有效'
++    )
++    const autoRemove = current.data.errorAutoRemove ?? true
++
+     await ctx.tap(S.errorBook.leafRow, { label: '进入错题答题' })
+     await ctx.expect.path('learn/pages/exercise', { label: '落地错题练习页' })
+     await ctx.expect.element(S.exercise.question, {
+@@ -49,10 +70,36 @@ export default {
+       label: '错题取题'
+     })
+ 
++    const fetched = await ctx.lastRequestRecord({ method: 'GET', path: '/question/list' })
++    const ids = new URLSearchParams(String(fetched?.url ?? '').split('?')[1]).get('questionIds')
++    const firstId = ids?.split(',')[0]
++    const questions = await ctx.response('/question/list?')
++    await ctx.expect.equal(questions?.code, 0, '错题列表取题业务响应成功')
++    const question = questions?.data?.find((item) => String(item.questionId) === firstId)
++    const correct = moduleCorrectIndex(question)
++    if (!correct) throw new E2eDataError('本次错题不是可定向答对的单选题，需准备单选错题夹具')
++    const correctionApi = { method: 'POST', path: '/do_question_correction' }
++    const submissionsBefore = await ctx.countRequests(correctionApi)
+     const correctionLoads = await ctx.countRequests(ERROR_BOOK_API)
+-    await ctx.tap(S.exercise.option, { index: 0, label: '作答错题' })
++    await ctx.tap(S.exercise.option, { index: correct.at, label: `定向订正正确（${correct.key}）` })
+     await ctx.expect.element(S.exercise.answer, { label: '逐题即时反馈判分' })
+-    await ctx.expect.request('do_question_correction', { label: '提交订正' })
++    await ctx.waitForRequestCountAtLeast(correctionApi, submissionsBefore + 1, {
++      label: '提交订正'
++    })
++    await ctx.expect.equal(
++      await ctx.waitUntil(
++        async () => requestOutcome(await ctx.lastRequestRecord(correctionApi)) !== 'pending'
++      ),
++      true,
++      '订正请求已完成后再返回，避免刷新抢在落库之前'
++    )
++    const corrected = await ctx.lastRequestRecord(correctionApi)
++    await ctx.expect.equal(requestOutcome(corrected), 'ok', '订正接口 HTTP 与业务码都成功')
++    await ctx.expect.equal(
++      await ctx.countRequests(correctionApi),
++      submissionsBefore + 1,
++      '本题恰好提交一次订正'
++    )
+ 
+     await ctx.back()
+     await ctx.expect.path('learn/pages/detail', { label: '返回课程详情' })
+@@ -61,21 +108,28 @@ export default {
+     })
+     await sleep(1200)
+     const afterCount = await ctx.count(S.errorBook.leafRow)
+-    /**
+-     * 订正请求必须真成功 —— 只断言「发过」等于没断言（评审反例：500 也算过）。
+-     * 但**不**断言"该题从列表消失"：`fields` 拿不到行的题目 id，列表里又混着前面场景
+-     * 产生的其他错题，条数增减都可能与本次订正无关。旧版那句
+-     * `afterCount !== beforeCount || afterCount > 0` 在 beforeCount > 0 时恒真，是假通过。
+-     */
+-    const corrected = await ctx.lastRequestRecord({ needle: 'do_question_correction' })
++    const bookAfter = await ctx.response('/student/error_book?')
++    await ctx.expect.equal(bookAfter?.code, 0, '返回后的错题本业务响应成功')
++    let submitted = null
++    try {
++      submitted = JSON.parse(corrected?.params ?? '')
++    } catch {
++      /* 对账函数会报缺 id */
++    }
++    const mismatches = reconcileCorrection({
++      question,
++      before: bookBefore?.data,
++      after: bookAfter?.data,
++      submitted,
++      autoRemove
++    })
+     await ctx.expect.equal(
+-      requestOutcome(corrected),
+-      'ok',
+-      `订正接口以 2xx 收场（实际 ${corrected?.statusCode ?? '无状态码'}）`
++      mismatches.length,
++      0,
++      `同题订正落地与刷新对账：${mismatches.join('；') || '业务 id、正确答案、自动移除/保留及其他错题均一致'}`
+     )
+-    ctx.warn(
+-      `订正后叶子行数 ${beforeCount} → ${afterCount}，但行级归因做不到（拿不到题目 id，` +
+-        '且列表含前序场景产生的错题）：本轮只验到"订正请求成功 + 列表重新拉取"'
++    ctx.log(
++      `订正记录 ${submitted?.doQuestionId} / 题目 ${question.questionId} 已对账；叶子分组 ${beforeCount} → ${afterCount}`
+     )
+     await ctx.shot('error-book')
+   }
+diff --git a/scripts/e2e/scenarios/17-preflight-session.mjs b/scripts/e2e/scenarios/17-preflight-session.mjs
+index 0e13406..1c30d91 100644
+--- a/scripts/e2e/scenarios/17-preflight-session.mjs
++++ b/scripts/e2e/scenarios/17-preflight-session.mjs
+@@ -16,7 +16,7 @@
+  * 排在 02 之后而不是末尾：09/13 会把会话毒死（BF-009），那时任何 `ctx.open` 都要先降级重开，
+  * 而本场景三步全都依赖跳转，放在它们前面才测的是正常态。
+  */
+-import { ensureLoggedIn, USER_SESSION_KEY } from '../login.mjs'
++import { ensureLoggedIn, hasCompletedRealSessionProbe, USER_SESSION_KEY } from '../login.mjs'
+ import { E2eAssertionError } from '../context.mjs'
+ 
+ const PROBE_PATH = '/student/current_info'
+@@ -33,6 +33,7 @@ export default {
+   async run(ctx) {
+     try {
+       // ① 复用路径：真实后端认这个 token，前置必须直接通过，不发登录请求
++      const probeSeqBeforeOne = Math.max(0, ...(await ctx.requests()).map((item) => item.seq))
+       const loginsBefore = await countPath(ctx, LOGIN_PATH)
+       await ensureLoggedIn(ctx, ctx.config)
+       await ctx.expect.equal(
+@@ -44,7 +45,9 @@ export default {
+         (item) => String(item.url).split('?')[0] === PROBE_PATH
+       )
+       await ctx.expect.ok(
+-        probes.length >= 1 && probes.at(-1).statusCode === 200,
++        await ctx.waitUntil(async () =>
++          hasCompletedRealSessionProbe(await ctx.requests(), probeSeqBeforeOne)
++        ),
+         `探测真的打到了后端（${PROBE_PATH} 共 ${probes.length} 次，最后一次 HTTP ${
+           probes.at(-1)?.statusCode
+         }）`
+@@ -78,6 +81,7 @@ export default {
+       )
+ 
+       // ③ token 失效：一次性 401 → 真实走登录页重登，重登后的探测走回真实后端
++      const probeSeqBeforeThree = Math.max(0, ...(await ctx.requests()).map((item) => item.seq))
+       await ctx.observer.setRequestMocks([
+         {
+           method: 'GET',
+@@ -110,7 +114,9 @@ export default {
+         (item) => String(item.url).split('?')[0] === PROBE_PATH && !item.mocked
+       )
+       await ctx.expect.ok(
+-        afterProbes.length >= 1 && afterProbes.at(-1).statusCode === 200,
++        await ctx.waitUntil(async () =>
++          hasCompletedRealSessionProbe(await ctx.requests(), probeSeqBeforeThree)
++        ),
+         `重登后的探测回到真实后端并通过（真实探测 ${afterProbes.length} 次，最后一次 HTTP ${
+           afterProbes.at(-1)?.statusCode
+         }）`
+@@ -122,6 +128,7 @@ export default {
+        * 模拟器里挂着的是用户本人账号的会话）。现在必须重走登录页。
+        */
+       const loginsBeforeFour = await countPath(ctx, LOGIN_PATH)
++      const probeSeqBeforeFour = Math.max(0, ...(await ctx.requests()).map((item) => item.seq))
+       const realProbesBeforeFour = (await ctx.requests()).filter(
+         (item) => String(item.url).split('?')[0] === PROBE_PATH && !item.mocked
+       ).length
+@@ -141,7 +148,8 @@ export default {
+         '会话有效但账号不符时不静默复用，重走登录页'
+       )
+       const otherAccountProbes = (await ctx.requests()).filter(
+-        (item) => String(item.url).split('?')[0] === PROBE_PATH && item.mocked && item.statusCode === 200
++        (item) =>
++          String(item.url).split('?')[0] === PROBE_PATH && item.mocked && item.statusCode === 200
+       )
+       await ctx.expect.equal(
+         otherAccountProbes.length,
+@@ -155,10 +163,12 @@ export default {
+       const realProbesAfterFour = (await ctx.requests()).filter(
+         (item) => String(item.url).split('?')[0] === PROBE_PATH && !item.mocked
+       )
+-      await ctx.expect.ok(
+-        realProbesAfterFour.length > realProbesBeforeFour &&
+-          realProbesAfterFour.at(-1).statusCode === 200,
+-        `④之后回到真实后端且探测通过（真实探测 ${realProbesAfterFour.length} 次，起点 ${realProbesBeforeFour}）`
++      await ctx.expect.equal(
++        await ctx.waitUntil(async () =>
++          hasCompletedRealSessionProbe(await ctx.requests(), probeSeqBeforeFour)
++        ),
++        true,
++        `④之后本轮真实探测完成且 HTTP 200/code=0（已观测 ${realProbesAfterFour.length} 次，起点 ${realProbesBeforeFour}；排除旧记录和在途旁路请求）`
+       )
+ 
+       /**
+@@ -182,7 +192,9 @@ export default {
+       await ctx.expect.ok(
+         identityFailed instanceof E2eAssertionError && identityFailed.kind === '前置失败',
+         `读不到会话归属时报「前置失败」而不是复用（实际 ${
+-          identityFailed ? `${identityFailed.kind || identityFailed.name}：${identityFailed.message}` : '没抛错'
++          identityFailed
++            ? `${identityFailed.kind || identityFailed.name}：${identityFailed.message}`
++            : '没抛错'
+         }）`
+       )
+       await ctx.expect.equal(
+diff --git a/scripts/e2e/scenarios/22-graph-section-focus.mjs b/scripts/e2e/scenarios/22-graph-section-focus.mjs
+index e082868..bfe539c 100644
+--- a/scripts/e2e/scenarios/22-graph-section-focus.mjs
++++ b/scripts/e2e/scenarios/22-graph-section-focus.mjs
+@@ -23,7 +23,13 @@
+  * 本场景必须红在「恰好展开目标章与目标节」。
+  */
+ import { S, ROUTES } from '../selectors.mjs'
+-import { E2eAssertionError, E2eDataError, sleep, withTimeout } from '../context.mjs'
++import {
++  E2eAssertionError,
++  E2eDataError,
++  NAV_DEGRADE_FAMILY,
++  sleep,
++  withTimeout
++} from '../context.mjs'
+ import {
+   neighborPoints,
+   planTapGrid,
+@@ -204,10 +210,13 @@ export default {
+         '读取画布几何'
+       )
+     const waitCanvas = async () => {
+-      const ready = await ctx.waitUntil(async () => {
+-        const probe = await readCanvas()
+-        return Boolean(probe && probe.width > 0)
+-      }, { timeout: ctx.config.requestTimeoutMs })
++      const ready = await ctx.waitUntil(
++        async () => {
++          const probe = await readCanvas()
++          return Boolean(probe && probe.width > 0)
++        },
++        { timeout: ctx.config.requestTimeoutMs }
++      )
+       if (!ready) {
+         throw new E2eAssertionError('图谱画布未出现（候选选择器都没有可见 canvas）', '超时诊断')
+       }
+@@ -262,7 +271,9 @@ export default {
+       )
+       await sleep(1200)
+       if ((await ctx.currentPath()) === KNOWLEDGE_PATH) return false
+-      ctx.degrade('页面内 navigateBack 未生效', `回退结果 ${viaBack}，改走 ctx.back() 兜底链`)
++      ctx.degrade('页面内 navigateBack 未生效', `回退结果 ${viaBack}，改走 ctx.back() 兜底链`, {
++        family: NAV_DEGRADE_FAMILY
++      })
+       await ctx.back()
+       return true
+     }
+diff --git a/tests/scripts/e2e/args.test.ts b/tests/scripts/e2e/args.test.ts
+index f34f66b..f18c7d0 100644
+--- a/tests/scripts/e2e/args.test.ts
++++ b/tests/scripts/e2e/args.test.ts
+@@ -28,6 +28,19 @@ describe('parseArgs', () => {
+   })
+ })
+ 
++describe('场景隔离参数', () => {
++  it('strict 默认隔离，普通回归与 gate 默认共享会话', () => {
++    expect(parseArgs(['--strict']).isolate).toBe(true)
++    expect(parseArgs([]).isolate).toBe(false)
++    expect(parseArgs(['--gate']).isolate).toBe(false)
++    expect(parseArgs(['--strict', '--gate']).isolate).toBe(false)
++  })
++  it('显式 --isolate 可与普通回归、gate 和 --only 组合', () => {
++    expect(parseArgs(['--isolate', '--only=04'])).toMatchObject({ isolate: true, only: ['04'] })
++    expect(parseArgs(['--gate', '--isolate']).isolate).toBe(true)
++  })
++})
++
+ describe('selectScenarios', () => {
+   it('专用数据场景须显式选择，日常账号全量不误入', () => {
+     const special = { id: '20-study-stage-flow', optIn: true }
+diff --git a/tests/scripts/e2e/artifacts.test.ts b/tests/scripts/e2e/artifacts.test.ts
+index b27a1e5..af45d06 100644
+--- a/tests/scripts/e2e/artifacts.test.ts
++++ b/tests/scripts/e2e/artifacts.test.ts
+@@ -79,6 +79,14 @@ describe('buildFailureArtifact', () => {
+     expect(artifact.message).toContain('error')
+   })
+ 
++  it('失败现场保留族计数快照，后续计数变化不污染归档', () => {
++    const counts = { nav: 2 }
++    const artifact = buildFailureArtifact({ ...base, degradationFamilyCounts: counts })
++    counts.nav = 3
++    expect(artifact.degradationFamilyCounts).toEqual({ nav: 2 })
++    expect(buildFailureArtifact(base).degradationFamilyCounts).toEqual({})
++  })
++
+   it('DATA 也走同一结构，status 原样保留', () => {
+     const artifact = buildFailureArtifact({
+       scenario: { id: '06-practice-modes', name: '专项 / 真题 / 模拟' },
+diff --git a/tests/scripts/e2e/context.test.ts b/tests/scripts/e2e/context.test.ts
+index 2b5f36e..91e4703 100644
+--- a/tests/scripts/e2e/context.test.ts
++++ b/tests/scripts/e2e/context.test.ts
+@@ -6,6 +6,7 @@ import {
+   E2eContext,
+   E2eNavigationStuck,
+   matchRequest,
++  NAV_DEGRADE_FAMILY,
+   withTimeout
+ } from '../../../scripts/e2e/context.mjs'
+ 
+@@ -211,6 +212,7 @@ describe('E2eContext.back', () => {
+     // 兜底走通了不等于返回行为通过：必须记成降级，让汇总和严格档看得见
+     expect(ctx.degradations).toHaveLength(1)
+     expect(ctx.degradations[0]).toMatch(/navigateBack 未生效.*reLaunch 回退/)
++    expect(ctx.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]: 1 })
+   })
+ 
+   it('正常返回不记降级，warn 只记账并打一行 ⚠', async () => {
+@@ -265,6 +267,7 @@ describe('E2eContext.back', () => {
+     expect(inApp).toEqual(['reLaunch:/pages/knowledge/index'])
+     expect(ctx.degradations).toHaveLength(2)
+     expect(ctx.degradations[1]).toMatch(/页面内 wx\.reLaunch/)
++    expect(ctx.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]: 2 })
+   })
+ 
+   it('页面内 reLaunch 也换不了页时，才归成会话钉死', async () => {
+@@ -506,6 +509,7 @@ describe('E2eContext.open', () => {
+     })
+     await ctx.open(HOME)
+     expect(ctx.degradations[0]).toContain('reLaunch:fail timeout')
++    expect(ctx.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]: 1 })
+     expect(ctx.degradations[0]).toContain('观测项 modal、dialog、nav')
+   })
+ 
+@@ -623,6 +627,7 @@ describe('E2eContext.open', () => {
+     const ctx = makeContext(mp, { observer: {} })
+     expect(await ctx.open(HOME)).toBe('pages/index/index')
+     expect(ctx.degradations).toHaveLength(1)
++    expect(ctx.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]: 1 })
+   })
+ 
+   it('冷启动读不到当前页时不作判断', async () => {
+@@ -673,6 +678,19 @@ describe('E2eContext 断言计数', () => {
+     expect(ctx.warnings).toHaveLength(1)
+     expect(ctx.degradations).toHaveLength(1)
+   })
++
++  it('degrade 带 family 记入 degradationFamilyCounts，不带则只进 degradations', () => {
++    const ctx = makeContext({})
++    ctx.degrade('automator 导航未生效（BF-009 路由回调丢失）', '改用页面内 wx.reLaunch', {
++      family: NAV_DEGRADE_FAMILY
++    })
++    ctx.degrade('未知的新形态', '没有任何标记')
++    ctx.degrade('automator reLaunch 未生效（BF-009 会话钉死）', '改用页面内 wx.reLaunch 回退', {
++      family: NAV_DEGRADE_FAMILY
++    })
++    expect(ctx.degradations).toHaveLength(3)
++    expect(ctx.degradationFamilyCounts).toEqual({ nav: 2 })
++  })
+ })
+ 
+ describe('expect.storageEventually', () => {
+diff --git a/tests/scripts/e2e/correction.test.ts b/tests/scripts/e2e/correction.test.ts
+new file mode 100644
+index 0000000..aab1c41
+--- /dev/null
++++ b/tests/scripts/e2e/correction.test.ts
+@@ -0,0 +1,76 @@
++import { describe, expect, it } from 'vitest'
++import { reconcileCorrection } from '../../../scripts/e2e/correction.mjs'
++
++const question = { questionId: 'q-target', questionAnswer: 'B' }
++const target = { questionId: 'q-target', doQuestionId: 'record-target', corrected: false }
++const other = { questionId: 'q-other', doQuestionId: 'record-other', corrected: false }
++const input = () => ({
++  question,
++  before: { questions: [target, other] },
++  after: { questions: [other] },
++  submitted: { doQuestionId: 'record-target', correctionResult: 'success', correctionAnswer: 'B' },
++  autoRemove: true
++})
++
++describe('reconcileCorrection 同题订正对账', () => {
++  it('自动移除开启：仅移除本次订正的记录', () => {
++    expect(reconcileCorrection(input())).toEqual([])
++  })
++  it('自动移除关闭：保留同一记录且标记已订正', () => {
++    const value = input()
++    value.autoRemove = false
++    value.after.questions = [{ ...target, corrected: true }, other]
++    expect(reconcileCorrection(value)).toEqual([])
++  })
++  it('误订正另一道题，即使它真的消失也必须报错', () => {
++    const value = input()
++    value.submitted.doQuestionId = other.doQuestionId
++    value.after.questions = [target]
++    expect(reconcileCorrection(value)).toContain('订正 doQuestionId 与本次取到的题目不匹配')
++  })
++  it('正确题仍留在自动移除列表，条数变化也不能冒充成功', () => {
++    const value = input()
++    value.after.questions = [target]
++    expect(reconcileCorrection(value)).toContain('订正正确后该错题记录仍在列表中')
++  })
++  it('未开启自动移除时，丢记录和未更新标记都不能通过', () => {
++    const value = input()
++    value.autoRemove = false
++    expect(reconcileCorrection(value)).toContain(
++      '关闭自动移除时该错题记录应保留且标记 corrected=true'
++    )
++    value.after.questions = [target, other]
++    expect(reconcileCorrection(value)).toContain(
++      '关闭自动移除时该错题记录应保留且标记 corrected=true'
++    )
++  })
++  it('重复题目有不同错题记录时，精确到本次 doQuestionId', () => {
++    const value = input()
++    const another = { ...target, doQuestionId: 'another-record' }
++    value.before.questions.push(another)
++    value.after.questions.push(another)
++    expect(reconcileCorrection(value)).toEqual([])
++  })
++  it('成功结果与答案都必须对上，不接受错误订正', () => {
++    const value = input()
++    value.submitted.correctionResult = 'error'
++    value.submitted.correctionAnswer = 'A'
++    expect(reconcileCorrection(value)).toContain('本次定向答对却未提交 success')
++    expect(reconcileCorrection(value)).toContain('订正答案与本题正确答案不一致')
++  })
++  it('不允许顺带移除其他错题', () => {
++    const value = input()
++    value.after.questions = []
++    expect(reconcileCorrection(value)).toContain('本次订正误移除了其他错题记录')
++  })
++  it('缺少 id、列表或设置时不能形成通过结论', () => {
++    const value = input()
++    expect(reconcileCorrection({ ...value, submitted: null })).toContain(
++      '题目或订正记录缺少业务 id'
++    )
++    expect(reconcileCorrection({ ...value, after: {} })).toContain('错题本响应缺少 questions 数组')
++    expect(reconcileCorrection({ ...value, autoRemove: null })).toContain(
++      '无法确认错题自动移除设置'
++    )
++  })
++})
+diff --git a/tests/scripts/e2e/env.test.ts b/tests/scripts/e2e/env.test.ts
+index 708ea4a..2653552 100644
+--- a/tests/scripts/e2e/env.test.ts
++++ b/tests/scripts/e2e/env.test.ts
+@@ -10,6 +10,7 @@ const TOUCHED = [
+   'E2E_ELEMENT_TIMEOUT_MS',
+   'E2E_CALL_TIMEOUT_MS',
+   'E2E_COURSE_CODE',
++  'E2E_NAVIGATION_COURSE_CODE',
+   'E2E_POINT_STABLE_PASS'
+ ]
+ 
+@@ -49,9 +50,11 @@ describe('readConfig', () => {
+ 
+   it('测试数据可用 E2E_<大写下划线> 覆盖，换一套 dev 数据不必改代码', () => {
+     process.env.E2E_COURSE_CODE = 'en'
++    process.env.E2E_NAVIGATION_COURSE_CODE = 'cn'
+     process.env.E2E_POINT_STABLE_PASS = '88'
+     const config = readConfig()
+     expect(config.fixtures.courseCode).toBe('en')
++    expect(config.fixtures.navigationCourseCode).toBe('cn')
+     expect(config.fixtures.pointStablePass).toBe('88')
+   })
+ })
+diff --git a/tests/scripts/e2e/isolation.test.ts b/tests/scripts/e2e/isolation.test.ts
+new file mode 100644
+index 0000000..cf2a77d
+--- /dev/null
++++ b/tests/scripts/e2e/isolation.test.ts
+@@ -0,0 +1,63 @@
++import { describe, expect, it, vi } from 'vitest'
++import { prepareIsolatedScenario } from '../../../scripts/e2e/isolation.mjs'
++
++function fixture() {
++  let connected = true
++  let calibrated = true
++  const phases: string[] = []
++  const reset = vi.fn(async () => {
++    connected = true
++    calibrated = false
++  })
++  const calibrate = vi.fn(async () => {
++    if (!connected) throw new Error('no connection')
++    calibrated = true
++  })
++  const bootstrap = vi.fn(async (phase: string) => {
++    if (!calibrated) throw new Error('uncalibrated session')
++    phases.push(phase)
++  })
++  return { reset, calibrate, bootstrap, phases }
++}
++
++describe('prepareIsolatedScenario', () => {
++  it('第一场景复用已校准连接，但仍执行所属阶段的前置', async () => {
++    const f = fixture()
++    await prepareIsolatedScenario({ ...f, index: 0, phase: 'guest' })
++    expect(f.reset).not.toHaveBeenCalled()
++    expect(f.calibrate).not.toHaveBeenCalled()
++    expect(f.phases).toEqual(['guest'])
++  })
++  it('后续场景必须先重建并校准，guest/auth 均按自己的阶段执行', async () => {
++    const f = fixture()
++    await prepareIsolatedScenario({ ...f, index: 1, phase: 'auth' })
++    await prepareIsolatedScenario({ ...f, index: 2, phase: 'guest' })
++    expect(f.reset).toHaveBeenCalledTimes(2)
++    expect(f.calibrate).toHaveBeenCalledTimes(2)
++    expect(f.phases).toEqual(['auth', 'guest'])
++  })
++  it('重建失败不能继续校准或进入场景', async () => {
++    const f = fixture()
++    f.reset.mockRejectedValueOnce(new Error('launch failed'))
++    await expect(prepareIsolatedScenario({ ...f, index: 1, phase: 'auth' })).rejects.toThrow(
++      'launch failed'
++    )
++    expect(f.calibrate).not.toHaveBeenCalled()
++    expect(f.bootstrap).not.toHaveBeenCalled()
++  })
++  it('校准失败不能继续登录或执行场景', async () => {
++    const f = fixture()
++    f.calibrate.mockRejectedValueOnce(new Error('calibration failed'))
++    await expect(prepareIsolatedScenario({ ...f, index: 1, phase: 'auth' })).rejects.toThrow(
++      'calibration failed'
++    )
++    expect(f.bootstrap).not.toHaveBeenCalled()
++  })
++  it('会话有效性与账号归属前置失败必须原样向上传递', async () => {
++    const f = fixture()
++    f.bootstrap.mockRejectedValueOnce(new Error('identity mismatch'))
++    await expect(prepareIsolatedScenario({ ...f, index: 1, phase: 'auth' })).rejects.toThrow(
++      'identity mismatch'
++    )
++  })
++})
+diff --git a/tests/scripts/e2e/login.test.ts b/tests/scripts/e2e/login.test.ts
+index 6b8b240..30cbba0 100644
+--- a/tests/scripts/e2e/login.test.ts
++++ b/tests/scripts/e2e/login.test.ts
+@@ -314,3 +314,43 @@ describe('logoutIfLoggedIn（guest 前置）', () => {
+     expect(calls).toEqual([])
+   })
+ })
++
++describe('hasCompletedRealSessionProbe', () => {
++  const record = {
++    seq: 5,
++    method: 'GET',
++    url: '/student/current_info',
++    mocked: false,
++    settled: true,
++    statusCode: 200,
++    code: 0
++  }
++  it('本轮真实探测已完成，后面还有在途旁路请求也不误报', async () => {
++    const { hasCompletedRealSessionProbe } = await import('../../../scripts/e2e/login.mjs')
++    expect(
++      hasCompletedRealSessionProbe(
++        [record, { ...record, seq: 6, settled: false, statusCode: null }],
++        4
++      )
++    ).toBe(true)
++  })
++  it('旧记录、mock 和在途记录都不能证明本轮成功', async () => {
++    const { hasCompletedRealSessionProbe } = await import('../../../scripts/e2e/login.mjs')
++    expect(hasCompletedRealSessionProbe([record], 5)).toBe(false)
++    expect(hasCompletedRealSessionProbe([{ ...record, mocked: true }], 4)).toBe(false)
++    expect(hasCompletedRealSessionProbe([{ ...record, settled: false }], 4)).toBe(false)
++  })
++  it('HTTP 与业务失败都不能放行，缺少业务码也不猜成功', async () => {
++    const { hasCompletedRealSessionProbe } = await import('../../../scripts/e2e/login.mjs')
++    expect(hasCompletedRealSessionProbe([{ ...record, statusCode: 500 }], 4)).toBe(false)
++    expect(hasCompletedRealSessionProbe([{ ...record, code: 1 }], 4)).toBe(false)
++    expect(hasCompletedRealSessionProbe([{ ...record, code: null }], 4)).toBe(false)
++  })
++  it('其他方法或相似路径不能冒充会话探测', async () => {
++    const { hasCompletedRealSessionProbe } = await import('../../../scripts/e2e/login.mjs')
++    expect(hasCompletedRealSessionProbe([{ ...record, method: 'POST' }], 4)).toBe(false)
++    expect(
++      hasCompletedRealSessionProbe([{ ...record, url: '/student/current_info_other' }], 4)
++    ).toBe(false)
++  })
++})
+diff --git a/tests/scripts/e2e/report.test.ts b/tests/scripts/e2e/report.test.ts
+index 6c103a4..7b7ce79 100644
+--- a/tests/scripts/e2e/report.test.ts
++++ b/tests/scripts/e2e/report.test.ts
+@@ -3,8 +3,10 @@ import {
+   ASSERTION_FLOORS,
+   KNOWN_GAP_BASELINE,
+   mergeGateVerdict,
++  mergeRecoveredResult,
+   summarizeRun
+ } from '../../../scripts/e2e/report.mjs'
++import { NAV_DEGRADE_FAMILY } from '../../../scripts/e2e/context.mjs'
+ import { SCENARIOS } from '../../../scripts/e2e/scenarios/index.mjs'
+ 
+ const result = (
+@@ -214,7 +216,8 @@ describe('ASSERTION_FLOORS 与场景清单的对账', () => {
+ 
+ /**
+  * 合并门禁判定：--strict 本身刻意红（02/04/07 已知缺口），直接挂 pre-push 会挡住每次
+- * push。--gate = 严格口径减 KNOWN_GAP_BASELINE——基线内的缺口照样打印，基线外才拦。
++ * push。--gate = 严格口径减 KNOWN_GAP_BASELINE——数据侧告警按场景枚举放行，BF-009/007
++ * 导航退化族按「家族标记 + 每轮容差」放行（族内照样打印，超容差或未知形态才拦）。
+  */
+ describe('mergeGateVerdict（合并门禁 = 严格档减已知缺口基线）', () => {
+   const pass = (id: string, extra: Record<string, unknown> = {}) => ({
+@@ -224,21 +227,38 @@ describe('mergeGateVerdict（合并门禁 = 严格档减已知缺口基线）',
+     ...extra
+   })
+ 
+-  it('基线内的空转 / 降级不拦，判定通过', () => {
++  it('基线内的空转 / 容差内的族降级不拦，判定通过', () => {
+     const summary = summarizeRun(
+       [
+         // assertions 用实测口径：桩不给 assertions 会被 vacuity 绊线命中（那也是判定的一部分）
+         pass('02-course-navigation', { assertions: 14, warnings: ['档位空转'] }),
+-        pass('13-request-fault', { assertions: 18, degradations: ['BF-009 兜底'] }),
++        pass('13-request-fault', {
++          assertions: 18,
++          degradations: ['BF-009 兜底'],
++          degradationFamilyCounts: { nav: 1 }
++        }),
+         pass('03-module-practice', { assertions: 59 })
+       ],
+       { strict: true }
+     )
+-    const verdict = mergeGateVerdict(summary)
++    const verdict = mergeGateVerdict(summary, {
++      ...KNOWN_GAP_BASELINE,
++      warnings: ['02-course-navigation']
++    })
+     expect(verdict.ok).toBe(true)
+     expect(verdict.newGaps).toEqual([])
+   })
+ 
++  it('已解决的 02/04/07 告警基线清空，再出现任一告警必须拦截', () => {
++    expect(KNOWN_GAP_BASELINE.warnings).toEqual([])
++    for (const id of ['02-course-navigation', '04-mistake-book', '07-mastery-regression']) {
++      const summary = summarizeRun([pass(id, { assertions: 60, warnings: ['覆盖再次缺失'] })], {
++        strict: true
++      })
++      expect(mergeGateVerdict(summary).newGaps).toEqual([`空转/未覆盖：${id}`])
++    }
++  })
++
+   it('回归失败 / DATA / 断言数异常 / 基线外空转 / 前置缺口，各算一项新增缺口', () => {
+     const summary = summarizeRun(
+       [
+@@ -246,7 +266,7 @@ describe('mergeGateVerdict（合并门禁 = 严格档减已知缺口基线）',
+         { scenario: { id: '06-practice-modes' }, status: 'data' as const, message: '' },
+         pass('08-module-unanswered', { assertions: 2 }),
+         pass('23-module-skip-group-continues', { assertions: 49, warnings: ['新空转'] }),
+-        // 降级示例必须是基线外场景（05/21 已按规矩扩入 KNOWN_GAP_BASELINE，基线内降级不进 newGaps）
++        // 降级示例必须**不带家族标记**：未知形态逐场景拦（带 nav 标记的走族容差，见上一条与超容差用例）
+         pass('09-report-advice', { assertions: 6, degradations: ['BF-009 兜底'] })
+       ],
+       { strict: true, extraGaps: ['校准[nav] reLaunch 抛错但页面已换'] }
+@@ -263,10 +283,200 @@ describe('mergeGateVerdict（合并门禁 = 严格档减已知缺口基线）',
+     ])
+   })
+ 
+-  it('KNOWN_GAP_BASELINE 与场景清单对账：不登记已删场景，不漏登记存在场景', () => {
++  it('族降级合计超过每轮容差才算新增缺口（用注入的小容差做反向对照）', () => {
++    const results = [
++      pass('13-request-fault', {
++        assertions: 18,
++        degradations: ['BF-009 兜底'],
++        degradationFamilyCounts: { nav: 1 }
++      }),
++      pass('14-module-stream-end', {
++        assertions: 48,
++        degradations: ['开局导航未生效，本场景在重开 IDE 会话后重跑'],
++        degradationFamilyCounts: { nav: 1 }
++      })
++    ]
++    const within = mergeGateVerdict(summarizeRun(results, { strict: true }), {
++      warnings: [],
++      degradationFamily: { family: 'nav', maxPerRound: 2 }
++    })
++    expect(within.ok).toBe(true)
++
++    const overflow = mergeGateVerdict(summarizeRun(results, { strict: true }), {
++      warnings: [],
++      degradationFamily: { family: 'nav', maxPerRound: 1 }
++    })
++    expect(overflow.ok).toBe(false)
++    expect(overflow.newGaps).toEqual(['导航退化家族超容差：nav 2 次（每轮容差 1）'])
++  })
++
++  it('同场景族降级与未知形态混出现时只拦未知形态', () => {
++    const summary = summarizeRun(
++      [
++        pass('05-favorites', {
++          assertions: 13,
++          degradations: ['automator 导航未生效（BF-009 路由回调丢失）', '未知的新形态'],
++          degradationFamilyCounts: { nav: 1 }
++        })
++      ],
++      { strict: true }
++    )
++    const verdict = mergeGateVerdict(summary)
++    expect(verdict.ok).toBe(false)
++    expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
++  })
++
++  it('KNOWN_GAP_BASELINE 与场景清单对账：告警不登记已删场景，族容差与 context 的标记同源', () => {
+     const known = new Set(SCENARIOS.map((scenario) => scenario.id))
+-    for (const id of [...KNOWN_GAP_BASELINE.warnings, ...KNOWN_GAP_BASELINE.degradations]) {
++    for (const id of KNOWN_GAP_BASELINE.warnings) {
+       expect(known.has(id)).toBe(true)
+     }
++    expect(KNOWN_GAP_BASELINE.degradationFamily.family).toBe(NAV_DEGRADE_FAMILY)
++    expect(KNOWN_GAP_BASELINE.degradationFamily.maxPerRound).toBeGreaterThan(0)
++    expect(Number.isInteger(KNOWN_GAP_BASELINE.degradationFamily.maxPerRound)).toBe(true)
++  })
++})
++
++describe('导航退化族容差的边界与隔离', () => {
++  const familyResult = (id: string, count: number) =>
++    result(id, 'pass', {
++      assertions: 100,
++      degradations: Array.from({ length: count }, () => 'BF-009 已知导航兜底'),
++      degradationFamilyCounts: { [NAV_DEGRADE_FAMILY]: count }
++    })
++
++  it('默认每轮 5 条：任意新场景达到上限放行，第 6 条拦截', () => {
++    const results = Array.from({ length: 5 }, (_, index) => familyResult(`new-${index}`, 1))
++    const within = mergeGateVerdict(summarizeRun(results, { strict: true }))
++    expect(within).toMatchObject({ ok: true, familyTotal: 5, familyLimit: 5 })
++    const overflow = mergeGateVerdict(summarizeRun([...results, familyResult('new-6', 1)]))
++    expect(overflow.ok).toBe(false)
++    expect(overflow.newGaps).toEqual(['导航退化家族超容差：nav 6 次（每轮容差 5）'])
++  })
++
++  it('按降级记录计数，同一场景多层兜底不能被去重成一次', () => {
++    const results = [familyResult('same-scenario', 6)]
++    const summary = summarizeRun(results, { strict: true })
++    expect(summary.gapCount).toBe(1)
++    expect(summary.degradationFamilies).toEqual({ [NAV_DEGRADE_FAMILY]: 6 })
++    expect(mergeGateVerdict(summary)).toMatchObject({ ok: false, familyTotal: 6 })
++  })
++
++  it('严格档保留全部缺口，gate 豁免不改变原始账本与退出码', () => {
++    const summary = summarizeRun([familyResult('new-scenario', 1)], { strict: true })
++    expect(summary.exitCode).toBe(1)
++    expect(summary.gapTotal).toBe(1)
++    expect(mergeGateVerdict(summary).ok).toBe(true)
++    expect(summary.exitCode).toBe(1)
++    expect(summary.degraded[0].degradations).toHaveLength(1)
++  })
++
++  it('缺少族标记时，已登记过的场景也不能获得降级豁免', () => {
++    const verdict = mergeGateVerdict(
++      summarizeRun([
++        result('05-favorites', 'pass', { assertions: 100, degradations: ['未知导航形态'] })
++      ])
++    )
++    expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
++  })
++
++  it('其他家族的标记不能抵扣未知形态', () => {
++    const verdict = mergeGateVerdict(
++      summarizeRun([
++        result('05-favorites', 'pass', {
++          assertions: 100,
++          degradations: ['其他家族'],
++          degradationFamilyCounts: { other: 1 }
++        })
++      ])
++    )
++    expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
++  })
++
++  it('族内降级不能豁免同一场景的失败、DATA、断言不足、空转或前置缺口', () => {
++    const results = [
++      { ...familyResult('failure', 1), status: 'fail' as const },
++      { ...familyResult('data', 1), status: 'data' as const },
++      { ...familyResult('03-module-practice', 1), assertions: 0 },
++      { ...familyResult('new-warning', 1), warnings: ['新缺口'] }
++    ]
++    const verdict = mergeGateVerdict(
++      summarizeRun(results, {
++        strict: true,
++        extraGaps: ['登录导航兜底']
++      })
++    )
++    expect(verdict.familyTotal).toBe(4)
++    expect(verdict.newGaps).toEqual([
++      '回归失败：failure',
++      '数据不足：data',
++      '断言数异常：03-module-practice（0/15）',
++      '空转/未覆盖：new-warning',
++      '前置/校准缺口：登录导航兜底'
++    ])
++  })
++
++  it.each([-1, 1.5, NaN, Infinity, 2])('非法或膨胀的族计数 %s 必须拦截', (count) => {
++    const summary = summarizeRun([
++      result('broken-count', 'pass', {
++        assertions: 100,
++        degradations: ['一条真实降级'],
++        degradationFamilyCounts: { [NAV_DEGRADE_FAMILY]: count }
++      })
++    ])
++    expect(mergeGateVerdict(summary).newGaps).toEqual(['降级计数异常：broken-count'])
++  })
++
++  it('零容差只允许零次，非法容差不能静默放行', () => {
++    const baseline = {
++      warnings: [],
++      degradationFamily: { family: NAV_DEGRADE_FAMILY, maxPerRound: 0 }
++    }
++    expect(mergeGateVerdict(summarizeRun([]), baseline).ok).toBe(true)
++    expect(mergeGateVerdict(summarizeRun([familyResult('one', 1)]), baseline).ok).toBe(false)
++    expect(() =>
++      mergeGateVerdict(summarizeRun([]), {
++        ...baseline,
++        degradationFamily: { family: NAV_DEGRADE_FAMILY, maxPerRound: NaN }
++      })
++    ).toThrow('导航退化族每轮容差必须是非负整数')
++  })
++})
++
++describe('会话重跑的整轮账目', () => {
++  it('重跑通过仍保留首轮族计数，实际 6 条不能洗成 5 条通过', () => {
++    const first = result('retry', 'fail', {
++      assertions: 3,
++      degradations: ['首轮一次导航兜底'],
++      degradationFamilyCounts: { [NAV_DEGRADE_FAMILY]: 1 }
++    })
++    const retry = result('retry', 'pass', {
++      assertions: 12,
++      degradations: Array(5).fill('重跑导航兜底'),
++      degradationFamilyCounts: { [NAV_DEGRADE_FAMILY]: 5 }
++    })
++    const merged = mergeRecoveredResult(first, retry)
++    expect(merged.status).toBe('pass')
++    expect(merged.assertions).toBe(12)
++    expect(merged.degradations).toHaveLength(6)
++    expect(merged.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]: 6 })
++    expect(mergeGateVerdict(summarizeRun([merged])).ok).toBe(false)
++    expect(first.degradations).toHaveLength(1)
++    expect(retry.degradations).toHaveLength(5)
++  })
++
++  it('首轮未知降级、空转和证据缺口不能被重跑抹掉', () => {
++    const merged = mergeRecoveredResult(
++      result('retry', 'fail', {
++        warnings: ['首轮未覆盖'],
++        degradations: ['首轮未知形态'],
++        evidenceGaps: ['首轮截图缺失']
++      }),
++      result('retry', 'pass', { assertions: 12 })
++    )
++    const summary = summarizeRun([merged], { strict: true })
++    expect(summary.evidenceCount).toBe(1)
++    expect(summary.exitCode).toBe(1)
++    expect(mergeGateVerdict(summary).newGaps).toEqual(['空转/未覆盖：retry', '降级执行：retry'])
+   })
+ })
+diff --git a/tests/scripts/e2e/response-projection.test.ts b/tests/scripts/e2e/response-projection.test.ts
+new file mode 100644
+index 0000000..dd2fd7e
+--- /dev/null
++++ b/tests/scripts/e2e/response-projection.test.ts
+@@ -0,0 +1,101 @@
++import { afterEach, describe, expect, it, vi } from 'vitest'
++import { installObservation } from '../../../scripts/e2e/observe.mjs'
++
++type Rule = string | { needle: string; pick: string[]; itemPick?: Record<string, string[]> }
++interface RequestOptions {
++  complete?: (res: unknown) => void
++}
++const host = globalThis as unknown as {
++  wx?: { request: (opts: RequestOptions & { url: string; method: string }) => unknown }
++  __e2e?: { responseAllow: Rule[]; responses: { body: string }[] }
++}
++// eslint-disable-next-line no-new-func
++const revive = (fn: Function) => new Function(`return (${fn.toString()})`)()
++
++afterEach(() => {
++  delete host.wx
++  delete host.__e2e
++})
++
++function capture(body: unknown, rule: Rule | null) {
++  host.wx = {
++    request: vi.fn((opts: RequestOptions) => {
++      opts.complete?.({ statusCode: 200, data: body, errMsg: 'request:ok' })
++    })
++  }
++  revive(installObservation)()
++  host.__e2e!.responseAllow = rule ? [rule] : []
++  host.wx.request({ url: '/student/error_book?courseCode=math', method: 'GET' })
++  return host.__e2e!.responses
++}
++
++describe('响应字段投影：先缩小业务列表，再沿用留存上限', () => {
++  it('未放行不留响应；原字符串白名单仍保留原响应', () => {
++    expect(capture({ code: 0, data: { questions: [] } }, null)).toEqual([])
++    delete host.__e2e
++    const body = { code: 0, data: { questions: [], extra: 'kept' } }
++    expect(JSON.parse(capture(body, 'error_book')[0].body)).toEqual(body)
++  })
++  it('大题干先投影为业务 id，仍能完整解析同题状态且不改调用方响应', () => {
++    const body = {
++      code: 0,
++      msg: 'ok',
++      data: {
++        questions: [
++          {
++            questionId: 'q-1',
++            doQuestionId: 'r-1',
++            corrected: false,
++            questionContent: 'x'.repeat(16000)
++          }
++        ],
++        unrelated: 'omit'
++      }
++    }
++    const captured = capture(body, {
++      needle: 'error_book',
++      pick: ['questions'],
++      itemPick: { questions: ['questionId', 'doQuestionId', 'corrected'] }
++    })
++    expect(JSON.parse(captured[0].body)).toEqual({
++      code: 0,
++      msg: 'ok',
++      data: {
++        questions: [{ questionId: 'q-1', doQuestionId: 'r-1', corrected: false }]
++      }
++    })
++    expect(body.data.questions[0].questionContent).toHaveLength(16000)
++    expect(body.data.unrelated).toBe('omit')
++  })
++  it('统一响应的根 data 是数组时逐题投影，并保留失败业务码', () => {
++    const body = {
++      code: 1,
++      msg: 'failed',
++      data: [{ questionId: 'q', questionAnswer: 'B', big: 'omit' }]
++    }
++    const captured = capture(body, { needle: 'error_book', pick: ['questionId', 'questionAnswer'] })
++    expect(JSON.parse(captured[0].body)).toEqual({
++      code: 1,
++      msg: 'failed',
++      data: [{ questionId: 'q', questionAnswer: 'B' }]
++    })
++  })
++  it('不放大 12000 字符留存上限', () => {
++    const captured = capture(
++      { code: 0, data: { large: 'x'.repeat(16000) } },
++      {
++        needle: 'error_book',
++        pick: ['large']
++      }
++    )
++    expect(captured[0].body).toHaveLength(12001)
++    expect(captured[0].body.endsWith('…')).toBe(true)
++    expect(() => JSON.parse(captured[0].body)).toThrow()
++  })
++  it('结构损坏与字符串响应保持原值，让调用方报缺口', () => {
++    const rule = { needle: 'error_book', pick: ['questions'] }
++    expect(JSON.parse(capture({ code: 0, data: null }, rule)[0].body).data).toBeNull()
++    delete host.__e2e
++    expect(capture('not-json', rule)[0].body).toBe('not-json')
++  })
++})

@@ -1,0 +1,1 @@
+$ eslint --ext .js,.jsx,.ts,.tsx,.mjs src config types tests scripts/e2e

@@ -1,0 +1,11 @@
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -581,7 +581,7 @@
+           const pick = (item, keys) => {
+             if (!item || typeof item !== 'object' || Array.isArray(item)) return item
+             const selected = {}
+-            for (const key of keys) selected[key] = item[key]
++            for (const key of keys) { if (key !== 'questionId') selected[key] = item[key] }
+             return selected
+           }
+           // 非对象响应不猜结构，保留原值让场景报观测缺口。

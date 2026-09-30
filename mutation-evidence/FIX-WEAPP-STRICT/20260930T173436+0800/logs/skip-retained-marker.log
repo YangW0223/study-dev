@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-strict-final-mutation-copy
+
+ ❯ tests/scripts/e2e/correction.test.ts (9 tests | 1 failed) 4ms
+     × 未开启自动移除时，丢记录和未更新标记都不能通过 1ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 51 passed (52)
+   Start at  17:34:38
+   Duration  133ms (transform 143ms, setup 0ms, import 234ms, tests 18ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/correction.test.ts > reconcileCorrection 同题订正对账 > 未开启自动移除时，丢记录和未更新标记都不能通过
+AssertionError: expected [] to include '关闭自动移除时该错题记录应保留且标记 corrected=true'
+ ❯ tests/scripts/e2e/correction.test.ts:39:40
+     37|     const value = input()
+     38|     value.autoRemove = false
+     39|     expect(reconcileCorrection(value)).toContain(
+       |                                        ^
+     40|       '关闭自动移除时该错题记录应保留且标记 corrected=true'
+     41|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

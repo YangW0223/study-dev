@@ -1,0 +1,12 @@
+[E2E] 截图目录：/tmp/weapp-nav-original-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/tmp/weapp-nav-config-dist｜场景=3 个
+[E2E] 生命周期日志：/tmp/weapp-nav-original-shots/lifecycle.jsonl
+[E2E] 微信开发者工具已连接
+[E2E] 探活失败：自动化通道探活 超时 20000ms（连接可能已卡死）
+[E2E] 项目窗口已关闭，重开一次
+[E2E] 微信开发者工具已连接
+[E2E] 探活失败：自动化通道探活 超时 20000ms（连接可能已卡死）
+[E2E] 执行失败：微信开发者工具的自动化通道起不来（模拟器窗口可能是死状态），请重开项目后重试
+    at connectProbedSession (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/isolation.mjs:47:9)
+    at async Object.connect (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/run.mjs:187:20)
+    at async createSession (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/run.mjs:237:5)

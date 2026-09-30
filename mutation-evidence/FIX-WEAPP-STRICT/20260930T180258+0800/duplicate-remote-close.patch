@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -14,7 +14,7 @@
+ 
+ /** 计划重建只关闭一次项目窗口，SDK 端先断本地传输，不向 IDE 再发 App.exit/Tool.close。 */
+ export async function replaceIsolatedSession(mp, { closeWindow, settle, connect }) {
+-  mp.disconnect()
++  await mp.close()
+   await closeWindow()
+   await settle()
+   await connect()

@@ -1,0 +1,65 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-strict-mutation-copy
+
+ ❯ tests/scripts/e2e/response-projection.test.ts (5 tests | 2 failed) 7ms
+     × 大题干先投影为业务 id，仍能完整解析同题状态且不改调用方响应 3ms
+     × 统一响应的根 data 是数组时逐题投影，并保留失败业务码 1ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 17 passed (19)
+   Start at  16:55:16
+   Duration  118ms (transform 75ms, setup 0ms, import 98ms, tests 13ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/response-projection.test.ts > 响应字段投影：先缩小业务列表，再沿用留存上限 > 大题干先投影为业务 id，仍能完整解析同题状态且不改调用方响应
+AssertionError: expected { msg: 'ok', …(1) } to deeply equal { code: +0, msg: 'ok', data: { …(1) } }
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  {
+-   "code": 0,
+    "data": {
+      "questions": [
+        {
+          "corrected": false,
+          "doQuestionId": "r-1",
+
+ ❯ tests/scripts/e2e/response-projection.test.ts:60:42
+     58|       itemPick: { questions: ['questionId', 'doQuestionId', 'corrected…
+     59|     })
+     60|     expect(JSON.parse(captured[0].body)).toEqual({
+       |                                          ^
+     61|       code: 0,
+     62|       msg: 'ok',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/scripts/e2e/response-projection.test.ts > 响应字段投影：先缩小业务列表，再沿用留存上限 > 统一响应的根 data 是数组时逐题投影，并保留失败业务码
+AssertionError: expected { msg: 'failed', data: [ { …(2) } ] } to deeply equal { code: 1, msg: 'failed', …(1) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  {
+-   "code": 1,
+    "data": [
+      {
+        "questionAnswer": "B",
+        "questionId": "q",
+      },
+
+ ❯ tests/scripts/e2e/response-projection.test.ts:77:42
+     75|     }
+     76|     const captured = capture(body, { needle: 'error_book', pick: ['que…
+     77|     expect(JSON.parse(captured[0].body)).toEqual({
+       |                                          ^
+     78|       code: 1,
+     79|       msg: 'failed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

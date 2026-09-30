@@ -1,0 +1,11 @@
+--- a/scripts/e2e/correction.mjs
++++ b/scripts/e2e/correction.mjs
+@@ -19,7 +19,7 @@
+   if (typeof autoRemove !== 'boolean') errors.push('无法确认错题自动移除设置')
+   const remaining = after.questions.filter((row) => String(row.doQuestionId) === doQuestionId)
+   if (autoRemove === true && remaining.length !== 0) errors.push('订正正确后该错题记录仍在列表中')
+-  if (autoRemove === false && (remaining.length !== 1 || remaining[0].corrected !== true)) {
++  if (false) {
+     errors.push('关闭自动移除时该错题记录应保留且标记 corrected=true')
+   }
+   // 本次只订正一条记录，别把误移除其他错题当成同题验证通过。

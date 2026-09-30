@@ -1,0 +1,7 @@
+$ node scripts/e2e/run.mjs -- --only=14,15,16,18,19,23,09,13 --strict
+[E2E] 截图目录：/tmp/weapp-strict-session-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/tmp/weapp-strict-stable-dist｜场景=8 个
+[E2E] 执行失败：Wait timed out after 180000 ms
+    at /Users/yang/Desktop/Projects/emab/weapp/node_modules/.pnpm/licia@1.49.0/node_modules/licia/waitUntil.js:25:25
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[ELIFECYCLE] Command failed.

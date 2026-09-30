@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-strict-final-mutation-copy
+
+ ❯ tests/scripts/e2e/login.test.ts (31 tests | 1 failed) 8ms
+     × DEFAULTS.apiBase 就是 dev 构建里的 API_BASE 2ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 51 passed (52)
+   Start at  17:33:45
+   Duration  142ms (transform 148ms, setup 0ms, import 220ms, tests 19ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/login.test.ts > 会话探测地址与 dev 构建一致 > DEFAULTS.apiBase 就是 dev 构建里的 API_BASE
+Error: ENOENT: no such file or directory, open '/private/tmp/weapp-strict-final-mutation-copy/config/dev.ts'
+ ❯ tests/scripts/e2e/login.test.ts:227:23
+    225|    */
+    226|   it('DEFAULTS.apiBase 就是 dev 构建里的 API_BASE', () => {
+    227|     const devConfig = readFileSync(resolve(process.cwd(), 'config/dev.…
+       |                       ^
+    228|     const declared = /API_BASE:\s*JSON\.stringify\('([^']+)'\)/.exec(d…
+    229|     if (!declared) throw new Error('config/dev.ts 里没读到 API_BASE，这条防漂移断…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

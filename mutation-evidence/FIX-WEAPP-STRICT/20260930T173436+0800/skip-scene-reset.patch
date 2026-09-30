@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -4,7 +4,7 @@
+  */
+ export async function prepareIsolatedScenario({ index, phase, reset, calibrate, bootstrap }) {
+   if (index > 0) {
+-    await reset()
++    // mutant: no reset
+     await calibrate()
+   }
+   await bootstrap(phase)

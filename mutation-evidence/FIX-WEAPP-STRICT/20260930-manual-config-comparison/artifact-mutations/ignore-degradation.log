@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-nav-artifact-mutations
+
+ ❯ tests/scripts/e2e/artifacts.test.ts (13 tests | 2 failed) 6ms
+     × 空转与导航降级均留存真实现场，PASS、断言及族计数不改写 2ms
+     × 缺口现场失联仍保留账本和关闭来源，不伪造导航回调 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  22:02:44
+   Duration  78ms (transform 13ms, setup 0ms, import 18ms, tests 6ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/artifacts.test.ts > 覆盖缺口现场 > 空转与导航降级均留存真实现场，PASS、断言及族计数不改写
+AssertionError: expected undefined to be 'pass' // Object.is equality
+
+- Expected:
+"pass"
+
++ Received:
+undefined
+
+ ❯ tests/scripts/e2e/artifacts.test.ts:193:32
+    191|         ] })
+    192|       )
+    193|       expect(artifact?.status).toBe('pass')
+       |                                ^
+    194|       expect(artifact?.assertions).toBe(18)
+    195|       expect(artifact?.degradationFamilyCounts).toEqual({ nav: 1 })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/scripts/e2e/artifacts.test.ts > 覆盖缺口现场 > 缺口现场失联仍保留账本和关闭来源，不伪造导航回调
+AssertionError: expected undefined to be 'pass' // Object.is equality
+
+- Expected:
+"pass"
+
++ Received:
+undefined
+
+ ❯ tests/scripts/e2e/artifacts.test.ts:207:30
+    205|       async () => { throw new Error('Connection closed') }, lifecycle
+    206|     )
+    207|     expect(artifact?.status).toBe('pass')
+       |                              ^
+    208|     expect(artifact?.observationAvailable).toBe(false)
+    209|     expect(artifact?.degradations).toEqual(['导航降级'])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

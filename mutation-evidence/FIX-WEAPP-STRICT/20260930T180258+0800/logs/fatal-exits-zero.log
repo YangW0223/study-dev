@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-strict-final-mutation-copy
+
+ ❯ tests/scripts/e2e/isolation.test.ts (12 tests | 1 failed) 1045ms
+     × 仍有活动句柄时，致命失败日志输出后进程必须以 1 退出 1036ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 58 passed (59)
+   Start at  18:15:31
+   Duration  1.16s (transform 149ms, setup 0ms, import 214ms, tests 1.06s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > 仍有活动句柄时，致命失败日志输出后进程必须以 1 退出
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/scripts/e2e/isolation.test.ts:176:27
+    174|     expect(result.error).toBeUndefined()
+    175|     expect(result.signal).toBeNull()
+    176|     expect(result.status).toBe(1)
+       |                           ^
+    177|     expect(result.stderr).toContain('E2E startup failed')
+    178|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

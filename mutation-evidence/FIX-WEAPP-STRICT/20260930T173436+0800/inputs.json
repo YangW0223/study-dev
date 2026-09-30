@@ -1,0 +1,125 @@
+{
+  "head": "dec0f84bd5a0ca52b5eed6759ff7090bb6db4235",
+  "dirtyStatus": "MM AGENTS.md\nMM doc/test-cases.md\nMM doc/testing-guide.md\nM  doc/weapp-bugfix.md\nM  scripts/e2e/args.mjs\nM  scripts/e2e/artifacts.mjs\nM  scripts/e2e/context.mjs\nA  scripts/e2e/correction.mjs\n M scripts/e2e/env.mjs\nA  scripts/e2e/isolation.mjs\nMM scripts/e2e/login.mjs\nM  scripts/e2e/observe.mjs\nMM scripts/e2e/report.mjs\nMM scripts/e2e/run.mjs\n M scripts/e2e/scenarios/02-course-navigation.mjs\nMM scripts/e2e/scenarios/04-mistake-book.mjs\nMM scripts/e2e/scenarios/17-preflight-session.mjs\nM  scripts/e2e/scenarios/22-graph-section-focus.mjs\nM  tests/scripts/e2e/args.test.ts\nM  tests/scripts/e2e/artifacts.test.ts\nM  tests/scripts/e2e/context.test.ts\nA  tests/scripts/e2e/correction.test.ts\n M tests/scripts/e2e/env.test.ts\nA  tests/scripts/e2e/isolation.test.ts\nMM tests/scripts/e2e/login.test.ts\nMM tests/scripts/e2e/report.test.ts\nA  tests/scripts/e2e/response-projection.test.ts\n?? tests/scripts/e2e/course-navigation.test.ts\n",
+  "sha256": {
+    "scripts/e2e/correction.mjs": "145f91b70eb7d3e4540192bc61f23a20a9c2db84159f37023ee37d16c3528cc0",
+    "scripts/e2e/observe.mjs": "429e97cbd9f14f64c3adefcbf6bafdf6b99439201ab987e948bc6e3e8afcc543",
+    "scripts/e2e/isolation.mjs": "3c9284d322659a2a5a987d5bf22762c64c69c4ac2a1209451bd7c50f5c04999f",
+    "scripts/e2e/login.mjs": "9725fb0a3f81a0da951844fb31efe2db323dc115ba1d272a5f2953c6de0ca053",
+    "scripts/e2e/scenarios/02-course-navigation.mjs": "338339f074fcc84d3ce2528185158a3b59d8551134611a35f43a527520ebeed5",
+    "vitest.config.mts": "acf37808ed54d7b57783ef230b70ce0da496f16e36976624abbed16663e195b7",
+    "pnpm-lock.yaml": "58b4f027cd26bc9fcb17ebdc1df57d93bace700527f3255a74254c45dd2b68f6",
+    "config/dev.ts": "5d5fb2f1aac7f1546cd356c11ac8ce6c1121d417ac666ee6e2215d586b6ce27d",
+    "tests/scripts/e2e/correction.test.ts": "7a0095b11bebcd7bdc41c395ef8c6cedbfcd9c8f6b6af69b287cd98b787c0cb4",
+    "tests/scripts/e2e/response-projection.test.ts": "49f6a16e6adb58614800d0fe4d784d6f1e60f92c60fb0ad143e9696178f6cb0b",
+    "tests/scripts/e2e/isolation.test.ts": "45e8d152049ac05ffc907f4ec3dd0a027e7ad09ee108ad4f00af7a20299812d0",
+    "tests/scripts/e2e/login.test.ts": "0918cd5136de04cb058fab2fa9c8cc065b9747a52833d74ab227220e639de4ae",
+    "tests/scripts/e2e/course-navigation.test.ts": "c33837b3892fb56965f8e16b406073b8644e403aae088cdb2d04dc6298c5e9b3"
+  },
+  "command": [
+    "node",
+    "/Users/yang/Desktop/Projects/emab/weapp/node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/scripts/e2e/correction.test.ts",
+    "tests/scripts/e2e/response-projection.test.ts",
+    "tests/scripts/e2e/isolation.test.ts",
+    "tests/scripts/e2e/login.test.ts",
+    "tests/scripts/e2e/course-navigation.test.ts"
+  ],
+  "copy": "/tmp/weapp-strict-final-mutation-copy",
+  "mutations": [
+    {
+      "name": "wrong-question-binding",
+      "exitCode": 1,
+      "restoredSha256": "145f91b70eb7d3e4540192bc61f23a20a9c2db84159f37023ee37d16c3528cc0"
+    },
+    {
+      "name": "retain-corrected-record",
+      "exitCode": 1,
+      "restoredSha256": "145f91b70eb7d3e4540192bc61f23a20a9c2db84159f37023ee37d16c3528cc0"
+    },
+    {
+      "name": "skip-retained-marker",
+      "exitCode": 1,
+      "restoredSha256": "145f91b70eb7d3e4540192bc61f23a20a9c2db84159f37023ee37d16c3528cc0"
+    },
+    {
+      "name": "drop-response-id",
+      "exitCode": 1,
+      "restoredSha256": "429e97cbd9f14f64c3adefcbf6bafdf6b99439201ab987e948bc6e3e8afcc543"
+    },
+    {
+      "name": "drop-business-code",
+      "exitCode": 1,
+      "restoredSha256": "429e97cbd9f14f64c3adefcbf6bafdf6b99439201ab987e948bc6e3e8afcc543"
+    },
+    {
+      "name": "skip-scene-reset",
+      "exitCode": 1,
+      "restoredSha256": "3c9284d322659a2a5a987d5bf22762c64c69c4ac2a1209451bd7c50f5c04999f"
+    },
+    {
+      "name": "reuse-old-probe",
+      "exitCode": 1,
+      "restoredSha256": "9725fb0a3f81a0da951844fb31efe2db323dc115ba1d272a5f2953c6de0ca053"
+    },
+    {
+      "name": "accept-pending-probe",
+      "exitCode": 1,
+      "restoredSha256": "9725fb0a3f81a0da951844fb31efe2db323dc115ba1d272a5f2953c6de0ca053"
+    },
+    {
+      "name": "wrong-course-target",
+      "exitCode": 1,
+      "restoredSha256": "338339f074fcc84d3ce2528185158a3b59d8551134611a35f43a527520ebeed5"
+    }
+  ],
+  "environment": {
+    "timeZone": "Asia/Shanghai",
+    "os": "macOS-26.7.1-arm64-arm-64bit",
+    "node": "v24.19.0",
+    "pnpm": "12.5.1",
+    "vitest": "4.1.11",
+    "automator": "0.12.1",
+    "ide": "2.01.2510290",
+    "wx": "8.0.5",
+    "sdk": "3.17.4",
+    "backend": "dev / localhost:2097",
+    "images": {
+      "study-mysql": "mysql:8",
+      "study-redis": "redis:7",
+      "study-minio": "minio/minio",
+      "study-milvus": "milvusdb/milvus:v2.5.7"
+    }
+  },
+  "fixtures": [
+    {
+      "state": "ready",
+      "studentId": 33,
+      "courseCode": "math",
+      "sectionId": 32,
+      "pointId": 3117,
+      "resultId": 421,
+      "owner": "e2e_strict_mastery_v1"
+    },
+    {
+      "state": "ready",
+      "studentId": 33,
+      "courseCode": "en",
+      "sectionId": 2011,
+      "pointId": 3118,
+      "resultId": 427,
+      "owner": "e2e_strict_mastery_v1_en"
+    }
+  ],
+  "fixtureScriptSha256": "2ba511a8a4ba5385b5e458cef7393f78dcc961e4aa206faa5aeefaae3660162b",
+  "compiledSnapshot": {
+    "path": "/tmp/weapp-strict-stable-dist",
+    "from": "../weapp-dist",
+    "sha256": {
+      "app.js": "2a88f0c2f75b381d859200ed7ae9597cfd425789a6d847f8635ff391e731cccf",
+      "app.json": "e5e109d562da0c806efc3061e41a2cdd7e61f85d5b9d9c55a5f043c80dcbec3c",
+      "project.config.json": "e18bcdee8d8b71f9fb84dde6b1dc7534d1fc82dec506f209dc7e4586635cf7a3"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -27,7 +27,7 @@
+   } catch (error) {
+     reportError(error)
+   } finally {
+-    mp.disconnect()
++    // mutant: no local disconnect
+   }
+ }
+ 

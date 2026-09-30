@@ -1,0 +1,45 @@
+$ node scripts/e2e/run.mjs -- --only=04 --strict
+[E2E] 截图目录：/tmp/weapp-strict-correction-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=1 个
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1214529 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/tmp/weapp-strict-correction-shots/calibration.json
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 04-mistake-book 错题本筛选与订正刷新
+  [1] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6&tab=errors
+  · ✓ 错题本筛选栏 .filter-bar__btn（2 个）
+  · 错题本叶子节点 9 个
+  [2] 展开筛选 .filter-bar__btn
+  · ✓ 筛选面板 .filter-bar__panel（1 个）
+  [3] 切换筛选条件 .filter-bar__option#1
+  · ✓ 筛选后的错题本业务响应成功
+  · ✓ 错题移除设置读取成功
+  [4] 进入错题答题 .group-tree__row--leaf
+  · ✓ 落地错题练习页 subpackages/learn/pages/exercise/index
+  · ✓ 错题取题 .exercise-question（1 个）
+  · ✓ 错题列表取题业务响应成功
+  [5] 定向订正正确（B） .exercise-question__option#1
+  · ✓ 逐题即时反馈判分 .exercise-answer（1 个）
+  · ✓ 订正请求已完成后再返回，避免刷新抢在落库之前
+  · ✓ 订正接口 HTTP 与业务码都成功
+  · ✓ 本题恰好提交一次订正
+  [6] 返回上一页
+  · ✓ 返回课程详情 subpackages/learn/pages/detail/index
+  · ✓ 返回后的错题本业务响应成功
+  · ✓ 同题订正落地与刷新对账：业务 id、正确答案、自动移除/保留及其他错题均一致
+  · 订正记录 2371 / 题目 347e80bc-e374-4943-91d4-dd2cb301fd5f 已对账；叶子分组 9 → 4
+  · 截图 error-book
+[E2E] ✓ 04-mistake-book 通过（14 条断言、13.4s）
+
+[E2E] ===== 结果汇总 =====
+✓ 04-mistake-book        错题本筛选与订正刷新         14 条断言｜截图 0 张
+[E2E] 合计 1：通过 1｜失败 0｜数据不足 0｜有缺口 0 个场景｜断言 14 条（各场景之和，不含登录前置）
+[E2E] 通过仅代表开发者工具模拟环境通过，不替代真机回归

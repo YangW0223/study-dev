@@ -1,0 +1,10 @@
+--- a/scripts/e2e/artifacts.mjs
++++ b/scripts/e2e/artifacts.mjs
+@@ -149,6 +149,6 @@
+ 
+ /** PASS 中的空转/降级也可能阻断 strict；证据缺失不属于覆盖缺口，不额外读 live。 */
+ export async function captureCoverageArtifact(input, readObservation, lifecycle = []) {
+-  if (!(input.warnings?.length || input.degradations?.length)) return null
++  if (!(input.warnings?.length)) return null
+   return captureFailureArtifact(input, readObservation, lifecycle)
+ }

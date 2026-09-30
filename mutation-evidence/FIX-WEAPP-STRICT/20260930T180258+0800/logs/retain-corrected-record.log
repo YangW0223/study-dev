@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-strict-final-mutation-copy
+
+ ❯ tests/scripts/e2e/correction.test.ts (9 tests | 1 failed) 4ms
+     × 正确题仍留在自动移除列表，条数变化也不能冒充成功 2ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 58 passed (59)
+   Start at  18:03:01
+   Duration  1.15s (transform 141ms, setup 0ms, import 221ms, tests 1.06s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/correction.test.ts > reconcileCorrection 同题订正对账 > 正确题仍留在自动移除列表，条数变化也不能冒充成功
+AssertionError: expected [ '本次订正误移除了其他错题记录' ] to include '订正正确后该错题记录仍在列表中'
+ ❯ tests/scripts/e2e/correction.test.ts:34:40
+     32|     const value = input()
+     33|     value.after.questions = [target]
+     34|     expect(reconcileCorrection(value)).toContain('订正正确后该错题记录仍在列表中')
+       |                                        ^
+     35|   })
+     36|   it('未开启自动移除时，丢记录和未更新标记都不能通过', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

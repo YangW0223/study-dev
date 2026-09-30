@@ -1,0 +1,11 @@
+--- a/scripts/e2e/artifacts.mjs
++++ b/scripts/e2e/artifacts.mjs
+@@ -60,7 +60,7 @@
+   delta: item.delta ?? null,
+   at: item.at,
+   injected: item.injected ?? null,
+-  results: (item.results ?? []).map((result) => ({ via: result.via, errMsg: result.errMsg }))
++  results: (item.results ?? [])
+ })
+ 
+ /**
