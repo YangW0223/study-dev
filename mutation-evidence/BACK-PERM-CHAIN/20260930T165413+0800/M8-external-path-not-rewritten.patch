@@ -1,0 +1,11 @@
+--- /tmp/back-perm-mut/back-end.ts	2026-09-30 16:54:13
++++ /tmp/back-perm-mut/back/src/router/back-end.ts	2026-09-30 16:54:33
+@@ -65,7 +65,7 @@
+       } else {
+         item.component = () => import("/@/layout/router-view/link.vue");
+       }
+-      item.path = "/iframes/" + window.btoa(item.path);
++
+     } else if (item.path) {
+       item.component = dynamicImport(dynamicViewsModules, item.path.split("/:")[0]);
+     }

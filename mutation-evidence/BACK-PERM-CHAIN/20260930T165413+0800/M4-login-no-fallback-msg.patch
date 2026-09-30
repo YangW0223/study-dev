@@ -1,0 +1,11 @@
+--- /tmp/back-perm-mut/user-info.ts	2026-09-30 16:54:13
++++ /tmp/back-perm-mut/back/src/stores/user-info.ts	2026-09-30 16:54:24
+@@ -32,7 +32,7 @@
+             resolve(r);
+           })
+           .catch((e) => {
+-            useMessage().error(e?.msg || "系统异常请联系管理员");
++            useMessage().error(e?.msg);
+             reject(e);
+           });
+       });

@@ -1,0 +1,13 @@
+--- /tmp/study-strategy-mut/ImportSysUserCheckStrategServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/ImportSysUserCheckStrategServiceImpl.java	2026-09-30 17:00:47
+@@ -88,9 +88,7 @@
+ 			if (StrUtil.isBlank(username)) {
+ 				return;
+ 			}
+-			if (duplicateUsername.contains(username)) {
+-				errors.add(ErrorConstant.SysUser.IMPORT_USERNAME_REPEAT);
+-			}
++			// mutant: 批内重复校验被摘掉
+ 			if (CollUtil.contains(sysUsernames, username)) {
+ 				errors.add(ErrorConstant.SysUser.USERNAME_ALREADY_EXIST);
+ 			}

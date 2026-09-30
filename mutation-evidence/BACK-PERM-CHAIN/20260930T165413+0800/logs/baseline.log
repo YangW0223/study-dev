@@ -1,0 +1,17 @@
+
+ RUN  v2.1.9 /private/tmp/back-perm-mut/back
+
+ ✓ tests/stores/dict.spec.ts (3 tests) 6ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/stores/user-info.spec.ts (5 tests) 15ms
+ ✓ tests/router/guard.spec.ts (6 tests) 1648ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1628ms
+ ✓ tests/router/routes.spec.ts (13 tests) 7ms
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  16:54:13
+   Duration  2.49s (transform 1.38s, setup 105ms, collect 2.17s, tests 1.68s, environment 1.01s, prepare 188ms)
+

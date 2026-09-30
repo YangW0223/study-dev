@@ -1,0 +1,40 @@
+
+ RUN  v2.1.9 /private/tmp/back-perm-mut/back
+
+ ✓ tests/stores/dict.spec.ts (3 tests) 6ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/stores/user-info.spec.ts (5 tests) 9ms
+ ❯ tests/router/guard.spec.ts (6 tests | 1 failed) 1093ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1071ms
+   × 全局前置守卫：未登录 > 访问受控路由：拦到登录页、清掉会话残留，且不触发动态路由初始化 4ms
+     → expected 'junk' to be null
+ ✓ tests/router/routes.spec.ts (13 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：未登录 > 访问受控路由：拦到登录页、清掉会话残留，且不触发动态路由初始化
+AssertionError: expected 'junk' to be null
+
+- Expected: 
+null
+
++ Received: 
+"junk"
+
+ ❯ tests/router/guard.spec.ts:51:66
+     49|     expect(backEnd.init).not.toHaveBeenCalled();
+     50|     // Session.clear() 是整站清空，不是只删 token
+     51|     expect(window.sessionStorage.getItem("study-back:leftover")).toBeN…
+       |                                                                  ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 26 passed (27)
+   Start at  16:54:17
+   Duration  1.63s (transform 947ms, setup 78ms, collect 1.51s, tests 1.11s, environment 547ms, prepare 148ms)
+

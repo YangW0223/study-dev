@@ -1,0 +1,11 @@
+--- /tmp/back-perm-mut/back-end.ts	2026-09-30 16:54:13
++++ /tmp/back-perm-mut/back/src/router/back-end.ts	2026-09-30 16:54:31
+@@ -91,7 +91,7 @@
+   }
+   if (matchKeys?.length > 1) {
+     // 匹配结果不唯一时返回 false，由上层决定如何处理（例如给出错误提示）
+-    return false;
++    return dynamicViewsModules[matchKeys[0]];
+   }
+ }
+ 

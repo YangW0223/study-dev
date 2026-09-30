@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/ModuleQuestionStudyCenterStrategyServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/ModuleQuestionStudyCenterStrategyServiceImpl.java	2026-09-30 17:00:43
+@@ -38,7 +38,7 @@
+ 		// 当前分组为第1组 or 当前错题数量 = 1
+ 		if (currentGroupIndex == 0 || currentErrorQuestionCount == 1 ) {
+ 			// 理想状态下是，L7题目获取1题，L6题目获取2题，L5题目获取3题
+-			questionVos = QuestionUtil.buildCurrentGroupModuleQuestions(QuestionDifficultyEnum.SEVEN,
++			questionVos = QuestionUtil.buildCurrentGroupModuleQuestions(QuestionDifficultyEnum.FOUR,
+ 				QuestionDifficultyEnum.SIX, QuestionDifficultyEnum.FIVE, questions, questionIdFilters);
+ 		} else if (currentErrorQuestionCount >= DigitalConstant.Lon.TWO) {
+ 			// 当前错题数量 >= 2

@@ -1,0 +1,40 @@
+
+ RUN  v2.1.9 /private/tmp/back-perm-mut/back
+
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/stores/dict.spec.ts (3 tests) 6ms
+ ❯ tests/stores/user-info.spec.ts (5 tests | 1 failed) 11ms
+   × userInfo store：用户详情 > setUserInfo 合并后端详情、打时间戳，并广播一次水印刷新 3ms
+     → expected [] to have a length of 1 but got +0
+ ✓ tests/router/guard.spec.ts (6 tests) 1107ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1087ms
+ ✓ tests/router/routes.spec.ts (13 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：用户详情 > setUserInfo 合并后端详情、打时间戳，并广播一次水印刷新
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/stores/user-info.spec.ts:83:29
+     81|     expect(store.userInfo.permissions).toEqual(["sys:user:add"]);
+     82|     expect(store.userInfo.time).toBeGreaterThan(0);
+     83|     expect(watermarkEvents).toHaveLength(1);
+       |                             ^
+     84|     mittBus.off("updateWatermark");
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 26 passed (27)
+   Start at  16:54:26
+   Duration  1.63s (transform 947ms, setup 80ms, collect 1.50s, tests 1.13s, environment 522ms, prepare 121ms)
+

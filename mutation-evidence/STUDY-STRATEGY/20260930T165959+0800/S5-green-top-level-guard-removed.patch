@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 17:00:33
+@@ -55,7 +55,7 @@
+ 					.getQuestionResultInfosByLimit(studentId, questionClassify.getValue(),
+ 						KnowledgePointColorEnum.GREEN.getValue(), DigitalConstant.Int.THREE);
+ 				if (doQuestionResultInfos.size() < DigitalConstant.Int.THREE
+-					|| ObjectUtil.equals(knowledgeLevel, KnowledgeLevelEnum.STUDY_STRONG)) {
++					) {
+ 					return;
+ 				}
+ 				// 学草升级为学中，学中升级为学霸

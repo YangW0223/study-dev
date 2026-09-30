@@ -1,0 +1,55 @@
+
+ RUN  v2.1.9 /private/tmp/back-perm-mut/back
+
+ ✓ tests/stores/dict.spec.ts (3 tests) 7ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/stores/user-info.spec.ts (5 tests) 8ms
+ ✓ tests/router/guard.spec.ts (6 tests) 1144ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1119ms
+ ❯ tests/router/routes.spec.ts (13 tests | 2 failed) 10ms
+   × backEndComponent：后端菜单树转路由配置 > 外链 + isIframe：path 改写为 /iframes/<base64>，component 变成懒加载函数 3ms
+     → expected 'https://example.com/embed' to be '/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9l…' // Object.is equality
+   × backEndComponent：后端菜单树转路由配置 > 外链不带 isIframe：同样改写 path（走 link 而非 iframe 的分支） 1ms
+     → expected 'https://example.com/jump' to be '/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9q…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 外链 + isIframe：path 改写为 /iframes/<base64>，component 变成懒加载函数
+AssertionError: expected 'https://example.com/embed' to be '/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9l…' // Object.is equality
+
+Expected: "/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9lbWJlZA=="
+Received: "https://example.com/embed"
+
+ ❯ tests/router/routes.spec.ts:51:24
+     49|     const url = "https://example.com/embed";
+     50|     const [route] = backEndComponent([{ path: url, meta: { isIframe: t…
+     51|     expect(route.path).toBe(`/iframes/${window.btoa(url)}`);
+       |                        ^
+     52|     expect(typeof route.component).toBe("function");
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 外链不带 isIframe：同样改写 path（走 link 而非 iframe 的分支）
+AssertionError: expected 'https://example.com/jump' to be '/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9q…' // Object.is equality
+
+Expected: "/iframes/aHR0cHM6Ly9leGFtcGxlLmNvbS9qdW1w"
+Received: "https://example.com/jump"
+
+ ❯ tests/router/routes.spec.ts:58:24
+     56|     const url = "https://example.com/jump";
+     57|     const [route] = backEndComponent([{ path: url, meta: {} }]);
+     58|     expect(route.path).toBe(`/iframes/${window.btoa(url)}`);
+       |                        ^
+     59|     expect(typeof route.component).toBe("function");
+     60|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 25 passed (27)
+   Start at  16:54:34
+   Duration  1.67s (transform 1.02s, setup 95ms, collect 1.54s, tests 1.17s, environment 522ms, prepare 128ms)
+

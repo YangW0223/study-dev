@@ -1,0 +1,11 @@
+--- /tmp/back-perm-mut/password.vue	2026-09-30 16:56:21
++++ /tmp/back-perm-mut/back/src/views/login/component/password.vue	2026-09-30 16:56:31
+@@ -86,7 +86,7 @@
+   state.form.captchaVerificationCode = captchaVerificationCode;
+   try {
+     await useUserInfo().login(state.form);
+-    emit("sign-success");
++
+   } finally {
+     loading.value = false;
+   }

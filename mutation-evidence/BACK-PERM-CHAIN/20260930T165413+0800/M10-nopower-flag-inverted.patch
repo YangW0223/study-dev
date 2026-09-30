@@ -1,0 +1,11 @@
+--- /tmp/back-perm-mut/index.vue	2026-09-30 16:56:21
++++ /tmp/back-perm-mut/back/src/views/login/index.vue	2026-09-30 16:56:26
+@@ -75,7 +75,7 @@
+ // 登录成功
+ async function signSuccess() {
+   const isNoPower = await initBackEndControlRoutes();
+-  if (isNoPower) {
++  if (!isNoPower) {
+     useMessage().warning("抱歉，您没有登录权限");
+     Session.clear();
+   } else {

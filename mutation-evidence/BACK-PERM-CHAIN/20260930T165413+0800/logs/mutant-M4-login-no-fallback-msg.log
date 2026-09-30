@@ -1,0 +1,37 @@
+
+ RUN  v2.1.9 /private/tmp/back-perm-mut/back
+
+ ✓ tests/stores/dict.spec.ts (3 tests) 6ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/stores/user-info.spec.ts (5 tests | 1 failed) 11ms
+   × userInfo store：登录 > 登录失败且后端没给 msg 时兜底提示系统异常 2ms
+     → expected 'undefined' to contain '系统异常'
+ ✓ tests/router/guard.spec.ts (6 tests) 1165ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1135ms
+ ✓ tests/router/routes.spec.ts (13 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：登录 > 登录失败且后端没给 msg 时兜底提示系统异常
+AssertionError: expected 'undefined' to contain '系统异常'
+
+Expected: "系统异常"
+Received: "undefined"
+
+ ❯ tests/stores/user-info.spec.ts:64:52
+     62|       .login({})
+     63|       .catch(() => {});
+     64|     expect(String(toast.error.mock.calls[0]?.[0])).toContain("系统异常…
+       |                                                    ^
+     65|   });
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 26 passed (27)
+   Start at  16:54:24
+   Duration  1.68s (transform 973ms, setup 82ms, collect 1.56s, tests 1.19s, environment 503ms, prepare 133ms)
+

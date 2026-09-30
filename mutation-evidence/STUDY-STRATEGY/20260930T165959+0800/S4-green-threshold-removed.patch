@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 17:00:28
+@@ -54,7 +54,7 @@
+ 				doQuestionResultInfos = doQuestionResultInfoMapper
+ 					.getQuestionResultInfosByLimit(studentId, questionClassify.getValue(),
+ 						KnowledgePointColorEnum.GREEN.getValue(), DigitalConstant.Int.THREE);
+-				if (doQuestionResultInfos.size() < DigitalConstant.Int.THREE
++				if (false
+ 					|| ObjectUtil.equals(knowledgeLevel, KnowledgeLevelEnum.STUDY_STRONG)) {
+ 					return;
+ 				}

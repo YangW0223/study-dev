@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/KnowledgeLevelModelStrategyServiceImpl.java	2026-09-30 17:00:38
+@@ -73,7 +73,7 @@
+ 				}
+ 				// 学霸降为学中，学中降为学草
+ 				newKnowledgeLevel = ObjectUtil.equals(knowledgeLevel, KnowledgeLevelEnum.STUDY_STRONG) ?
+-					KnowledgeLevelEnum.STUDY_CENTER : KnowledgeLevelEnum.STUDY_GRASS;
++					KnowledgeLevelEnum.STUDY_CENTER : KnowledgeLevelEnum.STUDY_CENTER;
+ 				break;
+ 			default:
+ 				return;

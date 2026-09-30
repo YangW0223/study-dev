@@ -1,0 +1,13 @@
+--- /tmp/back-perm-mut/dict.ts	2026-09-30 16:54:13
++++ /tmp/back-perm-mut/back/src/stores/dict.ts	2026-09-30 16:54:29
+@@ -14,9 +14,7 @@
+     },
+     // 设置/更新指定 key 的字典数据，已存在则覆盖
+     setDict(key: string, value: any) {
+-      if (!key) {
+-        return;
+-      }
++
+       const index = this.dict.findIndex((item) => item.key === key);
+       if (index > -1) {
+         this.dict[index].value = value;

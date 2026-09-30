@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/SendSmsMsgStrategyServiceImpl.java	2026-09-30 16:59:59
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImpl.java	2026-09-30 17:00:23
+@@ -113,7 +113,7 @@
+ 		} catch (Exception e) {
+ 			String message = e.getMessage();
+ 			failReason.set(message);
+-			msgStatus.set(MsgStatusEnum.NOT);
++			msgStatus.set(MsgStatusEnum.FAIL);
+ 			log.error("短信客户端异常，手机号: {}，异常：{}", msgReceiver, message);
+ 		}
+ 
