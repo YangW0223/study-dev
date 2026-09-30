@@ -1,0 +1,732 @@
+{
+  "scenario": {
+    "id": "05-favorites",
+    "name": "收藏与取消收藏回环"
+  },
+  "at": "2026-09-30T12:52:29.719Z",
+  "status": "fail",
+  "message": "reLaunch /subpackages/user/pages/favorite/index 直接抛错（页面栈仍在 subpackages/learn/pages/exercise/index）：Uncaught [object Object]",
+  "assertions": 11,
+  "warnings": [],
+  "degradations": [
+    "automator 导航未生效（BF-009 路由回调丢失）（改用页面内 wx.reLaunch｜页面内 reLaunch 回调 success:reLaunch:ok｜观测项 modal、dialog、nav、request、chunk、error）",
+    "navigateBack 未生效，疑似 BF-007（reLaunch 回退到 /subpackages/user/pages/favorite/index）"
+  ],
+  "degradationFamilyCounts": {
+    "nav": 2
+  },
+  "evidenceGaps": [
+    "截图 FAILED-assert 未取到：screenshot 超时 30000ms（连接可能已卡死）（不影响本场景结论）"
+  ],
+  "diagnosis": [
+    "会话生命周期 {\"seq\":90,\"at\":\"2026-09-30T12:50:24.023Z\",\"stage\":\"isolation\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"cli-close-result\",\"session\":\"session-9\",\"outcome\":\"success\"}",
+    "会话生命周期 {\"seq\":91,\"at\":\"2026-09-30T12:50:24.024Z\",\"stage\":\"isolation\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"transport-close\",\"session\":\"session-9\",\"code\":1000,\"expected\":true,\"initiator\":\"local-disconnect\"}",
+    "会话生命周期 {\"seq\":92,\"at\":\"2026-09-30T12:50:28.025Z\",\"stage\":\"launch\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":93,\"at\":\"2026-09-30T12:50:36.135Z\",\"stage\":\"launch\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"connected\",\"session\":\"session-10\"}",
+    "会话生命周期 {\"seq\":94,\"at\":\"2026-09-30T12:50:36.185Z\",\"stage\":\"calibration\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":95,\"at\":\"2026-09-30T12:50:55.185Z\",\"stage\":\"bootstrap\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":96,\"at\":\"2026-09-30T12:50:55.225Z\",\"stage\":\"scenario\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":97,\"at\":\"2026-09-30T12:50:55.238Z\",\"stage\":\"scenario\",\"scenario\":\"05-favorites\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "当前页面 subpackages/learn/pages/exercise/index",
+    "页面栈 subpackages/user/pages/favorite/index > subpackages/learn/pages/exercise/index",
+    "页面内导航 8 次：navigateTo(/subpackages/learn/pages/exercise/index?type=list&source=favorite&title=%E5%85%AC%E7%BA%A6%E6%95%B0%EF%BC%8C%E5%85%AC%E5%80%8D%E6%95%B0→fail:navigateTo:fail timeout/complete:navigateTo:fail timeout)、navigateBack(null→无回调)、reLaunch(/subpackages/user/pages/favorite/index→fail:reLaunch:fail timeout)、reLaunch(/subpackages/user/pages/favorite/index→fail:reLaunch:fail timeout)",
+    "最近请求：GET /question_favorite/page?current=1&size=50&sortOrder=desc → 200 | GET /student/knowledge_tree/math → 200 | GET /course/list?courseName= → 200 | GET /question/list?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076 → 200 | GET /question_favorite/status?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076 → 200 | DELETE /question_favorite/78af29ac-fac3-4b6e-a1b4-cef7fb06e076 → 200"
+  ],
+  "observationAvailable": true,
+  "lifecycle": [
+    {
+      "seq": 38,
+      "at": "2026-09-30T12:46:47.106Z",
+      "stage": "isolation",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 39,
+      "at": "2026-09-30T12:46:47.106Z",
+      "stage": "isolation",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-4"
+    },
+    {
+      "seq": 40,
+      "at": "2026-09-30T12:46:47.107Z",
+      "stage": "isolation",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-4"
+    },
+    {
+      "seq": 41,
+      "at": "2026-09-30T12:46:47.283Z",
+      "stage": "isolation",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-4",
+      "outcome": "success"
+    },
+    {
+      "seq": 42,
+      "at": "2026-09-30T12:46:47.284Z",
+      "stage": "isolation",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-4",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 43,
+      "at": "2026-09-30T12:46:51.285Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 44,
+      "at": "2026-09-30T12:46:59.430Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-5"
+    },
+    {
+      "seq": 45,
+      "at": "2026-09-30T12:47:19.433Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-5"
+    },
+    {
+      "seq": 46,
+      "at": "2026-09-30T12:47:19.434Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-5"
+    },
+    {
+      "seq": 47,
+      "at": "2026-09-30T12:47:19.599Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-5",
+      "outcome": "success"
+    },
+    {
+      "seq": 48,
+      "at": "2026-09-30T12:47:19.600Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-5",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 49,
+      "at": "2026-09-30T12:47:31.746Z",
+      "stage": "launch",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-6"
+    },
+    {
+      "seq": 50,
+      "at": "2026-09-30T12:47:31.779Z",
+      "stage": "calibration",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 51,
+      "at": "2026-09-30T12:47:36.133Z",
+      "stage": "bootstrap",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 52,
+      "at": "2026-09-30T12:47:36.160Z",
+      "stage": "scenario",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 53,
+      "at": "2026-09-30T12:47:36.171Z",
+      "stage": "scenario",
+      "scenario": "22-graph-section-focus",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 54,
+      "at": "2026-09-30T12:48:16.025Z",
+      "stage": "isolation",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 55,
+      "at": "2026-09-30T12:48:16.025Z",
+      "stage": "isolation",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-6"
+    },
+    {
+      "seq": 56,
+      "at": "2026-09-30T12:48:16.026Z",
+      "stage": "isolation",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-6"
+    },
+    {
+      "seq": 57,
+      "at": "2026-09-30T12:48:16.198Z",
+      "stage": "isolation",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-6",
+      "outcome": "success"
+    },
+    {
+      "seq": 58,
+      "at": "2026-09-30T12:48:16.198Z",
+      "stage": "isolation",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-6",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 59,
+      "at": "2026-09-30T12:48:20.200Z",
+      "stage": "launch",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 60,
+      "at": "2026-09-30T12:48:28.328Z",
+      "stage": "launch",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-7"
+    },
+    {
+      "seq": 61,
+      "at": "2026-09-30T12:48:28.363Z",
+      "stage": "calibration",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 62,
+      "at": "2026-09-30T12:48:32.748Z",
+      "stage": "bootstrap",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 63,
+      "at": "2026-09-30T12:48:32.775Z",
+      "stage": "scenario",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 64,
+      "at": "2026-09-30T12:48:32.785Z",
+      "stage": "scenario",
+      "scenario": "17-preflight-session",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 65,
+      "at": "2026-09-30T12:48:47.011Z",
+      "stage": "isolation",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 66,
+      "at": "2026-09-30T12:48:47.011Z",
+      "stage": "isolation",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-7"
+    },
+    {
+      "seq": 67,
+      "at": "2026-09-30T12:48:47.012Z",
+      "stage": "isolation",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-7"
+    },
+    {
+      "seq": 68,
+      "at": "2026-09-30T12:48:47.185Z",
+      "stage": "isolation",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-7",
+      "outcome": "success"
+    },
+    {
+      "seq": 69,
+      "at": "2026-09-30T12:48:47.186Z",
+      "stage": "isolation",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-7",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 70,
+      "at": "2026-09-30T12:48:51.187Z",
+      "stage": "launch",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 71,
+      "at": "2026-09-30T12:48:59.331Z",
+      "stage": "launch",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-8"
+    },
+    {
+      "seq": 72,
+      "at": "2026-09-30T12:48:59.365Z",
+      "stage": "calibration",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 73,
+      "at": "2026-09-30T12:49:03.761Z",
+      "stage": "bootstrap",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 74,
+      "at": "2026-09-30T12:49:03.784Z",
+      "stage": "scenario",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 75,
+      "at": "2026-09-30T12:49:03.795Z",
+      "stage": "scenario",
+      "scenario": "03-module-practice",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 76,
+      "at": "2026-09-30T12:49:53.977Z",
+      "stage": "isolation",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 77,
+      "at": "2026-09-30T12:49:53.977Z",
+      "stage": "isolation",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-8"
+    },
+    {
+      "seq": 78,
+      "at": "2026-09-30T12:49:53.978Z",
+      "stage": "isolation",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-8"
+    },
+    {
+      "seq": 79,
+      "at": "2026-09-30T12:49:54.156Z",
+      "stage": "isolation",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-8",
+      "outcome": "success"
+    },
+    {
+      "seq": 80,
+      "at": "2026-09-30T12:49:54.157Z",
+      "stage": "isolation",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-8",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 81,
+      "at": "2026-09-30T12:49:58.158Z",
+      "stage": "launch",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 82,
+      "at": "2026-09-30T12:50:06.270Z",
+      "stage": "launch",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-9"
+    },
+    {
+      "seq": 83,
+      "at": "2026-09-30T12:50:06.303Z",
+      "stage": "calibration",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 84,
+      "at": "2026-09-30T12:50:10.696Z",
+      "stage": "bootstrap",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 85,
+      "at": "2026-09-30T12:50:10.723Z",
+      "stage": "scenario",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 86,
+      "at": "2026-09-30T12:50:10.734Z",
+      "stage": "scenario",
+      "scenario": "04-mistake-book",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 87,
+      "at": "2026-09-30T12:50:23.861Z",
+      "stage": "isolation",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 88,
+      "at": "2026-09-30T12:50:23.861Z",
+      "stage": "isolation",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-9"
+    },
+    {
+      "seq": 89,
+      "at": "2026-09-30T12:50:23.861Z",
+      "stage": "isolation",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-9"
+    },
+    {
+      "seq": 90,
+      "at": "2026-09-30T12:50:24.023Z",
+      "stage": "isolation",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-9",
+      "outcome": "success"
+    },
+    {
+      "seq": 91,
+      "at": "2026-09-30T12:50:24.024Z",
+      "stage": "isolation",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-9",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 92,
+      "at": "2026-09-30T12:50:28.025Z",
+      "stage": "launch",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 93,
+      "at": "2026-09-30T12:50:36.135Z",
+      "stage": "launch",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-10"
+    },
+    {
+      "seq": 94,
+      "at": "2026-09-30T12:50:36.185Z",
+      "stage": "calibration",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 95,
+      "at": "2026-09-30T12:50:55.185Z",
+      "stage": "bootstrap",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 96,
+      "at": "2026-09-30T12:50:55.225Z",
+      "stage": "scenario",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 97,
+      "at": "2026-09-30T12:50:55.238Z",
+      "stage": "scenario",
+      "scenario": "05-favorites",
+      "phase": "auth",
+      "event": "context"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 4,
+      "method": "GET",
+      "url": "/student/study_knowledge_point/55",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772655578
+    },
+    {
+      "seq": 5,
+      "method": "GET",
+      "url": "/student/study_details/55",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772655578
+    },
+    {
+      "seq": 6,
+      "method": "GET",
+      "url": "/video/urls/55",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772655579
+    },
+    {
+      "seq": 7,
+      "method": "GET",
+      "url": "/student/knowledge_point_ai_advice/55",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 1,
+      "msg": "AI学习建议暂不可用，请稍后重试",
+      "mocked": false,
+      "at": 1790772655579
+    },
+    {
+      "seq": 8,
+      "method": "GET",
+      "url": "/knowledge_point_question/55",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772661899
+    },
+    {
+      "seq": 9,
+      "method": "GET",
+      "url": "/question_favorite/status?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076,ab8ce967-9c8e-4d96-b28b-36d89150fa4f,404633c6-86df-48f6-92b8-d64c16c382fa",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772662184
+    },
+    {
+      "seq": 10,
+      "method": "POST",
+      "url": "/question_favorite",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772662602
+    },
+    {
+      "seq": 11,
+      "method": "GET",
+      "url": "/question_favorite/page?current=1&size=50&sortOrder=desc",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772684518
+    },
+    {
+      "seq": 12,
+      "method": "GET",
+      "url": "/student/knowledge_tree/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772684756
+    },
+    {
+      "seq": 13,
+      "method": "GET",
+      "url": "/course/list?courseName=",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772684759
+    },
+    {
+      "seq": 14,
+      "method": "GET",
+      "url": "/question/list?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772685680
+    },
+    {
+      "seq": 15,
+      "method": "GET",
+      "url": "/question_favorite/status?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772685974
+    },
+    {
+      "seq": 16,
+      "method": "DELETE",
+      "url": "/question_favorite/78af29ac-fac3-4b6e-a1b4-cef7fb06e076",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790772686362
+    }
+  ],
+  "dialogs": [],
+  "sseEvents": []
+}

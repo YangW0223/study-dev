@@ -1,0 +1,37 @@
+{
+  "command": [
+    "node",
+    "/Users/yang/Desktop/Projects/emab/weapp/node_modules/vitest/vitest.mjs",
+    "run",
+    "--reporter=verbose",
+    "tests/scripts/e2e/module-report.test.ts"
+  ],
+  "cwd": "/tmp/weapp-single-report-mutations-20260930T204140+0800",
+  "results": [
+    {
+      "label": "baseline",
+      "exitCode": 0
+    },
+    {
+      "label": "repeat-click",
+      "exitCode": 1,
+      "target": "汇总提交成功但没有自动落报告仍然失败，不能用第二次点击把产品退化补好",
+      "targetAssertion": "expected 报告未到达 but got 练习按钮已随自动报告导航销毁; positive transition test also has arrived-not-function and unhandled rejection, not counted as primary kill evidence"
+    },
+    {
+      "label": "skip-report-wait",
+      "exitCode": 1,
+      "target": "提交已经落账但导航仍在完成时，等报告再核对，绝不补点正在销毁的练习按钮"
+    },
+    {
+      "label": "drop-summary-check",
+      "exitCode": 1,
+      "target": "自动落报告后仍发现第二份汇总必须失败，AI 请求不计入汇总数"
+    },
+    {
+      "label": "restored",
+      "exitCode": 0
+    }
+  ],
+  "restoredAndSharedTreeShaMatch": true
+}
