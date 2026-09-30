@@ -1,0 +1,38 @@
+[
+  {
+    "family": "study_report",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:33:53",
+    "content_valid": "1"
+  },
+  {
+    "family": "study_stage_notice",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:34:02",
+    "content_valid": "1"
+  },
+  {
+    "family": "error_book",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:34:09",
+    "content_valid": "1"
+  },
+  {
+    "family": "knowledge_point",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:34:14",
+    "content_valid": "1"
+  },
+  {
+    "family": "do_question_result",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:34:23",
+    "content_valid": "1"
+  },
+  {
+    "family": "do_question_result",
+    "model": "deepseek-flash",
+    "generated_at": "2026-09-30 21:34:28",
+    "content_valid": "1"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-09-30T21:54:22.924398+08:00",
+  "study_head": "143d66905827dc353fb8a0eccf23cace8e23a760",
+  "study_status": "",
+  "sha256": {
+    "scripts/ai-smoke.sh": "6b5fcabaa52dacd0abf60223066c433eb052b29fc305a75219f57b8dd5fac2cd",
+    "study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyReportAdviceService.java": "a38fc7a065ba224935032531480095877660f7dd5d52e8f96a7b76e14123aa2e",
+    "study-common/study-common-ai/src/main/java/com/zongdiao/study/common/ai/configuration/AiHttpClientConfiguration.java": "cabc803f8b5c52b75576101941420807bd5c1be82611a383864df15c428ac2bf"
+  },
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "java": [
+    "openjdk version \"21.0.12\" 2026-07-21 LTS"
+  ],
+  "maven": [
+    "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+  ],
+  "docker_images": [
+    "study-milvus milvusdb/milvus:v2.5.7",
+    "study-redis redis:7",
+    "study-milvus-etcd quay.io/coreos/etcd:v3.5.18",
+    "study-mysql mysql:8",
+    "study-minio minio/minio"
+  ],
+  "listener": [
+    "COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+    "java    10666 yang  355u  IPv6 0xd09f977230e61eb0      0t0  TCP *:2097 (LISTEN)"
+  ],
+  "config": {
+    "profile": "dev",
+    "base_url": "https://api.deepseek.com",
+    "completions_path": "/v1/chat/completions",
+    "model": "deepseek-flash",
+    "source_and_target_key_fingerprint_match": true,
+    "same_key_as_commit_6f403ec": true
+  },
+  "fixture": {
+    "student_id": 33,
+    "course_code": "math",
+    "knowledge_point_id": 55,
+    "empty_course_code": "en"
+  },
+  "error_log_counts_since_smoke_start": {
+    "HttpRetryException": 0,
+    "NoSuchMethodError": 0,
+    "NoSuchFieldError": 0,
+    "AI 建议生成失败": 0,
+    "AI 复盘生成失败": 0
+  },
+  "weapp_head": "dec0f84bd5a0ca52b5eed6759ff7090bb6db4235",
+  "weapp_dirty_paths": [
+    "MM AGENTS.md",
+    "MM doc/test-cases.md",
+    "MM doc/testing-guide.md",
+    "MM doc/weapp-bugfix.md",
+    "M  scripts/e2e/args.mjs",
+    "MM scripts/e2e/artifacts.mjs",
+    "M  scripts/e2e/context.mjs",
+    "A  scripts/e2e/correction.mjs",
+    " M scripts/e2e/env.mjs",
+    "AM scripts/e2e/isolation.mjs",
+    "MM scripts/e2e/login.mjs",
+    "M  scripts/e2e/observe.mjs",
+    "MM scripts/e2e/report.mjs",
+    "MM scripts/e2e/run.mjs",
+    " M scripts/e2e/scenarios/02-course-navigation.mjs",
+    "MM scripts/e2e/scenarios/04-mistake-book.mjs",
+    " M scripts/e2e/scenarios/16-module-session-replaced.mjs",
+    "MM scripts/e2e/scenarios/17-preflight-session.mjs",
+    " M scripts/e2e/scenarios/18-module-replaced-mid-group.mjs",
+    " M scripts/e2e/scenarios/19-module-replaced-with-next-group.mjs",
+    "M  scripts/e2e/scenarios/22-graph-section-focus.mjs",
+    "M  tests/scripts/e2e/args.test.ts",
+    "MM tests/scripts/e2e/artifacts.test.ts",
+    "M  tests/scripts/e2e/context.test.ts",
+    "A  tests/scripts/e2e/correction.test.ts",
+    " M tests/scripts/e2e/env.test.ts",
+    "AM tests/scripts/e2e/isolation.test.ts",
+    "MM tests/scripts/e2e/login.test.ts",
+    "MM tests/scripts/e2e/report.test.ts",
+    "A  tests/scripts/e2e/response-projection.test.ts",
+    "?? scripts/e2e/lifecycle.mjs",
+    "?? scripts/e2e/module-report.mjs",
+    "?? tests/scripts/e2e/course-navigation.test.ts",
+    "?? tests/scripts/e2e/lifecycle.test.ts",
+    "?? tests/scripts/e2e/module-report.test.ts"
+  ],
+  "weapp_harness_sha256": {
+    "scripts/e2e/run.mjs": "6be46b88d30a71dfab486f6467a15c361674696ac7f1e20ca0d93c47c9fcd171",
+    "scripts/e2e/context.mjs": "000017da0b0deb36f05dcf2b318292d710ee6ea7ffda63acfb992045625ea6db",
+    "scripts/e2e/observe.mjs": "429e97cbd9f14f64c3adefcbf6bafdf6b99439201ab987e948bc6e3e8afcc543",
+    "scripts/e2e/env.mjs": "312484112a37b54d038f630efa6b2a7118a1db7b2263658ed4dbcd2c3d59ae7c",
+    "scripts/e2e/calibrate.mjs": "7630be3eb209555aadbdf0f520574292f730a3607338fc8d47e871ef84bc6694",
+    "scripts/e2e/login.mjs": "9725fb0a3f81a0da951844fb31efe2db323dc115ba1d272a5f2953c6de0ca053"
+  },
+  "weapp_dev_artifacts_sha256": {
+    "runtime.js": "23b1491d5ad67fe1dca18f2dc5d9cdf3bced98f8f8ea3ab3f582c13bf5f3d95b",
+    "vendors.js": "b262b98d1a9c39294a6ce442e462fe215e0bf0e9888d4456b2dbfec894a1b163",
+    "comp.js": "02dc4450220f1d3d3030fd3f4ef61fcd71c3e0c38c37f59c6b3ebf85407ed745",
+    "taro.js": "0f87616449bc0bbb2b0dd33449d7316bd99dea3b8c0fc7b80e87d227c33adb33",
+    "common.js": "e40743de75d17fe330ac04a7e2639015d88dec79feeec68497718986fc3195f6",
+    "app.js": "2a88f0c2f75b381d859200ed7ae9597cfd425789a6d847f8635ff391e731cccf"
+  }
+}

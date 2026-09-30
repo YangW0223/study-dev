@@ -1,0 +1,15 @@
+[
+  {
+    "path": "/user/balance",
+    "http_status": 200,
+    "is_available": true
+  },
+  {
+    "path": "/models",
+    "http_status": 200,
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ]
+  }
+]
