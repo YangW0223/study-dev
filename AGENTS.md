@@ -156,6 +156,7 @@ Bugfix
 详细约定见 `weapp/AGENTS.md`，修改该目录前必须先阅读。要点：
 
 - 开发 `pnpm dev:weapp`，构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck` / `pnpm test`（新增或修改纯逻辑时必须同步新增/更新 `tests/` 下的测试用例，详见 `weapp/AGENTS.md`「测试要求」）
+- E2E：`pnpm e2e:strict` 默认逐场景重建 IDE 会话、校准与登录；默认 / `--gate` 共享会话，可加 `--isolate`。02/04/07 告警基线已清空，导航族门禁容差仍为每轮 5 条，strict 不豁免导航降级。首页免费导航默认英语（`E2E_NAVIGATION_COURSE_CODE=en`），模块与掌握度默认数学；展示夹具准备与证据见 `../weapp/doc/testing-guide.md`。所有 E2E 关闭入口先断本地传输再由 CLI 关窗；关闭来源写入 `lifecycle.jsonl`，live 失联仍保存失败 JSON 并标记观测不可用，不能把断连加入导航容差。
 - 提交前 husky 自动跑 lint-staged + commitlint（Conventional Commits）
 - 图表走 `src/components/EChart/` 封装，禁止全量 import echarts
 
