@@ -140,8 +140,10 @@ Bugfix
 
 - 开发：`npm run dev`
 - 构建：`npm run build`
-- 检查：`npm run check`（ESLint --fix + Prettier）
-- 测试：`npm test`（Vitest；`tests/utils/` 请求层，`tests/views/` 高风险表单；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`）
+- 检查：`npm run check`（ESLint --fix + Prettier + `npm test`，2026-09-30 起单测并入 check）
+- 测试：`npm test`（Vitest，9 个 spec / 54 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，权限链路的反向对照见 `mutation-evidence/BACK-PERM-CHAIN/`）
+- 覆盖率：`npm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch，零覆盖集中在 `src/api/**` 与 `src/components/upload/**`）
+- 门禁：husky `pre-commit` 每次提交跑全量单测（临时跳过本次用 `git commit --no-verify`）；用例是按 BF-015~018 等真实缺陷回归写的，改坏而不发现等于测试白写
 
 目录结构（`back/src/`）：
 
