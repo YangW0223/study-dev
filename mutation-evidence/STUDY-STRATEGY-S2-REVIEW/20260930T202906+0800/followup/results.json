@@ -1,0 +1,74 @@
+[
+  {
+    "label": "delivery-baseline",
+    "exit_code": 0,
+    "counts": [
+      6,
+      0,
+      0,
+      0
+    ],
+    "compilation_error": false,
+    "source_sha256": "d810522a89a86034c008a4259d86e6c036785f33abd61fbd6965d256ee264e71",
+    "test_sha256": "d53fd3dc9455138fb77d9afa2a73826c76b55877064b542bf8d6b102b4065c8e",
+    "command": [
+      "mvn",
+      "-o",
+      "-B",
+      "-pl",
+      "study-biz",
+      "-am",
+      "test",
+      "-Dtest=SendSmsMsgStrategyServiceImplTest",
+      "-Dsurefire.failIfNoSpecifiedTests=false"
+    ]
+  },
+  {
+    "label": "delivery-S2e",
+    "exit_code": 1,
+    "counts": [
+      6,
+      2,
+      0,
+      0
+    ],
+    "compilation_error": false,
+    "source_sha256": "8798fec98986aad83a695a86df3abfd2ea04836334fd26d6ff0300b0b1f23b77",
+    "test_sha256": "d53fd3dc9455138fb77d9afa2a73826c76b55877064b542bf8d6b102b4065c8e",
+    "command": [
+      "mvn",
+      "-o",
+      "-B",
+      "-pl",
+      "study-biz",
+      "-am",
+      "test",
+      "-Dtest=SendSmsMsgStrategyServiceImplTest",
+      "-Dsurefire.failIfNoSpecifiedTests=false"
+    ]
+  },
+  {
+    "label": "delivery-restored",
+    "exit_code": 0,
+    "counts": [
+      6,
+      0,
+      0,
+      0
+    ],
+    "compilation_error": false,
+    "source_sha256": "d810522a89a86034c008a4259d86e6c036785f33abd61fbd6965d256ee264e71",
+    "test_sha256": "d53fd3dc9455138fb77d9afa2a73826c76b55877064b542bf8d6b102b4065c8e",
+    "command": [
+      "mvn",
+      "-o",
+      "-B",
+      "-pl",
+      "study-biz",
+      "-am",
+      "test",
+      "-Dtest=SendSmsMsgStrategyServiceImplTest",
+      "-Dsurefire.failIfNoSpecifiedTests=false"
+    ]
+  }
+]

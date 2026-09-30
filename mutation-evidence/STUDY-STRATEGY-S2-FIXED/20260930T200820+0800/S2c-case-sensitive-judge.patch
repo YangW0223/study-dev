@@ -1,0 +1,11 @@
+--- /tmp/study-strategy-mut/SendSms.pristine.java	2026-09-30 20:08:20
++++ /tmp/study-strategy-mut/study/study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImpl.java	2026-09-30 20:10:17
+@@ -90,7 +90,7 @@
+ 				SendSmsResponseBody body = r.getBody();
+ 				String responseCode = body.getCode();
+ 				String responseMsg = null;
+-				if (StrUtil.equalsIgnoreCase(HttpStatus.OK.name(), responseCode)) {
++				if (StrUtil.equals(HttpStatus.OK.name(), responseCode)) {
+ 					log.info("短信发送成功，手机号: {}", msgReceiver);
+ 					String key = CacheKeyUtil.getSmsVerificationCodeKey(msgReceiver);
+ 					redisService.set(key, code, CODE_VALID, TimeUnit.MINUTES);

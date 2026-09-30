@@ -59,15 +59,24 @@ surefire 计 `Errors: 1`，`Tests run: 3` 非零，属于真杀死。
 1. `发送失败时状态FAIL_验证码已生成但不落Redis` 把端点写成 `http://127.0.0.1:1`，而这个串是**被 SDK 当 host 用的**
    （日志逐字：`java.net.UnknownHostException: http: nodename nor servname provided, or not known`），
    于是它打到的是 `.exceptionally()` 腿，不是 `body.getCode()!=OK` 腿；两条腿都写 `FAIL`，所以断言接得住、也测不到 S2。
-   该用例原注释写的「本机必然拒绝连接」「真实网络异常路径」**与实况不符**，已随本轮改为如实描述。
+   该用例原注释**错的那一处是「必然拒绝连接」**（实况是主机名解析失败）；注释里说它走"真实网络异常路径"这一点本身成立，
+   DNS 解析失败就是真实网络异常。已随本轮把那句改准。
 2. `Code==OK` 腿（唯一会 `redisService.set(短信验证码key, code, 5, MINUTES)` 的那条）在单测层同样没有判据。
-   本轮试过用 JDK 自带 `com.sun.net.httpserver` 起本机假网关把两条腿都钉上，实测接不进来：
-   `ClientOverrideConfiguration` 虽有 `setProtocol`，但 `SendSmsMsgStrategyServiceImpl` 没有调用它，客户端默认 HTTPS，
-   明文本机服务无法成为它的端点；要在单测里打这两条腿，得先把 `thenApplyAsync` 里那段响应处理抽成可注入的 seam（生产代码改动）。
-3. 因此**「失败绝不把验证码写进 Redis」这条安全性质目前只有异常腿的证据**：`never()` 断言在 OK 腿被摘成 `set()` 的情况下也不会红。
+   本轮试过用 JDK 自带 `com.sun.net.httpserver` 起本机假网关，实测接不进来：`ClientOverrideConfiguration` 虽有 `setProtocol`，
+   但 `SendSmsMsgStrategyServiceImpl` 没有调用它，客户端默认 HTTPS，明文本机服务成不了它的端点。
+   **当时据此写的「得先抽 seam（生产代码改动）」这条结论下早了** —— 用户评审指出：假网关失败只排除了那一条测试路线。
+   实测可行且**不动生产代码**的路线是 `mockStatic(AsyncClient.class)`（Mockito 5.7 的 inline mock maker 默认支持），
+   补测与随后的五个变异全杀见 **`../../STUDY-STRATEGY-S2-FIXED/20260930T200820+0800/record.md`**。
+3. 「S2 的后果」这一处我原先写成「记成 SUCCESS 且**不带失败原因**」不准确：变异只删状态赋值，`failReason.set(message)` 仍在，
+   实际形状是 **SUCCESS + 网关失败原因一起被写进发送记录**（`SendMsgContext.executeStrategy` → `saveSysMsgInfo`），
+   是一条自相矛盾的记录，而不是缺字段。
+4. 该批把腿命名为「③网络异常 / ④构建期异常」偏窄：`exceptionally()` 也接住响应处理内部抛出的异常（Redis 写入失败那一类），
+   `catch` 是整个 `try` 的同步兜底（含 `.get()` 被中断），不只客户端构建。
+5. 本轮**未实测**「无条件写 Redis」也不会红，那句当时只是推断；已在 **`../../STUDY-STRATEGY-S2B-SURVIVAL/`** 用同一副本实测确认为存活
+   （旧两条用例下 `Tests run: 2, Failures: 0`）。
 
-处置：本轮只把测试类注释改成如实（不动用例逻辑、不为了杀死 S2 而写空气断言），把「抽 seam 才能钉 OK/业务码两条腿」作为**待拍板项**
-登记到《三端自动化测试实施方案.md》§6。需要改生产代码，所以留给 Yang 决定，不夹带在本轮里做。
+处置（本批当时的范围）：只把测试类注释改成如实（不动用例逻辑、不为了杀死 S2 而写空气断言），把缺口登记到 §6 待拍板。
+补测不在本批范围内，见上面第 2 条指向的 S2-FIXED 目录；那批之后本类的覆盖面是四条腿齐全，计数 228 → **232**。
 
 ## 恢复与共享工作树核对
 
@@ -88,6 +97,8 @@ surefire 计 `Errors: 1`，`Tests run: 3` 非零，属于真杀死。
 
 - 目标用例基线通过 → 改错对应生产行为后目标断言失败 → 恢复后通过：**8/9 成立**；S2 不成立，且**原因是覆盖面真缺**，不是环境噪音。
 - 自动化验收：strategy 包这 56 条现在按方案 `:77` 有了反向对照，五族里四族（路由表、升降档、难度带、导入校验）证明能捕获真实错误；
-  短信族只证明了异常腿。
+  短信族在本批只证明了异常腿（后续批已补齐，见 `../../STUDY-STRATEGY-S2-FIXED/`）。
 - 页面/真机：不适用（本包无页面腿）；模块练习与报告的页面回归仍记在 `bugfix.md` 的 BF-003/BF-022/BF-026 等条目与真机清单里。
-- 未完成项：① 短信 `Code!=OK` / `Code==OK` 两条腿需要抽 seam（待拍板）；② `SendEmailMsgStrategyServiceImpl`、`SendWxMpMsgStrategyServiceImpl` 两个桩实现本身仍是 0% 覆盖（jacoco 里各 2 行），它们的 S1a 反向对照只能证明路由表，不证明桩体本身；③ controller 层 0%（方案 `:343` 自列的 Web 切片待办）。
+- 未完成项（**本批口径，后续已部分补齐**）：① ~~短信 `Code!=OK` / `Code==OK` 两条腿需要抽 seam（待拍板）~~
+  → 同日按 `mockStatic` 路线补齐，**未动生产代码**，见 `../../STUDY-STRATEGY-S2-FIXED/20260930T200820+0800/`；
+  ② `SendEmailMsgStrategyServiceImpl`、`SendWxMpMsgStrategyServiceImpl` 两个桩实现本身仍是 0% 覆盖（jacoco 里各 2 行），它们的 S1a 反向对照只能证明路由表，不证明桩体本身；③ controller 层 0%（方案 `:343` 自列的 Web 切片待办）。

@@ -1,0 +1,30 @@
+{
+  "repo_head": "4012ccc4d352087fd49797fa1269ae924192e199",
+  "status": [
+    "M study-biz/src/test/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImplTest.java",
+    "?? study-biz/logs/2026-09/debug.2026-09-30.0.log.gz"
+  ],
+  "source_files": {
+    "study-biz/src/test/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImplTest.java": "1125f5a7468d42d35eaac5e5b8e328994ded84da6fac804ee5378e22762d966a",
+    "study-biz/src/main/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImpl.java": "d810522a89a86034c008a4259d86e6c036785f33abd61fbd6965d256ee264e71",
+    "pom.xml": "ca3c7c6862f592e9c4d8ca51a3c8a5184bd7ed1e9fdda11db605247f1df811bf",
+    "study-biz/pom.xml": "6cfc163dd9085cb2ab69aa6c33b7fed3d008bea7a05ffff93eb95e8a9da5e2b3",
+    "study-api/pom.xml": "b8e5ba0bd32e26cbad2ad9e8c12634f04dcb9168b600dc2efa97d08d9de85ad2",
+    "study-common/pom.xml": "bef44d3a404ff9ca242039f8c182b549cec80a29cdae9e85c4d16240b0dee624",
+    "study-common/study-common-ai/pom.xml": "99661905523a8fa592c767a0f03ffaaed2ef418fae888ef10b3c54f542e01bce",
+    "study-common/study-common-bom/pom.xml": "43865c17d675f6670b9dcabfc8f7aaf3212266f38c2481c7f32aa271b92b9ce6",
+    "study-common/study-common-captcha/pom.xml": "9d941a18128419cf741fda3fcc2812f52b41453121613cbf9c2488b9c2a402e3",
+    "study-common/study-common-core/pom.xml": "c518eb379e271a04975c203a683817026f0f62ee5e0efcee9bccc7f2963369aa",
+    "study-common/study-common-mybatis/pom.xml": "ac2d080b7f0c33055cdf88e1725d1c7ddb8dea69e21a8db5d7ee23f20d100ed5",
+    "study-common/study-common-security/pom.xml": "cbb3b4aceb788a2017561948f61548990aeda5a1f8a33156d754e5413b778c1f",
+    "study-common/study-common-service/pom.xml": "120918ce0a799603424ac4fb4f57b2f8c9df5b7c1a05294cfaa6fcd2507b9ce6",
+    "study-common/study-common-xss/pom.xml": "158a6da7987bdf05953fd7a8ce6cc9f61b45314f5bbdee4095816d3017a837f1"
+  },
+  "old_test_git_ref": "4012ccc4d352087fd49797fa1269ae924192e199:study-biz/src/test/java/com/zongdiao/study/biz/common/strategy/service/impl/SendSmsMsgStrategyServiceImplTest.java",
+  "old_test_sha256": "6e8d3d8752570a365cc4526bbc75ffc63be33d215bff8f1d408ecb508b55ffa9",
+  "jdk": "Temurin 21.0.12+8-LTS",
+  "maven": "3.9.16",
+  "os": "macOS 26.7.1 arm64",
+  "original_archive_test_sha256": "dbc03c9eb035431e9dceaf49a57755903ef1c588c5a6632447c3da7a0009a674",
+  "isolated_repo": "/private/tmp/study-s2-review.j1Z0MG/study"
+}
