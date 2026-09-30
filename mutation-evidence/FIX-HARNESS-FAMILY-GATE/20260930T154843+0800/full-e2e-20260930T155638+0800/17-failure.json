@@ -1,0 +1,160 @@
+{
+  "scenario": {
+    "id": "17-preflight-session",
+    "name": "登录前置校验会话有效性"
+  },
+  "at": "2026-09-30T07:59:20.123Z",
+  "status": "fail",
+  "message": "④之后回到真实后端且探测通过（真实探测 5 次，起点 3）",
+  "assertions": 16,
+  "warnings": [],
+  "degradations": [],
+  "degradationFamilyCounts": {},
+  "evidenceGaps": [],
+  "diagnosis": [
+    "当前页面 subpackages/user/pages/login/index",
+    "页面栈 subpackages/user/pages/login/index",
+    "页面内导航 3 次：reLaunch(/subpackages/user/pages/login/index→success:reLaunch:ok)、navigateBack(→fail:navigateBack:fail cannot navigate back at first page./complete:navigateBack:fail cannot navigate back at first page.)、reLaunch(/subpackages/user/pages/login/index→success:reLaunch:ok)",
+    "原生弹窗 2 次：showToast(登录成功→shown)、showToast(登录成功→shown)",
+    "最近请求：GET /student/current_info → 200 | GET /student/current_info → 200 | GET /student/current_info → 200⌁mock | POST /student/mobile_login → 200 | GET /student/current_info → 200 | GET /student/current_info → 200"
+  ],
+  "requests": [
+    {
+      "seq": 172,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755145507
+    },
+    {
+      "seq": 173,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 500,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": null,
+      "msg": null,
+      "mocked": true,
+      "at": 1790755145529
+    },
+    {
+      "seq": 174,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 401,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 401,
+      "msg": "token 无效或已过期",
+      "mocked": true,
+      "at": 1790755145536
+    },
+    {
+      "seq": 175,
+      "method": "POST",
+      "url": "/student/mobile_login",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755152183
+    },
+    {
+      "seq": 176,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755152204
+    },
+    {
+      "seq": 177,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755153120
+    },
+    {
+      "seq": 178,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "",
+      "mocked": true,
+      "at": 1790755153152
+    },
+    {
+      "seq": 179,
+      "method": "POST",
+      "url": "/student/mobile_login",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755159698
+    },
+    {
+      "seq": 180,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755159708
+    },
+    {
+      "seq": 181,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790755159717
+    }
+  ],
+  "dialogs": [
+    {
+      "kind": "showToast",
+      "title": "登录成功",
+      "content": null,
+      "action": null,
+      "at": 1790755152214
+    },
+    {
+      "kind": "showToast",
+      "title": "登录成功",
+      "content": null,
+      "action": null,
+      "at": 1790755159728
+    }
+  ],
+  "sseEvents": []
+}

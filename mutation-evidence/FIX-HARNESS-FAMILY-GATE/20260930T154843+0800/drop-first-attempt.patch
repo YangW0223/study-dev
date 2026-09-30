@@ -1,0 +1,11 @@
+--- a/scripts/e2e/report.mjs
++++ b/scripts/e2e/report.mjs
+@@ -220,7 +220,7 @@
+  */
+ export function mergeRecoveredResult(previous, recovered) {
+   /** @type {Record<string, number>} */
+-  const counts = { ...previous.degradationFamilyCounts }
++  const counts = {}
+   for (const [family, count] of Object.entries(recovered.degradationFamilyCounts ?? {})) {
+     counts[family] = (counts[family] ?? 0) + count
+   }

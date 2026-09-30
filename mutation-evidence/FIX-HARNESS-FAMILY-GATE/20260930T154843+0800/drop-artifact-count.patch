@@ -1,0 +1,11 @@
+--- a/scripts/e2e/artifacts.mjs
++++ b/scripts/e2e/artifacts.mjs
+@@ -84,7 +84,7 @@
+     assertions,
+     warnings: [...warnings],
+     degradations: [...degradations],
+-    degradationFamilyCounts: { ...degradationFamilyCounts },
++    degradationFamilyCounts: {},
+     evidenceGaps: [...evidenceGaps],
+     diagnosis: [...diagnosis],
+     requests: requests.slice(-MAX_REQUESTS).map(slimRequest),

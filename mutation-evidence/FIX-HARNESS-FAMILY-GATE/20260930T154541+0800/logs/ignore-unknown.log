@@ -1,0 +1,103 @@
+
+ RUN  v4.1.11 /private/var/folders/sl/qszl4pgj7353026mzy4kxyrr0000gn/T/weapp-family-mutations-xuizzjab
+
+ ❯ tests/scripts/e2e/report.test.ts (37 tests | 4 failed) 8ms
+     × 回归失败 / DATA / 断言数异常 / 基线外空转 / 前置缺口，各算一项新增缺口 2ms
+     × 同场景族降级与未知形态混出现时只拦未知形态 0ms
+     × 缺少族标记时，已登记过的场景也不能获得降级豁免 0ms
+     × 其他家族的标记不能抵扣未知形态 0ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 88 passed (92)
+   Start at  15:45:48
+   Duration  2.07s (transform 159ms, setup 0ms, import 207ms, tests 1.96s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/report.test.ts > mergeGateVerdict（合并门禁 = 严格档减已知缺口基线） > 回归失败 / DATA / 断言数异常 / 基线外空转 / 前置缺口，各算一项新增缺口
+AssertionError: expected [ …(5) ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+    "回归失败：03-module-practice（推进卡住）",
+    "数据不足：06-practice-modes",
+    "断言数异常：08-module-unanswered（2/10）",
+    "空转/未覆盖：23-module-skip-group-continues",
+-   "降级执行：09-report-advice",
+    "前置/校准缺口：校准[nav] reLaunch 抛错但页面已换",
+  ]
+
+ ❯ tests/scripts/e2e/report.test.ts:262:29
+    260|     const verdict = mergeGateVerdict(summary)
+    261|     expect(verdict.ok).toBe(false)
+    262|     expect(verdict.newGaps).toEqual([
+       |                             ^
+    263|       '回归失败：03-module-practice（推进卡住）',
+    264|       '数据不足：06-practice-modes',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/scripts/e2e/report.test.ts > mergeGateVerdict（合并门禁 = 严格档减已知缺口基线） > 同场景族降级与未知形态混出现时只拦未知形态
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/scripts/e2e/report.test.ts:311:24
+    309|     )
+    310|     const verdict = mergeGateVerdict(summary)
+    311|     expect(verdict.ok).toBe(false)
+       |                        ^
+    312|     expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
+    313|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/scripts/e2e/report.test.ts > 导航退化族容差的边界与隔离 > 缺少族标记时，已登记过的场景也不能获得降级豁免
+AssertionError: expected [] to deeply equal [ '降级执行：05-favorites' ]
+
+- Expected
++ Received
+
+- [
+-   "降级执行：05-favorites",
+- ]
++ []
+
+ ❯ tests/scripts/e2e/report.test.ts:366:29
+    364|       ])
+    365|     )
+    366|     expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
+       |                             ^
+    367|   })
+    368|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/scripts/e2e/report.test.ts > 导航退化族容差的边界与隔离 > 其他家族的标记不能抵扣未知形态
+AssertionError: expected [] to deeply equal [ '降级执行：05-favorites' ]
+
+- Expected
++ Received
+
+- [
+-   "降级执行：05-favorites",
+- ]
++ []
+
+ ❯ tests/scripts/e2e/report.test.ts:379:29
+    377|       ])
+    378|     )
+    379|     expect(verdict.newGaps).toEqual(['降级执行：05-favorites'])
+       |                             ^
+    380|   })
+    381|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

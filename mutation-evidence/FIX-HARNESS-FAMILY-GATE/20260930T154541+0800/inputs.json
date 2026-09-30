@@ -1,0 +1,33 @@
+{
+  "head": "dec0f84bd5a0ca52b5eed6759ff7090bb6db4235",
+  "dirty": [
+    " M AGENTS.md",
+    " M doc/test-cases.md",
+    " M doc/testing-guide.md",
+    " M scripts/e2e/artifacts.mjs",
+    " M scripts/e2e/context.mjs",
+    " M scripts/e2e/report.mjs",
+    " M scripts/e2e/run.mjs",
+    " M scripts/e2e/scenarios/22-graph-section-focus.mjs",
+    " M tests/scripts/e2e/artifacts.test.ts",
+    " M tests/scripts/e2e/context.test.ts",
+    " M tests/scripts/e2e/report.test.ts"
+  ],
+  "inputs": {
+    "scripts/e2e/report.mjs": "bafc6713902cb2a0d257a8ba63177b7ee85e6b46d5325df96f4cf90e6802d635",
+    "scripts/e2e/context.mjs": "000017da0b0deb36f05dcf2b318292d710ee6ea7ffda63acfb992045625ea6db",
+    "scripts/e2e/artifacts.mjs": "5f2a5800a8657e8f96e5dc2026c3c5d4ab56abf949e8f26c6cace21a043c980a",
+    "scripts/e2e/run.mjs": "753518d3694d6fbbf652e97a3440c3216f6567e961ef7a31781bcd9a4f628908",
+    "scripts/e2e/scenarios/22-graph-section-focus.mjs": "049bd221cdf200c4a5926985b595c643c34a848763e296558eef3eae3808c0db",
+    "tests/scripts/e2e/report.test.ts": "8d241326a7e3a5448b24ad1883c6dcf1425d868dace8b05036915743c11bddc8",
+    "tests/scripts/e2e/context.test.ts": "0c8c838a75f25e2dfa01cb3e0188fa55bc2c5f2f7cae3ee56b73d2c802574d21",
+    "tests/scripts/e2e/artifacts.test.ts": "b54414045fae2b2a6954fa046e8514b198db7827fcd2ee7f0358ecfc420ccdf7",
+    "vitest.config.mts": "acf37808ed54d7b57783ef230b70ce0da496f16e36976624abbed16663e195b7",
+    "pnpm-lock.yaml": "58b4f027cd26bc9fcb17ebdc1df57d93bace700527f3255a74254c45dd2b68f6"
+  },
+  "environment": {
+    "node": "v24.19.0",
+    "os": "Darwin arm64"
+  },
+  "at": "20260930T154541+0800"
+}

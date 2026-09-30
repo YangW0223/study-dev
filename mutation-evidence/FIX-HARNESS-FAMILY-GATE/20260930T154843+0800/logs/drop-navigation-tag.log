@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /private/var/folders/sl/qszl4pgj7353026mzy4kxyrr0000gn/T/weapp-family-mutations-br2k9soe
+
+stdout | tests/scripts/e2e/context.test.ts > E2eContext.open > automator 抛错但页面其实换了：仍返回落地路由，并记一次「回调丢失」降级
+  [1] 打开 /pages/index/index
+
+stdout | tests/scripts/e2e/context.test.ts > E2eContext.open > automator 抛错但页面其实换了：仍返回落地路由，并记一次「回调丢失」降级
+  · ⚠ 降级执行 automator 导航回调丢失（BF-009）（页面已落到 pages/index/index｜归因证据没读到：this.observer.read is not a function）
+
+ ❯ tests/scripts/e2e/context.test.ts (48 tests | 1 failed) 1968ms
+     × automator 抛错但页面其实换了：仍返回落地路由，并记一次「回调丢失」降级 18ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 93 passed (94)
+   Start at  15:48:54
+   Duration  2.08s (transform 156ms, setup 0ms, import 208ms, tests 1.98s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/context.test.ts > E2eContext.open > automator 抛错但页面其实换了：仍返回落地路由，并记一次「回调丢失」降级
+AssertionError: expected {} to deeply equal { nav: 1 }
+
+- Expected
++ Received
+
+- {
+-   "nav": 1,
+- }
++ {}
+
+ ❯ tests/scripts/e2e/context.test.ts:630:41
+    628|     expect(await ctx.open(HOME)).toBe('pages/index/index')
+    629|     expect(ctx.degradations).toHaveLength(1)
+    630|     expect(ctx.degradationFamilyCounts).toEqual({ [NAV_DEGRADE_FAMILY]…
+       |                                         ^
+    631|   })
+    632|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
