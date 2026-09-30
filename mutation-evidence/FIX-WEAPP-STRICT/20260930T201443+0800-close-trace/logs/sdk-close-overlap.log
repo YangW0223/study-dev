@@ -1,0 +1,150 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-close-trace-mutations-20260930T201443+0800
+
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 无本地关闭意图的 WebSocket 断连记录为 unexpected，保留会话与关闭码 3ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 框架先断本地连接时记录意图，再记录 WebSocket 正常关闭 1ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > SDK close 与远端 App.exit / Tool.close 均留下发起记录，原调用与 Promise 不改写 1ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 普通 RPC 参数不进入日志，调用 this、参数与返回值原样保留 2ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 同一连接不重复包装，旧会话关闭不会误认成新会话 1ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 磁盘写入失败仍保留 Node 侧快照，不干扰自动化关闭 1ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 有界快照与返回副本避免失败 JSON 被后续事件污染 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > sseEventsFromChunks > 按 event: 行还原事件名序列，兼容 CRLF 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > sseEventsFromChunks > 空 chunks 或无事件行时给空数组，不抛 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 大列表只留最近的：requests 留末 20 条、sseEvents 留末 40 个、dialogs 留末 10 条 2ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 缺口三本账与诊断行原样进现场，不改写输入数组 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 失败现场保留族计数快照，后续计数变化不污染归档 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > DATA 也走同一结构，status 原样保留 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > writeFailureArtifact > 落到 <场景id>--result.json，目录不存在时自动建 2ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > 断连后的失败现场 > live 读取失败仍保留原失败、断言和 Node 侧生命周期，明确标记观测不可用 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > 断连后的失败现场 > 连接正常时保留真实请求记录，生命周期快照不被后续修改污染 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 第一场景复用已校准连接，但仍执行所属阶段的前置 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 后续场景必须先重建并校准，guest/auth 均按自己的阶段执行 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 重建失败不能继续校准或进入场景 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 校准失败不能继续登录或执行场景 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 会话有效性与账号归属前置失败必须原样向上传递 0ms
+ × tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 计划隔离先断本地连接，只由 CLI 关闭一次窗口，然后重连 2ms
+   → expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ × tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 窗口未关闭成功就停止，不连接另一份模拟器 1ms
+   → expected [Function] to throw error including 'CLI close failed' but got 'mp.close is not a function'
+ × tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 关闭窗口失败前已断本地传输，错误仍向上传递 3ms
+   → expected TypeError: mp.close is not a function to be Error: CLI close failed // Object.is equality
+ × tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 所有关闭入口先断本地，再关闭窗口，禁止 SDK close 1ms
+   → expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > SDK 的 launch 永不返回时，整体启动在上限内失败 6ms
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > 正常 launch 透传连接 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > 仍有活动句柄时，致命失败日志输出后进程必须以 1 退出 1029ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 第一次探活通过就复用该连接，不触发关闭或重试 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 失败连接关闭完成后才能启动第二个连接，保留第一次失败 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 关闭失败停止重试，不让新窗口和旧关闭命令重叠 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 两次探活都失败时关闭两份连接并停止，没有第三次重试 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 计划隔离先断本地连接，只由 CLI 关闭一次窗口，然后重连
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/scripts/e2e/isolation.test.ts:92:29
+     90|       }
+     91|     )
+     92|     expect(remoteClose).not.toHaveBeenCalled()
+       |                             ^
+     93|     expect(order).toEqual(['disconnect', 'close-window', 'settle', 'co…
+     94|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 窗口未关闭成功就停止，不连接另一份模拟器
+AssertionError: expected [Function] to throw error including 'CLI close failed' but got 'mp.close is not a function'
+
+Expected: "CLI close failed"
+Received: "mp.close is not a function"
+
+ ❯ tests/scripts/e2e/isolation.test.ts:110:6
+    108|         }
+    109|       )
+    110|     ).rejects.toThrow('CLI close failed')
+       |      ^
+    111|     expect(settle).not.toHaveBeenCalled()
+    112|     expect(connect).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 关闭窗口失败前已断本地传输，错误仍向上传递
+AssertionError: expected TypeError: mp.close is not a function to be Error: CLI close failed // Object.is equality
+
+- Expected
++ Received
+
+- Error {
+-   "message": "CLI close failed",
++ TypeError {
++   "message": "mp.close is not a function",
+  }
+
+ ❯ tests/scripts/e2e/isolation.test.ts:128:6
+    126|         }
+    127|       )
+    128|     ).rejects.toBe(error)
+       |      ^
+    129|     expect(order).toEqual(['disconnect', 'cli-close'])
+    130|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 所有关闭入口先断本地，再关闭窗口，禁止 SDK close
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/scripts/e2e/isolation.test.ts:145:29
+    143|       }
+    144|     )
+    145|     expect(remoteClose).not.toHaveBeenCalled()
+       |                             ^
+    146|     expect(order).toEqual(['disconnect', 'cli-close'])
+    147|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 28 passed (32)
+   Start at  20:14:45
+   Duration  1.17s (transform 83ms, setup 0ms, import 108ms, tests 1.06s, environment 0ms)
+

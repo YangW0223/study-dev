@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /private/tmp/weapp-close-trace-mutations-20260930T201443+0800
+
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 无本地关闭意图的 WebSocket 断连记录为 unexpected，保留会话与关闭码 2ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 框架先断本地连接时记录意图，再记录 WebSocket 正常关闭 0ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > SDK close 与远端 App.exit / Tool.close 均留下发起记录，原调用与 Promise 不改写 0ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 普通 RPC 参数不进入日志，调用 this、参数与返回值原样保留 1ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 同一连接不重复包装，旧会话关闭不会误认成新会话 0ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 磁盘写入失败仍保留 Node 侧快照，不干扰自动化关闭 0ms
+ ✓ tests/scripts/e2e/lifecycle.test.ts > 自动化生命周期诊断 > 有界快照与返回副本避免失败 JSON 被后续事件污染 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > sseEventsFromChunks > 按 event: 行还原事件名序列，兼容 CRLF 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > sseEventsFromChunks > 空 chunks 或无事件行时给空数组，不抛 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 大列表只留最近的：requests 留末 20 条、sseEvents 留末 40 个、dialogs 留末 10 条 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 缺口三本账与诊断行原样进现场，不改写输入数组 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > 失败现场保留族计数快照，后续计数变化不污染归档 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > buildFailureArtifact > DATA 也走同一结构，status 原样保留 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > writeFailureArtifact > 落到 <场景id>--result.json，目录不存在时自动建 1ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > 断连后的失败现场 > live 读取失败仍保留原失败、断言和 Node 侧生命周期，明确标记观测不可用 0ms
+ ✓ tests/scripts/e2e/artifacts.test.ts > 断连后的失败现场 > 连接正常时保留真实请求记录，生命周期快照不被后续修改污染 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 第一场景复用已校准连接，但仍执行所属阶段的前置 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 后续场景必须先重建并校准，guest/auth 均按自己的阶段执行 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 重建失败不能继续校准或进入场景 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 校准失败不能继续登录或执行场景 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > prepareIsolatedScenario > 会话有效性与账号归属前置失败必须原样向上传递 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 计划隔离先断本地连接，只由 CLI 关闭一次窗口，然后重连 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 窗口未关闭成功就停止，不连接另一份模拟器 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 关闭窗口失败前已断本地传输，错误仍向上传递 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 隔离与失败收尾的连接生命周期 > 所有关闭入口先断本地，再关闭窗口，禁止 SDK close 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > SDK 的 launch 永不返回时，整体启动在上限内失败 6ms
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > 正常 launch 透传连接 0ms
+ ✓ tests/scripts/e2e/isolation.test.ts > SDK 启动与致命失败退出 > 仍有活动句柄时，致命失败日志输出后进程必须以 1 退出 1027ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 第一次探活通过就复用该连接，不触发关闭或重试 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 失败连接关闭完成后才能启动第二个连接，保留第一次失败 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 关闭失败停止重试，不让新窗口和旧关闭命令重叠 1ms
+ ✓ tests/scripts/e2e/isolation.test.ts > 探活失败后的有界重连 > 两次探活都失败时关闭两份连接并停止，没有第三次重试 0ms
+
+ Test Files  3 passed (3)
+      Tests  32 passed (32)
+   Start at  20:14:53
+   Duration  1.14s (transform 68ms, setup 0ms, import 89ms, tests 1.05s, environment 0ms)
+

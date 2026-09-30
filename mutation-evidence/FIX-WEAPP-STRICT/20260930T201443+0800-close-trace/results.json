@@ -1,0 +1,53 @@
+{
+  "command": [
+    "node",
+    "/Users/yang/Desktop/Projects/emab/weapp/node_modules/vitest/vitest.mjs",
+    "run",
+    "--reporter=verbose",
+    "tests/scripts/e2e/isolation.test.ts",
+    "tests/scripts/e2e/lifecycle.test.ts",
+    "tests/scripts/e2e/artifacts.test.ts"
+  ],
+  "cwd": "/tmp/weapp-close-trace-mutations-20260930T201443+0800",
+  "results": [
+    {
+      "label": "baseline",
+      "exit": 0
+    },
+    {
+      "label": "sdk-close-overlap",
+      "exit": 1,
+      "target": "所有关闭入口先断本地，再关闭窗口，禁止 SDK close"
+    },
+    {
+      "label": "cli-before-disconnect",
+      "exit": 1,
+      "target": "关闭窗口失败前已断本地传输，错误仍向上传递"
+    },
+    {
+      "label": "ignore-close-failure",
+      "exit": 1,
+      "target": "关闭失败停止重试，不让新窗口和旧关闭命令重叠"
+    },
+    {
+      "label": "unexpected-as-expected",
+      "exit": 1,
+      "target": "无本地关闭意图的 WebSocket 断连记录为 unexpected，保留会话与关闭码"
+    },
+    {
+      "label": "dead-observation-available",
+      "exit": 1,
+      "target": "live 读取失败仍保留原失败、断言和 Node 侧生命周期，明确标记观测不可用"
+    },
+    {
+      "label": "dead-assertions-reset",
+      "exit": 1,
+      "target": "live 读取失败仍保留原失败、断言和 Node 侧生命周期，明确标记观测不可用"
+    },
+    {
+      "label": "restored",
+      "exit": 0
+    }
+  ],
+  "restoredAndSharedTreeShaMatch": true
+}

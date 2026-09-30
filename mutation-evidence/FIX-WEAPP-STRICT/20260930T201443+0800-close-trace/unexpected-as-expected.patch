@@ -1,0 +1,11 @@
+--- a/scripts/e2e/lifecycle.mjs
++++ b/scripts/e2e/lifecycle.mjs
+@@ -68,7 +68,7 @@
+         record('transport-close', {
+           session,
+           code: Number.isInteger(code) ? code : null,
+-          expected: initiator !== 'unknown',
++          expected: true,
+           initiator
+         })
+       )

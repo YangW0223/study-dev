@@ -1,0 +1,258 @@
+$ node scripts/e2e/run.mjs -- --only=14,15,13 --strict
+[E2E] 截图目录：/tmp/weapp-close-trace-sequence-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/tmp/weapp-strict-stable-dist｜场景=3 个
+[E2E] 生命周期日志：/tmp/weapp-close-trace-sequence-shots/lifecycle.jsonl
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1184979 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/tmp/weapp-close-trace-sequence-shots/calibration.json
+[E2E] 执行策略：每个场景使用独立 IDE 会话，场景内降级仍记严格缺口
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 14-module-stream-end 模块练习题库不足的正常收卷
+  [1] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ✓ 课程详情已加载 .chapter-accordion__chapter-header（33 个）
+  [2] 找模块练习 tab#0 .course-stage-tabs__stage
+  [3] 进入第一个模块 .module-practice-panel__item
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 模块取题 SSE 已建立 GET URL 含 /module_question/
+  · ✓ 首组 5 题全部来自 mock 推流（本场景只验前端收卷判定，不验后端会下发这条事件）
+  · ✓ 第 1 题就绪 .exercise-question（1 个）
+  [4] 第 1 题选 A .exercise-question__option
+  · ✓ 第 1 题出解析面板 .exercise-answer（1 个）
+  · ✓ 一次作答只产生一次逐题提交
+  [5] 第 1 题连点继续#1 .exercise-container__immediate-button
+  [6] 第 1 题连点继续#2 .exercise-container__immediate-button
+  [7] 第 1 题连点继续#3 .exercise-container__immediate-button
+  · ✓ 连点「继续」三次不额外产生提交
+  · ✓ 连点后仍停在某一题的作答态 .exercise-question（1 个）
+  · ✓ 第 2 题就绪 .exercise-question（1 个）
+  [8] 第 2 题选 A .exercise-question__option
+  · ✓ 第 2 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 2 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 2 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  · ✓ 连点后这一次作答在 /module_question 上留下了可归因的提交（读到 0 条就没法判落在第几题）
+  · ✓ 连点三次只推进 1 题：第三下之后答的仍是第 2 题（e2e-end-a2）
+  [9] 点继续进入第 3 题 .exercise-container__immediate-button
+  · ✓ 第 3 题就绪 .exercise-question（1 个）
+  [10] 第 3 题选 A .exercise-question__option
+  · ✓ 第 3 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 3 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 3 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [11] 点继续进入第 4 题 .exercise-container__immediate-button
+  · ✓ 第 4 题就绪 .exercise-question（1 个）
+  [12] 第 4 题选 A .exercise-question__option
+  · ✓ 第 4 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 4 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 4 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [13] 点继续进入第 5 题 .exercise-container__immediate-button
+  · ✓ 第 5 题就绪 .exercise-question（1 个）
+  [14] 第 5 题选 A .exercise-question__option
+  · ✓ 第 5 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 5 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 5 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [15] 末题点「继续」收卷 .exercise-container__immediate-button
+  · ✓ 组末只点一次就直接进本次报告（BF-004） subpackages/learn/pages/report/index
+  · ✓ 收卷前后共只提交一次汇总（作答 5 题，补点时按钮已随页面离开）
+  · ✓ 正常收卷不停在「正在加载下一组题目」 .exercise-container__group-loading（0 个）
+  · ✓ 收卷后落到本次练习报告 subpackages/learn/pages/report/index
+  · ✓ 走位覆盖到整组 5 题（实际作答 5）—— 少于这个数就是连点把题跳了
+  · ✓ 报告是整组 5/5：BF-010 未修时这里是 answered=3（跳过的两题不进分母，正确率反而虚高） scope、total、answered、correct
+  · ✓ 「当前题目不足，练习提前结束」提示恰好一次
+  · ✓ 模块逐题记账本轮记到了作答题的 id（5 个）—— 一个都没有时「提交没丢」就是空话，那是场景自己的记账缺口，不给它判过
+  · ✓ 模块逐题记账的题目 id 读得到（发出 5 次、可归因 5 次）—— 一次都读不到就得把 /module_question 加进 allowParams，否则行级归因无从建立
+  · ✓ 模块逐题记账没有非 2xx 收场的提交（失败 0 次：；客户端断流不得冒成业务接口异常，见 BF-008）
+  · ✓ 模块逐题记账至少有一题以 2xx 落库（作答 5 题、发出 5 次、落库 5 次：取消 0、在途 0）—— 只发出不算核对过
+  · ✓ 模块逐题记账每题都提交过（缺 ，本轮提交到的 id：e2e-end-a1、e2e-end-a2、e2e-end-a3、e2e-end-a4、e2e-end-a5）
+  · ✓ 模块逐题记账没有同一题重复提交（重复：）
+  · ✓ 模块逐题记账没有答过之外的提交（多出：）
+  · 模块逐题记账：5 题各一次，全部 2xx
+  · ✓ 单题做题记录本轮记到了作答题的 id（5 个）—— 一个都没有时「提交没丢」就是空话，那是场景自己的记账缺口，不给它判过
+  · ✓ 单题做题记录的题目 id 读得到（发出 5 次、可归因 5 次）—— 一次都读不到就得把 /do_question 加进 allowParams，否则行级归因无从建立
+  · ✓ 单题做题记录没有非 2xx 收场的提交（失败 0 次：；客户端断流不得冒成业务接口异常，见 BF-008）
+  · ✓ 单题做题记录至少有一题以 2xx 落库（作答 5 题、发出 5 次、落库 5 次：取消 0、在途 0）—— 只发出不算核对过
+  · ✓ 单题做题记录每题都提交过（缺 ，本轮提交到的 id：e2e-end-a1、e2e-end-a2、e2e-end-a3、e2e-end-a4、e2e-end-a5）
+  · ✓ 单题做题记录没有同一题重复提交（重复：）
+  · ✓ 单题做题记录没有答过之外的提交（多出：）
+  · 单题做题记录：5 题各一次，全部 2xx
+  · 截图 stream-end
+[E2E] ✓ 14-module-stream-end 通过（48 条断言、17.1s）
+[E2E] 场景隔离：关闭上一场景的 IDE 窗口，重新连接
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1201126 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/tmp/weapp-close-trace-sequence-shots/calibration.json
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 15-module-offline 模块练习取题流中途断网
+  [1] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ✓ 课程详情已加载 .chapter-accordion__chapter-header（33 个）
+  [2] 找模块练习 tab#0 .course-stage-tabs__stage
+  [3] 进入第一个模块 .module-practice-panel__item
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 模块取题 SSE 已建立 GET URL 含 /module_question/
+  · ✓ 首组 5 题来自 mock 推流，断网由 endWith 注入（本场景不验后端真会断）
+  · ✓ 「取题连接已断开，已加载题目可继续作答或提前交卷」提示恰好一次
+  · ✓ 断流后不渲染带重试入口的错误态（那是"一题都没推到"才该出现的） .exercise-page__error（0 个）
+  · ✓ 断流后题面保留，用户不会丢已看到的题 .exercise-question（1 个）
+  · ✓ 取题流在观测记录里落成 failed（settled + 无状态码的失败）
+  · ✓ 第 1 题就绪 .exercise-question（1 个）
+  [4] 第 1 题选 A .exercise-question__option
+  · ✓ 第 1 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 1 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 1 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [5] 点继续进入第 2 题 .exercise-container__immediate-button
+  · ✓ 第 2 题就绪 .exercise-question（1 个）
+  [6] 第 2 题选 A .exercise-question__option
+  · ✓ 第 2 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 2 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 2 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [7] 点继续进入第 3 题 .exercise-container__immediate-button
+  · ✓ 第 3 题就绪 .exercise-question（1 个）
+  [8] 第 3 题选 A .exercise-question__option
+  · ✓ 第 3 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 3 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 3 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [9] 点继续进入第 4 题 .exercise-container__immediate-button
+  · ✓ 第 4 题就绪 .exercise-question（1 个）
+  [10] 第 4 题选 A .exercise-question__option
+  · ✓ 第 4 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 4 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 4 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [11] 点继续进入第 5 题 .exercise-container__immediate-button
+  · ✓ 第 5 题就绪 .exercise-question（1 个）
+  [12] 第 5 题选 A .exercise-question__option
+  · ✓ 第 5 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 5 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 5 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  · ✓ 断流后的逐题提交本轮记到了作答题的 id（5 个）—— 一个都没有时「提交没丢」就是空话，那是场景自己的记账缺口，不给它判过
+  · ✓ 断流后的逐题提交的题目 id 读得到（发出 5 次、可归因 5 次）—— 一次都读不到就得把 /module_question 加进 allowParams，否则行级归因无从建立
+  · ✓ 断流后的逐题提交没有非 2xx 收场的提交（失败 0 次：；客户端断流不得冒成业务接口异常，见 BF-008）
+  · ✓ 断流后的逐题提交至少有一题以 2xx 落库（作答 5 题、发出 5 次、落库 5 次：取消 0、在途 0）—— 只发出不算核对过
+  · ✓ 断流后的逐题提交每题都提交过（缺 ，本轮提交到的 id：e2e-offline-a1、e2e-offline-a2、e2e-offline-a3、e2e-offline-a4、e2e-offline-a5）
+  · ✓ 断流后的逐题提交没有同一题重复提交（重复：）
+  · ✓ 断流后的逐题提交没有答过之外的提交（多出：）
+  · 断流后的逐题提交：5 题各一次，全部 2xx
+  [13] 组末点底部按钮（断流后应为「查看报告」） .exercise-container__immediate-button
+  · ✓ 断流收卷直接进本次报告（BF-030：不再掉回第 1 题回顾态） subpackages/learn/pages/report/index
+  · ✓ 断流收卷只提交一次汇总
+  · 截图 offline-finish
+  [14] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ⚠ 降级执行 automator 导航未生效（BF-009 路由回调丢失）（改用页面内 wx.reLaunch｜页面内 reLaunch 回调 success:reLaunch:ok｜观测项 modal、dialog、nav、request、chunk、error）
+  · ✓ 课程详情已加载 .chapter-accordion__chapter-header（33 个）
+  [15] 找模块练习 tab#0 .course-stage-tabs__stage
+  [16] 进入第一个模块 .module-practice-panel__item
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 模块取题 SSE 已建立 GET URL 含 /module_question/
+  · ✓ 第二子流程重新拿到首组 5 题（换 id 前缀，避免与 ①~⑤ 的提交混账）
+  · ✓ 第 1 题就绪 .exercise-question（1 个）
+  [17] 第 1 题选 A .exercise-question__option
+  · ✓ 第 1 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 1 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 1 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [18] 第二子流程点继续进入第 2 题 .exercise-container__immediate-button
+  · ✓ 第 2 题就绪 .exercise-question（1 个）
+  [19] 第 2 题选 A .exercise-question__option
+  · ✓ 第 2 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 2 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 2 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [20] 第二子流程点继续进入第 3 题 .exercise-container__immediate-button
+  · ✓ 第 3 题就绪 .exercise-question（1 个）
+  [21] 第 3 题选 A .exercise-question__option
+  · ✓ 第 3 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 3 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 3 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [22] 第二子流程点继续进入第 4 题 .exercise-container__immediate-button
+  · ✓ 第 4 题就绪 .exercise-question（1 个）
+  [23] 第 4 题选 A .exercise-question__option
+  · ✓ 第 4 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 4 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 4 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  [24] 第二子流程点继续进入第 5 题 .exercise-container__immediate-button
+  · ✓ 第 5 题就绪 .exercise-question（1 个）
+  [25] 第 5 题选 A .exercise-question__option
+  · ✓ 第 5 题出解析面板 .exercise-answer（1 个）
+  · ✓ 第 5 题正确项标记唯一 .exercise-answer__option.is-correct（1 个）
+  · ✓ 第 5 题没有错误答案行（=答对） .exercise-answer__wrong（0 个）
+  · ✓ 两个子流程合计的逐题提交本轮记到了作答题的 id（10 个）—— 一个都没有时「提交没丢」就是空话，那是场景自己的记账缺口，不给它判过
+  · ✓ 两个子流程合计的逐题提交的题目 id 读得到（发出 10 次、可归因 10 次）—— 一次都读不到就得把 /module_question 加进 allowParams，否则行级归因无从建立
+  · ✓ 两个子流程合计的逐题提交没有非 2xx 收场的提交（失败 0 次：；客户端断流不得冒成业务接口异常，见 BF-008）
+  · ✓ 两个子流程合计的逐题提交至少有一题以 2xx 落库（作答 10 题、发出 10 次、落库 10 次：取消 0、在途 0）—— 只发出不算核对过
+  · ✓ 两个子流程合计的逐题提交每题都提交过（缺 ，本轮提交到的 id：e2e-offline-a1、e2e-offline-a2、e2e-offline-a3、e2e-offline-a4、e2e-offline-a5、e2e-offline-b1、e2e-offline-b2、e2e-offline-b3、e2e-offline-b4、e2e-offline-b5）
+  · ✓ 两个子流程合计的逐题提交没有同一题重复提交（重复：）
+  · ✓ 两个子流程合计的逐题提交没有答过之外的提交（多出：）
+  · 两个子流程合计的逐题提交：10 题各一次，全部 2xx
+  [26] 第二子流程组末点「继续」 .exercise-container__immediate-button
+  · ✓ 等待态期间不该收卷（真收卷说明流被提前判结束，后面的断言就空转了）
+  · ✓ 补包命中那条还在跑的模块流（0 就是没送达，后面不用看）
+  · ✓ 组末点「继续」之后才断流：收卷要直接进报告（BF-030 ①） subpackages/learn/pages/report/index
+  · ✓ 第二子流程只提交一次汇总
+  · 截图 offline-finish-after-continue
+[E2E] ✓ 15-module-offline 通过（72 条断言、44.3s）
+[E2E] 场景隔离：关闭上一场景的 IDE 窗口，重新连接
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1201126 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/tmp/weapp-close-trace-sequence-shots/calibration.json
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 13-request-fault 取题网络失败归因
+  [1] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ✓ 课程详情已加载（第一腿） .chapter-accordion__chapter-header（33 个）
+  [2] 找专项练习 tab（第一腿）#0 .course-stage-tabs__stage
+  [3] 找专项练习 tab（第一腿）#1 .course-stage-tabs__stage#1
+  · ✓ 专项面板已列出条目（第一腿） .special-practice-panel__option（7 个）
+  [4] 进入第一组专项 .special-practice-panel__option
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 取题网络失败被判成 error（页面看起来和没题一模一样）
+  · ✓ 页面确实渲染成「暂无题目」样式：DOM 分不清故障与空态
+  · ✓ 失败请求已 settle（不是「还没回来」）
+  · ✓ 观测记录把该请求分类为 failed
+  · 截图 fault-landing
+  [5] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ⚠ 降级执行 automator 导航未生效（BF-009 路由回调丢失）（改用页面内 wx.reLaunch｜页面内 reLaunch 回调 success:reLaunch:ok｜观测项 modal、dialog、nav、request、chunk、error）
+  · ✓ 课程详情已加载（第二腿） .chapter-accordion__chapter-header（33 个）
+  [6] 找专项练习 tab（第二腿）#0 .course-stage-tabs__stage
+  [7] 找专项练习 tab（第二腿）#1 .course-stage-tabs__stage#1
+  · ✓ 专项面板已列出条目（第二腿） .special-practice-panel__option（7 个）
+  [8] 第二腿：重进第一组专项 .special-practice-panel__option
+  · ✓ 再次落地练习页 subpackages/learn/pages/exercise/index
+  · ✓ 重进后发出了新的取题请求（按 seq 圈定本轮）
+  · ✓ 取题被 500 规则劫持（mock 装在 names 之后，没被抢消耗）
+  · ✓ 500 响应已 settle
+  · ✓ 观测记录留住了 HTTP 状态码本身：非 2xx 的失败形态在真实运行里走过一遍
+  · ✓ requestOutcome 把 500 分类为 failed
+  · ✓ 500 不被 isEmptyBankFailure 翻成 DATA
+  · ✓ 500 同样渲染成「暂无题目」：一次性取题没有错误态，归因只能靠观测记录
+  · ✓ HTTP 500 按观测记录判成 error 而不是 empty
+  · 截图 fault-500
+[E2E] ✓ 13-request-fault 通过（18 条断言、34.9s）
+
+[E2E] ===== 结果汇总 =====
+✓ 14-module-stream-end   模块练习题库不足的正常收卷      48 条断言｜截图 0 张
+✓ 15-module-offline      模块练习取题流中途断网        72 条断言｜截图 0 张｜未全覆盖 1 项
+      · ⚠ 降级执行：automator 导航未生效（BF-009 路由回调丢失）（改用页面内 wx.reLaunch｜页面内 reLaunch 回调 success:reLaunch:ok｜观测项 modal、dialog、nav、request、chunk、error）
+✓ 13-request-fault       取题网络失败归因           18 条断言｜截图 0 张｜未全覆盖 1 项
+      · ⚠ 降级执行：automator 导航未生效（BF-009 路由回调丢失）（改用页面内 wx.reLaunch｜页面内 reLaunch 回调 success:reLaunch:ok｜观测项 modal、dialog、nav、request、chunk、error）
+[E2E] 合计 3：通过 3｜失败 0｜数据不足 0｜有缺口 2 个场景｜断言 138 条（各场景之和，不含登录前置）
+[E2E] ✗ 严格验收（--strict）未过：2 个场景存在数据不足 / 空转 / 降级执行 / 断言数异常
+[E2E] 通过仅代表开发者工具模拟环境通过，不替代真机回归
+[ELIFECYCLE] Command failed with exit code 1.

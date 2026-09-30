@@ -1,0 +1,119 @@
+{
+  "format": "derived from preserved runner text, not runner-native JSON",
+  "source": "logs/weapp-strict-resume-full.log",
+  "scenarios": [
+    {
+      "id": "01-auth-guard",
+      "status": "pass",
+      "assertions": 9
+    },
+    {
+      "id": "02-course-navigation",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "21-two-layer-chapter",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "22-graph-section-focus",
+      "status": "pass",
+      "assertions": 5
+    },
+    {
+      "id": "17-preflight-session",
+      "status": "pass",
+      "assertions": 19
+    },
+    {
+      "id": "03-module-practice",
+      "status": "pass",
+      "assertions": 59
+    },
+    {
+      "id": "04-mistake-book",
+      "status": "pass",
+      "assertions": 15
+    },
+    {
+      "id": "05-favorites",
+      "status": "pass",
+      "assertions": 13
+    },
+    {
+      "id": "06-practice-modes",
+      "status": "pass",
+      "assertions": 27
+    },
+    {
+      "id": "07-mastery-regression",
+      "status": "pass",
+      "assertions": 53
+    },
+    {
+      "id": "08-module-unanswered",
+      "status": "pass",
+      "assertions": 27
+    },
+    {
+      "id": "10-module-group-end",
+      "status": "pass",
+      "assertions": 35
+    },
+    {
+      "id": "11-module-stream",
+      "status": "pass",
+      "assertions": 28
+    },
+    {
+      "id": "12-module-all-wrong",
+      "status": "pass",
+      "assertions": 48
+    },
+    {
+      "id": "14-module-stream-end",
+      "status": "pass",
+      "assertions": 48
+    },
+    {
+      "id": "15-module-offline",
+      "status": "fail",
+      "assertions": 37
+    },
+    {
+      "id": "16-module-session-replaced",
+      "status": "pass",
+      "assertions": 41
+    },
+    {
+      "id": "18-module-replaced-mid-group",
+      "status": "pass",
+      "assertions": 31
+    },
+    {
+      "id": "19-module-replaced-with-next-group",
+      "status": "pass",
+      "assertions": 51
+    },
+    {
+      "id": "23-module-skip-group-continues",
+      "status": "pass",
+      "assertions": 49
+    },
+    {
+      "id": "09-report-advice",
+      "status": "pass",
+      "assertions": 6
+    },
+    {
+      "id": "13-request-fault",
+      "status": "pass",
+      "assertions": 18
+    }
+  ],
+  "passedAssertions": 602,
+  "failedAssertionsBeforeInterruption": 37,
+  "verdict": "strict failed; no concatenation with targeted runs"
+}

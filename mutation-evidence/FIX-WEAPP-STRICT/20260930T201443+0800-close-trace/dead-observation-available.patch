@@ -1,0 +1,11 @@
+--- a/scripts/e2e/artifacts.mjs
++++ b/scripts/e2e/artifacts.mjs
+@@ -125,7 +125,7 @@
+     return buildFailureArtifact({
+       ...input,
+       lifecycle,
+-      observationAvailable: false,
++      observationAvailable: true,
+       diagnosis: [...(input.diagnosis ?? []), `live 观测不可用：${error.message}`]
+     })
+   }

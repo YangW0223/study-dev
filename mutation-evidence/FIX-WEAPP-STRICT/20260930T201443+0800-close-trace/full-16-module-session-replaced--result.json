@@ -1,0 +1,745 @@
+{
+  "scenario": {
+    "id": "16-module-session-replaced",
+    "name": "模块练习旧连接被顶替"
+  },
+  "at": "2026-09-30T12:30:30.745Z",
+  "status": "fail",
+  "message": "点击失败：.exercise-container__immediate-button 没有第 1 个可定位节点（命中 0 个）",
+  "assertions": 30,
+  "warnings": [],
+  "degradations": [],
+  "degradationFamilyCounts": {},
+  "evidenceGaps": [],
+  "diagnosis": [
+    "会话生命周期 {\"seq\":187,\"at\":\"2026-09-30T12:29:57.100Z\",\"stage\":\"isolation\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"cli-close-result\",\"session\":\"session-18\",\"outcome\":\"success\"}",
+    "会话生命周期 {\"seq\":188,\"at\":\"2026-09-30T12:29:57.100Z\",\"stage\":\"isolation\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"transport-close\",\"session\":\"session-18\",\"code\":1000,\"expected\":true,\"initiator\":\"local-disconnect\"}",
+    "会话生命周期 {\"seq\":189,\"at\":\"2026-09-30T12:30:01.102Z\",\"stage\":\"launch\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":190,\"at\":\"2026-09-30T12:30:09.220Z\",\"stage\":\"launch\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"connected\",\"session\":\"session-19\"}",
+    "会话生命周期 {\"seq\":191,\"at\":\"2026-09-30T12:30:09.252Z\",\"stage\":\"calibration\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":192,\"at\":\"2026-09-30T12:30:13.660Z\",\"stage\":\"bootstrap\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":193,\"at\":\"2026-09-30T12:30:13.686Z\",\"stage\":\"scenario\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":194,\"at\":\"2026-09-30T12:30:13.703Z\",\"stage\":\"scenario\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "当前页面 subpackages/learn/pages/report/index",
+    "页面栈 subpackages/learn/pages/detail/index > subpackages/learn/pages/exercise/index > subpackages/learn/pages/report/index",
+    "页面内导航 3 次：reLaunch(/subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6→success:reLaunch:ok)、navigateTo(/subpackages/learn/pages/exercise/index?type=module&courseCode=math&chapterId=1&title=%E6%95%B4%E6%95%B0%E3%80%81%E5%88%86%E6%95%B0%E3%80%81%E5%B0%8F%E6%95%B0%E3%80%81%E7%99%BE%E5%88%86%E6%95%B0→success:navigateTo:ok/complete:navigateTo:ok)、navigateTo(/subpackages/learn/pages/report/index?scope=attempt&attemptId=attempt-1790771430421-7copq4&title=%E6%95%B4%E6%95%B0%E3%80%81%E5%88%86%E6%95%B0%E3%80%81%E5%B0%8F%E6%95%B0%E3%80%81%E7%99%BE%E5%88%86%E6%95%B0&total=5&correct=5&answered=5&courseCode=math→无回调)",
+    "原生弹窗 2 次：showLoading(正在保存结果→shown)、hideLoading(→shown)",
+    "最近请求：POST /do_question → 200⌁mock | POST /do_question → 200⌁mock | POST /do_question → 200⌁mock | POST /do_question → 200⌁mock | POST /do_question_result → 200⌁mock | POST /do_question_result/ai_advice → pending",
+    "SSE 事件序列：one_group → session_replaced"
+  ],
+  "observationAvailable": true,
+  "lifecycle": [
+    {
+      "seq": 135,
+      "at": "2026-09-30T12:26:41.828Z",
+      "stage": "isolation",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 136,
+      "at": "2026-09-30T12:26:41.829Z",
+      "stage": "isolation",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-13"
+    },
+    {
+      "seq": 137,
+      "at": "2026-09-30T12:26:41.829Z",
+      "stage": "isolation",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-13"
+    },
+    {
+      "seq": 138,
+      "at": "2026-09-30T12:26:42.002Z",
+      "stage": "isolation",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-13",
+      "outcome": "success"
+    },
+    {
+      "seq": 139,
+      "at": "2026-09-30T12:26:42.002Z",
+      "stage": "isolation",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-13",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 140,
+      "at": "2026-09-30T12:26:46.004Z",
+      "stage": "launch",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 141,
+      "at": "2026-09-30T12:26:54.134Z",
+      "stage": "launch",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-14"
+    },
+    {
+      "seq": 142,
+      "at": "2026-09-30T12:26:54.168Z",
+      "stage": "calibration",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 143,
+      "at": "2026-09-30T12:26:58.557Z",
+      "stage": "bootstrap",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 144,
+      "at": "2026-09-30T12:26:58.585Z",
+      "stage": "scenario",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 145,
+      "at": "2026-09-30T12:26:58.595Z",
+      "stage": "scenario",
+      "scenario": "11-module-stream",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 146,
+      "at": "2026-09-30T12:27:13.255Z",
+      "stage": "isolation",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 147,
+      "at": "2026-09-30T12:27:13.256Z",
+      "stage": "isolation",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-14"
+    },
+    {
+      "seq": 148,
+      "at": "2026-09-30T12:27:13.257Z",
+      "stage": "isolation",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-14"
+    },
+    {
+      "seq": 149,
+      "at": "2026-09-30T12:27:13.437Z",
+      "stage": "isolation",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-14",
+      "outcome": "success"
+    },
+    {
+      "seq": 150,
+      "at": "2026-09-30T12:27:13.437Z",
+      "stage": "isolation",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-14",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 151,
+      "at": "2026-09-30T12:27:17.438Z",
+      "stage": "launch",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 152,
+      "at": "2026-09-30T12:27:26.457Z",
+      "stage": "launch",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-15"
+    },
+    {
+      "seq": 153,
+      "at": "2026-09-30T12:27:26.490Z",
+      "stage": "calibration",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 154,
+      "at": "2026-09-30T12:27:31.059Z",
+      "stage": "bootstrap",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 155,
+      "at": "2026-09-30T12:27:31.087Z",
+      "stage": "scenario",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 156,
+      "at": "2026-09-30T12:27:31.102Z",
+      "stage": "scenario",
+      "scenario": "12-module-all-wrong",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 157,
+      "at": "2026-09-30T12:27:46.715Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 158,
+      "at": "2026-09-30T12:27:46.716Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-15"
+    },
+    {
+      "seq": 159,
+      "at": "2026-09-30T12:27:46.716Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-15"
+    },
+    {
+      "seq": 160,
+      "at": "2026-09-30T12:27:46.923Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-15",
+      "outcome": "success"
+    },
+    {
+      "seq": 161,
+      "at": "2026-09-30T12:27:46.923Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-15",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 162,
+      "at": "2026-09-30T12:27:50.924Z",
+      "stage": "launch",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 163,
+      "at": "2026-09-30T12:27:59.945Z",
+      "stage": "launch",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-16"
+    },
+    {
+      "seq": 164,
+      "at": "2026-09-30T12:28:00.004Z",
+      "stage": "calibration",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 165,
+      "at": "2026-09-30T12:28:04.586Z",
+      "stage": "bootstrap",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 166,
+      "at": "2026-09-30T12:28:04.624Z",
+      "stage": "scenario",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 167,
+      "at": "2026-09-30T12:28:04.639Z",
+      "stage": "scenario",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 168,
+      "at": "2026-09-30T12:28:22.123Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 169,
+      "at": "2026-09-30T12:28:22.123Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-16"
+    },
+    {
+      "seq": 170,
+      "at": "2026-09-30T12:28:22.123Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-16"
+    },
+    {
+      "seq": 171,
+      "at": "2026-09-30T12:28:22.302Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-16",
+      "outcome": "success"
+    },
+    {
+      "seq": 172,
+      "at": "2026-09-30T12:28:22.303Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-16",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 173,
+      "at": "2026-09-30T12:28:26.304Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 174,
+      "at": "2026-09-30T12:28:34.435Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-17"
+    },
+    {
+      "seq": 175,
+      "at": "2026-09-30T12:28:54.439Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-17"
+    },
+    {
+      "seq": 176,
+      "at": "2026-09-30T12:28:54.440Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-17"
+    },
+    {
+      "seq": 177,
+      "at": "2026-09-30T12:28:54.611Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-17",
+      "outcome": "success"
+    },
+    {
+      "seq": 178,
+      "at": "2026-09-30T12:28:54.612Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-17",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 179,
+      "at": "2026-09-30T12:29:07.857Z",
+      "stage": "launch",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-18"
+    },
+    {
+      "seq": 180,
+      "at": "2026-09-30T12:29:07.886Z",
+      "stage": "calibration",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 181,
+      "at": "2026-09-30T12:29:12.287Z",
+      "stage": "bootstrap",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 182,
+      "at": "2026-09-30T12:29:12.312Z",
+      "stage": "scenario",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 183,
+      "at": "2026-09-30T12:29:12.323Z",
+      "stage": "scenario",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 184,
+      "at": "2026-09-30T12:29:56.918Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 185,
+      "at": "2026-09-30T12:29:56.918Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "local-disconnect",
+      "session": "session-18"
+    },
+    {
+      "seq": 186,
+      "at": "2026-09-30T12:29:56.918Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "cli-close-request",
+      "session": "session-18"
+    },
+    {
+      "seq": 187,
+      "at": "2026-09-30T12:29:57.100Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "cli-close-result",
+      "session": "session-18",
+      "outcome": "success"
+    },
+    {
+      "seq": 188,
+      "at": "2026-09-30T12:29:57.100Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "transport-close",
+      "session": "session-18",
+      "code": 1000,
+      "expected": true,
+      "initiator": "local-disconnect"
+    },
+    {
+      "seq": 189,
+      "at": "2026-09-30T12:30:01.102Z",
+      "stage": "launch",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 190,
+      "at": "2026-09-30T12:30:09.220Z",
+      "stage": "launch",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-19"
+    },
+    {
+      "seq": 191,
+      "at": "2026-09-30T12:30:09.252Z",
+      "stage": "calibration",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 192,
+      "at": "2026-09-30T12:30:13.660Z",
+      "stage": "bootstrap",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 193,
+      "at": "2026-09-30T12:30:13.686Z",
+      "stage": "scenario",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 194,
+      "at": "2026-09-30T12:30:13.703Z",
+      "stage": "scenario",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 4,
+      "method": "GET",
+      "url": "/student/study_stage/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790771414026
+    },
+    {
+      "seq": 5,
+      "method": "GET",
+      "url": "/student/knowledge_tree/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790771414027
+    },
+    {
+      "seq": 6,
+      "method": "GET",
+      "url": "/student/study_stage_notice/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 1,
+      "msg": "AI通知暂不可用，请稍后重试",
+      "mocked": false,
+      "at": 1790771414063
+    },
+    {
+      "seq": 7,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790771421815
+    },
+    {
+      "seq": 8,
+      "method": "GET",
+      "url": "/module_question/1/study_grass",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": null,
+      "msg": null,
+      "mocked": true,
+      "at": 1790771421830
+    },
+    {
+      "seq": 9,
+      "method": "GET",
+      "url": "/question_favorite/status?questionIds=e2e-replaced-a1,e2e-replaced-a2,e2e-replaced-a3,e2e-replaced-a4,e2e-replaced-a5",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790771421840
+    },
+    {
+      "seq": 10,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430413
+    },
+    {
+      "seq": 11,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430413
+    },
+    {
+      "seq": 12,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430414
+    },
+    {
+      "seq": 13,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430414
+    },
+    {
+      "seq": 14,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430414
+    },
+    {
+      "seq": 15,
+      "method": "POST",
+      "url": "/do_question_result",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790771430415
+    },
+    {
+      "seq": 16,
+      "method": "POST",
+      "url": "/do_question_result/ai_advice",
+      "statusCode": null,
+      "settled": false,
+      "errMsg": null,
+      "code": null,
+      "msg": null,
+      "mocked": false,
+      "at": 1790771430590
+    }
+  ],
+  "dialogs": [
+    {
+      "kind": "showLoading",
+      "title": "正在保存结果",
+      "content": null,
+      "action": null,
+      "at": 1790771430402
+    },
+    {
+      "kind": "hideLoading",
+      "title": "",
+      "content": null,
+      "action": null,
+      "at": 1790771430420
+    }
+  ],
+  "sseEvents": [
+    "one_group",
+    "session_replaced"
+  ]
+}

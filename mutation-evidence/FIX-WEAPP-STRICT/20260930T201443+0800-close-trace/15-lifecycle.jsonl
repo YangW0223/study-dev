@@ -1,0 +1,13 @@
+{"seq":1,"at":"2026-09-30T12:07:02.254Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":2,"at":"2026-09-30T12:07:02.256Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":3,"at":"2026-09-30T12:07:13.290Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"connected","session":"session-1"}
+{"seq":4,"at":"2026-09-30T12:07:13.329Z","stage":"calibration","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":5,"at":"2026-09-30T12:07:17.754Z","stage":"isolation","scenario":"15-module-offline","phase":"auth","event":"context"}
+{"seq":6,"at":"2026-09-30T12:07:17.754Z","stage":"bootstrap","scenario":"15-module-offline","phase":"auth","event":"context"}
+{"seq":7,"at":"2026-09-30T12:07:17.781Z","stage":"scenario","scenario":"15-module-offline","phase":"auth","event":"context"}
+{"seq":8,"at":"2026-09-30T12:07:17.793Z","stage":"scenario","scenario":"15-module-offline","phase":"auth","event":"context"}
+{"seq":9,"at":"2026-09-30T12:08:02.168Z","stage":"finish","scenario":"15-module-offline","phase":"auth","event":"context"}
+{"seq":10,"at":"2026-09-30T12:08:02.169Z","stage":"finish","scenario":"15-module-offline","phase":"auth","event":"local-disconnect","session":"session-1"}
+{"seq":11,"at":"2026-09-30T12:08:02.169Z","stage":"finish","scenario":"15-module-offline","phase":"auth","event":"cli-close-request","session":"session-1"}
+{"seq":12,"at":"2026-09-30T12:08:02.349Z","stage":"finish","scenario":"15-module-offline","phase":"auth","event":"cli-close-result","session":"session-1","outcome":"success"}
+{"seq":13,"at":"2026-09-30T12:08:02.350Z","stage":"finish","scenario":"15-module-offline","phase":"auth","event":"transport-close","session":"session-1","code":1000,"expected":true,"initiator":"local-disconnect"}
