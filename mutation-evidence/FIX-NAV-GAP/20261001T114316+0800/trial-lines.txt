@@ -1,0 +1,60 @@
+NAV-GAP-TRIAL trial=600-1 leg=600 gapMs=627 pushed=1 degrade=1 stuck=0 pathAfter=未知
+NAV-GAP-TRIAL trial=600-3 leg=600 gapMs=625 pushed=1 degrade=1 stuck=0 pathAfter=未知
+NAV-GAP-TRIAL batch=gate-1 trial=600-1 leg=600 gapMs=621 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=gate-1 trial=600-2 leg=600 gapMs=623 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=gate-1 trial=600-3 leg=600 gapMs=626 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=gate-2 trial=600-1 leg=600 gapMs=620 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=gate-2 trial=600-2 leg=600 gapMs=625 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=gate-2 trial=600-3 leg=600 gapMs=625 pushed=1 navSettled=0 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL trial=smoke leg=600 gapMs=624 pushed=1 degrade=1 stuck=0 pathAfter=未知
+NAV-GAP-TRIAL batch=smoke2 trial=600-1 leg=600 gapMs=619 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=smoke2 trial=600-2 leg=600 gapMs=622 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=smoke2 trial=600-3 leg=600 gapMs=625 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=1500-1 leg=1500 gapMs=1533 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=1500-2 leg=1500 gapMs=1528 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=1500-3 leg=1500 gapMs=1530 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=1500-1 leg=1500 gapMs=1526 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=1500-2 leg=1500 gapMs=1528 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=1500-3 leg=1500 gapMs=1528 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=21000-1 leg=21000 gapMs=21034 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=21000-2 leg=21000 gapMs=21032 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=21000-3 leg=21000 gapMs=21029 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=21000-1 leg=21000 gapMs=21033 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=21000-2 leg=21000 gapMs=21032 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=21000-3 leg=21000 gapMs=21034 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=3000-1 leg=3000 gapMs=3027 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=3000-2 leg=3000 gapMs=3035 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=3000-3 leg=3000 gapMs=3026 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=3000-1 leg=3000 gapMs=3034 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=3000-2 leg=3000 gapMs=3027 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=3000-3 leg=3000 gapMs=3030 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=600-1 leg=600 gapMs=629 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=600-2 leg=600 gapMs=620 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=600-3 leg=600 gapMs=622 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=600-1 leg=600 gapMs=625 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=600-2 leg=600 gapMs=621 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=600-3 leg=600 gapMs=622 pushed=1 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=6000-1 leg=6000 gapMs=6033 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=6000-2 leg=6000 gapMs=6031 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r1 trial=6000-3 leg=6000 gapMs=6031 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=6000-1 leg=6000 gapMs=6034 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=6000-2 leg=6000 gapMs=6032 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=20261001T0930-r2 trial=6000-3 leg=6000 gapMs=6031 pushed=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1000-1 leg=1000 gapMs=1027 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1000-2 leg=1000 gapMs=1028 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1000-3 leg=1000 gapMs=1029 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1000-1 leg=1000 gapMs=1026 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1000-2 leg=1000 gapMs=1025 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1000-3 leg=1000 gapMs=1029 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1500-1 leg=1500 gapMs=1534 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1500-2 leg=1500 gapMs=1527 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=1500-3 leg=1500 gapMs=1528 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1500-1 leg=1500 gapMs=1531 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1500-2 leg=1500 gapMs=1528 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=1500-3 leg=1500 gapMs=1531 pushed=1 navSettled=1 degrade=0 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=600-1 leg=600 gapMs=622 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=600-2 leg=600 gapMs=621 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r1 trial=600-3 leg=600 gapMs=618 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=600-1 leg=600 gapMs=633 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=600-2 leg=600 gapMs=622 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-
+NAV-GAP-TRIAL batch=settle-20261001-r2 trial=600-3 leg=600 gapMs=623 pushed=1 navSettled=0 degrade=1 stuck=0 invalid=-

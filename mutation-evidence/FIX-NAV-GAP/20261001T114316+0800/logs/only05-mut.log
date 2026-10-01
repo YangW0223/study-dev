@@ -1,0 +1,43 @@
+$ node scripts/e2e/run.mjs -- --only=05
+[E2E] 截图目录：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=1 个
+[E2E] 生命周期日志：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots/lifecycle.jsonl
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1198765 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots/calibration.json
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 05-favorites 收藏与取消收藏回环
+  [1] 打开 /subpackages/learn/pages/point/index?id=55&title=&courseCode=math
+  [2] 进入知识点练习取题 .point-video-player__btn
+  · ✓ 落地练习页 subpackages/learn/pages/exercise/index
+  · 截图 FAILED-assert
+[E2E] ✗ 05-favorites 失败（1 条断言已过、7.8s）
+      前置清空后本题是未收藏态（新增分支走得到）
+      · 会话生命周期 {"seq":1,"at":"2026-10-01T03:08:13.708Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":2,"at":"2026-10-01T03:08:13.709Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":3,"at":"2026-10-01T03:08:21.738Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"connected","session":"session-1"}
+      · 会话生命周期 {"seq":4,"at":"2026-10-01T03:08:21.779Z","stage":"calibration","scenario":"bootstrap","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":5,"at":"2026-10-01T03:08:26.165Z","stage":"bootstrap","scenario":"bootstrap","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":6,"at":"2026-10-01T03:08:26.198Z","stage":"isolation","scenario":"05-favorites","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":7,"at":"2026-10-01T03:08:26.198Z","stage":"scenario","scenario":"05-favorites","phase":"auth","event":"context"}
+      · 会话生命周期 {"seq":8,"at":"2026-10-01T03:08:26.209Z","stage":"scenario","scenario":"05-favorites","phase":"auth","event":"context"}
+      · 当前页面 subpackages/learn/pages/exercise/index
+      · 页面栈 subpackages/learn/pages/point/index > subpackages/learn/pages/exercise/index
+      · 页面内导航 2 次：reLaunch(/subpackages/learn/pages/point/index?id=55&title=&courseCode=math→success:reLaunch:ok)、navigateTo(/subpackages/learn/pages/exercise/index?type=knowledge&kpId=55&title=%E5%85%AC%E7%BA%A6%E6%95%B0%EF%BC%8C%E5%85%AC%E5%80%8D%E6%95%B0&courseCode=math→success:navigateTo:ok/complete:navigateTo:ok)
+      · 最近请求：GET /student/study_knowledge_point/55 → 200 | GET /student/study_details/55 → 200 | GET /video/urls/55 → 200 | GET /student/knowledge_point_ai_advice/55 → 200 | GET /knowledge_point_question/55 → 200 | GET /question_favorite/status?questionIds=78af29ac-fac3-4b6e-a1b4-cef7fb06e076,ab8ce967-9c8e-4d96-b28b-36d89150fa4f,404633c6-86df-48f6-92b8-d64c16c382fa → 200
+      现场截图：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots/05-favorites--FAILED-assert.png
+      现场已落盘：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots/05-favorites--result.json
+
+[E2E] ===== 结果汇总 =====
+✗ 05-favorites           收藏与取消收藏回环          前置清空后本题是未收藏态（新增分支走得到）
+[E2E] 合计 1：通过 0｜失败 1｜数据不足 0｜有缺口 0 个场景｜断言 0 条（各场景之和，不含登录前置）
+[E2E] 通过仅代表开发者工具模拟环境通过，不替代真机回归
+[ELIFECYCLE] Command failed with exit code 1.
