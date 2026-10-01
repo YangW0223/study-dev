@@ -1,0 +1,12 @@
+{
+  "at": "20261001T121000+0800",
+  "weappHead": "f708947 + 未提交的判定层改动（report.mjs / run.mjs / report.test.ts）",
+  "sha256": {
+    "scripts/e2e/report.mjs": "63f67eeff0d027cf6244dde637340307151b2807855991776adc3b3859e7e1e2",
+    "scripts/e2e/run.mjs": "12a72836de67bf8ec4f5d78882a225c4d95b400374062d4c0b5d7a2bbd649c20",
+    "scripts/e2e/context.mjs": "3cf7dab253d5aa7d33afb9e5f0da70e012e8c6eb9f85e6566a5b9ca64a1f6e7a"
+  },
+  "environment": { "ide": "2.01.2510290", "baseLibrary": "3.17.4", "backend": "dev / 2097", "account": "学员 37", "dist": "../weapp-dist（08:47 起未重建）" },
+  "commands": ["pnpm e2e -- --only=14,15,16,18  × 3 轮（logs/bf042-r1..r3.log）", "pnpm e2e -- --only=14,16（logs/repro14.log，两项全过）", "STUDENT_MOBILE=… pnpm e2e:gate（logs/gate-round-2.log，四项同形状失败）"],
+  "note": "四项 --result.json 是门禁轮的失败现场，含 navigations 与 requests 明细；不含手机号与响应体。"
+}

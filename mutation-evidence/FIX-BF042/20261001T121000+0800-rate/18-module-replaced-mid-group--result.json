@@ -1,0 +1,375 @@
+{
+  "scenario": {
+    "id": "18-module-replaced-mid-group",
+    "name": "模块练习组中被顶替且无后续题的收场"
+  },
+  "at": "2026-10-01T04:04:05.011Z",
+  "status": "fail",
+  "message": "组中顶替后组末只点一次就进入本次报告不符：实际 subpackages/learn/pages/exercise/index｜预期含 learn/pages/report（等待 8000ms）",
+  "assertions": 20,
+  "warnings": [],
+  "degradations": [],
+  "degradationFamilyCounts": {},
+  "evidenceGaps": [
+    "截图 FAILED-assert 未取到：screenshot 超时 30000ms（连接可能已卡死）（不影响本场景结论）"
+  ],
+  "diagnosis": [
+    "会话生命周期 {\"seq\":10,\"at\":\"2026-10-01T04:01:09.553Z\",\"stage\":\"scenario\",\"scenario\":\"15-module-offline\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":11,\"at\":\"2026-10-01T04:01:09.575Z\",\"stage\":\"scenario\",\"scenario\":\"15-module-offline\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":12,\"at\":\"2026-10-01T04:02:18.337Z\",\"stage\":\"isolation\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":13,\"at\":\"2026-10-01T04:02:18.338Z\",\"stage\":\"scenario\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":14,\"at\":\"2026-10-01T04:02:18.354Z\",\"stage\":\"scenario\",\"scenario\":\"16-module-session-replaced\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":15,\"at\":\"2026-10-01T04:03:13.073Z\",\"stage\":\"isolation\",\"scenario\":\"18-module-replaced-mid-group\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":16,\"at\":\"2026-10-01T04:03:13.074Z\",\"stage\":\"scenario\",\"scenario\":\"18-module-replaced-mid-group\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "会话生命周期 {\"seq\":17,\"at\":\"2026-10-01T04:03:13.087Z\",\"stage\":\"scenario\",\"scenario\":\"18-module-replaced-mid-group\",\"phase\":\"auth\",\"event\":\"context\"}",
+    "当前页面 subpackages/learn/pages/exercise/index",
+    "页面栈 subpackages/learn/pages/detail/index > subpackages/learn/pages/exercise/index",
+    "页面内导航 3 次：reLaunch(/subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6→success:reLaunch:ok)、navigateTo(/subpackages/learn/pages/exercise/index?type=module&courseCode=math&chapterId=1&title=%E6%95%B4%E6%95%B0%E3%80%81%E5%88%86%E6%95%B0%E3%80%81%E5%B0%8F%E6%95%B0%E3%80%81%E7%99%BE%E5%88%86%E6%95%B0→fail:navigateTo:fail timeout/complete:navigateTo:fail timeout)、navigateTo(/subpackages/learn/pages/report/index?scope=attempt&attemptId=attempt-1790827406711-pd0io7&title=%E6%95%B4%E6%95%B0%E3%80%81%E5%88%86%E6%95%B0%E3%80%81%E5%B0%8F%E6%95%B0%E3%80%81%E7%99%BE%E5%88%86%E6%95%B0&total=5&correct=2&answered=2&courseCode=math→fail:navigateTo:fail timeout/complete:navigateTo:fail timeout)",
+    "原生弹窗 2 次：showLoading(正在保存结果→shown)、hideLoading(→shown)",
+    "最近请求：GET /question_favorite/status?questionIds=e2e-mid-a1,e2e-mid-a2,e2e-mid-a3,e2e-mid-a4,e2e-mid-a5 → 200 | POST /module_question → 200⌁mock | POST /module_question → 200⌁mock | POST /do_question → 200⌁mock | POST /do_question → 200⌁mock | POST /do_question_result → 200⌁mock",
+    "SSE 事件序列：one_group → session_replaced"
+  ],
+  "observationAvailable": true,
+  "lifecycle": [
+    {
+      "seq": 1,
+      "at": "2026-10-01T03:59:49.092Z",
+      "stage": "launch",
+      "scenario": "bootstrap",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 2,
+      "at": "2026-10-01T03:59:49.092Z",
+      "stage": "launch",
+      "scenario": "bootstrap",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 3,
+      "at": "2026-10-01T03:59:57.127Z",
+      "stage": "launch",
+      "scenario": "bootstrap",
+      "phase": "auth",
+      "event": "connected",
+      "session": "session-1"
+    },
+    {
+      "seq": 4,
+      "at": "2026-10-01T03:59:57.172Z",
+      "stage": "calibration",
+      "scenario": "bootstrap",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 5,
+      "at": "2026-10-01T04:00:16.160Z",
+      "stage": "bootstrap",
+      "scenario": "bootstrap",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 6,
+      "at": "2026-10-01T04:00:16.203Z",
+      "stage": "isolation",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 7,
+      "at": "2026-10-01T04:00:16.204Z",
+      "stage": "scenario",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 8,
+      "at": "2026-10-01T04:00:16.218Z",
+      "stage": "scenario",
+      "scenario": "14-module-stream-end",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 9,
+      "at": "2026-10-01T04:01:09.553Z",
+      "stage": "isolation",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 10,
+      "at": "2026-10-01T04:01:09.553Z",
+      "stage": "scenario",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 11,
+      "at": "2026-10-01T04:01:09.575Z",
+      "stage": "scenario",
+      "scenario": "15-module-offline",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 12,
+      "at": "2026-10-01T04:02:18.337Z",
+      "stage": "isolation",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 13,
+      "at": "2026-10-01T04:02:18.338Z",
+      "stage": "scenario",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 14,
+      "at": "2026-10-01T04:02:18.354Z",
+      "stage": "scenario",
+      "scenario": "16-module-session-replaced",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 15,
+      "at": "2026-10-01T04:03:13.073Z",
+      "stage": "isolation",
+      "scenario": "18-module-replaced-mid-group",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 16,
+      "at": "2026-10-01T04:03:13.074Z",
+      "stage": "scenario",
+      "scenario": "18-module-replaced-mid-group",
+      "phase": "auth",
+      "event": "context"
+    },
+    {
+      "seq": 17,
+      "at": "2026-10-01T04:03:13.087Z",
+      "stage": "scenario",
+      "scenario": "18-module-replaced-mid-group",
+      "phase": "auth",
+      "event": "context"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 50,
+      "method": "GET",
+      "url": "/student/study_stage/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790827393387
+    },
+    {
+      "seq": 51,
+      "method": "GET",
+      "url": "/student/knowledge_tree/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790827393388
+    },
+    {
+      "seq": 52,
+      "method": "GET",
+      "url": "/student/study_stage_notice/math",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790827393447
+    },
+    {
+      "seq": 53,
+      "method": "GET",
+      "url": "/student/current_info",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790827401091
+    },
+    {
+      "seq": 54,
+      "method": "GET",
+      "url": "/module_question/1/study_grass",
+      "statusCode": null,
+      "settled": false,
+      "errMsg": null,
+      "code": null,
+      "msg": null,
+      "mocked": true,
+      "at": 1790827401106
+    },
+    {
+      "seq": 55,
+      "method": "GET",
+      "url": "/question_favorite/status?questionIds=e2e-mid-a1,e2e-mid-a2,e2e-mid-a3,e2e-mid-a4,e2e-mid-a5",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": null,
+      "mocked": false,
+      "at": 1790827401113
+    },
+    {
+      "seq": 56,
+      "method": "POST",
+      "url": "/module_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790827401313
+    },
+    {
+      "seq": 57,
+      "method": "POST",
+      "url": "/module_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790827402597
+    },
+    {
+      "seq": 58,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790827406702
+    },
+    {
+      "seq": 59,
+      "method": "POST",
+      "url": "/do_question",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790827406702
+    },
+    {
+      "seq": 60,
+      "method": "POST",
+      "url": "/do_question_result",
+      "statusCode": 200,
+      "settled": true,
+      "errMsg": "request:ok",
+      "code": 0,
+      "msg": "ok",
+      "mocked": true,
+      "at": 1790827406705
+    }
+  ],
+  "dialogs": [
+    {
+      "kind": "showLoading",
+      "title": "正在保存结果",
+      "content": null,
+      "action": null,
+      "at": 1790827406691
+    },
+    {
+      "kind": "hideLoading",
+      "title": "",
+      "content": null,
+      "action": null,
+      "at": 1790827406711
+    }
+  ],
+  "navigations": [
+    {
+      "action": "reLaunch",
+      "path": "/subpackages/learn/pages/detail/index",
+      "delta": null,
+      "at": 1790827393097,
+      "injected": null,
+      "results": [
+        {
+          "via": "success",
+          "errMsg": "reLaunch:ok"
+        }
+      ]
+    },
+    {
+      "action": "navigateTo",
+      "path": "/subpackages/learn/pages/exercise/index",
+      "delta": null,
+      "at": 1790827400907,
+      "injected": null,
+      "results": [
+        {
+          "via": "fail",
+          "errMsg": "navigateTo:fail timeout"
+        },
+        {
+          "via": "complete",
+          "errMsg": "navigateTo:fail timeout"
+        }
+      ]
+    },
+    {
+      "action": "navigateTo",
+      "path": "/subpackages/learn/pages/report/index",
+      "delta": null,
+      "at": 1790827406713,
+      "injected": null,
+      "results": [
+        {
+          "via": "fail",
+          "errMsg": "navigateTo:fail timeout"
+        },
+        {
+          "via": "complete",
+          "errMsg": "navigateTo:fail timeout"
+        }
+      ]
+    }
+  ],
+  "sseEvents": [
+    "one_group",
+    "session_replaced"
+  ]
+}
