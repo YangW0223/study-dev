@@ -1,0 +1,85 @@
+$ node scripts/e2e/run.mjs -- --only=09 --probe=probes/bf040-remaining-ai-pages.mjs
+[E2E] 截图目录：/tmp/bf043-bf040-shots3
+[E2E] 外挂探针场景：bf040-remaining-ai-pages BF-040 三页真实 AI 正向态与 BF-043 生成时间（不参与常规回归）
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=2 个
+[E2E] 生命周期日志：/tmp/bf043-bf040-shots3/lifecycle.jsonl
+[E2E] 微信开发者工具已连接
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✓ 校准[query] selectorQuery 命中 2 个（via page）、dataset.sid 可读、page.eh 在位
+[E2E] ✓ 校准[screenshot] 截图 1214529 字节
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准预检：通过 5、降级 0、失败 0｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.4
+[E2E] 校准记录：/tmp/bf043-bf040-shots3/calibration.json
+  · 复用已有登录态（/student/current_info 探测通过且账号匹配），跳过登录
+
+[E2E] ▶ 09-report-advice 学习报告 AI 建议重试与跳转
+  [1] 子场景 1：首次请求 500，点重试后恢复
+  [2] 打开 /pages/my/index
+  [3] 点击学习报告入口 .my__menu-item
+  · ✓ 落地学习报告页 subpackages/user/pages/report/index
+  [4] 点击重试 .report__advice-retry
+  · ✓ 重试后建议列表出现 .report__advice-item（1 个）
+  · 截图 advice-retry
+  [5] 子场景 2：点带 action 的建议跳转知识点
+  [6] 点击建议条目 .report__advice-item--clickable
+  · ✓ 落地知识点学习页 subpackages/learn/pages/point/index
+  · ✓ 跳转参数与 mock 的知识点一致 id、courseCode
+  · 截图 advice-jump
+  · ✓ 迟到失败已注入并送达业务回调（via=fail），此时页面已在知识点页
+  · ✓ 无 showToast 跳转失败，请重试
+[E2E] ✓ 09-report-advice 通过（6 条断言、10.5s）
+
+[E2E] ▶ bf040-remaining-ai-pages BF-040 三页真实 AI 正向态与 BF-043 生成时间
+  [1] 阶段通知：学习路径卡片展示真实 AI 通知
+  [2] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6
+  · ✓ 阶段通知 AI 内容已展示 .learning-path-card__notice-text（1 个）
+  · ✓ 阶段通知 不显示 AI 失败态
+  · ✓ 阶段通知 AI 请求已落定
+  · ✓ 阶段通知 AI 请求成功（HTTP 200）
+  · ✓ 阶段通知 AI 响应来自真实后端
+  · ✓ 阶段通知 AI 业务码 0
+  · ✓ 阶段通知 标记为真实生成
+  · ✓ 阶段通知 generatedAt 是秒精度（BF-043）
+  · ✓ 阶段通知 AI 正文非空
+  [3] 阶段通知：reused=true
+  · 截图 stage-notice
+  [4] 错题本：AI 复盘卡片展示真实内容
+  [5] 打开 /subpackages/learn/pages/detail/index?courseCode=math&title=%E6%95%B0%E5%AD%A6&tab=errors
+  · ✓ 错题本 AI 内容已展示 .error-book-panel__ai-content（1 个）
+  · ✓ 错题本 不显示 AI 失败态
+  · ✓ 错题本 AI 请求已落定
+  · ✓ 错题本 AI 请求成功（HTTP 200）
+  · ✓ 错题本 AI 响应来自真实后端
+  · ✓ 错题本 AI 业务码 0
+  · ✓ 错题本 标记为真实生成
+  · ✓ 错题本 generatedAt 是秒精度（BF-043）
+  · ✓ 错题本 AI 正文非空
+  [6] 错题本：reused=true
+  · 截图 error-book-ai
+  [7] 学习报告：服务层两次读取，核对 generatedAt 不再漂秒
+  · ✓ 两次响应 generatedAt 均为秒精度字符串
+  · ✓ 两次响应 generatedAt 逐字相等（BF-043）
+  [8] 学习报告复用读数：reused=true/true
+  [9] 练习报告：按交卷快照读取本节测评 AI 点评
+  [10] 打开 /subpackages/learn/pages/report/index?scope=attempt&attemptId=attempt-1790845135117-pe98mw&title=%E6%95%B4%E6%95%B0%E3%80%81%E5%88%86%E6%95%B0%E3%80%81%E5%B0%8F%E6%95%B0%E3%80%81%E7%99%BE%E5%88%86%E6%95%B0&total=10&correct=7&answered=7&courseCode=math
+  · ✓ 练习报告 AI 内容已展示 .learn-report__ai-content（1 个）
+  · ✓ 练习报告 不显示 AI 失败态
+  · ✓ 练习报告 AI 请求已落定
+  · ✓ 练习报告 AI 请求成功（HTTP 200）
+  · ✓ 练习报告 AI 响应来自真实后端
+  · ✓ 练习报告 AI 业务码 0
+  · ✓ 练习报告 标记为真实生成
+  · ✓ 练习报告 generatedAt 是秒精度（BF-043）
+  · ✓ 练习报告 AI 正文非空
+  [11] 练习报告：reused=true
+  · 截图 learn-report-ai
+[E2E] ✓ bf040-remaining-ai-pages 通过（29 条断言、19.5s）
+
+[E2E] ===== 结果汇总 =====
+✓ 09-report-advice       学习报告 AI 建议重试与跳转    6 条断言｜截图 2 张
+✓ bf040-remaining-ai-pages BF-040 三页真实 AI 正向态与 BF-043 生成时间 29 条断言｜截图 3 张
+[E2E] 合计 2：通过 2｜失败 0｜数据不足 0｜有缺口 0 个场景｜断言 35 条（各场景之和，不含登录前置）
+[E2E] 通过仅代表开发者工具模拟环境通过，不替代真机回归

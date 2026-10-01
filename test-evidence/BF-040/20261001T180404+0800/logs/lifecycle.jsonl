@@ -1,0 +1,16 @@
+{"seq":1,"at":"2026-10-01T10:04:04.932Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":2,"at":"2026-10-01T10:04:04.932Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":3,"at":"2026-10-01T10:04:12.955Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"connected","session":"session-1"}
+{"seq":4,"at":"2026-10-01T10:04:12.993Z","stage":"calibration","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":5,"at":"2026-10-01T10:04:17.348Z","stage":"bootstrap","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":6,"at":"2026-10-01T10:04:17.376Z","stage":"isolation","scenario":"09-report-advice","phase":"auth","event":"context"}
+{"seq":7,"at":"2026-10-01T10:04:17.377Z","stage":"scenario","scenario":"09-report-advice","phase":"auth","event":"context"}
+{"seq":8,"at":"2026-10-01T10:04:17.386Z","stage":"scenario","scenario":"09-report-advice","phase":"auth","event":"context"}
+{"seq":9,"at":"2026-10-01T10:04:27.901Z","stage":"isolation","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"context"}
+{"seq":10,"at":"2026-10-01T10:04:27.901Z","stage":"scenario","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"context"}
+{"seq":11,"at":"2026-10-01T10:04:27.913Z","stage":"scenario","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"context"}
+{"seq":12,"at":"2026-10-01T10:04:47.415Z","stage":"finish","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"context"}
+{"seq":13,"at":"2026-10-01T10:04:47.415Z","stage":"finish","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"local-disconnect","session":"session-1"}
+{"seq":14,"at":"2026-10-01T10:04:47.415Z","stage":"finish","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"cli-close-request","session":"session-1"}
+{"seq":15,"at":"2026-10-01T10:04:47.596Z","stage":"finish","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"cli-close-result","session":"session-1","outcome":"success"}
+{"seq":16,"at":"2026-10-01T10:04:47.597Z","stage":"finish","scenario":"bf040-remaining-ai-pages","phase":"auth","event":"transport-close","session":"session-1","code":1000,"expected":true,"initiator":"local-disconnect"}

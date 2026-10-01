@@ -1,0 +1,14 @@
+5f2a36535b7031b9fe36810f53477aafb693f6b81909788642ca348c2dcbf10e  ./inputs.json
+197c6ce623ba3b892ff77980c23bdc64126b96d99ca75da278abc4b769f9623a  ./logs/calibration-scenario-24.json
+3e25a250cf7c6d1367c90df5c3aca098ce72fedcfcc702adfbd2f2ed3349b3db  ./logs/calibration.json
+c61757f57e567f346db2fd526292624254e028ed15a17588d26d93ed521366f6  ./logs/lifecycle.jsonl
+9eb27c107482438930ef06f1f4a8efb6822d94e77b940ccc36f82be3116675ee  ./logs/page-run1-failed.log
+c042844f5c882f6bfc24fdbc210c9a71e4ba00ca13934efb5b801c8fe647cf0b  ./logs/page-run2.log
+3bea5a6a80d16b5a3dfa9cf1e38f5041ffe053ac3b8262e83d495850b972f27e  ./logs/page-run3.log
+17ef375c2646c88d107fa8585132d1adc89dd55e86da1138afdd6d90fef2560a  ./logs/scenario-09.log
+bc8d52c622b3daf9473d996928433cb88afb8902d5707211fc82baa3a1103321  ./logs/scenario-24.log
+d6c076c3da665345cdef8070acb5e0c36fd466863aaed8f56c1d830faafb694b  ./record.md
+542a66532dd555777671946ee2a25a01469ae5cb17d0c527a390c7679b7f95cd  ./screenshots/bf040-remaining-ai-pages--error-book-ai.png
+7bcb470e185ff3c07d5d049301c55e30d6f5e1585673e2fe406981a1cd24d7a5  ./screenshots/bf040-remaining-ai-pages--learn-report-ai.png
+cd3f5d9c30b4e2593c0ccd7f034fc09bb2c6902096ffb7cef03910dcaf994bf9  ./screenshots/bf040-remaining-ai-pages--stage-notice.png
+3958d67ca3be95c5253fb825b134ac551e96dce8eaa5ced31497d12387482d05  ./scripts/bf040-remaining-ai-pages.mjs

@@ -1,0 +1,58 @@
+{
+  "taken_at_local": "2026-10-01T18:07:00+08:00",
+  "weapp_head": "5081e4a9c81a83c1784f5def0081d27eadad9633",
+  "weapp_dirty_paths": [
+    "?? scripts/e2e/probes/bf040-remaining-ai-pages.mjs"
+  ],
+  "study_head": "e3e1944561f5855ae32eb3886961a1598efdb226",
+  "study_dirty_paths": [
+    "M study-biz/src/main/resources/application-dev.yml"
+  ],
+  "study_dev_head": "6389b24a5a7a5b6862f9f3d2049c69751f45ad7e",
+  "harness_sha256": {
+    "scripts/e2e/run.mjs": "758bdf3c1f696c7af6d9fe3109dbe5a36cfbed13014c943c56394d42273e7916",
+    "scripts/e2e/context.mjs": "6e35cb832d472b485b16edf3b923d3aa39a197b4e91a69a1c7227cbc1e58c6b2",
+    "scripts/e2e/observe.mjs": "026644cd46ca0a2c0bac8f660fa3de1bd3ca8a8968fccc95a9e0a817daf83036",
+    "scripts/e2e/env.mjs": "77515cca947df40c778a26eace2528223c795784d0d82e27860a8d07275a71b7",
+    "scripts/e2e/args.mjs": "d99b2d7fc79a728c49c281c573badd8ab3e9c3e9db31e73d5105d571d14cba26",
+    "scripts/e2e/selectors.mjs": "cc82256140623ce00d765eec71306516d0c9465951f898fb226cf899ed832d3c",
+    "scripts/e2e/entry.mjs": "0361fbea94fd6b17f4b41cfde9ebb053c8c7caecb7a7c0d0b2bc59ef17295f5b",
+    "scripts/e2e/scenarios/09-report-advice.mjs": "f4115eb37ec24735b8df63c6b1ef4b3ffb5378d6a521a0f59c8ee21fc3f15311"
+  },
+  "probe_sha256": "3958d67ca3be95c5253fb825b134ac551e96dce8eaa5ced31497d12387482d05",
+  "commands": [
+    "pnpm e2e -- --check",
+    "STUDENT_MOBILE=<本地测试手机号，不归档> E2E_SHOTS_DIR=/tmp/bf043-bf040-shots pnpm e2e -- --only=09",
+    "... pnpm e2e -- --only=09 --probe=probes/bf040-remaining-ai-pages.mjs  （run1 判据顺序错、run2 通过、run3 加 E2E_SHOTS_ALL=1 复跑留图）"
+  ],
+  "student_id_resolved_from_env_mobile": "33",
+  "backend": {
+    "pid": 64064,
+    "started_local": "2026-10-01T17:30:08+08:00",
+    "port": 2097,
+    "apidocs": "HTTP 200（--check）"
+  },
+  "ai_rows_for_student_33": {
+    "student_study_stage_notice": {
+      "max_generated_at": "2026-10-01 17:57:59",
+      "new_rows_after_18_00": 0
+    },
+    "student_error_book_ai_advice": {
+      "max_generated_at": "2026-10-01 14:53:46",
+      "new_rows_after_18_00": 0
+    },
+    "do_question_result_ai_advice": {
+      "max_generated_at": "2026-10-01 18:02:59",
+      "new_rows_after_18_00": 1
+    },
+    "student_study_report_advice": {
+      "max_generated_at": "2026-10-01 17:32:08",
+      "new_rows_after_18_00": 0
+    }
+  },
+  "pii_scan": {
+    "mobile_shaped_digit_runs_in_logs": "1 处，实为 attemptId 里的 13 位 epoch 毫秒（attempt-1790845135117-pe98mw），不是手机号",
+    "bearer_tokens": 0,
+    "keys": 0
+  }
+}
