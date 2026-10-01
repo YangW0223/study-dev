@@ -1,0 +1,10 @@
+--- /tmp/bf043-mut2/AiClock.java	2026-10-01 14:41:02
++++ /tmp/bf043-mut2/study/study-biz/src/main/java/com/zongdiao/study/biz/common/ai/AiClock.java	2026-10-01 14:41:28
+@@ -18,6 +18,6 @@
+ 
+ 	/** 当前时间，秒精度（亚秒置零）。 */
+ 	public static LocalDateTime nowSecondPrecision() {
+-		return LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
++		return LocalDateTime.now();
+ 	}
+ }

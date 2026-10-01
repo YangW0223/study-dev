@@ -1,0 +1,323 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] study                                                              [pom]
+[INFO] study-common                                                       [pom]
+[INFO] study-common-core                                                  [jar]
+[INFO] study-common-mybatis                                               [jar]
+[INFO] study-common-security                                              [jar]
+[INFO] study-api                                                          [jar]
+[INFO] study-common-xss                                                   [jar]
+[INFO] study-common-captcha                                               [jar]
+[INFO] study-common-ai                                                    [jar]
+[INFO] study-common-service                                               [jar]
+[INFO] study-biz                                                          [jar]
+[INFO] 
+[INFO] -------------------------< com.zongdiao:study >-------------------------
+[INFO] Building study 1.0.0                                              [1/11]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study ---
+[INFO] Generating flattened POM of project com.zongdiao:study:pom:1.0.0...
+[INFO] 
+[INFO] ---------------------< com.zongdiao:study-common >----------------------
+[INFO] Building study-common 1.0.0                                       [2/11]
+[INFO]   from study-common/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common:pom:1.0.0...
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-core >-------------------
+[INFO] Building study-common-core 1.0.0                                  [3/11]
+[INFO]   from study-common/study-common-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-core ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-core:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-mybatis >------------------
+[INFO] Building study-common-mybatis 1.0.0                               [4/11]
+[INFO]   from study-common/study-common-mybatis/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-mybatis ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-mybatis ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-mybatis:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-mybatis ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-mybatis ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-mybatis/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-mybatis ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-mybatis ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-security >-----------------
+[INFO] Building study-common-security 1.0.0                              [5/11]
+[INFO]   from study-common/study-common-security/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-security ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-security ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-security:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-security ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-security ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-security/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-api >-----------------------
+[INFO] Building study-api 1.0.0                                          [6/11]
+[INFO]   from study-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-api ---
+[INFO] Generating flattened POM of project com.zongdiao:study-api:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-common-xss >--------------------
+[INFO] Building study-common-xss 1.0.0                                   [7/11]
+[INFO]   from study-common/study-common-xss/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-xss ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-xss ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-xss:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-xss ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-xss ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-xss/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-xss ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-xss ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-captcha >------------------
+[INFO] Building study-common-captcha 1.0.0                               [8/11]
+[INFO]   from study-common/study-common-captcha/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-captcha ---
+[INFO] Copying 13 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-captcha ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-captcha:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-captcha ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-captcha ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-captcha/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-captcha ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-captcha ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --------------------< com.zongdiao:study-common-ai >--------------------
+[INFO] Building study-common-ai 1.0.0                                    [9/11]
+[INFO]   from study-common/study-common-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-ai ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-ai ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-ai:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-ai ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-ai ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< com.zongdiao:study-common-service >------------------
+[INFO] Building study-common-service 1.0.0                              [10/11]
+[INFO]   from study-common/study-common-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-common-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-common-service ---
+[INFO] Generating flattened POM of project com.zongdiao:study-common-service:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-common-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-common-service ---
+[INFO] skip non existing resourceDirectory /private/tmp/bf043-mut2/study/study-common/study-common-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-common-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-common-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.zongdiao:study-biz >-----------------------
+[INFO] Building study-biz 1.0.0                                         [11/11]
+[INFO]   from study-biz/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-biz ---
+[INFO] Copying 14 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-biz ---
+[INFO] Generating flattened POM of project com.zongdiao:study-biz:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-biz ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 150 source files with javac [debug target 21] to target/classes
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: /private/tmp/bf043-mut2/study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudentInfoServiceImpl.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-biz ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 50 source files with javac [debug target 21] to target/test-classes
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: /private/tmp/bf043-mut2/study/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java使用或覆盖了已过时的 API。
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/test/java/com/zongdiao/study/biz/study/student/service/StudentInfoLoginTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/test/java/com/zongdiao/study/biz/common/strategy/service/impl/ImportQuestionCheckStrategServiceImplTest.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /private/tmp/bf043-mut2/study/study-biz/src/test/java/com/zongdiao/study/biz/common/strategy/service/impl/ImportQuestionCheckStrategServiceImplTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ study-biz ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zongdiao.study.biz.common.ai.AiClockTest
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.022 s <<< FAILURE! -- in com.zongdiao.study.biz.common.ai.AiClockTest
+[ERROR] com.zongdiao.study.biz.common.ai.AiClockTest.产生的时间秒精度且亚秒为零 -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 生成时间必须整秒，否则落库回读会与首次响应差一秒：2026-10-01T14:41:32.378 ==> expected: <0> but was: <378000000>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at com.zongdiao.study.biz.common.ai.AiClockTest.产生的时间秒精度且亚秒为零(AiClockTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zongdiao.study.biz.common.ai.AiGeneratedAtSourceGuardTest
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.015 s <<< FAILURE! -- in com.zongdiao.study.biz.common.ai.AiGeneratedAtSourceGuardTest
+[ERROR] com.zongdiao.study.biz.common.ai.AiGeneratedAtSourceGuardTest.AiClock是唯一出口且截到整秒 -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <0> but was: <400573000>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at com.zongdiao.study.biz.common.ai.AiGeneratedAtSourceGuardTest.AiClock是唯一出口且截到整秒(AiGeneratedAtSourceGuardTest.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AiClockTest.产生的时间秒精度且亚秒为零:24 生成时间必须整秒，否则落库回读会与首次响应差一秒：2026-10-01T14:41:32.378 ==> expected: <0> but was: <378000000>
+[ERROR]   AiGeneratedAtSourceGuardTest.AiClock是唯一出口且截到整秒:79 expected: <0> but was: <400573000>
+[INFO] 
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for study 1.0.0:
+[INFO] 
+[INFO] study .............................................. SUCCESS [  0.086 s]
+[INFO] study-common ....................................... SUCCESS [  0.029 s]
+[INFO] study-common-core .................................. SUCCESS [  0.249 s]
+[INFO] study-common-mybatis ............................... SUCCESS [  0.057 s]
+[INFO] study-common-security .............................. SUCCESS [  0.037 s]
+[INFO] study-api .......................................... SUCCESS [  0.070 s]
+[INFO] study-common-xss ................................... SUCCESS [  0.026 s]
+[INFO] study-common-captcha ............................... SUCCESS [  0.037 s]
+[INFO] study-common-ai .................................... SUCCESS [  0.032 s]
+[INFO] study-common-service ............................... SUCCESS [  0.061 s]
+[INFO] study-biz .......................................... FAILURE [  2.789 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.583 s
+[INFO] Finished at: 2026-10-01T14:41:32+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project study-biz: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/bf043-mut2/study/study-biz/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :study-biz

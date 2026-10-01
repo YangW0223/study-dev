@@ -1,0 +1,23 @@
+HEAD 143d66905827dc353fb8a0eccf23cace8e23a760
+工作树（含本次修复，未提交）:
+ M study-biz/src/main/java/com/zongdiao/study/biz/study/doquestion/service/DoQuestionResultAiAdviceService.java
+ M study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/ErrorBookAiAdviceService.java
+ M study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/KnowledgePointAiAdviceService.java
+ M study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyReportAdviceService.java
+ M study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyStageNoticeService.java
+?? scripts/test-ai-timestamp-mysql.sh
+?? study-biz/logs/2026-09/debug.2026-09-30.0.log.gz
+?? study-biz/logs/2026-09/error.2026-09-30.0.log.gz
+?? study-biz/logs/2026-09/info.2026-09-30.0.log.gz
+?? study-biz/src/main/java/com/zongdiao/study/biz/common/ai/AiClock.java
+?? study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiClockTest.java
+?? study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiGeneratedAtSourceGuardTest.java
+java openjdk version "21.0.12" 2026-07-21 LTS
+mvn Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+9b9043a32e537fcb36e8e6922dfd91b22ac637cff0098d7ea19f0c2b81872111  com/zongdiao/study/biz/common/ai/AiClock.java
+758178768f16c04a25e16cd25aea49b7cd96673f86e2eab280a39e70e26f94b1  com/zongdiao/study/biz/study/student/service/StudyReportAdviceService.java
+901eca892c168c6ada6755588623792829f5516a24baa267ba8f62d9bc68dd0c  com/zongdiao/study/biz/study/student/service/StudyStageNoticeService.java
+9a201f228ec0411c443f03cbf310ba79820590ebab2d0a2074bfed15f4ddbc88  study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiClockTest.java
+d61496d52136ebbacd7c363e5d86ba509f433f32e43bc5227db8e8c57397c87d  study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiGeneratedAtSourceGuardTest.java
+d616db76ac009340067c26a0354fed9c2049145d0c1ad6e04aa7fdf6df29b772  study-biz/src/test/java/com/zongdiao/study/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java
+a7dc45c76cb811d43387622d7042671c26ae4e5475fefdface6f5ea0cc087dc1  scripts/test-ai-timestamp-mysql.sh

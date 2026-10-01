@@ -1,0 +1,11 @@
+--- /tmp/bf043-mut2/StudyStageNoticeService.java	2026-10-01 14:41:02
++++ /tmp/bf043-mut2/study/study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyStageNoticeService.java	2026-10-01 14:42:00
+@@ -98,7 +98,7 @@
+ 				}
+ 
+ 				PersistResult persistResult = persistCurrentNotice(persistedNotice, context,
+-					contextFingerprint, model, notice, AiClock.nowSecondPrecision());
++					contextFingerprint, model, notice, LocalDateTime.now());
+ 				return toVo(persistResult.notice(), context, persistResult.reused());
+ 			});
+ 	}

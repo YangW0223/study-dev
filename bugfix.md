@@ -1722,7 +1722,7 @@ Bugfix
         - **真机未验**：真机上同样没有自然入口能传不存在的 id（图谱/树/报告下发的 id 都在库内），
           要验得靠真机 mock 或脏数据，成本高于这条 P3 的收益。所以本条按
           「**单测 + 变异 + HTTP 实测 + 模拟器页面回归通过；真机未验**」关闭，与 BF-033 同一口径。
-    - [ ] BF-040 [待回归（2026-09-30：重启后五类真实生成通过，两处模拟器页面通过；历史根因未确认，另三页及真机待验）] study / AI 全族：上游把鉴权判 401，五个 AI 接口一律收场成「AI××暂不可用」，历史功能不可用；当前链路恢复（收场形状是对的）
+    - [ ] BF-040 [待回归（2026-09-30 一度通过；**2026-10-01 17:17 实测又回 401 → 17:28 换 key 后 17:32 真实生成恢复**；间歇性未解、历史根因未确认，另三页及真机待验）] study / AI 全族：上游把鉴权判 401，五个 AI 接口一律收场成「AI××暂不可用」，历史功能不可用；当前链路恢复（收场形状是对的）
       - 环境（历史复现）：2026-09-30 macOS 26.7 arm64；dev 后端 java PID 30958（16:34:44 起，`/v3/api-docs` 200）；`study` HEAD `6bd2616`，工作树 clean；日志 `study-biz/logs/error.log`
       - 测试数据（历史日志观察）：不需要 —— 观察对象是服务端到上游的出网调用，与学员数据无关；不记手机号、不记 key
       - 操作步骤：1. 触发任意 AI 接口（知识点建议 / 错题复盘 / 学习建议 / AI 通知 / 错题本建议）；2. 看 `error.log`；3. 看响应
@@ -1741,9 +1741,39 @@ Bugfix
       - 修复记录：历史仅登记。2026-09-30 本轮按用户要求重启 study（PID 24247、dev、api-docs 200），启动已有 Docker 依赖后真实探测；未换 key/供应商/模型，未修改生产代码或 Prompt。未保存旧进程实际加载 key 的指纹，不能断言“重启修好了根因”。
       - 回归结果：2026-09-30 21:33:13–21:34:28 +0800，学员 33 / math / 知识点 55 / 空数据课程 en，五类正向生成、并发锁与异常分支通过；真实冒烟 **11/12、exit=1**，报告复用的 generatedAt 不一致另记 BF-043 / D48，不能写全绿。五类本轮结果均落库、error.log 本轮鉴权异常计数 0。
         学习报告与知识点两处真实后端模拟器页面 **12/12 断言、exit=0**，AI 内容可见且不显示失败态；阶段通知、错题本、练习报告三处页面和真机**待页面回归**，故未关闭。历史 401 根因仍待确认；记录与脱敏原始证据见 [test-evidence/BF-040/20260930T213313+0800/record.md](test-evidence/BF-040/20260930T213313+0800/record.md)。
+      - **2026-10-01 17:17:20–21 重新探测（零成本，未产生任何成功补全）**：dev 后端重启到 PID 5595（15:17:09，`api-docs` 200、重启后新增 ERROR 0 行、`NoSuchMethodError` 0 次）后，
+        用本地 `.env.e2e.local` 的 `STUDENT_MOBILE` 走"Redis 预置验证码 → `POST /student/mobile_login` → 连续两次 `GET /student/study_report_ai_advice`"，
+        两次都回 `code=1`「AI学习建议暂不可用，请稍后重试」；`info.log` 同秒两条
+        `SpringAiRetryAutoConfiguration : Retry error … Error while extracting response for type [OpenAiApi$ChatCompletion]` +
+        `StudyReportAdviceService : 学习报告 AI 建议生成失败，studentId=33` —— 与 09-30 那批 401 是同一形状，两次相隔 479ms（没拿到 completion，故不扣费）。
+        **结论：BF-040 当前仍是不可用状态**，09-30 21:33 那轮的通过是间歇性的；且 `application-dev.yml` 的 mtime 仍是 09-30 16:59、`git diff` 为空、
+        key 指纹与 `6f403ec` 那把同长（35 字符 `sk-`），即**用户口中的新 key 没有落进这个文件**，重启读到的还是旧的那把。
+        本条也据此把"当前链路恢复"从结论降级为"曾恢复、现复现失败"。
+      - **2026-10-01 17:28 换 key → 17:32:08 真实生成恢复**：用户更换 `application-dev.yml:28` 的 `api-key`（我只比指纹：`349e46baa818…` → `5a93c898dd49…`，长度均 35，值不入任何归档），
+        重启到 PID 64064 后首包 `reused=false` 并成功落库，同窗口鉴权失败 0 次、"生成失败/Retry error" 0 次 —— 当前可用性判定为**通**。
+        但**历史根因仍未定**：09-28 21:05 起持续、10-01 14:36–14:57 同 key 还能成功、15:04 与 17:17 又失败，属间歇性；
+        且上游 HTTP 状态码在现有链路里**取不到**（JDK 流式客户端抛 `HttpRetryException: cannot retry due to server authentication, in streaming mode`，
+        异常文本不带码，调日志级别也拿不到），要拿码只能直接拿 key 探一次上游（未获授权，未做）。
+      - **历史根因时间线（2026-10-01 从日志与库里回捞，只读，未再打上游）**：
+        - 鉴权失败形状（`cannot retry due to server authentication` 与 `Error while extracting response for type […ChatCompletion]`）
+          在全部日志（含轮转 `.gz`）里共 **12089 行**，**最早 2026-09-28 21:05:42、最晚 2026-10-01 17:17:21**，
+          中间不间断 —— 也就是说它**跨越了 `6f403ec`（09-29 20:37 换 key）**，换 key 没有改变失败形状。
+        - 但同一把 key **当天仍能成功**：五张 AI 结果表里学员 33 的最新落库时间分别是
+          `do_question_result_ai_advice` 14:36:27 / 14:53:37、`student_error_book_ai_advice` 14:53:46、
+          `student_knowledge_point_ai_advice` 14:54:14–14:56:47、`student_study_stage_notice` 14:55:54、
+          `student_study_report_advice` 14:57:14 —— 全部集中在今日 14:36–14:57，
+          而 15:04 与 17:17 的调用都失败。**所以本条不是"key 彻底失效"，是间歇性鉴权拒绝。**
+        - 拿不到状态码：日志不记上游 HTTP status（我按 `401/403/429/5xx` 与 `< 3位码` 形态在三个日志里全文检索，
+          只命中 Milvus 的 gRPC 噪音），`SpringAiRetryAutoConfiguration` 那行 WARN 只给到包装后的
+          `Error while extracting response…`。要定死是 401、403 还是被网关改写的限流响应，需要一次带状态码的探测（见回归结果里的两个选项）。
+        - 顺带把一条口径钉死（避免以后误读）：五张表的 `generated_at` 在 `information_schema` 里 `datetime_precision = 0`（即 `DATETIME(0)`），
+          库里最新 10 行（含 10-01 14:36–14:57 那批由**修复前**进程 PID 9620 写入的）`microsecond()` 全为 0。
+          这是列精度决定的 —— **库里永远看不到亚秒**，所以"库里是整秒"既不能当"BF-043 没病灶"的证据，也不能当"已修好"的证据。
+          病灶只在响应层面显形：内存值带亚秒 → 首次响应被序列化成舍去小数的秒，复用响应是库值四舍五入后的秒；
+          直接证据仍是 09-30 21:33 冒烟里两次 `generatedAt` 不等（BF-043），以及新 IT 里"首次响应值拿去等值查库必须命中"那条对未截断实现的确定性红。
       - 关联：BF-013（那一族是运行期 `NoSuchMethodError` 造成的 AI 500，形状不同：那是代码类路径问题，本条是出网鉴权被拒）、BF-006、BF-035
 
-    - [ ] BF-043 [已复现（2026-09-30：AI 冒烟报告复用断言失败；待修复）] study / 学习报告 AI 建议：首次生成与复用返回的 generatedAt 不一致
+    - [ ] BF-043 [已复现并修复（2026-10-01：三层判据（护栏两道）+ 五个变异全杀；真实冒烟与页面回归待做，故不关闭）] study / 学习报告 AI 建议：首次生成与复用返回的 generatedAt 不一致
       - 环境：dev / study HEAD 143d669 / PID 24247，沿用 BF-040 的真实模型冒烟；本机 MySQL 秒精度 DATETIME。
       - 测试数据：测试学员 33，math，知识点 55；手机号和 token 不入库。
       - 前置条件：报告指纹/模型/Prompt 版本需要真实新生成，随后相同输入命中复用；纯缓存两连请求不能覆盖首次落库差异。
@@ -1751,10 +1781,61 @@ Bugfix
       - 预期结果：复用同一条建议时 generatedAt 与首次生成响应一致。
       - 实际结果：第二包 code=0、reused=true、generatedAt=2026-09-30 21:33:53，内容有效，但 runner 逐字断“两次响应 .data.generatedAt 不相同”，冒烟 11/12、exit=1。首包正文未独立存档，具体首包时间是当前证据局限。
       - 证据：[test-evidence/BF-040/20260930T213313+0800/record.md](test-evidence/BF-040/20260930T213313+0800/record.md) 的 ai-smoke 原始脱敏日志与 timestamp-repro.json。连接内临时表证明 .900000 入秒精度 DATETIME 会进位，.100000 不进位；合成时间不是该首包原始值。
-      - 定位与影响：P2，疑似时间精度不一致：StudyReportAdviceService 写 LocalDateTime.now() 后直接返回对象，复用从 DATETIME 回读。需要固定时钟 + 持久化回读用例进一步确认；另四类采用相似时间字段，未据此声称都已实测出错。
-      - 修复记录：未改生产、未改断言、未删除 AI 结果强制重跑；已登记 D48。前端本轮未发现缺页面/交互，不新造 E 条目。
-      - 回归结果：待修复。必须覆盖首次新生成→落库→复用，不能靠两次缓存命中关闭；修复后补定向/全量测试、AI 冒烟与相关页面回归。
-      - 关联：BF-040（鉴权当前恢复，本条是独立精度问题）、D48。
+      - 定位与影响：P2，时间精度不一致。2026-10-01 核对源码后把机制补全成三环：
+        ① 五处产生点把同一个 `LocalDateTime.now()`（带亚秒）既交给落库又交给响应 —— `StudyReportAdviceService:131`、
+        `ErrorBookAiAdviceService:152`、`KnowledgePointAiAdviceService:141`、`DoQuestionResultAiAdviceService:116`、
+        `StudyStageNoticeService:101`；② `generated_at` 是 MySQL 秒精度 `DATETIME`，对亚秒是**四舍五入**
+        （`.900000` 进一秒、`.100000` 不进），所以库里值与内存值只在亚秒 ≥ 0.5 时不等；
+        ③ HTTP 序列化也只保留秒（`study-common-core/.../jackson/JavaTimeModule.java:42` 用 `DatePattern.NORM_DATETIME_FORMATTER`
+        即 `yyyy-MM-dd HH:mm:ss`）—— 于是接口上表现为"首次响应 = 内存值舍去小数"对"复用响应 = 库值进位后的秒"，差一秒。
+        **一处归因撤销**（2026-10-01 用户复核指出）：先前推测"覆盖更新时 `WHERE generated_at = ?` 带亚秒会匹配不到已落库行"
+        **不成立** —— `StudyReportAdviceService:227` 取的是 `previousAdvice.getGeneratedAt()`，来自库内回读、本来就是整秒，
+        与本次新生成的内存值不是同一来源。覆盖更新分支改由 IT 里"报告统计变化→走真实 update"那条用例直接验。
+        **实际失败证据只有报告类**，另四类是同形风险，不据此声称已实测出错。
+      - 修复记录（2026-10-01 已实施）：新增 `com.zongdiao.study.biz.common.ai.AiClock.nowSecondPrecision()`
+        （`truncatedTo(SECONDS)`），五处产生点全部改走它；**未改列类型、未加时钟注入口、未改任何响应形状**；
+        未改断言、未删 AI 结果强制重跑；D48 已同步（改为已修复 + 自动化已验证，真冒烟与页面回归仍待做）。
+        约定写进 `../study/AGENTS.md`「AI 结果的 generated_at 必须整秒（BF-043）」。
+      - 自动化验证（2026-10-01，均在隔离副本）：三层判据 —— `AiClockTest` 2 条；
+        `AiGeneratedAtSourceGuardTest` 3 条，**两道判据**：① 落库/组实体方法实参里不许出现裸 `LocalDateTime.now()`，
+        方法名同时覆盖 `persistXxx(...)` 与 `buildAdvice(...)` —— 第一版只匹配 `persist`，**漏掉逐题练习那处**
+        （`DoQuestionResultAiAdviceService:115` 走的是 `buildAdvice`），复核后发现并已补；
+        ② 五个文件里必须仍找得到 `AiClock.nowSecondPrecision()` 调用点（否则"整个删掉时间实参"能绕过①）。
+        IT 只能钉它走过的那条服务路径，另外四类靠这条护栏；新增第六张表时要往 `SERVICE_FILES` 清单里加文件。
+        新 IT `StudyReportAdviceTimestampMysqlIT` **4 条** + 入口 `scripts/test-ai-timestamp-mysql.sh -o`
+        （独立临时 MySQL 36 表）：① 同指纹的**新生成→落库→复用**（首次 `reused=false`、第二次 `reused=true`、
+        `chat` 恰好一次、首次 `nano==0`、第二条独立连接回读与两次响应逐字相等、格式化字符串相同）；
+        ② 首次响应值拿去等值查库必须命中（只钉"响应值与库值同一点"，**不**声称生产覆盖更新会失败）；
+        ③ **报告统计变化 → 走真实覆盖更新分支**（`reused=false` 重新生成、时间整秒、`advice_id` 不变、仍只有一行、`chat` 两次）；
+        ④ 把「DATETIME 对 `.900000` 进位」直接钉在库里，不等时钟运气。`AiChatService` 与报告聚合是 mock，
+        **不消耗大模型额度**，也因此不替真实网关回包形状背书；`RedisService` 是 mock，锁的原子语义仍归 `AiGenerationLockRedisIT`。
+        计数：全量单测 **237/237**（本轮 +5：AiClockTest 2、护栏 3；IT 不进默认单测）、基线 IT **4/4**、恢复态 IT **4/4**。
+        反向变异**五个**全杀（归档 `mutation-evidence/FIX-BF043/20261001T144101+0800/`；前一目录 `20261001T141643+0800/`
+        保留并标 `SUPERSEDED.md` —— 它那轮"三个变异全杀"没错，但"五处都受护栏保护"对逐题练习不成立）：
+        M1 去掉截断 → 定向红 2 + IT 红 3；M2 报告那处退回裸 `now()` → 护栏红 + IT 红 3；
+        **M3 退回 IT 覆盖不到的阶段通知那处 → 只有护栏红、IT 仍 4/4 绿**（这条就是护栏的独立价值）；
+        **M4 退回逐题练习那处（第一版护栏的漏口）→ 护栏红**，违规处点名 `DoQuestionResultAiAdviceService.java:115`；
+        M5 把那处 `AiClock` 调用整个换成固定时间 → 第②道判据红。
+        `delivery.patch`（13 个文件 / 18 hunks）在 `git archive HEAD` 纯净副本上实测 `patch -p1` rc=0、逐字节一致；
+        `sha256.txt` 是**最后一次改动之后**重算的交付态。五个 `.patch` 为 basename 形态，不作 `git apply` 承诺。
+        另记两次不算数的尝试：M5 第一次因我漏写右括号导致副本编译失败（按 `README.md:38` 不计为杀死，日志已删、修正后重跑）；
+        第一版 harness 的 pristine 备份用了相对路径而脚本没 `cd`，三份备份没生成 → 还原静默失败、副本被连续变异污染，
+        那一轮日志未留档（**共享工作树没被碰到**，事后逐行核对五处产生点无残留）；这次备份与还原都带 `exit 1` 硬失败。
+      - 回归结果：**自动化 + 真实冒烟均已过，仅剩 weapp 页面腿**。dev 后端两次重启：15:17:09 到 PID 5595（`javap -p -c` 见 `invokestatic AiClock.nowSecondPrecision()`，该方法内已无 `LocalDateTime.now`），
+        17:30:12 到 PID 64064（换 key 后）；两次重启窗口内 `error.log` 新增 ERROR 0、类不匹配 0。
+        17:17 那次试跑被 BF-040 挡住（两次调用都回「AI学习建议暂不可用」，没拿到 completion 也就没扣费）；
+        用户 17:28 换 key 后，**17:32:08 真实冒烟通过**：首包 `code=0`、`reused=false`（即真新生成，未删任何库行）、6 条建议，
+        次包 `reused=true`，两次 `generatedAt` 逐字相等 `2026-10-01 17:32:08`，库内独立连接读回同值且 `microsecond=0`；
+        同窗口鉴权失败 0 次。证据：[test-evidence/BF-043/20261001T173208+0800/record.md](test-evidence/BF-043/20261001T173208+0800/record.md)（含两份原始响应，无手机号无 token）。
+        还差的腿：weapp 侧 AI 卡片 `generatedAt` 文案的首次/复用两次展示（响应字段形状未变、只有值不再漂一秒，建议与 BF-040 欠的那三页同批做完一起勾）。
+        要定死状态码，有两条路都还没做、需用户选：(a) 允许我拿 `application-dev.yml` 里那把 key 直接向上游发一次最小请求、只读 HTTP 状态码（失败响应不产生 token 费用，但属"读凭据 + 出网"，需明确授权）；
+        (b) 临时把 `org.springframework.ai` / `web.client` 日志级别调到 DEBUG 后复现一次，让后端自己把状态码记进日志（要改 dev 配置并重启）。
+        还差两条腿：① 真实冒烟 —— 首包必须是真新生成（探针按 `reused=false` 判，不需要删库行），
+        且不能只凭冒烟关闭：旧缓存能同时骗过首包与复用两条断言，所以"12/12"这句话本身要配一份"首包 reused=false"的读数才算；
+        这次还多一层前置：BF-040 的上游鉴权得先通（新 key 落进 `application-dev.yml` 并重启，重启后 apidocs / error.log / 类路径三项是我来核，零成本）。
+        ② 相关页面 —— AI 建议卡片上 `generatedAt` 文案的首次与复用两次展示属 weapp 侧，待页面回归。
+        另：新 IT 未接进 `.githooks/pre-push` 重层（接进去每次重层多约 40s 起库），也未接进 CI，待用户决定。
+      - 关联：BF-040（10-01 17:17 实测上游鉴权仍被拒，是本法冒烟腿的前置；两条是独立问题）、D48、BF-013（同为 AI 族但形状不同：那是类路径不一致的 500）。
 
 
   - back

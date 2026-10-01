@@ -1,0 +1,14 @@
+# 交付态散列（最后一次改动之后重算，2026-10-01 15:0x +0800）
+e5d1c03ee3f851e949fdd847c2f7d380a9d76808de0f89250b34a5f8f595fe11  AGENTS.md
+5fa50720c15c0d0b6b7e554c2357f97696b7ad8a72340f74db9384c072ae3487  study-biz/src/main/java/com/zongdiao/study/biz/study/doquestion/service/DoQuestionResultAiAdviceService.java
+13aad7d4cb2a6d17f2957bac032c94fe246c91dee746c1434a7e33841677e258  study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/ErrorBookAiAdviceService.java
+193baa50b24aac543c47912a14acb45e34949d9c8cccc029208eaa0da82d7145  study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/KnowledgePointAiAdviceService.java
+758178768f16c04a25e16cd25aea49b7cd96673f86e2eab280a39e70e26f94b1  study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyReportAdviceService.java
+901eca892c168c6ada6755588623792829f5516a24baa267ba8f62d9bc68dd0c  study-biz/src/main/java/com/zongdiao/study/biz/study/student/service/StudyStageNoticeService.java
+a7dc45c76cb811d43387622d7042671c26ae4e5475fefdface6f5ea0cc087dc1  scripts/test-ai-timestamp-mysql.sh
+484489571f6b91fd3707b6638f7fd55ab7e935fbe0dca1fd44fe1b4f983b6243  study-biz/src/main/java/com/zongdiao/study/biz/common/ai/AiClock.java
+9a201f228ec0411c443f03cbf310ba79820590ebab2d0a2074bfed15f4ddbc88  study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiClockTest.java
+940df3932fbd3361c1eb6c6dd21b42c22ddf6f9b5b51c61e9b0d8c5cea2fd05e  study-biz/src/test/java/com/zongdiao/study/biz/common/ai/AiGeneratedAtSourceGuardTest.java
+090d7aa6a0c2f262dfb782accc555f1f4e2a4455297a5145352e3c0755c7422c  study-biz/src/test/java/com/zongdiao/study/biz/it/ai/AiAdviceItApplication.java
+e11d2412dffe387894dda3e0862502855f144e8d240a545fd04a230d7dfc8a1d  study-biz/src/test/java/com/zongdiao/study/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java
+71f3752f90be93c4f75625a93ae8b279e9cc0012f450d0f5285f6f763a2ede0e  study-biz/src/test/java/com/zongdiao/study/biz/it/ai/AiAdviceItEnv.java
