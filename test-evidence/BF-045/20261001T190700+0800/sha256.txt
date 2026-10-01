@@ -1,0 +1,14 @@
+476f4135dd1d44d27aa12e57ea7dccc3af4358fe92ed46f9a6b42437522828f5  ./failure-scene/24-real-ai-pages--FAILED-assert.png
+a3d57b727d7a5b39569c563760517a889e4c40f4fcacd50adc7a95d06d33864b  ./failure-scene/24-real-ai-pages--result.json
+2cfabdb404554eda5c62d5ec75134a906221c6c1e135c55596ef6fc128b6cae0  ./inputs.json
+17c991656b512b91d81ef5dba9be8ea16772414845a6f426a0e314b5371c0a7f  ./logs/ai-baseline-before-gate-b.txt
+f3bf3505062765903f29b7b607b1f105dc2a5ad878b7e6d18bc099f0c412b1dc  ./logs/ai-baseline-before-gate.txt
+df5f522b337a32b7eb6107624b762132031dd45cc483694b09f40857d1dc2871  ./logs/gate-round-A-24-red.log
+1e83a3ec71a2a437837e7583d78df2581ed6056cde93ea5192b2a0fac83cf144  ./logs/gate-round-B-green-705.log
+d797ee074f88759fc322f9f87ef0c6b9d807ae78b561d068b6bcf0aac2f9e4e1  ./logs/t-ai.log
+044daf6b23b5ae387ac100d70ded3aa73032a874905fc0f25e993e72af842913  ./logs/t-merged.log
+c954d44018c27427976ba7b3ebb07971f2ace66a8dae64ccd89a9c07eafc3300  ./logs/t-report.log
+a61159b3d21281f7b7870fff40d979050013aaeb86bce10cf1cd4c302d7c45ed  ./logs/t-test-ai-lock-redis.log
+8f9aa09ba5ed0c35f3e3a6f96d22eb7dd3265284425614cbbb82d96ab39712f5  ./logs/t-test-security-redis.log
+0b77a1f6b70971e256c4ce3734fce113cb51a9bd7da0828b24e2fd924b70129e  ./record.md
+de9022c633d250a357176477c023d833f27abbf9b1e6e53f024b624f30f54eb2  ./scripts/merged-mysql-it.sh

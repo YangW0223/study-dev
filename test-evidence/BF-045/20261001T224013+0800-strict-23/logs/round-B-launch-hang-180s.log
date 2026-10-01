@@ -1,0 +1,10 @@
+$ node scripts/e2e/run.mjs -- --strict
+[E2E] 截图目录：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=23 个
+[E2E] 生命周期日志：/Users/yang/Desktop/Projects/emab/weapp/.e2e-shots/lifecycle.jsonl
+[E2E] 执行失败：启动开发者工具自动化连接 超时 180000ms（连接可能已卡死）
+    at Timeout.<anonymous> (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/context.mjs:88:20)
+    at listOnTimeout (node:internal/timers:635:17)
+    at process.processTimers (node:internal/timers:571:7)
+[ELIFECYCLE] Command failed with exit code 1.
+EXIT=1
