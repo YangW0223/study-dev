@@ -1,0 +1,4 @@
+rc=1
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.563 s <<< FAILURE! -- in com.zongdiao.study.biz.study.question.service.MilvusQuestionFilterShapeTest
+[ERROR]   MilvusQuestionFilterShapeTest.名字里的双引号现状是原样拼进表达式:222 现状是原样拼接；若这里变了，说明加了转义 —— 请连同本注释与 BF-048 一起更新：question_classify == "special" and specialty_name == "a\\\ or 1 == \\\1" and publish_status == "publish" and course_code == "math" ==> expected: <true> but was: <false>
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0

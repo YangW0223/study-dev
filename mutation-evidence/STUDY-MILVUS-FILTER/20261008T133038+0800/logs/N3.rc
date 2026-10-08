@@ -1,0 +1,4 @@
+rc=1
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.600 s <<< FAILURE! -- in com.zongdiao.study.biz.study.question.service.MilvusQuestionFilterShapeTest
+[ERROR]   MilvusQuestionFilterShapeTest.知识点练习现状是数组全等而非包含_BF048:187 expected: <knowledge_point_ids == [55] and publish_status == "publish"> but was: <array_contains_any(knowledge_point_ids, [55]) and publish_status == "publish">
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0

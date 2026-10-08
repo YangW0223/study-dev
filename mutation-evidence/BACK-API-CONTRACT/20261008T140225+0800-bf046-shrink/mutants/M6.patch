@@ -1,0 +1,11 @@
+--- /tmp/p-M6.ts	2026-10-08 14:02:28
++++ src/api/admin/user.ts	2026-10-08 14:02:28
+@@ -51,7 +51,7 @@
+ // 更新系统用户密码
+ export function updateSysUserPwd(data: object) {
+   return request({
+-    url: "/sys_user/pwd",
++    url: "/sys_user/pwd/",
+     method: "put",
+     data,
+   });

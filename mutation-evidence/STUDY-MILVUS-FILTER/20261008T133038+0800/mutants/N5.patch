@@ -1,0 +1,11 @@
+--- /tmp/pristine-N5.java	2026-10-08 13:31:05
++++ study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/RealQuestionServiceImpl.java	2026-10-08 13:31:05
+@@ -47,7 +47,7 @@
+ 	public List<QuestionVo> getRealQuestions(String realYear, String courseCode) {
+ 
+ 		// 获取真题
+-		String sqlTemplate = "question_classify == \"real\" and real_year == \"{}\" and " +
++		String sqlTemplate = "question_classify == \"real\" and real_year != \"{}\" and " +
+ 			QuestionUtil.publishedFilter();
+ 		String filter = StrUtil.format(sqlTemplate, realYear);
+ 		if (StrUtil.isNotBlank(courseCode)) {
