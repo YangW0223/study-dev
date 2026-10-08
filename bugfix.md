@@ -1948,6 +1948,30 @@ Bugfix
       - 定位与影响：测试基础设施，不改产品代码。`pnpm test` 18 → 20 条；A-2 的"必填拦截无自动化覆盖"这条缺口关闭，页面回归只剩下**红字视觉与真实 focus/blur 时序**的人工确认。
       - 自动化验证：`cd ../back && npx vitest run` 20/20；`npx eslint ./tests ./vitest.config.mts` 0 error；两条反向对照见 `mutation-evidence/A-2/20260926T101309+0800-*`
       - 回归结果：不涉及页面（本条是测试环境性质）。教训写进方案 §6：**"我写不出可信断言"要先当成自己的配置问题排查，不要直接升级成环境结论并据此砍掉覆盖**
+    - [ ] BF-046 [待处理（2026-10-08 由新增的契约守卫一次性抓出；**只登记未改码**，因为四条里有两条要产品决定、一条要带凭据才能定死）] back / 接口层：`src/api` 四条请求与后端契约对不上（手写接口层无人对账的历史欠账）
+      - 环境：2026-10-08，macOS；back HEAD `12e3698`（工作树仅本次新增测试）；契约快照 `../study/docs/api-docs.json` 155 条路径，与运行中的 dev 后端 `/v3/api-docs` 逐条比对**双向差集为空**（所以不是快照过期）
+      - 判据来源：新增 `../back/tests/api/contract.spec.ts` —— 把 `src/api/**` 每条 `request({...})` 的**路径 + HTTP 方法**逐条对账到契约；back 的接口层是手写 axios、不随后端重新生成（`AGENTS.md` 明写"需要手动调整"），此前没有任何机械对账
+      - 四条读数（逐条给确认程度，不含推断）：
+        1. `PUT /sys_user/pwd/`（`admin/user.ts:54`，调用处 `views/admin/user/personal.vue:192`「修改密码」）—— 契约里是 `/sys_user/pwd`，**多一个尾斜杠**。仓库内没有 `pathmatch`/`matching-strategy` 配置，Boot 3 默认 `PathPatternParser` 不匹配尾斜杠 → 高置信度打不通；**但未带凭据探不动**：`PUT /sys_user/pwd`、`PUT /sys_user/pwd/` 与一个瞎写的 `PUT /nope_xyz` 三者都回 401（鉴权发生在路由之前，状态码在这里不携带路由信息），所以"是否 404"这一步没定死，要么给一次带凭据的调用、要么改码后回归。
+        2. `POST /admin/register/user`（`admin/user.ts:71`，调用处 `views/login/component/register.vue:130`）—— 155 条路径里没有它，白名单里也没有。**注意 back 的路由由后端菜单树动态下发，所以不能断言这个页面不可达**。
+        3. `GET /sys_file/urls/${fileIds}`（`system/file.ts:21`）—— 契约里是 `/sys_file/url` 与 `/sys_file/batch/{fileIds}`，没有复数 `urls`；`getSysFileUrlMap` **全仓 0 调用**（死代码指向不存在的端点）。
+        4. `GET /sys_msg/${msgId}`（`system/msg.ts:14`）—— 契约里 `/sys_msg/{msgIds}` **只有 DELETE**，没有任何消息详情 GET 端点；`getSysMsgInfo` **全仓 0 调用**。
+           这条是守卫自己抓出来的：**只看"路径是否存在"看不见它**，必须连方法一起对账才会露出来。
+      - 定位与影响：P2 三条（两条死代码 + 一条注册路径无端点）、P1 一条待确认（改密码，用户可点）。产品侧：1/2 需要决定"修路径"还是"删函数/删页面入口"，3/4 建议直接删（无调用点）。
+      - 修复记录：未改产品码。守卫以**已知漂移基线**（`KNOWN_DRIFT` 四条，逐条带理由）放行今天的现状，并额外钉了一条"基线只能缩不能长" —— 谁修好了不删条目，用例当场红（反向对照 M4 已验证这条判据有牙）。
+      - 证据：[mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md](mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md)（四个变异全杀；其中 **M1 第一版存活**，逼出了判据收紧）
+      - 关联：BF-044 在 weapp 侧的 `R<>` 拆壳事故是同一类"手写接口层无人对账"的形状；BF-017（`Enc-Flag` 整包加密零调用点）同属本文件的历史包袱
+    - [ ] BF-047 [待用户拍修法（A/B/C 三个选项见下，未擅自动共享测试基建）] back / 测试环境：机器默认 Node 升到 26 后整套件 54/54 全红，红因是 Node 的实验性 `localStorage` 遮蔽了 jsdom 的 Storage
+      - 环境：2026-10-08；back HEAD `12e3698`、工作树 clean（**本次改动之前就已经是红的**）、`node_modules` mtime 停在 09-30 11:42（没装也没升依赖）
+      - 操作步骤：`npm test`（默认 PATH 上的 `/opt/homebrew/bin/node` = v26.7.0）
+      - 预期结果：与 09-30 归档一致（9 文件 / 54 条全绿）
+      - 实际结果：`Test Files 9 failed (9)`、`Tests 54 failed (54)`，每条都炸在 `tests/setup.ts:18` 的 `window.localStorage.clear()` → `Cannot read properties of undefined (reading 'clear')`，并伴随 Node 自己的告警 `localStorage is not available because --localstorage-file was not provided`
+      - 定位与影响：P1（测试体系/环境，不是产品缺陷）。它挡住 back 的 husky `pre-commit`（该钩子跑 `npm run test`），也挡住任何人新加 back 测试 —— 红得毫无信息量，容易被误读成"我改坏了"。
+        机制查实：Node ≥25 在 `globalThis` 上挂了实验性 `localStorage`（不给 `--localstorage-file` 就返回 undefined），在 vitest 的 jsdom 环境里遮蔽了 jsdom 自己的 Storage。
+        三条反证把范围钉死：① 纯 jsdom 26.1.0 在 Node 26 下 `window.localStorage` 正常、读写都通 → 不是 jsdom 的 bug；② 同一份代码同一份 `node_modules` 换 **Node 24.19.0 → 54/54 全绿**；③ Node 26 下加 `--localstorage-file=/tmp/x.json` → 原红用例直接绿。
+        爆炸半径只有 back：同一台机、同一个 Node 26 下 weapp **52 文件 / 802 条全绿**。
+      - 修复记录：未动。三条路等拍：**(A)** 我在 `tests/setup.ts` 加一道明确守卫，拿不到 Storage 时直接报"Node ≥25 遮蔽了 jsdom 的 localStorage，请用 Node 22/24 或加 `--localstorage-file`"（把 54 条无信息量红换成一行可操作的错，**不放宽任何断言**）；**(B)** 你切回 Node 24，我给 back 补 `.node-version` 并把 `engines` 从"Node >= 18"收紧（现在这个下界不告诉你真相）；**(C)** 升 Vitest 到 3.x（改动最大，且属共享测试基建）
+      - 回归结果：本条自身的判据就是那 54 条 —— 修法落地后需 `npm test` 在**默认 PATH 的 node** 下全绿才算关闭，不能只在 nvm 切过的 shell 里绿一次
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
