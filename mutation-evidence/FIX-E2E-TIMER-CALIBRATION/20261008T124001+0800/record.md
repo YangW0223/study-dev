@@ -56,3 +56,7 @@
 - 共享工作树未施加变异：`cmp` 与交付态一致、`grep MUTANT scripts/e2e/` 为 0 命中。
 - 自动化：node 侧完成；**真 IDE 未跑**（并行会话占用 `../weapp-dist` 与开发者工具）。页面/真机：不涉及。
 - 待办：① 冒烟实测探针耗时与轻度节流下的 p95 分布 → ② 按分布定阈值（建议基线 p95×2）并把依据登记进 `doc/test-cases.md` §4 → ③ 设 `E2E_TIMER_P95_MS` 才让这条真正拦。三步没走完之前，B2 仍不能当默认跑法。
+
+## 提交后补记（2026-10-08 14:2x）
+
+weapp 的 pre-commit 钩子（husky → lint-staged）对暂存 `.ts` 跑了 `eslint --fix` + `prettier --write`，**本归档记录的测试文件哈希因此与最终提交不一致**（`.mjs` 源码四个文件逐字未变）。提交后复跑 `pnpm test` = 52 文件 / 822 条全绿、`typecheck` 与 `lint` 退出 0；`delivery.patch` 仍可逐字节还原提交前工作态，实际提交在其上多了一层格式归一化。对应提交：weapp `c14ff08` / `d3c2f7a` / `f9b7a6e`。详见 `inputs.json` 的 `post_commit_hook_drift`。

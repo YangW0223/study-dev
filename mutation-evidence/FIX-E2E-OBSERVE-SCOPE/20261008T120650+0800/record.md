@@ -81,3 +81,7 @@
 2. **步骤 0**（`cli auto` + `connect` 可行性、`Tool.getInfo` 全字段、端口能否自证项目身份）同样要占 IDE，与 1 一并协调时间窗。
 3. 步骤 2（端口记账 + connect-or-launch）落地时回来补两处约定细节：报错文案加端口复用处置；`AGENTS.md` 校准段"六条契约"改七条留给步骤 3。
 4. 本目录六个文件与 `weapp` 六处改动**均未提交**，提交归用户。
+
+## 提交后补记（2026-10-08 14:2x）
+
+weapp 的 pre-commit 钩子（husky → lint-staged）对暂存 `.ts` 跑了 `eslint --fix` + `prettier --write`，**本归档记录的测试文件哈希因此与最终提交不一致**（`.mjs` 源码四个文件逐字未变）。提交后复跑 `pnpm test` = 52 文件 / 822 条全绿、`typecheck` 与 `lint` 退出 0；`delivery.patch` 仍可逐字节还原提交前工作态，实际提交在其上多了一层格式归一化。对应提交：weapp `c14ff08` / `d3c2f7a` / `f9b7a6e`。详见 `inputs.json` 的 `post_commit_hook_drift`。

@@ -60,7 +60,9 @@
       "patch": "mutants/N2.patch",
       "exit_code": 1,
       "counts": "1 failed | 42 passed (43)",
-      "killed_by": ["拍数不够 → degraded：缺读数的\"正常\"不能算过"]
+      "killed_by": [
+        "拍数不够 → degraded：缺读数的\"正常\"不能算过"
+      ]
     },
     "N3": {
       "file": "scripts/e2e/calibrate.mjs",
@@ -69,7 +71,9 @@
       "patch": "mutants/N3.patch",
       "exit_code": 1,
       "counts": "1 failed | 42 passed (43)",
-      "killed_by": ["统计量按排序取位：乱序不影响中位与 p95，空输入不造结论"]
+      "killed_by": [
+        "统计量按排序取位：乱序不影响中位与 p95，空输入不造结论"
+      ]
     },
     "N4": {
       "file": "scripts/e2e/calibrate.mjs",
@@ -78,7 +82,9 @@
       "patch": "mutants/N4.patch",
       "exit_code": 1,
       "counts": "1 failed | 42 passed (43)",
-      "killed_by": ["探针没跑完（节流或通道卡死）→ degraded，不抛、不中止整轮"]
+      "killed_by": [
+        "探针没跑完（节流或通道卡死）→ degraded，不抛、不中止整轮"
+      ]
     }
   },
   "isolation": {
@@ -102,8 +108,14 @@
     "exit_codes": "logs/*.rc 取自各次 stdout 末尾的 EXIT=<n>"
   },
   "results": {
-    "baseline": { "exit_code": 0, "counts": "43 passed (43)" },
-    "restored": { "exit_code": 0, "counts": "43 passed (43)" },
+    "baseline": {
+      "exit_code": 0,
+      "counts": "43 passed (43)"
+    },
+    "restored": {
+      "exit_code": 0,
+      "counts": "43 passed (43)"
+    },
     "delivered_full_suite": {
       "unit": "52 文件 / **822** 条全绿（本批 +11：calibrate 10 条 + env 1 条；上一批 811）",
       "typecheck": "tsc --noEmit 退出 0",
@@ -120,5 +132,21 @@
     "阈值未登记：`E2E_TIMER_P95_MS` 缺省 0 ⇒ 本契约今天恒 pass、只落读数，**不影响任何门禁判定**；按 AGENTS.md 口径，登记依据须先写进 doc/test-cases.md §4",
     "真 IDE 下的探针耗时、轻度节流时 p95 的实际分布、以及'窗口最小化是否真的触发节流'这一前提本身都未实测（IDE 被并行会话占用）",
     "步骤 0（connect 可行性 / 项目身份自证）与步骤 2（端口记账 + connect-or-launch）未实施"
-  ]
+  ],
+  "post_commit_hook_drift": {
+    "note": "提交时 weapp 的 pre-commit（husky → lint-staged）对暂存的 .ts 跑了 eslint --fix + prettier --write，两个测试文件因此与本归档记录的交付态哈希不一致；四个 .mjs 源码文件哈希逐字未变。",
+    "changed": {
+      "tests/scripts/e2e/calibrate.test.ts": {
+        "archived": "75ffaaea89c89f7f9c3798dba2561f50d1941fbbfefedae72d2d26ee4357b51e",
+        "committed": "890a759fd4a3"
+      }
+    },
+    "effect": "仅格式归一化，无语义改动；提交后复跑 pnpm test = 52 文件 / 822 条全绿、typecheck 与 lint 退出 0。",
+    "patch_still_valid": "delivery.patch 仍逐字节还原 5b6ad96 上的**提交前工作态**；实际提交（weapp c14ff08 / d3c2f7a）在此之上另含 prettier 规范化。",
+    "weapp_commits": [
+      "c14ff08",
+      "d3c2f7a",
+      "f9b7a6e"
+    ]
+  }
 }
