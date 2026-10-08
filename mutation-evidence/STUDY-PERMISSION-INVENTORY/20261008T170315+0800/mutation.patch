@@ -1,0 +1,66 @@
+--- /tmp/studyperm/study-biz/src/main/java/com/zongdiao/study/biz/sys/user/controller/SysUserInfoController.java	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__java__com__zongdiao__study__biz__sys__user__controller__SysUserInfoController.java	2026-10-08 17:03:17
+@@ -62,7 +62,6 @@
+ 	 * @return 响应信息主体
+ 	 */
+ 	@GetMapping("/page")
+-	@PreAuthorize("hasAuthority('sys_user_view')")
+ 	public R<PageResVo<SysUserVo>> getSysUserInfoPage(
+ 		PageReqDto<SysUserInfo> pageReqDto, String name) {
+ 		return R.ok(sysUserInfoService.getSysUserInfoPage(pageReqDto.toPlusPage(), name));
+--- /tmp/studyperm/study-biz/src/main/java/com/zongdiao/study/biz/study/student/controller/StudentInfoController.java	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__java__com__zongdiao__study__biz__study__student__controller__StudentInfoController.java	2026-10-08 17:03:22
+@@ -245,6 +245,7 @@
+ 	 * @return 响应信息主体
+ 	 */
+ 	@PutMapping("/password")
++	@PreAuthorize("hasAuthority('student_edit')")
+ 	public R<?> setStudentPassword(@RequestBody @Validated StudentPasswordSetDto dto) {
+ 		studentInfoService.setStudentPassword(dto);
+ 		return R.ok();
+--- /tmp/studyperm/study-biz/src/main/java/com/zongdiao/study/biz/sys/user/controller/SysUserInfoController.java	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__java__com__zongdiao__study__biz__sys__user__controller__SysUserInfoController.java	2026-10-08 17:03:26
+@@ -62,7 +62,7 @@
+ 	 * @return 响应信息主体
+ 	 */
+ 	@GetMapping("/page")
+-	@PreAuthorize("hasAuthority('sys_user_view')")
++	@PreAuthorize("hasAnyAuthority('sys_user_view','sys_user_edit')")
+ 	public R<PageResVo<SysUserVo>> getSysUserInfoPage(
+ 		PageReqDto<SysUserInfo> pageReqDto, String name) {
+ 		return R.ok(sysUserInfoService.getSysUserInfoPage(pageReqDto.toPlusPage(), name));
+--- /tmp/studyperm/study-biz/src/main/java/com/zongdiao/study/biz/sys/user/controller/SysRoleInfoController.java	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__java__com__zongdiao__study__biz__sys__user__controller__SysRoleInfoController.java	2026-10-08 17:03:30
+@@ -59,6 +59,11 @@
+ 	 * 系统角色选择框
+ 	 * @return 响应信息主体
+ 	 */
++	@GetMapping("/probe_naked")
++	public R<String> probeNaked() {
++		return R.ok("x");
++	}
++
+ 	@GetMapping("/select")
+ 	public R<List<SysRoleSelectVo>> getSysRoleSelect() {
+ 		return R.ok(sysRoleInfoService.getSysRoleSelect());
+--- /tmp/studyperm/study-biz/src/main/java/com/zongdiao/study/biz/study/sms/SmsController.java	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__java__com__zongdiao__study__biz__study__sms__SmsController.java	2026-10-08 17:03:35
+@@ -36,7 +36,7 @@
+ 	 * @param smsPcCodeDto 短信pc验证码dto
+ 	 * @return 响应信息主体
+ 	 */
+-	@PostMapping("/send_pc_code")
++	@PostMapping("/send_pc_code_probe")
+ 	public R<?> sendPcCode(@RequestBody @Validated SmsPcCodeDto smsPcCodeDto) {
+ 		// 检查滑块验证码是否正确
+ 		boolean checkFlag = ((SecondaryVerificationApplication) imageCaptchaApplication)
+--- /tmp/studyperm/study-biz/src/main/resources/application.yml	2026-10-08 15:33:06
++++ /Users/yang/Desktop/Projects/emab/study-dev/mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/mutants/study-biz__src__main__resources__application.yml	2026-10-08 17:03:39
+@@ -83,7 +83,6 @@
+     ignore:
+         urls:
+             - '/captcha/**'
+-            - '/sms/**'
+             - '/error/**'
+             - '/logout'
+             - '/student/mobile_login'

@@ -1,0 +1,122 @@
+[
+ {
+  "tag": "baseline-green",
+  "rc": 0,
+  "killed_by": [],
+  "totals": [
+   "12",
+   "0",
+   "0",
+   "0"
+  ],
+  "compile_fail": false
+ },
+ {
+  "tag": "T1",
+  "rc": 1,
+  "killed_by": [
+   "分页跳过量是_current减一乘size"
+  ],
+  "totals": [
+   "12",
+   "1",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "分页跳过量从 (current-1)*size 改成 current*size"
+ },
+ {
+  "tag": "T2",
+  "rc": 1,
+  "killed_by": [
+   "第三种令牌类型被静默丢弃_现状",
+   "管理端与学员令牌混排并按创建时间倒序"
+  ],
+  "totals": [
+   "12",
+   "2",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "instanceof 分流的学员分支条件被改成 SysUser（学员令牌整批被吞）"
+ },
+ {
+  "tag": "T3",
+  "rc": 1,
+  "killed_by": [
+   "总数按命中的键数计而不是本页条数",
+   "第三种令牌类型被静默丢弃_现状",
+   "键在两次读之间过期时不抛异常_现状"
+  ],
+  "totals": [
+   "12",
+   "3",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "total 改成本页条数而不是命中键数"
+ },
+ {
+  "tag": "T4",
+  "rc": 1,
+  "killed_by": [
+   "只给管理端类型时按管理端通配",
+   "学员类型加标识时落到学员键的手机号位",
+   "未知令牌类型被当成学员_现状",
+   "管理端类型加用户名时按精确键"
+  ],
+  "totals": [
+   "12",
+   "4",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "类型三元分发的两个键对调（管理端按学员键查）"
+ },
+ {
+  "tag": "T5",
+  "rc": 1,
+  "killed_by": [
+   "只给用户名不给类型时走全类型精确键"
+  ],
+  "totals": [
+   "12",
+   "1",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "「只给用户名」分支的条件反过来（该键退化成全通配）"
+ },
+ {
+  "tag": "T6",
+  "rc": 1,
+  "killed_by": [
+   "管理端与学员令牌混排并按创建时间倒序"
+  ],
+  "totals": [
+   "12",
+   "1",
+   "0",
+   "0"
+  ],
+  "compile_fail": false,
+  "note": "去掉按颁发时间倒序（.reversed()）"
+ },
+ {
+  "tag": "final-green",
+  "rc": 0,
+  "killed_by": [],
+  "totals": [
+   "12",
+   "0",
+   "0",
+   "0"
+  ],
+  "compile_fail": false
+ }
+]

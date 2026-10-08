@@ -835,7 +835,7 @@ Bugfix
       - 修复记录：2026-09-30 `login.mjs` 增加 `hasCompletedRealSessionProbe`，场景 17 按本轮 seq 游标轮询真实 GET 完成记录，要求 settled / HTTP 200 / code=0，排除旧记录、mock 与旁路在途请求；保留账号身份校验与失败分流。四条新单测及旧探针 / 在途探针两个变异均验证通过，不提高门禁容差或加入告警基线
       - 回归结果：2026-09-30 两轮定向与完整轮中的场景 17 均为 19 条通过；续跑完整 22 场景时本场景再次通过，未再出现旧记录 / 在途探针误判，本条关闭。整轮为 21/22、602 条通过断言，场景 15 IDE 断连和 13 导航降级另归 BF-041 / BF-009，不能据本条关闭宣称 strict 已过。最终单测 48 文件 / 699 条、lint、typecheck 通过；真机不涉及 harness 判定。证据：[完整轮与独立复验](mutation-evidence/FIX-WEAPP-STRICT/20260930T185636+0800-resume/record.md)，反向对照见此前 strict 归档
 
-    - [ ] BF-041 [待回归] weapp / E2E：固定覆盖告警阻断 strict，IDE 失联后测试进程还可能不退出
+    - [x] BF-041 [回归通过（2026-10-08 18:45，**范围＝"进程跑完不退出"这一半**；IDE 不回应那一类按用户口径不跟）] weapp / E2E：固定覆盖告警阻断 strict，IDE 失联后测试进程还可能不退出
       - 环境：2026-09-30，IDE 2.01.2510290、微信 8.0.5、基础库 3.17.4；后端 dev / 2097；输入工作态、编译快照与散列见证据 **（2026-10-08 订正：3.17.4 已被微信从开发者工具的库清单里撤下、改任何仓库文件都拿不回来，实际生效一直是 3.17.3；生效值存在 IDE 自己的项目缓存里、对已打开的项目仓库那行 `libVersion` 是惰性的，判据归校准第 7 项 `libversion`。本条与 BF-007 / BF-009 标题里"绑 3.17.4"的说法一律按 3.17.3 理解）**
       - 测试数据：本地 E2E 账号别名（学员 33）；首页免费导航用 en，模块与掌握度用 math。独立展示点 3118 / 批次 427、3117 / 批次 421，仅为掌握度展示输入，没有可练题目，不冒充真实作答验收
       - 前置条件：MySQL / Milvus / MinIO 完整备份在 sql-backup/20260930-161951；真实题库含已发布知识点题与模块题。无旧学习记录重写或删除，课程免费/付费属性不改
@@ -871,6 +871,20 @@ Bugfix
         真 IDE 结果：定向 `--only=02` 三轮（轮 2 55s、轮 3 定稿字节 65s）全部 `EXIT=0`、**汇总行后 0s 自行退出**、结束后 3s 无 `run.mjs` / 无 `cli auto` 残留、汇总 + `合计` + 「不替代真机回归」三行齐全未被截断、也没有强制退出提示。
         提交：weapp `75cacc6`（`isolation.mjs` / `run.mjs` / 11 条用例）、weapp `7b39dd2`（`AGENTS.md` 与 `doc/test-cases.md`、`doc/testing-guide.md` 同步）。提交后复核 `git diff f9b7a6e..75cacc6` 与归档 `delivery.patch` **逐字节一致**（`cmp` OK），三个文件散列与归档所列相同 ⇒ 本轮 pre-commit 的 lint-staged 没改走字节（前两批 `FIX-E2E-OBSERVE-SCOPE` / `FIX-E2E-TIMER-CALIBRATION` 都补记过钩子造成的哈希漂移，这次没有）；**未 push**。
         状态：**维持「待回归」**，范围继续收窄到"进程跑完不退出"这一件。理由说清：真实"IDE 失联 + 链遗留"的自然复现**没有**被这次修复现场救到（只有机制级真进程证明），`--strict` 整轮（"跑完但退出码非 0"那条路径，正是当初挂死 1h56m 的那条）也还没在定稿字节上跑过。真机不涉及（node 侧 harness 收尾路径，不进小程序产物）；back / study 按用户口径另有任务。
+
+      - 2026-10-08 17:11–17:33 追加三（本会话，**第一条判据已在原故障路径上验过**）：用户「运行 --strict 整轮测试」后跑定稿字节 `pnpm e2e -- --strict`（23 场景、逐场景隔离 = 23 次 launch，1313s / 21.9 分钟）。
+        **修法判据达成**：汇总行落盘后 **0s 进程自行退出**、`EXIT=1`（= 严格档判定结果本身），结束后 3s 快照 `无 run.mjs` / `无 cli auto 父链`；日志里**不存在**「事件循环在 10000ms 内没排空」⇒ 走的是自然排空而不是兜底硬退；`===== 结果汇总 =====` / 逐场景表 / `合计 23：…` / `✗ 严格验收（--strict）未过…` /「不替代真机回归」五段齐全未被截断 —— 这正是当初挂 1h56m 那条"跑完但红着退出"的路径。回收仍未触发（无「已回收…个」），与三轮定向同结论：正常轮次不遗留子进程。
+        结果本身（与本条无关，另归）：`合计 23：通过 22｜失败 1｜DATA 0｜有缺口 1 个场景｜断言 707 条｜证据缺口 2 处（不拦严格档）｜会话恢复 1 次｜探活重试 1 次`。红的是 **01-auth-guard**，两次同形：`navigateTo detail` 2779ms 无回调（前置门超时）→ `navigateBack` 无回调 → `reLaunch /pages/index/index → fail timeout` ×2 → 「直接抛错 `Uncaught [object Object]`，页面栈仍在 detail」⇒ **BF-009/007 导航族**，strict 按设计不豁免，所以整轮红；不是新形态，也不是这次改动引入（改动只在 node 侧收尾，不进小程序产物）。其余 22 场景全绿（含 24 真实 AI 正向态 29 条、15 条数 74、07 53、03 65），校准 7 项每场景全过（`timer` 快组中位 12–13／p95 15，阈值未登记不判定；`libversion` 一致 3.17.3）。顺带一条分支实证：日志第 254 行「会话有效但属于另一个账号（与本次 STUDENT_MOBILE 不符），重走登录页」—— 登录前置的 **MISMATCH 分支在真实轮次里被走到过**，不再只有单测覆盖。
+        脱敏说明（这轮**不做替换**，理由留档）：号码形状全日志仅命中 1 处（第 1537 行），上下文是 `attemptId=attempt-<11位>-0s137o`，是练习批次 ID 的数字段而非手机号，脱敏会破坏可对账 ID；真实手机号从 `.env.e2e.local` 读入后在整轮日志与取证快照里各检索一次，**均 0 命中**（只回计数不回值）；凭据词 0 命中。
+        **建议的关闭条件**（写下这条时本条范围已收窄到"进程跑完不退出"，该路径现已在原故障形态下验过一次；**再攒 1–2 轮 strict 或 pre-push 自然触发都不复现**，即可标「回归通过（范围＝收尾不挂死）」关闭，IDE 不回应那一类（launch 180s 卡死、探活超时）按用户口径不跟、不再作为本条的阻塞理由。
+        证据：[test-evidence/BF-041/20261008T171115+0800-strict-23/record.md](test-evidence/BF-041/20261008T171115+0800-strict-23/record.md)（整轮原始日志 + 三次快照 + 外层判据脚本 + 6 文件 `sha256.txt` 自证）。产物哨兵 `weapp-dist/app.js` mtime 开跑前后一致（10:37:38）⇒ 整轮未被并行 watch 重写。
+
+      - 2026-10-08 18:45–19:06 追加四（本会话，第 2 轮 `--strict` 全绿 ⇒ **按上一条写的条件关闭**）：用户「开始」后起第二轮定稿字节 strict（起跑前核对 `无 run.mjs` / `无 cli auto 父链` / 无同类 wrapper / 后端 `/v3/api-docs` 回 200 / 产物哨兵未变），1236s / 20.6 分钟。
+        **修法判据第二轮同样达成**：汇总行落盘后 **0s 自行退出**、`EXIT=0`；全日志 **0 处**「事件循环在 10000ms 内没排空」⇒ 走自然排空不是兜底硬退；**0 处**「已回收开发者工具自动化子进程」⇒ 正常轮次不遗留子进程；汇总各段齐全未截断。
+        结果本身：**`合计 23：通过 23｜失败 0｜数据不足 0｜有缺口 0 个场景｜断言 716 条｜探活重试 1 次（关窗重开后连上，断言未跳过）`** —— 断言数与现行验收数 **716 逐字相等**（同 23 场景分母、同 `--strict` 档），所以本轮可直接作为"验收数仍成立"的复现样本，不新登记数字。上一轮红的 01 本轮正常通过，反过来印证那是 **BF-009/007 的间歇形态**、不是本次改动引入的回归。唯一一次 heal 是探活重试，按口径不算缺口但必须显式打出（打出来了 ⇒ `probeRetries` 计数正常工作）。
+        脱敏同第 1 轮：号码形状 1 处命中（第 1503 行）是 `attemptId=attempt-<数字段>52-vq6r6g` 的批次 ID 段，不替换；真实手机号从 `.env.e2e.local` 读入后在本轮日志与快照里各检索一次，**均 0 命中**（只回计数不回值）；凭据词 0 命中。
+        证据：[test-evidence/BF-041/20261008T184550+0800-strict-23-round2/record.md](test-evidence/BF-041/20261008T184550+0800-strict-23-round2/record.md)（5 文件 `sha256.txt` 自证）。
+        **关闭口径写死在这里，别读成"整条都好了"**：本条只按**"进程跑完不退出"这一半**标回归通过 —— 覆盖过红退（`EXIT=1`，当初挂 1h56m 的那条）与绿退（`EXIT=0`）两种形态，各一轮，汇总后 0s 自行退出、零残留、日志不截断，故障 0 次复现；配套判据是 11 条单测 + 10 条变异（9 杀 1 等价）+ 真 OS 进程机制对照。**没有被现场救到的那一半仍然活着也不跟**：`automator.launch` 180s 卡死、探活超时这类 IDE 不回应形态，按用户口径不跟，重试兜底按设计生效即可；node 被外部 kill 后子进程链被 launchd 收养的边界也依旧存在（回收只在自己的 pid 树内有效）。
 
     - [x] BF-042 [已随产品口径关闭（2026-10-07：收卷后不再自动跳报告，本条的触发前提消失；真机从未复现）] weapp / E2E / 场景 16、18、19：收卷自动进入报告时，多余补点与练习页销毁发生竞态
       - **关闭依据（2026-10-07）**：用户拍板把产品行为改成"答完题统一手动点底部「查看报告」"，`handleEndAction`（按钮路径）与组末 pending 收场 effect（自动收卷路径）都不再传 `navigateToReport` —— **本条的触发前提（收卷后那次自动跳转）从此不存在**。真机侧：用户反馈 iPhone 15 Pro / iOS 18.6 / 微信 8.0.5 收卷后直接进报告、**没有额外点击**（未提供逐条次数与基础库版本，按口头反馈记，不补写未知信息）。
@@ -1938,6 +1952,30 @@ Bugfix
         基线 9/9、全量 `mvn -o -pl study-biz -am test` **246 条 0 失败**；变异只在隔离副本 `/tmp/studymut` 施加，共享工作树事后只剩那一个未跟踪测试文件。
       - 顺带记录（不单列缺陷）：`specialty_name` / `courseCode` / `real_year` 等都是 `StrUtil.format` **原样拼进 Milvus 表达式、没有任何转义**，值里带双引号会改变表达式结构。这些值目前来自管理后台录入与课程配置、不是学员可控输入，故只记现状；N4 就是"将来加转义"这个改动的哨兵。若哪天把专项名/年份开放给 C 端传入，这条要重新评估。
       - 关联：BF-026（同一批取题入口，那次补的是发布闸门）、BF-003（模块跳组的库存判定同样吃 Milvus 条件）、实施方案 §343「Milvus 表达式单测与必要 IT」
+    - [ ] BF-049 [待拍修法（**只登记未改码**；P0，越权面已实测坐实，不是推断）] study / 安全边界：链级只判"登录与否"，管理端接口漏写 `@PreAuthorize` 就等于对所有学员开放
+      - 环境：2026-10-08 16:46 +0800，dev 本机后端在线（`GET /v3/api-docs` → 200，全程未重启、未改配置）；study HEAD `e1945a1`；MySQL/Redis 为本机 docker 容器
+      - 测试数据：harness 学员账号（`STUDENT_MOBILE` 从 `../weapp/.env.e2e.local` 现场解析，**手机号与 token 一律不入库、不打印**，token 只记长度 145）；`sys_user_info` 实测 **4 行、`max(user_id)=12`** ⇒ 管理端 id 是可直接枚举的小整数
+      - 操作步骤：① redis 注入 6 位验证码（真机清单同款配方）→ `POST /student/mobile_login` 取学员 token（该接口**不吃滑块**，实测 200）；② 带 token 逐个打 9 条没有 `@PreAuthorize` 的管理端路由；③ 负对照：其中三条不带 token 再打一遍
+      - 预期结果：`/sys_**` 是管理端前缀，学员 token 打进去应当 401/403
+      - 实际结果：**5 条直接 200 带数据**（`/sys_user/current_info` 33B、`/sys_role/select` 68B、`/sys_config_dict/select` **2380B 整份配置字典**、`/sys_dict_item/page` 走到参数校验「字典id不能为空」、`/sys_file/url?bucketName=&filename=` 拼出**任意桶/任意文件名**的外链地址、`/sys_file/download_temp/question.xlsx` 回 10669B 模板字节流）；**3 条 500**（`/sys_menu/user_tree`、`/sys_file/download/1`、`PUT /sys_user/pwd` —— 500 意味着已进业务方法，pwd 那条日志里是 `getById` 返回 null 的 NPE）；负对照三条**均 401**。原始输出与脚本：[test-evidence/BF-049/20261008T164645+0800/record.md](test-evidence/BF-049/20261008T164645+0800/record.md)
+      - 定位与影响：机制四步，缺一道就漏 ——
+        ① `StudentUser.getAuthorities()` 恒返回空列表（`study-common-security/.../base/StudentUser.java:151-153`）；
+        ② `TokenAuthenticationFilter:36-40` 只要 token 解析出来就 `setAuthentication(...)`，即"已认证"；
+        ③ `ResourceServerConfiguration:69-71` 除 `security.ignore.urls` 外一律 `anyRequest().authenticated()`，**没有任何按前缀/角色的规则**；
+        ④ 所以「谁能碰这个接口」完全由方法上那一行 `@PreAuthorize` 决定，漏写 = 所有登录用户可碰。
+        最坏的一条是 `PUT /sys_user/pwd`（`SysUserInfoController:156-161` → `SysUserInfoServiceImpl:280-287`）：userId **直接取自请求体**，既不校验旧密码也不核对 token 归属 ⇒ 任何学员 token 都能改写 1–12 号管理员的密码（本探针**没有**对真实账号执行这一步，用的 999999999 落不到任何行，判据是代码路径 + 上面"UPDATE 已执行"的 500 读数）。
+        正确形状就在同一个仓库里：学员侧 `PUT /student/password` 是从 token 取身份（`StudentInfoServiceImpl:774-779`）。
+        两条反证也一并记下，免得把话说大：**在线会话不会被踢掉** —— 改密流程删的是 `user_info:<username>`，会话键是 `access_token:sys_user:<username>`（`CacheKeyUtil` / `TokenService:82,120`），所以后果是"下次登录起凭据被换"，不是"当场劫持"；攻击者自己登录还差 `POST /sys_user/username_login` 的滑块（`SysUsernameLoginDto:32-33`），那道是**抬高成本、不是阻断**。
+      - 修复记录：未改码。三条路等拍 ——
+        **(A) 最小且方向正确**：`updateSysUserPwd` 的 userId 改为从 token 取（照学员侧写法），并补旧密码校验（back 的表单已经收了旧密码/新密码/确认三个字段，见 BF-050）。只动一个方法就挡掉本次最坏后果。
+        **(B) 结构性、默认拒绝**：链级给管理端前缀补一条规则（`/sys_**` 统一要求权限点），把"漏写 `@PreAuthorize` = 全员开放"翻成"漏写 = 默认拒绝"。代价是要一并核 `username_login`（匿名）、`current_info`、`download_temp`（back 两处模板下载）等，且现状只有权限点、没有角色维度，`SysUser`/`StudentUser` 两类 principal 现在无法在规则里区分。
+        **(C) 维持现状 + 哨兵**：码先不动，`PermissionInventoryTest` 的 `KNOWN_GAP` 基线（本条 14 条）只允许缩小，新增裸管理端路由当场红。
+        建议 **A + C 现在做，B 单独拍**。
+      - 自动化验证：新增 `../study/study-biz/src/test/java/com/zongdiao/study/biz/security/PermissionInventoryTest.java` 7 条，扫全部模块 controller 源码（不依赖后端在线）：路由总数 184 / 带闸门 113 / 去重权限点 66 三个快照，加"每条路由必须落进 已守卫·匿名白名单·学员自助·已知缺口 四类之一"、"闸门形状只能是 `hasAuthority('snake')`"、"学员自助面不得带 authority（带了就是全体学员 403）"、"匿名清单与 `security.ignore.urls` 双向核对（含盖不到接口的死式子）"、"已知缺口基线只能缩、不能留孤儿"、"`/sys_` 前缀不得出现清单外裸路由"。
+        **清点完整性是实测对过账的**：静态 184 条 vs 运行中后端 `GET /v3/api-docs` 184 条，唯一差异是 `/student/{studentId:\\d+}` 的正则在文档里被归一化。
+        反向对照**六个全杀**（归档 [mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/record.md](mutation-evidence/STUDY-PERMISSION-INVENTORY/20261008T170315+0800/record.md)）：M1 删 `/sys_user/page` 闸门、M2 给 `/student/password` 加闸门、M3 闸门改 `hasAnyAuthority`、M4 新增裸 `/sys_role/probe_naked`、M5 `/sms/send_pc_code` 改名、M6 从配置撤掉 `/sms/**`；且**判据可分**（M3 只红形状那条、M6 只红配置那条），不是所有变异都撞到同一条计数断言。基线 7/7、隔离副本全量 `mvn -o -pl study-biz -am test` **253 条 0 失败**（246 + 本次 7），共享工作树未被施加过变异。
+      - 顺带记录（不单列缺陷）：`POST /student/mobile_login` 与 `POST /sms/send_wx_code`、`POST /sms/send_pc_code` 都在匿名白名单里且**没有滑块**，短信出码的频控有没有做我没查 —— 若哪天要算短信成本，这条要重新评估。
+      - 关联：BF-050（back 侧同一接口的载荷形状必然 400，修法要一起拍）、BF-046（back 契约守卫的基线写法与此处 `KNOWN_GAP` 同源）、BF-048（同日另一条"钉现状等拍板"）、RV-2（`EXTERNAL_HOST` 决定 `/sys_file/url` 拼出来的地址能不能被外网直接取走）
 
 
   - back
@@ -2032,6 +2070,16 @@ Bugfix
         爆炸半径只有 back：同一台机、同一个 Node 26 下 weapp **52 文件 / 802 条全绿**。
       - 修复记录：未动。三条路等拍：**(A)** 我在 `tests/setup.ts` 加一道明确守卫，拿不到 Storage 时直接报"Node ≥25 遮蔽了 jsdom 的 localStorage，请用 Node 22/24 或加 `--localstorage-file`"（把 54 条无信息量红换成一行可操作的错，**不放宽任何断言**）；**(B)** 你切回 Node 24，我给 back 补 `.node-version` 并把 `engines` 从"Node >= 18"收紧（现在这个下界不告诉你真相）；**(C)** 升 Vitest 到 3.x（改动最大，且属共享测试基建）
       - 回归结果：本条自身的判据就是那 54 条 —— 修法落地后需 `npm test` 在**默认 PATH 的 node** 下全绿才算关闭，不能只在 nvm 切过的 shell 里绿一次
+    - [ ] BF-050 [待修（修法要与 BF-049 一起拍，单改前端会越改越糟）] back / 管理端「个人设置 → 修改密码」：提交的载荷里没有 `userId`，该功能对任何合法管理员都必然 400；且表单三字段与后端语义错位
+      - 环境：2026-10-08 16:5x，dev 本机后端在线；back HEAD `914672d`；判据走真实 HTTP（学员 token 只为跨过认证闸门进入参数校验，不涉任何真实账号）
+      - 测试数据：`src/views/admin/user/personal.vue:134-138` 的 `pwdForm = { password, newPasswordOne, newPasswordTwo }`，`:192` 直接 `updateSysUserPwd(pwdForm)`；后端 DTO 是 `SysUserPwdDto{ @NotNull userId, @NotBlank password }`
+      - 操作步骤：按视图层实际提交的形状打一次 `PUT /sys_user/pwd`
+      - 预期结果：能改成当前管理员自己的密码（表单还收了旧密码与确认，理应有旧密码校验）
+      - 实际结果：`(400, code=1, '用户id不能为空')` —— **必红**，与登录者身份无关
+      - 定位与影响：P2（管理端自身功能坏，非越权；越权面在 BF-049）。两层错位：① 前端不发 `userId`，后端 `@NotNull` 硬要；② 前端把第一个框叫"原密码"、另两个叫新密码/确认，后端却把 `password` 当成**新密码**直接 BCrypt 覆盖（`SysUserInfoServiceImpl:280-287`），也没有旧密码校验。今天真能改密码的人只能靠管理端「重置密码」按钮（`/sys_user/reset_pwd/{userId}`，要 `sys_user_edit` 权限）改别人的，自己的也一样得走那条。
+      - 为什么这一类没被守卫抓到：BF-046 那批契约守卫盯的是 `src/api/**` 的 url/method 与请求形状，而 `updateSysUserPwd(data: object)` 的入参是**无类型的 `object`**，真正的形状错在**视图层**拼载荷的地方，api 层测试看不见。要盯住它得加一层"调用点 ↔ DTO 字段"的核对，目前没做（记为 back 侧守卫的已知盲区）。
+      - 修复记录：未改。建议与 BF-049 的 (A) 一并落：后端 userId 从 token 取、增加旧密码校验；前端把 `newPasswordOne/Two` 校验后的新密码与旧密码分两个字段送（字段名要后端先定，别前端猜）。改完之后本条的判据就是"改自己密码成功、旧密码错必然失败、别人的 userId 传了也不生效"。
+      - 关联：BF-049（同一接口，那侧是闸门缺失，这侧是形状错位，必须一次拍定）、BF-046（back 契约守卫，本条是它的盲区样本）、BF-047（back 套件当前在默认 Node 26 下整体红，改本条时先按 BF-047 定的跑法）
 
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------

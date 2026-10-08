@@ -1,0 +1,21 @@
+--- 17:11:15 开跑前
+    无 run.mjs
+    无 cli auto 父链
+    代理: 12935 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 9420
+    代理: 56309 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 53616
+    产物哨兵 2026-10-08 10:37:38 ../weapp-dist/app.js
+wrapper pnpm pid=54854 start=17:11:15
+汇总行已落盘（第 1313s），起 120s 排空窗口
+--- 17:33:08 汇总行出现时
+    无 run.mjs
+    无 cli auto 父链
+    代理: 12935 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 9420
+    代理: 56309 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 53616
+    产物哨兵 2026-10-08 10:37:38 ../weapp-dist/app.js
+进程已自行退出：EXIT=1，总耗时 1313s，汇总行后 0s
+--- 17:33:11 结束后 3s
+    无 run.mjs
+    无 cli auto 父链
+    代理: 12935 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 9420
+    代理: 56309 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Versions/91.0.4472.114/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/Resources/package.nw/js/common/cli/index.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 53616
+    产物哨兵 2026-10-08 10:37:38 ../weapp-dist/app.js

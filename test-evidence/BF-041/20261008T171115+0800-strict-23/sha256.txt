@@ -1,0 +1,6 @@
+39012fad803cc2dec1bcbf07b173411e60cd1847e6f75da75909ec3501611c26  ./logs/calibration-last-scenario.json
+118d5174b6b061509b09d7101671dc3eae5bc4164bea32f87f33eaa02589c074  ./logs/strict-round.log
+fe33dabcad47f98211ead1941dc26e1102ba08c8c076c2476d344ebbea6fcbb1  ./logs/summary-block.log
+5d4113351ed29c52c0ad2649abb41740e4395be150f77fb34b6fe565fa2e9772  ./logs/wrapper-witness.log
+64eec881100586685724706867af58ebc30f155185d7b5cfa6d101948c8ae720  ./logs/wrapper.sh
+fc891b6a1910052d27f2ee732218b9f87fe360d9840bf1f2c40f0a69b8a3f34d  ./record.md
