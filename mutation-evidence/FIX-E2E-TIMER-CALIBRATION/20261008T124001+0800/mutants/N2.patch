@@ -1,0 +1,11 @@
+--- a/scripts/e2e/calibrate.mjs
++++ b/scripts/e2e/calibrate.mjs
+@@ -345,7 +345,7 @@
+  * 拿没对过账的数当门禁，等于用一条新噪声去拦整轮。
+  */
+ export function judgeTimerDrift({ quick, slow, thresholdMs }) {
+-  if (!quick || quick.count < TIMER_PROBE.quickTicks) {
++  if (!quick) {
+     return degraded(
+       `定时器读数不完整（拿到 ${quick ? quick.count : 0} 拍，预期 ${TIMER_PROBE.quickTicks} 拍）`
+     )

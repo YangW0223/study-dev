@@ -1,0 +1,14 @@
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -79,7 +79,10 @@
+    * （`E2E_OBSERVE` 定责对照）会静默沿用满六项，而启动行打的是本轮请求值 ——
+    * 结论会被当成"注入撤掉了"量出来。换 scope 的唯一途径是显式 `uninstall` 或关窗重开。
+    */
+-  if (g.__e2e && !reuse) return `already:${(g.__e2e.scope || []).join(',')}`
++  if (g.__e2e && !reuse) {
++    g.__e2e.scope = Array.isArray(scope) && scope.length > 0 ? scope.slice() : g.__e2e.scope // MUTANT
++    return `already:${(g.__e2e.scope || []).join(',')}`
++  }
+ 
+   const CAPS = {
+     dialogs: 60,

@@ -1,0 +1,123 @@
+{
+  "delivery": "weapp E2E 观测注入的 scope 守卫（无头化调研的步骤 1）",
+  "related": [
+    "study-dev/三端自动化测试实施方案.md（weapp E2E / P2）",
+    "无头化调研：开发者工具无 headless，方案一＝automator.connect 复用窗口，B2＝窗口挪出内屏",
+    "weapp/AGENTS.md「注入可以按项关掉、也可以整套撤掉」"
+  ],
+  "purpose": "实际交付",
+  "executed_at": "2026-10-08 12:06–12:10 +0800（隔离副本内三段运行）；变异读数另有一段 11:47–11:49 的就地重放，见 disclosure",
+  "weapp_head": "5b6ad96e44cf51798f51740c2556c691da3d3281",
+  "weapp_dirty_before_delivery": [
+    " M AGENTS.md",
+    " M doc/testing-guide.md",
+    " M scripts/e2e/context.mjs",
+    " M scripts/e2e/observe.mjs",
+    " M scripts/e2e/run.mjs",
+    " M tests/scripts/e2e/observe.test.ts"
+  ],
+  "dirty_note": "六个改动全部是本次交付自身；除本次交付外工作树无他人 WIP（并行会话的代码已提交到 HEAD）",
+  "delivered_note": "12:41 更正：本清单里的 AGENTS.md 与 doc/testing-guide.md 哈希是 12:06 时点值，随后被 ../FIX-E2E-TIMER-CALIBRATION/20261008T124001+0800/ 那批再次修改；本批四个代码/测试文件（observe.mjs / context.mjs / run.mjs / observe.test.ts）复核仍逐字节一致",
+  "delivered": [
+    "scripts/e2e/observe.mjs",
+    "scripts/e2e/context.mjs",
+    "scripts/e2e/run.mjs",
+    "tests/scripts/e2e/observe.test.ts",
+    "AGENTS.md",
+    "doc/testing-guide.md"
+  ],
+  "delivered_sha256": {
+    "scripts/e2e/observe.mjs": "026ef0afe3326c40664ccebb3cb8fa446e37cd1e5c7db125b5c9b9e28a0856bc",
+    "scripts/e2e/context.mjs": "7c093dfbe6efb937967888cfb2c552f72f0bdc9915ea4a7c5355a4d451f4cce4",
+    "scripts/e2e/run.mjs": "77e7530bdf7def462b0351a27d316f4231bb2fa06d736837d428e2360edc0745",
+    "tests/scripts/e2e/observe.test.ts": "0d1c7195b35318d85488c5f9553e1e7e39af33d7d2ec8a08c19f5020f5433cfb",
+    "AGENTS.md": "27b6b8206b09aa24db2ca586c6aeffc3db3499981d2e2ed6c289d4ab2e6d176c",
+    "doc/testing-guide.md": "facd1ec8fa88d78ad1def945fab2f325fbbd31bcef0e4874390299f38a2382c2"
+  },
+  "pre_delivery_head_source_sha256": {
+    "scripts/e2e/observe.mjs (HEAD 5b6ad96)": "b8fdb0f0f56d726c147ada131d3f42e898105a71fc777dad86e54e98d92d9f34"
+  },
+  "mutants": {
+    "M1": {
+      "file": "scripts/e2e/observe.mjs",
+      "change": "observationScopesEqual() 首行插入 `return true`（相等判定恒真）",
+      "mutated_sha256": "7a5c9bd066e483dc937359f04a4beff642a914d985e97378bab20d9ecc875e71",
+      "patch": "mutants/M1.patch",
+      "exit_code": 1,
+      "counts": "3 failed | 87 passed (90)",
+      "killed_by": [
+        "两组不同就判不等：子集对全开，以及两个不同的子集",
+        "本轮请求少于窗口里已装时按前置失败终止，文案带已装清单与处置路径",
+        "本轮请求多于已装也一起拦（以前只有 selfTest 侥幸抓到，判据不该不对称）"
+      ],
+      "note": "第三条不是直接杀守卫：守卫恒真后 install 不抛，退化到 selfTest 报「观测自检失败：showModal 没被记录（补丁未生效）」—— 正是这条读数证明旧代码在那个方向上只会说不清的错"
+    },
+    "M2": {
+      "file": "scripts/e2e/observe.mjs",
+      "change": "注入侧 already 分支改为把本轮 scope 写进 g.__e2e.scope（假装换装成功）",
+      "mutated_sha256": "3f4ec60e7a93c3e96513642504bb099430772a03684594a3ab5865c72516686a",
+      "patch": "mutants/M2.patch",
+      "exit_code": 1,
+      "counts": "2 failed | 88 passed (90)",
+      "killed_by": [
+        "已装着时换成子集：回报窗口里真装的六项，且不覆盖 state.scope",
+        "本轮请求少于窗口里已装时按前置失败终止，文案带已装清单与处置路径"
+      ]
+    },
+    "M3": {
+      "file": "scripts/e2e/observe.mjs",
+      "change": "抛出条件从「already 且两组不等」放宽成「本轮请求了子集就抛」",
+      "mutated_sha256": "e240222b9b17172e9f5e83ff99b2edad6fa452898f49de76bf0cb84ca6b8219d",
+      "patch": "mutants/M3.patch",
+      "exit_code": 1,
+      "counts": "3 failed | 87 passed (90)",
+      "killed_by": [
+        "首轮新装任何 scope 都不抛：只有 already 分支才拦",
+        "撤销后换 scope 不抛：探针自己掌握 install/uninstall 节奏的逃生门",
+        "本轮请求多于已装也一起拦（以前只有 selfTest 侥幸抓到，判据不该不对称）"
+      ],
+      "note": "M3 是防止过度拦截被当成正确的那条对照：放宽后两条「不该拦」的路径立刻红"
+    }
+  },
+  "isolation": {
+    "copy": "/tmp/mut/weapp-e2e-scope",
+    "how": "git archive HEAD 导出 + 拷入本次六个 WIP 文件 + node_modules 软链回真实仓",
+    "copy_start_matches_worktree": "六个文件逐个 cmp 通过（12:06:50）",
+    "shared_worktree_mutated": false,
+    "patch_replay_check": "三个 mutants/*.patch 以 patch -p1 施加到交付态副本，产物 sha256 与运行期记录的变异哈希逐一相符"
+  },
+  "environment": {
+    "os": "macOS 25.6.0 (arm64)",
+    "node": "v26.7.0",
+    "runner": "vitest 4.1.11（pnpm test / npx vitest run）",
+    "pnpm_lock_sha256": "58b4f027cd26bc9fcb17ebdc1df57d93bace700527f3255a74254c45dd2b68f6",
+    "dependency_change": "无（未安装、未升级依赖）",
+    "ide_required": "不需要：本交付三层判据全在 node 侧，不启动微信开发者工具、不读 ../weapp-dist"
+  },
+  "commands": {
+    "per_run": "cd /tmp/mut/weapp-e2e-scope && npx vitest run tests/scripts/e2e/observe.test.ts --reporter=dot",
+    "restored_full": "cd weapp && pnpm test && pnpm typecheck && pnpm lint",
+    "exit_codes": "logs/*.rc 每行取自该次运行 stdout 末尾的 EXIT=<n>，不手填"
+  },
+  "results": {
+    "baseline": { "exit_code": 0, "counts": "90 passed (90)" },
+    "restored": { "exit_code": 0, "counts": "90 passed (90)" },
+    "delivered_full_suite": {
+      "unit": "52 文件 / 811 条全绿（交付前在共享工作树实跑，11:49:47）",
+      "typecheck": "tsc --noEmit 退出 0（中途一次联合类型未收窄报错，已改为 catchInstallError 辅助函数后通过）",
+      "lint": "eslint 退出 0",
+      "delta_vs_head": "单测 802 → 811（+9，全在 tests/scripts/e2e/observe.test.ts，81 → 90）"
+    }
+  },
+  "disclosure": {
+    "in_place_mutation_at_1147_1149": "同一组三个变异在写本归档之前于**共享工作树**就地施加过（每个约 30–60 秒，按 /tmp 快照 cp 还原并用 SHA 核对，还原后 `grep -c MUTATION` 为 0）。这违反本目录 README 的「共享工作树始终不施加变异；在隔离副本执行」。本归档是在隔离副本里重做的第二次，三条结果与就地那次**逐条一致**（M1 3 红 / M2 2 红 / M3 3 红，目标用例同名）",
+    "why_it_mattered_less_than_it_should": "11:47 时另一会话的 strict 整轮已在跑（node 进程在启动时加载模块，就地改 .mjs 不影响该进程），但仍属违规操作，不以「没影响」为理由记为合规"
+  },
+  "sanitization": "扫描结果：`1[3-9][0-9]{9}` 手机号形状 **0 命中**；`token|secret|password|STUDENT_MOBILE=|\\.env` 的关键字命中有 2 处，均在 delivery.patch 里 **AGENTS.md 的上下文行**（HEAD 既有正文：登录前置那段约定提到 `data.mobile`/token 语义，与环境变量表里「STUDENT_MOBILE 放 .env.e2e.local」那一行说明），**不含任何凭据或真实号码值**。为可逐字节还原交付态，patch 保留全部六个文件的 diff（含两处文档），故上下文一并入库。日志本身只含假路径（/student/x、/__e2e_selftest__）与观测项名。",
+  "concurrent_pending_changes": "study-dev 工作树同期另有他人改动（`M AGENTS.md`、`M bugfix.md`、`?? mutation-evidence/BACK-API-CONTRACT/`），与本批无关，提交时请分开拆",
+  "out_of_scope": [
+    "真 IDE 冒烟（清单 §6 四步）未做：12:06 时 ../weapp-dist 与开发者工具被并行会话占用（PID 56299 run.mjs --strict 已 1h31m、PID 57302/57323 dev:weapp watch、IDE 进程 4h06m）",
+    "run.mjs 顶层那行（启动行打印回读值）单测覆盖不到 —— run.mjs 立即执行 main() 不可 import，只能靠上一条的冒烟验",
+    "端口记账 / connect 复用（步骤 0 与 2）、定时器漂移契约（步骤 3）均未实施"
+  ]
+}

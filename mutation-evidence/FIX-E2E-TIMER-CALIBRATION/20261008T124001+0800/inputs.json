@@ -1,0 +1,124 @@
+{
+  "delivery": "weapp E2E 校准第 4 项 `timer`：定时器漂移契约（无头化调研的步骤 3，实现 + 单测；判定阈值未登记）",
+  "related": [
+    "三端自动化测试实施方案.md §6（本批完成备注另记）",
+    "无头化调研 B2（窗口挪出内屏）的前置绊线",
+    "weapp/AGENTS.md「校准预检」段 —— 清单由六条变七条"
+  ],
+  "purpose": "实际交付（读数已可用；**判定未生效**，等 §4 登记阈值）",
+  "executed_at": "2026-10-08 12:40–12:41 +0800（隔离副本内基线 + 四变异 + 恢复）",
+  "weapp_head": "5b6ad96e44cf51798f51740c2556c691da3d3281",
+  "weapp_dirty_before_delivery": [
+    " M AGENTS.md",
+    " M doc/testing-guide.md",
+    " M scripts/e2e/calibrate.mjs",
+    " M scripts/e2e/context.mjs",
+    " M scripts/e2e/env.mjs",
+    " M scripts/e2e/observe.mjs",
+    " M scripts/e2e/run.mjs",
+    " M tests/scripts/e2e/calibrate.test.ts",
+    " M tests/scripts/e2e/env.test.ts",
+    " M tests/scripts/e2e/observe.test.ts"
+  ],
+  "batch_scope_note": "本批代码改动只碰四个文件（calibrate.mjs / env.mjs / calibrate.test.ts / env.test.ts），与步骤 1 那批（observe.mjs / context.mjs / run.mjs / observe.test.ts）零重叠。delivery.patch 另含三个文档（AGENTS.md / doc/testing-guide.md / doc/test-cases.md）—— **文档的 diff 是「截至现在的文档态」，里面同时含两批的文字**（都相对 HEAD），所以这份 patch 覆盖的七个文件在 HEAD 纯净导出上能逐字节还原，而上一批归档里那两个文档的 sha256 已过期（其四个代码文件仍逐字节一致，12:41 复核 OK）。上一批归档见 ../FIX-E2E-OBSERVE-SCOPE/20261008T120650+0800/",
+  "delivered": [
+    "scripts/e2e/calibrate.mjs",
+    "scripts/e2e/env.mjs",
+    "tests/scripts/e2e/calibrate.test.ts",
+    "tests/scripts/e2e/env.test.ts",
+    "AGENTS.md",
+    "doc/testing-guide.md",
+    "doc/test-cases.md"
+  ],
+  "delivered_sha256": {
+    "scripts/e2e/calibrate.mjs": "7257cd1842f6a8a2ff5e5b54c993b51571a0f16f933e49185bead50bc4af3f14",
+    "scripts/e2e/env.mjs": "ad7b2e4614585a24530ed3551839fffbc8116c66831a13069f872286c33f143b",
+    "tests/scripts/e2e/calibrate.test.ts": "75ffaaea89c89f7f9c3798dba2561f50d1941fbbfefedae72d2d26ee4357b51e",
+    "tests/scripts/e2e/env.test.ts": "fcda06b16526ca0bd1c8e27ab4dd073b7eee4069a2b332b75e41f1ba239d8d43",
+    "AGENTS.md": "fe6dbe4cfa4ae637927a7a81d3fc15b60eec3c98e0e2bde02682309c678fe6a3",
+    "doc/testing-guide.md": "af903a754ffde9bd65a277150ced3f5ebe5cffa19b3de58f9326ebb6d5781232",
+    "doc/test-cases.md": "7d03e5c3b7b928636931bb4b2dca4f212d169c9985b40f7a67837e9abc55cdce"
+  },
+  "mutants": {
+    "N1": {
+      "file": "scripts/e2e/calibrate.mjs",
+      "change": "`judgeTimerDrift` 的阈值分支短路成 `if (true)`（永不判 degraded，只走未登记分支）",
+      "mutated_sha256": "4beb66e9ea33c072303d3d5d4be1eb61035db7c7217c873b74b56537b7b347ad",
+      "patch": "mutants/N1.patch",
+      "exit_code": 1,
+      "counts": "3 failed | 40 passed (43)",
+      "killed_by": [
+        "p95 超登记阈值 → degraded，文案指到\"窗口被判不可见\"这条根",
+        "p95 在阈值内 → pass，并把阈值一起打出来",
+        "正常回报才走判定：登记了阈值才拦得住，没登记只落读数"
+      ]
+    },
+    "N2": {
+      "file": "scripts/e2e/calibrate.mjs",
+      "change": "读数完整性守卫从 `!quick || quick.count < 30` 放宽成 `!quick`（缺拍数当正常）",
+      "mutated_sha256": "2a9599b3298f8d74b17bfcdffb0e0d8e4104acfe332bda1c8046ce10b8771a84",
+      "patch": "mutants/N2.patch",
+      "exit_code": 1,
+      "counts": "1 failed | 42 passed (43)",
+      "killed_by": ["拍数不够 → degraded：缺读数的\"正常\"不能算过"]
+    },
+    "N3": {
+      "file": "scripts/e2e/calibrate.mjs",
+      "change": "`summarizeTimerSamples` 的分位取值改成 `sorted[0]`（p95 恒取最小）",
+      "mutated_sha256": "5dc3f8a5fd31a54ba4b7e97cc6579ce44978c3c3cf7e869c0be8d912034e4bb7",
+      "patch": "mutants/N3.patch",
+      "exit_code": 1,
+      "counts": "1 failed | 42 passed (43)",
+      "killed_by": ["统计量按排序取位：乱序不影响中位与 p95，空输入不造结论"]
+    },
+    "N4": {
+      "file": "scripts/e2e/calibrate.mjs",
+      "change": "探针超时那条 `return degraded(...)` 改成 `return pass(...)`（把跑不完洗成正常）",
+      "mutated_sha256": "637f1f22c5525adc01706f36cb19bc2bc86b61f8072fee8e711de13d6d88968c",
+      "patch": "mutants/N4.patch",
+      "exit_code": 1,
+      "counts": "1 failed | 42 passed (43)",
+      "killed_by": ["探针没跑完（节流或通道卡死）→ degraded，不抛、不中止整轮"]
+    }
+  },
+  "isolation": {
+    "copy": "/tmp/mut/weapp-timer-cal",
+    "how": "git archive HEAD 导出 + 拷入当前全部十个未提交文件 + node_modules 软链",
+    "copy_start_matches_worktree": "十个文件逐个 cmp 通过；第一次构建因 zsh 不对未加引号变量分词而**一个文件都没拷进去**，已用 `while IFS= read -r` 重建（这条错误如实记）",
+    "shared_worktree_mutated": false,
+    "patch_replay_check": "四个 mutants/*.patch 以 patch -p1 施加到交付态，产物 sha256 与运行期记录逐一相符"
+  },
+  "environment": {
+    "os": "macOS 25.6.0 (arm64)",
+    "node": "v26.7.0",
+    "runner": "vitest 4.1.11",
+    "pnpm_lock_sha256": "58b4f027cd26bc9fcb17ebdc1df57d93bace700527f3255a74254c45dd2b68f6",
+    "dependency_change": "无",
+    "ide_required": "判定逻辑与统计量不需要 IDE；**探针在真 app realm 的耗时与读数需要 IDE，本批未测**"
+  },
+  "commands": {
+    "per_run": "cd /tmp/mut/weapp-timer-cal && npx vitest run tests/scripts/e2e/calibrate.test.ts tests/scripts/e2e/env.test.ts --reporter=dot",
+    "delivered_full_suite": "cd weapp && pnpm test && pnpm typecheck && pnpm lint",
+    "exit_codes": "logs/*.rc 取自各次 stdout 末尾的 EXIT=<n>"
+  },
+  "results": {
+    "baseline": { "exit_code": 0, "counts": "43 passed (43)" },
+    "restored": { "exit_code": 0, "counts": "43 passed (43)" },
+    "delivered_full_suite": {
+      "unit": "52 文件 / **822** 条全绿（本批 +11：calibrate 10 条 + env 1 条；上一批 811）",
+      "typecheck": "tsc --noEmit 退出 0",
+      "lint": "eslint 退出 0"
+    }
+  },
+  "cost": {
+    "nominal_probe_ms": "≈800（10ms×30 + 100ms×5）—— **计算值，未在真 IDE 实测**",
+    "per_strict_round_nominal_ms": "≈18000（隔离模式下每场景一次校准 × 23）—— 同上，计算值",
+    "note": "若冒烟实测明显高于此，应把慢组（100ms×5）砍掉或让 timer 契约每轮只跑一次；登记阈值前必须先拿到这个实测数"
+  },
+  "sanitization": "日志只含校准契约 id、毫秒数与阈值文案，无凭据、无手机号（手机号形状 0 命中）",
+  "out_of_scope": [
+    "阈值未登记：`E2E_TIMER_P95_MS` 缺省 0 ⇒ 本契约今天恒 pass、只落读数，**不影响任何门禁判定**；按 AGENTS.md 口径，登记依据须先写进 doc/test-cases.md §4",
+    "真 IDE 下的探针耗时、轻度节流时 p95 的实际分布、以及'窗口最小化是否真的触发节流'这一前提本身都未实测（IDE 被并行会话占用）",
+    "步骤 0（connect 可行性 / 项目身份自证）与步骤 2（端口记账 + connect-or-launch）未实施"
+  ]
+}

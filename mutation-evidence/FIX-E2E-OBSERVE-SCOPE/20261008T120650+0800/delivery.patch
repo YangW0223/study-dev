@@ -1,0 +1,342 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9934115..8b42b66 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -90,8 +90,9 @@
+ - **自然难复现的分支用注入造，不要 sleep 等**：`ctx.observer.setNavigationFaults([{ urlIncludes, action?, errMsg?, afterMs? }])` 会在匹配的跳转**完成之后**补一次失败回调，用来确定性复现 BF-009 的「页面已换、回调后到」。三条规矩：① 注入只回放进业务自己传的 `fail`/`complete`，**不写进 `state.navigations` 的 `results`**（否则等于把注入伪装成真实回调）；② 业务一个回调都没传时记 `injected: 'undeliverable'`，场景必须据此打 `ctx.warn`，不能把"送不进去"当成"验证通过"；③ 新加这类断言后要做一次**反向对照**（把被测守卫临时改哑，同一轮必须变红），否则断言可能一直在空转。`urlIncludes` 省略即按 `action` 通配，这条语义由 `tests/scripts/e2e/observe.test.ts` 钉住。断"注入有没有送达"一律用 **`ctx.waitUntil(predicate)`**（超时返回 false 不抛错），先等到它出现在观测层再往下断，并写一条"没送达"的显式报错 —— 直接读会把"包还在路上"误报成"页面没处理这条事件"。
+ - 场景按 `phase` 分组执行：`guest` 必须先于 `auth`。原因：zustand 会话在模块初始化时已水合，登录后清 storage 不会回退内存登录态；而 `wx.restartApp` 在开发者工具里不存在（实测 `not a function`），所以未登录态统一用 App 自身的「设置 → 退出登录」拿到（`login.mjs` 的 `logoutIfLoggedIn`，顺带覆盖退出登录链路），不靠重启进程/重启小程序。手机号只从 `STUDENT_MOBILE` 读，不写入仓库。
+ - **登录前置先验会话，再决定复用 / 重登 / 报前置失败**（`login.mjs` 的 `ensureLoggedIn` + 纯函数 `classifySessionProbe`）：在小程序服务层用 `wx.request` 探一次 `GET /student/current_info`（只读、无参数、后端对无效 token 回 HTTP 401）。只有 401/403 才重登；5xx、`request:fail`、探测没回来、**2xx 但读不到业务码**一律抛「前置失败」——一律重登会把后端故障洗成一次绿色通过，只看 storage 有无 token 则会让过期会话把整轮换成一堆假红。探测地址取 `config.apiBase`（默认与 `config/dev.ts` 的 `API_BASE` 同值，隧道/局域网构建用 `E2E_API_BASE` 覆盖，不一致时 `tests/scripts/e2e/login.test.ts` 的防漂移用例拦）；`--only=17` 会把复用/500/401/他人账号/读不到身份 五条分支当场验一遍。**认下来之后还要问「是哪个账号」**：同一个纯函数族里另有 `classifySessionIdentity`（`MATCH / MISMATCH / UNKNOWN`），探测响应会从 `R<StudentUser>` 里抓 `data.mobile`（后端不脱敏；注入侧只收 11 位纯数字，所以脱敏值/结构漂移一律落成 `null`）；**只有 `MATCH` 才允许静默复用**，`MISMATCH` 重走登录页，`UNKNOWN` 抛「前置失败」，登录之后也再验一次（登录页填的是期望号、后端却回另一个号 = 串号，必须红）。这条是 2026-09-26 付学费换来的：当时模拟器挂着**另一个人账号**的会话，前置只看「后端认不认 token」就复用，整轮回归的作答数据写进了那个账号 ——「会话有效」≠「是我要的学员」。判据也别用「身份读不到就重登」：重登成功与否同样要验归属，否则脱敏/网关改写会把"写在谁身上"重新变成未知。**不要**把"重登后 token 变了"当判据：`TokenService.createToken` 的 JWT 只由 claims 签出、没有 `iat`/随机量，同一学员重登必然拿到同一个字符串，有效期全在 Redis key 的 TTL 上。
+-- **注入可以按项关掉、也可以整套撤掉（BF-009 定责用的刀）**：本项目实锤过一次「观测代码改变被观测的导航行为」（给没传回调的调用补回调，把 `mp.screenshot` 通道拖死），所以"注入不是原因"这类结论必须能在同一套代码上验证，而不是靠临时改代码。三个口子：
+-  - `E2E_OBSERVE=modal,dialog,nav,request,chunk,error`（逗号子集，缺省全开）只装列出的几项；名字写错在**进小程序之前**就抛错，绝不静默按全开跑（否则对照实验会假装通过）。关掉 `request` 就没有 mock；关掉 `nav` 时 `wx.navigateTo` 等保持**原函数身份**（不是"包一层但什么都不做"），这条由 `tests/scripts/e2e/observe.test.ts` 逐项钉住。启动行会打印实际装了哪几项，失败诊断在非默认组合时也会带一行。
++- **注入可以按项关掉、也可以整套撤掉（BF-009 定责用的刀）**：本项目实锤过一次「观测代码改变被观测的导航行为」（给没传回调的调用补回调，把 `mp.screenshot` 通道拖死），所以"注入不是原因"这类结论必须能在同一套代码上验证，而不是靠临时改代码。口子与配套约束：
++  - `E2E_OBSERVE=modal,dialog,nav,request,chunk,error`（逗号子集，缺省全开）只装列出的几项；名字写错在**进小程序之前**就抛错，绝不静默按全开跑（否则对照实验会假装通过）。关掉 `request` 就没有 mock；关掉 `nav` 时 `wx.navigateTo` 等保持**原函数身份**（不是"包一层但什么都不做"），这条由 `tests/scripts/e2e/observe.test.ts` 逐项钉住。启动行打印的是**窗口里真装的哪几项**（注入侧回报值，不是本轮请求值），失败诊断在非默认组合、或与本轮请求不一致时都会带一行。
++  - **换 scope 不会被静默换装**：`install()` 把本轮请求与窗口里真装的那组做**无序、去重**的集合比对（空/缺省 = 全开），不等就按「前置失败」整轮终止。这条是为复用 IDE 窗口准备的——注入可能来自上一轮，而定责档换成子集时旧代码只回一个 `'already'`，安装、自检、诊断三面都不记账，等于把"六项全开"读成"只装了 nav"。换 scope 的唯一途径是显式 `uninstall()` 再 `install()`（探针自己掌握节奏，harness 不抢），或关掉项目窗口重开。**首轮新装与同配置重复安装都不拦**，`E2E_KEEP_WINDOW=1` 的批量跑不受影响；判据钉在 `observe.test.ts` 的「观测项开关与撤销」。
+   - `ctx.observer.uninstall()` 把改写过的人口逐个还原成原函数、**已记到的记录保留**（撤销后仍能读现场），之后可再 `install()` 换一组装回去；探针用它来量"我们的代码一行都不在链路上"的同一现场。
+   - `--probe=probes/xxx.mjs` 把一次性归因探针挂在所选场景**之后**，不用为了跑它去改 `scenarios/index.mjs`；路径只允许 `scripts/e2e/probes/` 下的 `.mjs`（绝对路径、`..`、别的扩展名一律拒绝）。
+   - 兜底被走到的那一刻会自己留证据：`ctx.open()` / `ctx.back()` 的 BF-009 降级记录里带「页面内那条导航的回调序列 + 当轮装了哪几项观测」。读取**先等 ≤4s**（上限 `min(4s, callTimeoutMs)`）再下结论，并区分两种「空」：我们从 node 侧发的那条（`state.navigate`，回调是我们自己传的）等满了还是空，就叫「一条都没回」；Taro 那种不传回调的调用才叫「观测面本来就看不到」—— 把前者写成后者会把责任推给错的一层（2026-09-25 就这么错过一次，实际几秒后回的是 `success:reLaunch:ok`）。自然复现是**间歇**的（`--only=07,09`、`--only=02`、7 个场景的只读长会话各量过都不复现），不能指望撞上下次还记得做控制实验。
+diff --git a/doc/testing-guide.md b/doc/testing-guide.md
+index 5f00e6f..2ee4590 100644
+--- a/doc/testing-guide.md
++++ b/doc/testing-guide.md
+@@ -34,7 +34,7 @@ npx vitest run tests/utils/modulePractice.test.ts   # 单文件
+ npx vitest                                  # watch 模式
+ ```
+ 
+-当前规模（2026-10-08 实跑）：**52 个文件 / 802 条用例，全绿**；其中 src 侧 31 个文件 / 332 条、harness 侧 21 个文件 / 470 条。计数会随用例增减变化，**以实跑为准，不要引用文档里的旧数字**（`test-cases.md` §0 有一键重新统计的命令）。
++当前规模（2026-10-08 实跑）：**52 个文件 / 811 条用例，全绿**；其中 src 侧 31 个文件 / 332 条、harness 侧 21 个文件 / 479 条。计数会随用例增减变化，**以实跑为准，不要引用文档里的旧数字**（`test-cases.md` §0 有一键重新统计的命令）。
+ 
+ ### 2.3 改动纪律
+ 
+@@ -108,7 +108,7 @@ package.json 里 `e2e:strict` / `e2e:gate` 是 `--strict` / `--gate` 的短别
+ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+ | `STUDENT_MOBILE`                  | 测试账号手机号（必填才能跑场景；放 `.env.e2e.local`）                                                                       |
+ | `E2E_API_BASE`                    | 会话探测 / 观测的后端地址，默认 `http://localhost:2097`；隧道 / 局域网构建跑回归时必须与 `config/dev.ts` 的 `API_BASE` 一致 |
+-| `E2E_OBSERVE`                     | 观测项子集 `modal,dialog,nav,request,chunk,error`（缺省全开；用于 BF-009 族定责对照）                                       |
++| `E2E_OBSERVE`                     | 观测项子集 `modal,dialog,nav,request,chunk,error`（缺省全开；用于 BF-009 族定责对照）。与窗口里真装的那组不等时按「前置失败」整轮终止，换子集要先 `uninstall()` 或关窗重开 |
+ | `E2E_CALL_TIMEOUT_MS`             | 单次跨进程调用上限，默认 30s（防止连接卡死时整轮静默挂住）                                                                  |
+ | `E2E_SHOTS_DIR` / `E2E_SHOTS_ALL` | 截图目录（默认 `.e2e-shots/`，已 gitignore）/ 成功场景也留图（默认只留失败现场）                                            |
+ | `E2E_ELEMENT_TIMEOUT_MS` 等       | 元素 / 请求 / 轮询各类超时，见 `scripts/e2e/env.mjs` 的 `DEFAULTS`                                                          |
+diff --git a/scripts/e2e/context.mjs b/scripts/e2e/context.mjs
+index a3ef59b..84af937 100644
+--- a/scripts/e2e/context.mjs
++++ b/scripts/e2e/context.mjs
+@@ -339,7 +339,9 @@ export class E2eContext {
+    * 小程序重启后上下文里的记录会丢，所以每个场景（含登录）开始前都要调一次。
+    */
+   async init({ allowResponses = [], allowParams = [], modalPolicies = [] } = {}) {
+-    await this.observer.install()
++    /** 回报的是窗口里真装的哪几项（与本轮请求不等时 `install()` 已按前置失败抛了）。 */
++    const outcome = await this.observer.install()
++    this.shared.observedScope = outcome.scope
+     await this.observer.reset()
+     await this.observer.allowResponses(allowResponses)
+     await this.observer.allowParams(allowParams)
+diff --git a/scripts/e2e/observe.mjs b/scripts/e2e/observe.mjs
+index 93243db..47ec7aa 100644
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -11,7 +11,7 @@
+  * 一个自动化点不到的原生弹窗上；策略命中记录会保留，供断言使用。
+  */
+ 
+-import { withTimeout } from './context.mjs'
++import { E2eAssertionError, withTimeout } from './context.mjs'
+ 
+ /** 一个 SSE 事件块：`event:` 一行，`data:` 按行拆（多行时逐行前缀），块尾空行分隔。 */
+ const sseFrame = ({ event, data }) => {
+@@ -73,7 +73,13 @@ export function installObservation(scope) {
+   }
+   const facetOn = (name) => wanted.indexOf(name) >= 0
+   const reuse = g.__e2e && g.__e2e.installed === false ? g.__e2e : null
+-  if (g.__e2e && !reuse) return 'already'
++  /**
++   * 已经装着就不动，并把**窗口里真装的哪几项**原样带回 node 侧。
++   * 这里不能只回一个 'already'：复用 IDE 窗口时上一轮的注入还活着，本轮换成子集
++   * （`E2E_OBSERVE` 定责对照）会静默沿用满六项，而启动行打的是本轮请求值 ——
++   * 结论会被当成"注入撤掉了"量出来。换 scope 的唯一途径是显式 `uninstall` 或关窗重开。
++   */
++  if (g.__e2e && !reuse) return `already:${(g.__e2e.scope || []).join(',')}`
+ 
+   const CAPS = {
+     dialogs: 60,
+@@ -676,7 +682,7 @@ export function installObservation(scope) {
+     state.scope = []
+     return 'uninstalled'
+   }
+-  return 'installed'
++  return `installed:${state.scope.join(',')}`
+ }
+ 
+ /**
+@@ -685,6 +691,35 @@ export function installObservation(scope) {
+  */
+ export const OBSERVE_FACETS = Object.freeze(['modal', 'dialog', 'nav', 'request', 'chunk', 'error'])
+ 
++/**
++ * 解析注入侧的回报（`installed:<a,b>` / `already:<a,b>`）。
++ *
++ * 用字符串而不是对象跨 realm 传：`installObservation` 今天返回的就是字符串，注入上下文里
++ * 的构造原型不可信（AGENTS.md 里 mock 响应对象那个教训同一个根）。
++ */
++export function parseInstallOutcome(value) {
++  const text = String(value ?? '')
++  const index = text.indexOf(':')
++  return {
++    status: index < 0 ? text : text.slice(0, index),
++    scope: index < 0 ? [] : text.slice(index + 1).split(',').filter(Boolean)
++  }
++}
++
++/**
++ * 本轮请求的观测项和窗口里真装的观测项是不是同一组。
++ *
++ * 归一化两边同语义：空/缺省 = 全开。比较是**无序、去重**的集合相等 —— 顺序不同或写了重复项
++ * 都不算换装，免得把正常的批量跑打断。
++ */
++export function observationScopesEqual(requested, installed) {
++  const toSet = (list) =>
++    new Set(Array.isArray(list) && list.length > 0 ? list.map((name) => String(name)) : OBSERVE_FACETS)
++  const want = toSet(requested)
++  const have = toSet(installed)
++  return want.size === have.size && [...want].every((name) => have.has(name))
++}
++
+ /** 自检入口的优先级：只挑「调一次没有副作用」的那几项来自证补丁在不在。 */
+ const SELF_TEST_FACETS_ORDER = Object.freeze(['modal', 'request'])
+ 
+@@ -711,9 +746,28 @@ export class Observer {
+     return withTimeout(promise, this.timeoutMs, label)
+   }
+ 
++  /**
++   * 装观测项，并回报**窗口里真装的哪几项**。
++   *
++   * 复用 IDE 窗口时注入可能来自上一轮：本轮换成子集而窗口里还装着满六项，静默沿用会让
++   * 定责实验把"六项全开"读成"只装了 nav"。所以 `already` 且两组不等 → 按前置失败终止，
++   * 不自动卸载重装（那会清掉跨场景导航留底，也抢走探针自己的 install/uninstall 节奏）。
++   */
+   async install(scope = this.scope) {
+-    await this.#t(this.mp.evaluate(installObservation, scope), '安装观测')
++    const outcome = parseInstallOutcome(
++      await this.#t(this.mp.evaluate(installObservation, scope), '安装观测')
++    )
++    if (outcome.status === 'already' && !observationScopesEqual(scope, outcome.scope)) {
++      throw new E2eAssertionError(
++        `观测项配置冲突：本轮请求 ${(scope || OBSERVE_FACETS).join('、')}` +
++          `｜窗口里已装 ${outcome.scope.join('、') || '（一项都没装）'}` +
++          '（复用 IDE 窗口时沿用了上一轮的注入）' +
++          '｜处置：关掉项目窗口重开，或先 uninstall 再按这一组装',
++        '前置失败'
++      )
++    }
+     await this.selfTest(scope)
++    return outcome
+   }
+ 
+   /**
+@@ -1088,8 +1142,15 @@ export class Observer {
+       installed = true
+     } = await this.read(0)
+     const lines = []
+-    /** 对照实验的现场必须先自证"这一轮装了什么"，否则红/绿都说不清是谁的作用。 */
+-    if (!installed || scope.length !== OBSERVE_FACETS.length) {
++    /**
++     * 对照实验的现场必须先自证"这一轮装了什么"，否则红/绿都说不清是谁的作用。
++     * 两个条件都要留：非全开 = 本轮是对照档；与本轮请求不等 = 沿用了别的窗口里残留的注入。
++     */
++    if (
++      !installed ||
++      !observationScopesEqual(OBSERVE_FACETS, scope) ||
++      !observationScopesEqual(this.scope, scope)
++    ) {
+       lines.push(
+         `观测项：${installed ? scope.join('、') || '（一项都没装）' : '已全部撤销'}（非默认组合，属对照实验）`
+       )
+diff --git a/scripts/e2e/run.mjs b/scripts/e2e/run.mjs
+index 6365bb5..bdcf994 100644
+--- a/scripts/e2e/run.mjs
++++ b/scripts/e2e/run.mjs
+@@ -217,9 +217,8 @@ async function createSession(automator, config, log, shared) {
+       lifecycle.setContext({ stage: 'launch' })
+       session.mp = await launchConnected(automator, config, log, lifecycle)
+       await session.contextFor({ id: 'bootstrap', name: '初始化' }).init()
+-      log(
+-        `已在小程序上下文内安装观测项：${(config.observeFacets || ['modal', 'dialog', 'nav', 'request', 'chunk', 'error']).join('、')}`
+-      )
++      /** 打回读值而不是 `config.observeFacets`：请求值和实际装上的必须各说各话才抓得住漂移。 */
++      log(`已在小程序上下文内安装观测项：${shared.observedScope.join('、')}`)
+     },
+     async disconnect({ required = true, keepWindow = false } = {}) {
+       if (!session.mp) return
+diff --git a/tests/scripts/e2e/observe.test.ts b/tests/scripts/e2e/observe.test.ts
+index 3827410..18ab12a 100644
+--- a/tests/scripts/e2e/observe.test.ts
++++ b/tests/scripts/e2e/observe.test.ts
+@@ -3,9 +3,12 @@ import type { Mock } from 'vitest'
+ import {
+   installObservation,
+   OBSERVE_FACETS,
++  observationScopesEqual,
+   Observer,
++  parseInstallOutcome,
+   prepareMockRule
+ } from '../../../scripts/e2e/observe.mjs'
++import { E2eAssertionError } from '../../../scripts/e2e/context.mjs'
+ 
+ interface MockRule {
+   method?: string
+@@ -86,7 +89,7 @@ function install(
+ ) {
+   delete host.__e2e
+   host.wx = { request: real, ...nav }
+-  expect(revive(installObservation)()).toBe('installed')
++  expect(revive(installObservation)()).toBe(`installed:${OBSERVE_FACETS.join(',')}`)
+   return { state: host.__e2e as unknown as E2eState, real }
+ }
+ 
+@@ -645,7 +648,7 @@ describe('observe 请求 mock', () => {
+ 
+   it('重复安装返回 already，不重置已有队列', () => {
+     state.mockQueue = [httpRule(200)]
+-    expect(revive(installObservation)()).toBe('already')
++    expect(revive(installObservation)()).toBe(`already:${OBSERVE_FACETS.join(',')}`)
+     expect(state.mockQueue).toHaveLength(1)
+   })
+ })
+@@ -1360,7 +1363,7 @@ describe('观测项开关与撤销', () => {
+ 
+   it('不传观测项时六项全装上（常规回归的行为没被这次改动动过）', () => {
+     const ctx = installScoped()
+-    expect(ctx.result).toBe('installed')
++    expect(ctx.result).toBe(`installed:${OBSERVE_FACETS.join(',')}`)
+     expect(stillOriginal(ctx)).toEqual(['onError'])
+     expect(ctx.original.onError).toHaveBeenCalledTimes(1)
+     expect(ctx.state.scope).toEqual([...OBSERVE_FACETS])
+@@ -1417,7 +1420,7 @@ describe('观测项开关与撤销', () => {
+     const ctx = installScoped(['dialog'])
+     ;(ctx.wx.showToast as Mock)({ title: '甲' })
+     ctx.state.uninstall()
+-    expect(revive(installObservation)(['nav'])).toBe('installed')
++    expect(revive(installObservation)(['nav'])).toBe('installed:nav')
+     expect(ctx.state.dialogs).toHaveLength(1)
+     expect(ctx.state.scope).toEqual(['nav'])
+     ;(ctx.wx.reLaunch as Mock)({ url: '/pages/index/index' })
+@@ -1427,6 +1430,98 @@ describe('观测项开关与撤销', () => {
+     expect(ctx.state.dialogs).toHaveLength(1)
+   })
+ 
++  /**
++   * 复用 IDE 窗口时注入可能来自上一轮：本轮换成子集而窗口里还装着满六项会**静默沿用**，
++   * 而启动行打的是本轮请求值 —— 定责实验就把"六项全开"读成"只装了 nav"。
++   * 下面这组钉的是：两个方向都要拦，以及三条不该拦的路径（首轮 / 撤销后换装 / 同配置重复）。
++   */
++  const observerWith = (scope: string[] | null) =>
++    new Observer(
++      { evaluate: async (fn: Function, arg: unknown) => revive(fn)(arg) } as never,
++      { timeoutMs: 2000, scope }
++    )
++
++  /** 抓 install 抛出的错误；没抛就返回 null，由用例断"必须抛"。 */
++  async function catchInstallError(observer: Observer): Promise<E2eAssertionError | null> {
++    try {
++      await observer.install()
++      return null
++    } catch (error) {
++      return error as E2eAssertionError
++    }
++  }
++
++  it('已装着时换成子集：回报窗口里真装的六项，且不覆盖 state.scope', () => {
++    const ctx = installScoped()
++    expect(revive(installObservation)(['nav'])).toBe(`already:${OBSERVE_FACETS.join(',')}`)
++    expect(ctx.state.scope).toEqual([...OBSERVE_FACETS])
++  })
++
++  it('相等判定按无序、去重的集合，空/缺省与显式六项同义', () => {
++    expect(observationScopesEqual(null, [...OBSERVE_FACETS])).toBe(true)
++    expect(observationScopesEqual(undefined, [...OBSERVE_FACETS])).toBe(true)
++    expect(observationScopesEqual([...OBSERVE_FACETS], [...OBSERVE_FACETS].reverse())).toBe(true)
++    expect(observationScopesEqual(['nav', 'nav'], ['nav'])).toBe(true)
++  })
++
++  it('两组不同就判不等：子集对全开，以及两个不同的子集', () => {
++    expect(observationScopesEqual(['nav'], [...OBSERVE_FACETS])).toBe(false)
++    expect(observationScopesEqual(['nav', 'modal'], ['nav', 'dialog'])).toBe(false)
++  })
++
++  it('注入侧回报的 status 与 scope 都从字符串里取出来', () => {
++    expect(parseInstallOutcome('installed:nav,request')).toEqual({
++      status: 'installed',
++      scope: ['nav', 'request']
++    })
++    expect(parseInstallOutcome('already:')).toEqual({ status: 'already', scope: [] })
++  })
++
++  it('本轮请求少于窗口里已装时按前置失败终止，文案带已装清单与处置路径', async () => {
++    installScoped()
++    const failure = await catchInstallError(observerWith(['nav']))
++    expect(failure).toBeInstanceOf(E2eAssertionError)
++    expect(failure?.kind).toBe('前置失败')
++    expect(failure?.message).toContain('本轮请求 nav')
++    expect(failure?.message).toContain('窗口里已装 modal、dialog、nav、request、chunk、error')
++    expect(failure?.message).toContain('关掉项目窗口重开')
++  })
++
++  it('本轮请求多于已装也一起拦（以前只有 selfTest 侥幸抓到，判据不该不对称）', async () => {
++    installScoped(['nav'])
++    const failure = await catchInstallError(observerWith(null))
++    expect(failure).toBeInstanceOf(E2eAssertionError)
++    expect(failure?.message).toContain('窗口里已装 nav')
++  })
++
++  it('首轮新装任何 scope 都不抛：只有 already 分支才拦', async () => {
++    installScoped(['nav'])
++    /** 抹掉记录是为了模拟「这个窗口头一次装」，走的必须是 installed 分支。 */
++    delete host.__e2e
++    await expect(observerWith(['nav']).install()).resolves.toEqual({
++      status: 'installed',
++      scope: ['nav']
++    })
++  })
++
++  it('撤销后换 scope 不抛：探针自己掌握 install/uninstall 节奏的逃生门', async () => {
++    const ctx = installScoped(['dialog'])
++    ctx.state.uninstall()
++    await expect(observerWith(['nav']).install()).resolves.toEqual({
++      status: 'installed',
++      scope: ['nav']
++    })
++    expect(ctx.state.scope).toEqual(['nav'])
++  })
++
++  it('同一组配置连着装两轮不抛：批量实验的复用窗口不能被误伤', async () => {
++    installScoped()
++    await expect(observerWith(null).install()).resolves.toMatchObject({
++      status: 'already',
++      scope: [...OBSERVE_FACETS]
++    })
++  })
++
+   /** `chunk` 是 request 包装里再套的一层：关掉它请求照发、记录照记，但分包不再被劫。 */
+   it('只关 chunk 不关 request：请求照常记账，分包不再落进 chunks', async () => {
+     const seen: Array<(event: unknown) => unknown> = []

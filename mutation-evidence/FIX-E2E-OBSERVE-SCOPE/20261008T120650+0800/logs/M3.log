@@ -1,0 +1,65 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/private/tmp/mut/weapp-e2e-scope[39m
+
+[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[90mstdout[2m | tests/scripts/e2e/observe.test.ts[2m > [22m[2m观测项开关与撤销[2m > [22m[2m自检按装了的项走：没装 modal 就换个入口自证，一项能自证的都没有就明确说跳过
+[22m[39m[E2E] ⚠ 观测自检跳过：本组观测项里没有可安全触发的入口
+
+[33m[39m[31mx[39m[33m[39m[31mx[39m[33m[39m[31mx[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/observe.test.ts[2m > [22m观测项开关与撤销[2m > [22m本轮请求多于已装也一起拦（以前只有 selfTest 侥幸抓到，判据不该不对称）
+[31m[1mAssertionError[22m: expected Error: 观测自检失败：showModal 没被记录（补丁未生效） to be an instance of E2eAssertionError[39m
+[36m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1493:21[22m[39m
+    [90m1491|[39m     [34minstallScoped[39m([[32m'nav'[39m])
+    [90m1492|[39m     [35mconst[39m failure [33m=[39m [35mawait[39m [34mcatchInstallError[39m([34mobserverWith[39m([35mnull[39m))
+    [90m1493|[39m     [34mexpect[39m(failure)[33m.[39m[34mtoBeInstanceOf[39m([33mE2eAssertionError[39m)
+    [90m   |[39m                     [31m^[39m
+    [90m1494|[39m     [34mexpect[39m(failure[33m?.[39mmessage)[33m.[39m[34mtoContain[39m([32m'窗口里已装 nav'[39m)
+    [90m1495|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/observe.test.ts[2m > [22m观测项开关与撤销[2m > [22m首轮新装任何 scope 都不抛：只有 already 分支才拦
+[31m[1mAssertionError[22m: promise rejected "E2eAssertionError: 观测项配置冲突：本轮请求 nav｜窗口里已装… { kind: '…' }" instead of resolving[39m
+[36m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1501:50[22m[39m
+    [90m1499|[39m     [90m/** 抹掉记录是为了模拟「这个窗口头一次装」，走的必须是 installed 分支。 */[39m
+    [90m1500|[39m     [35mdelete[39m host[33m.[39m__e2e
+    [90m1501|[39m     [35mawait[39m [34mexpect[39m([34mobserverWith[39m([[32m'nav'[39m])[33m.[39m[34minstall[39m())[33m.[39mresolves[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                                                  [31m^[39m
+    [90m1502|[39m       status[33m:[39m [32m'installed'[39m[33m,[39m
+    [90m1503|[39m       scope[33m:[39m [[32m'nav'[39m]
+
+[31m[1mCaused by: E2eAssertionError[22m: 观测项配置冲突：本轮请求 nav｜窗口里已装 nav（复用 IDE 窗口时沿用了上一轮的注入）｜处置：关掉项目窗口重开，或先 uninstall 再按这一组装[39m
+[36m [2m❯[22m Observer.install scripts/e2e/observe.mjs:[2m761:13[22m[39m
+[90m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1501:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ kind: '前置失败' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/observe.test.ts[2m > [22m观测项开关与撤销[2m > [22m撤销后换 scope 不抛：探针自己掌握 install/uninstall 节奏的逃生门
+[31m[1mAssertionError[22m: promise rejected "E2eAssertionError: 观测项配置冲突：本轮请求 nav｜窗口里已装… { kind: '…' }" instead of resolving[39m
+[36m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1510:50[22m[39m
+    [90m1508|[39m     [35mconst[39m ctx [33m=[39m [34minstallScoped[39m([[32m'dialog'[39m])
+    [90m1509|[39m     ctx[33m.[39mstate[33m.[39m[34muninstall[39m()
+    [90m1510|[39m     [35mawait[39m [34mexpect[39m([34mobserverWith[39m([[32m'nav'[39m])[33m.[39m[34minstall[39m())[33m.[39mresolves[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                                                  [31m^[39m
+    [90m1511|[39m       status[33m:[39m [32m'installed'[39m[33m,[39m
+    [90m1512|[39m       scope[33m:[39m [[32m'nav'[39m]
+
+[31m[1mCaused by: E2eAssertionError[22m: 观测项配置冲突：本轮请求 nav｜窗口里已装 nav（复用 IDE 窗口时沿用了上一轮的注入）｜处置：关掉项目窗口重开，或先 uninstall 再按这一组装[39m
+[36m [2m❯[22m Observer.install scripts/e2e/observe.mjs:[2m761:13[22m[39m
+[90m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1510:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ kind: '前置失败' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m87 passed[39m[22m[90m (90)[39m
+[2m   Start at [22m 12:07:53
+[2m   Duration [22m 694ms[2m (transform 45ms, setup 0ms, import 58ms, tests 563ms, environment 0ms)[22m
+
+EXIT=1

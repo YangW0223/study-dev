@@ -1,0 +1,48 @@
+{
+  "delivery": "weapp E2E「准无头」正对照（最小化窗口）+ 真 IDE 冒烟六轮读数",
+  "purpose": "只读复核 / 测量（不改仓库代码；本批代码改动另有归档，见 ../../mutation-evidence/FIX-E2E-OBSERVE-SCOPE/ 与 FIX-E2E-TIMER-CALIBRATION/）",
+  "executed_at": "2026-10-08 13:10–13:43 +0800",
+  "environment": {
+    "ide": "2.01.2510290（主进程 12:51:25 重启过，pid 3358/17355 族）",
+    "base_library": "3.17.3（校准第 7 项 libversion 报「与产物声明一致」）",
+    "node": "v26.7.0",
+    "automator": "miniprogram-automator 0.12.1",
+    "project_under_test": "/Users/yang/Desktop/Projects/emab/weapp-dist（真实产物目录，未用副本）",
+    "dist_sentinel": "../weapp-dist/app.js mtime 全程 2026-10-08 10:37:38 ⇒ 并行会话的 dev:weapp watch 未重写产物，本轮读数未被构建漂移污染",
+    "docker_path_note": "自检需 `PATH=$HOME/.docker/bin:$PATH`，否则 Redis 那项报 spawnSync docker ENOENT（环境 PATH 问题，不是容器故障）"
+  },
+  "method": {
+    "why_connect_not_launch": "正对照要的是「窗口不可见」这一自变量。`cli auto`（launch）会把窗口唤回前台并重启小程序，所以测量脚本只 `automator.connect` 到已经活着的 9420 端点，不 launch",
+    "bounded_everything": "connect 8s、evaluate 探活 10s、定时器探针 60s、screenshot 30s 各自的 Promise.race 上限；v1 版没给单次连接加超时，卡在端口探测上（已杀）",
+    "witness": "每步测量前后各抓一张全屏 `screencapture -x`，用来客观证明测量那一刻窗口在不在屏上，不靠双方记忆",
+    "script": "/tmp/pc/pos-control2.mjs（一次性外挂，未进仓库；sha256 见下）"
+  },
+  "measurements": {
+    "timer_visible": { "at": "13:34:07", "quick": "中位 12／p95 13／最大 16", "slow_p95": 105 },
+    "timer_minimized": { "at": "13:35:24", "quick": "中位 11／p95 13／最大 14", "slow_p95": 105 },
+    "timer_minimized_2": { "at": "13:35:25", "quick": "中位 12／p95 13／最大 13", "slow_p95": 106 },
+    "screenshot_minimized": { "at": "13:43:19", "elapsed_ms": 152, "bytes": 497344, "verdict": "人工查看降采样件：完整渲染帧（首页 / 语文知识图谱 / 课程卡片），非黑帧非过期帧" },
+    "evaluate_minimized": { "route_stack": ["pages/index/index"], "ok": true }
+  },
+  "smoke_rounds": {
+    "r1_baseline": "--only=02,07,09 校准 7 项全过；74 条断言；0 缺口；0 导航降级；EXIT=0",
+    "r2_keep": "E2E_KEEP_WINDOW=1 --only=02；15 条；EXIT=0",
+    "r3_same": "同配置第二轮（窗口保留）；15 条；EXIT=0；**探活 20s 超时 → 关窗重开 → 成功**，汇总行首次打出「探活重试 1 次」（probeRetries 落地）",
+    "r4_subset": "E2E_OBSERVE=nav 在同一窗口；**没有抛「观测项配置冲突」**，正常只装 nav 并通过 15 条；校准「通过 5、降级 2」（observe/mock 因未装 request 而 degraded，进前置缺口）",
+    "r5_probe": "--only=02 --probe=probes/bf009-poisoned-attribution.mjs；探针打出「进探针时注入是全开的（六项）」并 2 条断言通过；带「启动重试 1 次」；**打完汇总后进程 4 分钟未退出（BF-041 第二次复现，取证见 record）**",
+    "m1_m2": "最小化实验期间各一轮 --only=02（15 条、EXIT=0），timer 读数 11/13/13 与可见基线一致；但见证截图显示当时窗口可见 ⇒ 这两轮不作正对照证据用"
+  },
+  "bf041_second_reproduction": {
+    "observed_at": "13:22:35 打完汇总 → 13:26:40 仍在",
+    "evidence": "node(12924) 只持有 2 条 PIPE、**无任何 IPv4/IPv6 socket**；子进程 `bash …/cli auto --project …/weapp-dist`(12926, CPU 0:00.00) 与其子 `nwjs Helper …/cli.js auto`(12934, CPU 0:00.06)",
+    "first_reproduction_reading": "同日上午那个挂 1h56m 的现场：kill 桥进程后 node 在数秒～数十秒内退出并补写 `EXIT=1`",
+    "combined": "两次独立复现同形状 ⇒ 「已断连但 automator spawn 的 cli auto 子进程链未回收 ⇒ node 事件循环不退」成立；+4s 那次还没退，所以不能写成『立刻退出』"
+  },
+  "sanitization": "手机号形状 `1[3-9][0-9]{9}` 在全部 14 份日志/记录里 **0 命中**；无 password/secret/Bearer/凭据值。见证截图原图 5120×3414（合计约 33MB）不入库，改存 `sips -Z 1600`（小程序帧为 -Z 900）降采样件，**降采样件即本归档的留存证据**，原图随 /tmp 清理消失 —— 按本目录规则 1 不以任何 /tmp 路径作为可取回标识",
+  "out_of_scope": [
+    "未测：副屏 / HDMI 诱骗器 / 虚拟屏显示器（B2 原形态）；独立 Space；熄屏不锁屏；完全被其他窗口遮挡（与最小化不是同一条 occlusion 判定）；系统睡眠（另一机制，靠 caffeinate）",
+    "未测：整个 harness 一轮从 launch 到收尾都处最小化状态下的族计数与 evidenceGap（`cli auto` 会唤起窗口，需要另一套做法）",
+    "步骤 2（端口记账 + connect-or-launch）仍未实施 ⇒ 「connect 是否保留 warm realm」还没测；本轮只证明 launch 会重启 app",
+    "真机不涉及；`timer` 阈值是否登记改判为待用户决定（定位从 B2 绊线变成漂移读数器）"
+  ]
+}

@@ -1,0 +1,54 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/private/tmp/mut/weapp-e2e-scope[39m
+
+[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[90mstdout[2m | tests/scripts/e2e/observe.test.ts[2m > [22m[2m观测项开关与撤销[2m > [22m[2m本轮请求少于窗口里已装时按前置失败终止，文案带已装清单与处置路径
+[22m[39m[E2E] ⚠ 观测自检跳过：本组观测项里没有可安全触发的入口
+
+[90mstdout[2m | tests/scripts/e2e/observe.test.ts[2m > [22m[2m观测项开关与撤销[2m > [22m[2m首轮新装任何 scope 都不抛：只有 already 分支才拦
+[22m[39m[E2E] ⚠ 观测自检跳过：本组观测项里没有可安全触发的入口
+
+[90mstdout[2m | tests/scripts/e2e/observe.test.ts[2m > [22m[2m观测项开关与撤销[2m > [22m[2m撤销后换 scope 不抛：探针自己掌握 install/uninstall 节奏的逃生门
+[22m[39m[E2E] ⚠ 观测自检跳过：本组观测项里没有可安全触发的入口
+
+[90mstdout[2m | tests/scripts/e2e/observe.test.ts[2m > [22m[2m观测项开关与撤销[2m > [22m[2m自检按装了的项走：没装 modal 就换个入口自证，一项能自证的都没有就明确说跳过
+[22m[39m[E2E] ⚠ 观测自检跳过：本组观测项里没有可安全触发的入口
+
+[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[31mx[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[31mx[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/observe.test.ts[2m > [22m观测项开关与撤销[2m > [22m已装着时换成子集：回报窗口里真装的六项，且不覆盖 state.scope
+[31m[1mAssertionError[22m: expected 'already:nav' to be 'already:modal,dialog,nav,request,chun…' // Object.is equality[39m
+
+Expected: [32m"already:[7mmodal,dialog,nav,request,chunk,error[27m"[39m
+Received: [31m"already:[7mnav[27m"[39m
+
+[36m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1456:49[22m[39m
+    [90m1454|[39m   [34mit[39m([32m'已装着时换成子集：回报窗口里真装的六项，且不覆盖 state.scope'[39m[33m,[39m () [33m=>[39m {
+    [90m1455|[39m     [35mconst[39m ctx [33m=[39m [34minstallScoped[39m()
+    [90m1456|[39m     expect(revive(installObservation)(['nav'])).toBe(`already:${OBSERV…
+    [90m   |[39m                                                 [31m^[39m
+    [90m1457|[39m     [34mexpect[39m(ctx[33m.[39mstate[33m.[39mscope)[33m.[39m[34mtoEqual[39m([[33m...[39m[33mOBSERVE_FACETS[39m])
+    [90m1458|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/observe.test.ts[2m > [22m观测项开关与撤销[2m > [22m本轮请求少于窗口里已装时按前置失败终止，文案带已装清单与处置路径
+[31m[1mAssertionError[22m: expected null to be an instance of E2eAssertionError[39m
+[36m [2m❯[22m tests/scripts/e2e/observe.test.ts:[2m1483:21[22m[39m
+    [90m1481|[39m     [34minstallScoped[39m()
+    [90m1482|[39m     [35mconst[39m failure [33m=[39m [35mawait[39m [34mcatchInstallError[39m([34mobserverWith[39m([[32m'nav'[39m]))
+    [90m1483|[39m     [34mexpect[39m(failure)[33m.[39m[34mtoBeInstanceOf[39m([33mE2eAssertionError[39m)
+    [90m   |[39m                     [31m^[39m
+    [90m1484|[39m     [34mexpect[39m(failure[33m?.[39mkind)[33m.[39m[34mtoBe[39m([32m'前置失败'[39m)
+    [90m1485|[39m     [34mexpect[39m(failure[33m?.[39mmessage)[33m.[39m[34mtoContain[39m([32m'本轮请求 nav'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m88 passed[39m[22m[90m (90)[39m
+[2m   Start at [22m 12:07:52
+[2m   Duration [22m 693ms[2m (transform 46ms, setup 0ms, import 58ms, tests 564ms, environment 0ms)[22m
+
+EXIT=1

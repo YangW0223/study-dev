@@ -1,0 +1,11 @@
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -757,7 +757,7 @@
+     const outcome = parseInstallOutcome(
+       await this.#t(this.mp.evaluate(installObservation, scope), '安装观测')
+     )
+-    if (outcome.status === 'already' && !observationScopesEqual(scope, outcome.scope)) {
++    if (scope && scope.length < OBSERVE_FACETS.length) { // MUTANT
+       throw new E2eAssertionError(
+         `观测项配置冲突：本轮请求 ${(scope || OBSERVE_FACETS).join('、')}` +
+           `｜窗口里已装 ${outcome.scope.join('、') || '（一项都没装）'}` +

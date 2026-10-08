@@ -1,0 +1,7 @@
+patching file AGENTS.md
+patching file 'doc/testing-guide.md'
+patching file 'scripts/e2e/context.mjs'
+patching file 'scripts/e2e/observe.mjs'
+patching file 'scripts/e2e/run.mjs'
+patching file 'tests/scripts/e2e/observe.test.ts'
+PATCH_EXIT=0

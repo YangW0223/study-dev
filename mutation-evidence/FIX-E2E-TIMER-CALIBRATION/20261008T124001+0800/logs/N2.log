@@ -1,0 +1,30 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/private/tmp/mut/weapp-timer-cal[39m
+
+[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[31mx[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m[33m[39m[32m·[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/calibrate.test.ts[2m > [22m定时器漂移契约（timer）[2m > [22m拍数不够 → degraded：缺读数的"正常"不能算过
+[31m[1mAssertionError[22m: expected 'pass' to be 'degraded' // Object.is equality[39m
+
+Expected: [32m"degraded"[39m
+Received: [31m"pass"[39m
+
+[36m [2m❯[22m tests/scripts/e2e/calibrate.test.ts:[2m410:28[22m[39m
+    [90m408|[39m       thresholdMs[33m:[39m [34m30[39m
+    [90m409|[39m     })
+    [90m410|[39m     [34mexpect[39m(outcome[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'degraded'[39m)
+    [90m   |[39m                            [31m^[39m
+    [90m411|[39m     [34mexpect[39m(outcome[33m.[39mdetail)[33m.[39m[34mtoContain[39m([32m'读数不完整'[39m)
+    [90m412|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m42 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 12:40:02
+[2m   Duration [22m 234ms[2m (transform 56ms, setup 0ms, import 79ms, tests 122ms, environment 0ms)[22m
+
+EXIT=1

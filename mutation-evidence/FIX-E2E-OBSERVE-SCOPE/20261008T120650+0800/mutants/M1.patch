@@ -1,0 +1,10 @@
+--- a/scripts/e2e/observe.mjs
++++ b/scripts/e2e/observe.mjs
+@@ -713,6 +713,7 @@
+  * 都不算换装，免得把正常的批量跑打断。
+  */
+ export function observationScopesEqual(requested, installed) {
++  return true // MUTANT
+   const toSet = (list) =>
+     new Set(Array.isArray(list) && list.length > 0 ? list.map((name) => String(name)) : OBSERVE_FACETS)
+   const want = toSet(requested)
