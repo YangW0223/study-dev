@@ -141,8 +141,9 @@ Bugfix
 - 开发：`npm run dev`
 - 构建：`npm run build`
 - 检查：`npm run check`（ESLint --fix + Prettier + `npm test`，2026-09-30 起单测并入 check）
-- 测试：`npm test`（Vitest，9 个 spec / 54 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，权限链路的反向对照见 `mutation-evidence/BACK-PERM-CHAIN/`）
-- 覆盖率：`npm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch，零覆盖集中在 `src/api/**` 与 `src/components/upload/**`）
+- 测试：`npm test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（2026-10-08 起：把 `src/api/**` 每条 `request({...})` 的路径 + HTTP 方法逐条对账 `../study/docs/api-docs.json`，跨仓读该文件 —— 快照缺失用例会明确红并提示重新导出，不静默跳过；隔离副本跑变异时要给同级 `study` 挂软链）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
+- **Node 版本是硬约束**：back 套件目前只在 **Node ≤ 24** 下绿。机器默认的 Homebrew Node 26 会让 54/54 全红（Node 实验性 `globalThis.localStorage` 遮蔽 jsdom 的 Storage，炸在 `tests/setup.ts`），报错长得像测试写坏了 —— 遇到整片红先 `node -v`，别先改断言。详见 `bugfix.md` BF-047
+- 覆盖率：`npm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch；`src/api/**` 从 1.39% 提到 12.15%（2026-10-08 契约守卫落地后），剩下的盲区主力是 `src/components/upload/**` 与 `src/api` 里未被形状用例点到的 17 个文件）
 - 门禁：husky `pre-commit` 每次提交跑全量单测（临时跳过本次用 `git commit --no-verify`）；用例是按 BF-015~018 等真实缺陷回归写的，改坏而不发现等于测试白写
 
 目录结构（`back/src/`）：
