@@ -1,0 +1,11 @@
+--- /tmp/pristine/src/api/course/question.ts	2026-10-08 11:46:01
++++ src/api/course/question.ts	2026-10-08 11:46:01
+@@ -18,7 +18,7 @@
+ // 获取章名称
+ export function getChapterNames() {
+   return request({
+-    url: `/question/chapter_names`,
++    url: `/question/chapterNames`,
+   });
+ }
+ 

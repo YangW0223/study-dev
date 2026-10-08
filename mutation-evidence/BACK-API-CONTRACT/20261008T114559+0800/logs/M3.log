@@ -1,0 +1,65 @@
+
+ RUN  v2.1.9 /private/tmp/mut/back
+
+ ❯ tests/api/contract.spec.ts (6 tests | 1 failed) 11ms
+   × back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外） 5ms
+     → 以上请求在后端契约里不存在或方法不对（新增漂移；若确认是后端改名，先改 back 再更新基线）: expected [ Array(1) ] to deeply equal []
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/api/request-shape.spec.ts (13 tests | 1 failed) 11ms
+   × 接口层请求形状（方法与参数落点） > 发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致（写成 post 就是漂移） 3ms
+     → expected { method: 'get', …(3) } to match object { method: 'put', …(1) }
+(3 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外）
+AssertionError: 以上请求在后端契约里不存在或方法不对（新增漂移；若确认是后端改名，先改 back 再更新基线）: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "src/api/course/question.ts → publishQuestionInfo() : GET /question/publish",
++ ]
+
+ ❯ tests/api/contract.spec.ts:211:7
+    209|       bad.map((s) => `${s.file} → ${s.fn}() : ${s.method.toUpperCase()…
+    210|       "以上请求在后端契约里不存在或方法不对（新增漂移；若确认是后端改…
+    211|     ).toEqual([]);
+       |       ^
+    212|   });
+    213| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致（写成 post 就是漂移）
+AssertionError: expected { method: 'get', …(3) } to match object { method: 'put', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  Object {
+-   "method": "put",
++   "method": "get",
+    "url": "/question/publish",
+  }
+
+ ❯ tests/api/request-shape.spec.ts:102:20
+    100|   it("发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致…
+    101|     await publishQuestionInfo({ questionIds: ["12"] });
+    102|     expect(sent()).toMatchObject({ method: "put", url: "/question/publ…
+       |                    ^
+    103|   });
+    104| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  11:46:05
+   Duration  1.48s (transform 762ms, setup 45ms, collect 1.16s, tests 21ms, environment 228ms, prepare 53ms)
+

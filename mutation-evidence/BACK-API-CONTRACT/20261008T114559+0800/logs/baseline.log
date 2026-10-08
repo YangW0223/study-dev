@@ -1,0 +1,14 @@
+
+ RUN  v2.1.9 /private/tmp/mut/back
+
+ ✓ tests/api/contract.spec.ts (6 tests) 8ms
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/api/request-shape.spec.ts (13 tests) 8ms
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  11:45:59
+   Duration  1.51s (transform 770ms, setup 46ms, collect 1.20s, tests 16ms, environment 231ms, prepare 57ms)
+

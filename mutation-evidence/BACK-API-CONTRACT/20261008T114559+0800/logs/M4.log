@@ -1,0 +1,39 @@
+
+ RUN  v2.1.9 /private/tmp/mut/back
+
+ ❯ tests/api/contract.spec.ts (6 tests | 1 failed) 11ms
+   × back 接口层与后端契约的对账（BF-046 守卫） > 已知漂移基线今天必须仍然对不上：修好了就删条目，不许留成永久豁免 3ms
+     → 这些条目现在能命中契约了，说明已修好 —— 从 KNOWN_DRIFT 里删掉，否则基线会变成豁免口子: expected [ '/question/page' ] to deeply equal []
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ tests/api/request-shape.spec.ts (13 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 已知漂移基线今天必须仍然对不上：修好了就删条目，不许留成永久豁免
+AssertionError: 这些条目现在能命中契约了，说明已修好 —— 从 KNOWN_DRIFT 里删掉，否则基线会变成豁免口子: expected [ '/question/page' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "/question/page",
++ ]
+
+ ❯ tests/api/contract.spec.ts:223:7
+    221|       KNOWN_DRIFT.filter((e) => !stillBroken.includes(e)).map((e) => e…
+    222|       "这些条目现在能命中契约了，说明已修好 —— 从 KNOWN_DRIFT 里删掉，…
+    223|     ).toEqual([]);
+       |       ^
+    224|   });
+    225| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 18 passed (19)
+   Start at  11:46:07
+   Duration  1.48s (transform 759ms, setup 45ms, collect 1.16s, tests 18ms, environment 237ms, prepare 53ms)
+

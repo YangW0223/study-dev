@@ -1,0 +1,4 @@
+rc=1
+✓ tests/api/contract.spec.ts (6 tests) 8ms
+× 接口层请求形状（方法与参数落点） > 分页查询：GET + query 参数，body 必须空 4ms
+Tests  1 failed | 18 passed (19)

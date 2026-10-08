@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 /private/tmp/mut/back
+
+ ✓ tests/api/contract.spec.ts (6 tests) 8ms
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/api/request-shape.spec.ts (13 tests | 1 failed) 9ms
+   × 接口层请求形状（方法与参数落点） > 分页查询：GET + query 参数，body 必须空 4ms
+     → data is not defined
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 分页查询：GET + query 参数，body 必须空
+ReferenceError: data is not defined
+ ❯ Module.getQuestionInfoPage src/api/course/question.ts:7:5
+      5|   return request({
+      6|     url: "/question/page",
+      7|     data,
+       |     ^
+      8|   });
+      9| }
+ ❯ tests/api/request-shape.spec.ts:70:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 18 passed (19)
+   Start at  11:46:03
+   Duration  1.47s (transform 759ms, setup 44ms, collect 1.15s, tests 17ms, environment 229ms, prepare 64ms)
+
