@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -172,7 +172,7 @@
+     /** 枚举都失败了，只能按"SIGKILL 也没救回来"记账，别假装干净。 */
+     remaining = forced
+   }
+-  return { reaped: targets.filter((id) => !remaining.includes(id)), forced, remaining }
++  return { reaped: targets, forced, remaining }
+ }
+ 
+ /**

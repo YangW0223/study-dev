@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -122,7 +122,7 @@
+         walk(child, depth + 1)
+       }
+     }
+-    walk(pid, 1)
++    walk('cli', 1)
+     return found
+   }
+ 

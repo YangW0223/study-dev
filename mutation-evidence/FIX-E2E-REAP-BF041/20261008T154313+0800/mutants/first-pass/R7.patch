@@ -1,0 +1,16 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -126,12 +126,7 @@
+     return found
+   }
+ 
+-  let targets
+-  try {
+-    targets = [...collect()]
+-  } catch (error) {
+-    return { ...empty, error: `枚举本进程子进程失败：${error?.message ?? String(error)}` }
+-  }
++  const targets = [...collect()]
+   /** 没有后代就一个信号都不发 —— 这是"不误杀"的底线，由单测钉住。 */
+   if (targets.length === 0) return empty
+ 

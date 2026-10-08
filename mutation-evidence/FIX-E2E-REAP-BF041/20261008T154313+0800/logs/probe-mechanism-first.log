@@ -1,0 +1,14 @@
+[+0.0s] 诱饵（不是本进程后代，ppid≠我们）pid=35747 活着=true
+[+0.0s] 已 spawn 真子进程：stubborn=35764（吞 TERM）、compliant=35765（TERM 即退）
+[+1.6s] 回收前本进程后代树：
+35764 sleep
+35765 /bin/bash
+  35766 sleep
+[+1.6s] 回收前后代 pid 清单：[35764,35765,35766]｜诱饵在清单里吗：false
+[+3.9s] reap 用时 2274ms ⇒ {"reaped":[35764,35765,35766],"forced":[35764],"remaining":[]}
+[+4.4s] 回收后本进程后代树：
+  （无）
+[+4.4s] 存活核对：stubborn=false（期望 false）、compliant=false（期望 false）、诱饵=true（期望 true —— 不是我们后代就不该动）
+[+4.4s] 已清理我自己起的诱饵 35747
+[+4.4s] 开始等自然退出（看门狗 30s，unref）
+exit 事件 code=0，距回收判定 1ms

@@ -1,0 +1,10 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -162,7 +162,6 @@
+   }
+ 
+   const forced = [...alive]
+-  for (const id of forced) signal(id, 'SIGKILL')
+   if (forced.length === 0) return { reaped: targets, forced, remaining: [] }
+   await sleep(pollMs)
+   let remaining

@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -186,7 +186,7 @@
+  * 并提前硬退，正好把这道保护变成噪声源。10s = 实测排空时间的 ~1.6 倍余量，仍然远小于
+  * "永久挂住"，卡死那一侧不受影响。
+  */
+-export function scheduleBoundedExit({ graceMs = 10000, exit, log = () => {} } = {}) {
++export function scheduleBoundedExit({ graceMs = 5000, exit, log = () => {} } = {}) {
+   const done = exit ?? ((code) => process.exit(code))
+   const timer = setTimeout(() => {
+     const code = process.exitCode ?? 0

@@ -1,0 +1,397 @@
+diff --git a/scripts/e2e/isolation.mjs b/scripts/e2e/isolation.mjs
+index 33f38a1..ea5627b 100644
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -85,3 +85,114 @@ export function launchWithinDeadline(automator, options, timeoutMs) {
+ export function terminateFailedRun() {
+   setTimeout(() => process.exit(1), 1000).unref()
+ }
++
++/**
++ * 回收 `automator.launch` 在 spawn 时留下的 `cli auto` 子进程链（BF-041）。
++ *
++ * 为什么非得我们自己动手：SDK 里那个 `spawn()` 的结果是**局部变量**，句柄不外露，
++ * 我们既拿不到也关不掉。于是两边互等成死锁 —— node 退出要等事件循环排空（子进程句柄
++ * 还在），子进程退出要等父进程关掉 stdio。实测两次：一轮 `--strict` 未过，10:58 打完
++ * 汇总就再没退出，挂到 1h56m 时 CPU 只有 3.42s、且**已经没有任何 TCP 端点**（连接早断了），
++ * 唯一活着的就是这条子进程链；kill 掉桥进程后 node 在数秒到数十秒内自行退出并补写 `EXIT=1`。
++ *
++ * 只按**本进程 pid 树**取后代、按 pid 发信号。**绝不按进程名全局搜**：同一台机器上别的
++ * 会话（或别的窗口）的 `cli auto` 与我们同名，按名字杀就是拿别人的现场换自己的干净退出。
++ */
++export async function reapAutomationChildren({
++  pid = process.pid,
++  listChildren,
++  kill,
++  sleep,
++  graceMs = 2000,
++  pollMs = 100,
++  maxDepth = 5
++} = {}) {
++  const empty = { reaped: [], forced: [], remaining: [] }
++  if (typeof listChildren !== 'function' || typeof kill !== 'function' || typeof sleep !== 'function') {
++    return { ...empty, error: '回收依赖未注入（listChildren / kill / sleep）' }
++  }
++  const collect = () => {
++    const found = new Set()
++    const walk = (parent, depth) => {
++      if (depth > maxDepth) return
++      for (const raw of listChildren(parent) ?? []) {
++        const child = Number(raw)
++        if (!Number.isFinite(child) || child <= 0 || child === pid || found.has(child)) continue
++        found.add(child)
++        walk(child, depth + 1)
++      }
++    }
++    walk(pid, 1)
++    return found
++  }
++
++  let targets
++  try {
++    targets = [...collect()]
++  } catch (error) {
++    return { ...empty, error: `枚举本进程子进程失败：${error?.message ?? String(error)}` }
++  }
++  /** 没有后代就一个信号都不发。行为钉在用例「没有后代时一个信号都不发」上；这条早退本身是等价可删的（变异 R6 存活），留着只为显式表达约定、省掉一轮无谓轮询。 */
++  if (targets.length === 0) return empty
++
++  const signal = (id, name) => {
++    try {
++      kill(id, name)
++      return true
++    } catch {
++      return false
++    }
++  }
++  for (const id of targets) signal(id, 'SIGTERM')
++
++  let alive = new Set(targets)
++  const deadline = Date.now() + graceMs
++  while (alive.size > 0 && Date.now() < deadline) {
++    await sleep(pollMs)
++    try {
++      alive = collect()
++    } catch (error) {
++      return {
++        reaped: targets.filter((id) => !alive.has(id)),
++        forced: [],
++        remaining: [...alive],
++        error: `轮询子进程失败：${error?.message ?? String(error)}`
++      }
++    }
++  }
++
++  const forced = [...alive]
++  for (const id of forced) signal(id, 'SIGKILL')
++  if (forced.length === 0) return { reaped: targets, forced, remaining: [] }
++  await sleep(pollMs)
++  let remaining
++  try {
++    remaining = [...collect()]
++  } catch {
++    /** 枚举都失败了，只能按"SIGKILL 也没救回来"记账，别假装干净。 */
++    remaining = forced
++  }
++  return { reaped: targets.filter((id) => !remaining.includes(id)), forced, remaining }
++}
++
++/**
++ * 收尾的"先礼后兵"：回收子进程后**让事件循环自己排空**，只有超过兜底时限仍没退，
++ * 才按已算好的退出码硬退。正常路径不触发 `process.exit()` —— 门禁与归档都把 stdout
++ * 重定向到文件/管道，立刻硬退会截掉还没 flush 的汇总行和判定行。
++ *
++ * 兜底时限取 10s 而不是更短的数：2026-10-08 真进程对照量到，只 `automator.launch` +
++ * `disconnect()`（回收路径无事可做、一个后代都没有）之后 node 仍要 **6.1s** 才自然排空 ——
++ * 那是 automator 自己的句柄在收尾。时限压到 5s 会让**每一轮正常跑完都误报**「事件循环没排空」
++ * 并提前硬退，正好把这道保护变成噪声源。10s = 实测排空时间的 ~1.6 倍余量，仍然远小于
++ * "永久挂住"，卡死那一侧不受影响。
++ */
++export function scheduleBoundedExit({ graceMs = 10000, exit, log = () => {} } = {}) {
++  const done = exit ?? ((code) => process.exit(code))
++  const timer = setTimeout(() => {
++    const code = process.exitCode ?? 0
++    log(`事件循环在 ${graceMs}ms 内没排空，按退出码 ${code} 强制退出（上面的日志已落盘）`)
++    done(code)
++  }, graceMs)
++  timer.unref?.()
++  return timer
++}
+diff --git a/scripts/e2e/run.mjs b/scripts/e2e/run.mjs
+index bdcf994..932bac5 100644
+--- a/scripts/e2e/run.mjs
++++ b/scripts/e2e/run.mjs
+@@ -21,6 +21,8 @@ import {
+   finishAutomationSession,
+   launchWithinDeadline,
+   connectProbedSession,
++  reapAutomationChildren,
++  scheduleBoundedExit,
+   terminateFailedRun
+ } from './isolation.mjs'
+ import {
+@@ -97,6 +99,50 @@ function closeProjectWindow(config, { required = false, lifecycle, sessionId } =
+   }
+ }
+ 
++/**
++ * 真进程侧的回收依赖：`pgrep -P` 只取**本进程的直接子进程**。
++ * pgrep 在"一个都没有"时退出码是 1，那是正常的空结果；其余错误照实抛给上层记账 ——
++ * 不降级成"按进程名全局找"，那会误伤其他会话里同名的 `cli auto`。
++ */
++function childPids(parent) {
++  try {
++    return execFileSync('pgrep', ['-P', String(parent)], { encoding: 'utf8' })
++      .split('\n')
++      .map((line) => line.trim())
++      .filter(Boolean)
++      .map(Number)
++  } catch (error) {
++    if (error?.status === 1) return []
++    throw error
++  }
++}
++
++/** 收尾回收 automator 留下的 `cli auto` 子进程链（BF-041），结果必须打出来，不许静默。 */
++async function reapAndReport() {
++  const outcome = await reapAutomationChildren({
++    listChildren: childPids,
++    kill: (target, signal) => process.kill(target, signal),
++    sleep
++  })
++  if (outcome.error) {
++    console.log(
++      `[E2E] ⚠ 自动化子进程未回收：${outcome.error}（不改成按名字全局杀，那会误伤其他会话）`
++    )
++  } else if (outcome.reaped.length > 0) {
++    console.log(
++      `[E2E] 已回收开发者工具自动化子进程 ${outcome.reaped.length} 个` +
++        (outcome.forced.length > 0
++          ? `｜其中 ${outcome.forced.length} 个 SIGTERM 无效、升级 SIGKILL`
++          : '')
++    )
++  }
++  if (outcome.remaining.length > 0) {
++    console.log(
++      `[E2E] ⚠ 仍有 ${outcome.remaining.length} 个自动化子进程存活：${outcome.remaining.join(', ')}`
++    )
++  }
++}
++
+ /**
+  * 初始 launch 超时后被重试的次数。记在汇总行而不是缺口里，理由要说清：
+  * 重试成功时**没有任何断言被跳过**（不同于会话恢复 —— 那会丢掉一个场景的首轮），
+@@ -679,9 +725,20 @@ async function main() {
+   process.exitCode = summary.exitCode
+ }
+ 
+-main().catch((error) => {
+-  console.error(`[E2E] 执行失败：${error.message}`)
+-  if (error.stack) console.error(error.stack.split('\n').slice(1, 4).join('\n'))
+-  process.exitCode = 1
+-  terminateFailedRun()
+-})
++main()
++  .then(async () => {
++    /**
++     * 先回收子进程，再让事件循环自己排空；只有仍然卡着才按已算好的退出码硬退。
++     * 正常路径不调 `process.exit()` —— 门禁与归档把 stdout 重定向到文件/管道，立刻硬退
++     * 会截掉还没 flush 的汇总行与判定行。
++     */
++    await reapAndReport()
++    scheduleBoundedExit({ log: (message) => console.log(`[E2E] ${message}`) })
++  })
++  .catch(async (error) => {
++    console.error(`[E2E] 执行失败：${error.message}`)
++    if (error.stack) console.error(error.stack.split('\n').slice(1, 4).join('\n'))
++    process.exitCode = 1
++    await reapAndReport()
++    terminateFailedRun()
++  })
+diff --git a/tests/scripts/e2e/isolation.test.ts b/tests/scripts/e2e/isolation.test.ts
+index fd2fa2d..11005b8 100644
+--- a/tests/scripts/e2e/isolation.test.ts
++++ b/tests/scripts/e2e/isolation.test.ts
+@@ -8,7 +8,9 @@ import {
+   releaseAutomationConnection,
+   finishAutomationSession,
+   launchWithinDeadline,
+-  connectProbedSession
++  connectProbedSession,
++  reapAutomationChildren,
++  scheduleBoundedExit
+ } from '../../../scripts/e2e/isolation.mjs'
+ 
+ function fixture() {
+@@ -421,3 +423,171 @@ describe('launch 自身超时也走同一条有界重试', () => {
+     ).resolves.toEqual({ id: 1 })
+   })
+ })
++
++/**
++ * BF-041：`automator.launch` spawn 的 `cli auto` 子进程链不外露句柄，node 与它互等成死锁
++ * （跑完打完汇总却不退出）。这里钉的是收尾回收的边界 —— 其中"没后代就不发信号"和
++ * "只按 pid 树取后代"两条是防误杀另一会话同名进程的底线。
++ */
++describe('reapAutomationChildren（收尾回收 cli auto 子进程链）', () => {
++  it('没有后代时一个信号都不发', async () => {
++    const kill = vi.fn()
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: () => [],
++      kill,
++      sleep: async () => {}
++    })
++    expect(kill).not.toHaveBeenCalled()
++    expect(outcome).toEqual({ reaped: [], forced: [], remaining: [] })
++  })
++
++  it('SIGTERM 就退干净时不发 SIGKILL，reaped 记账', async () => {
++    const signals: string[] = []
++    let kids = [2000, 2001]
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: (parent: number) => (parent === 1000 ? kids : []),
++      kill: (target: number, sig: string) => {
++        signals.push(`${target}:${sig}`)
++        if (sig === 'SIGTERM') kids = kids.filter((id) => id !== target)
++      },
++      sleep: async () => {}
++    })
++    expect(outcome.reaped).toEqual([2000, 2001])
++    expect(outcome.forced).toEqual([])
++    expect(outcome.remaining).toEqual([])
++    expect(signals).toEqual(['2000:SIGTERM', '2001:SIGTERM'])
++  })
++
++  it('SIGTERM 无效时升级 SIGKILL 并记进 forced', async () => {
++    const signals: string[] = []
++    let killed = false
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: (parent: number) => (parent === 1000 && !killed ? [3000] : []),
++      kill: (_target: number, sig: string) => {
++        signals.push(sig)
++        if (sig === 'SIGKILL') killed = true
++      },
++      sleep: async () => {},
++      graceMs: 0
++    })
++    expect(signals).toEqual(['SIGTERM', 'SIGKILL'])
++    expect(outcome.forced).toEqual([3000])
++    expect(outcome.reaped).toEqual([3000])
++    expect(outcome.remaining).toEqual([])
++  })
++
++  it('SIGKILL 也没救回来时如实记 remaining，不把没退干净的算成回收成功', async () => {
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: (parent: number) => (parent === 1000 ? [4000] : []),
++      kill: () => {},
++      sleep: async () => {},
++      graceMs: 0
++    })
++    expect(outcome.forced).toEqual([4000])
++    expect(outcome.remaining).toEqual([4000])
++    expect(outcome.reaped).toEqual([])
++  })
++
++  it('发信号瞬间子进程已经消失（kill 抛 ESRCH）时不崩，按缺席记账', async () => {
++    let kids = [5000]
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: (parent: number) => (parent === 1000 ? kids : []),
++      kill: () => {
++        kids = []
++        throw Object.assign(new Error('no such process'), { code: 'ESRCH' })
++      },
++      sleep: async () => {},
++      graceMs: 0
++    })
++    expect(outcome.error).toBeUndefined()
++    expect(outcome.reaped).toEqual([5000])
++    expect(outcome.remaining).toEqual([])
++  })
++
++  it('只按本进程 pid 树逐层取后代，绝不按进程名全局找', async () => {
++    const seen: unknown[] = []
++    await reapAutomationChildren({
++      pid: 1000,
++      listChildren: (parent: number) => {
++        seen.push(parent)
++        if (parent === 1000) return [2000]
++        if (parent === 2000) return [3000]
++        return []
++      },
++      kill: () => {},
++      sleep: async () => {},
++      graceMs: 0
++    })
++    expect(seen.every((parent) => typeof parent === 'number')).toBe(true)
++    expect([...new Set(seen)].sort()).toEqual([1000, 2000, 3000])
++  })
++
++  it('枚举失败时如实报 error，且不发任何信号（不降级成按名字杀）', async () => {
++    const kill = vi.fn()
++    const outcome = await reapAutomationChildren({
++      pid: 1000,
++      listChildren: () => {
++        throw new Error('pgrep 不可用')
++      },
++      kill,
++      sleep: async () => {}
++    })
++    expect(kill).not.toHaveBeenCalled()
++    expect(outcome.error).toContain('pgrep 不可用')
++    expect(outcome.reaped).toEqual([])
++  })
++
++  it('依赖没注入时直接报错，不猜默认实现', async () => {
++    const outcome = await reapAutomationChildren({ pid: 1000 } as never)
++    expect(outcome.error).toContain('回收依赖未注入')
++  })
++})
++
++describe('scheduleBoundedExit（先礼后兵，不截日志）', () => {
++  it('只有超过兜底时限才硬退，并带上已算好的退出码', () => {
++    vi.useFakeTimers()
++    const previous = process.exitCode
++    process.exitCode = 1
++    const exits: number[] = []
++    scheduleBoundedExit({
++      graceMs: 5000,
++      exit: (code: number) => exits.push(code),
++      log: () => {}
++    })
++    vi.advanceTimersByTime(4999)
++    expect(exits).toEqual([])
++    vi.advanceTimersByTime(1)
++    expect(exits).toEqual([1])
++    process.exitCode = previous
++    vi.useRealTimers()
++  })
++
++  it('默认兜底时限是 10s（按实测排空时间 6.1s 留余量），压回 5s 会让正常轮次天天误报', () => {
++    vi.useFakeTimers()
++    const previous = process.exitCode
++    process.exitCode = 0
++    const exits: number[] = []
++    scheduleBoundedExit({ exit: (code: number) => exits.push(code), log: () => {} })
++    vi.advanceTimersByTime(9999)
++    expect(exits).toEqual([])
++    vi.advanceTimersByTime(1)
++    expect(exits).toEqual([0])
++    process.exitCode = previous
++    vi.useRealTimers()
++  })
++
++  it('兜底定时器是 unref 的：正常排空时它既不拖住也不强留事件循环', () => {
++    vi.useFakeTimers()
++    const previous = process.exitCode
++    process.exitCode = 0
++    const timer = scheduleBoundedExit({ graceMs: 5000, exit: () => {}, log: () => {} })
++    expect(timer.hasRef()).toBe(false)
++    process.exitCode = previous
++    vi.useRealTimers()
++  })
++})

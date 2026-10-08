@@ -1,0 +1,16 @@
+# 现场三：孤儿化的 cli auto 链（本会话 launch-reap 探针 180s 超时后留下）
+取证时间 2026-10-08 16:15:45 +0800
+
+## ps 画像（ppid=1 ⇒ 父进程已死、被 launchd 收养）
+34202     1 10:32 S      0.0 /bin/bash /Applications/wechatwebdevtools.app/Contents/MacOS/cli auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 64738
+34210 34202 10:32 S      0.0 /Applications/wechatwebdevtools.app/Contents/Frameworks/nwjs Framework.framework/Helpers/wechatwebdevtools Helper (Renderer).app/Contents/MacOS/node /Applications/wechatwebdevtools.app/Contents/MacOS/cli.js auto --project /Users/yang/Desktop/Projects/emab/weapp-dist --auto-port 64738
+
+## 句柄画像：整条链不持有任何 TCP 端点
+（无输出 = 无 TCP 端点；实测 64738 也已不监听）
+
+## 处置：按 pid 精确清理（本会话自己的孤儿，不改成按名字杀）
+
+## 清理后核对
+两条都已消失
+无其他 cli auto
+无 run.mjs

@@ -1,0 +1,14 @@
+wrapper pnpm pid=38039 start=16:16:04
+--- 16:16:04 开跑前
+  无 run.mjs
+  无 cli auto
+  9420 已释放
+  产物哨兵 2026-10-08 10:37:38 ../weapp-dist/app.js
+汇总行已落盘，起 90s 排空窗口（65s 处）
+进程已自行退出：EXIT=0，总耗时 65s，汇总行后 0s
+--- 16:17:12 结束后 3s
+  无 run.mjs
+  无 cli auto
+COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+wechatweb 38594 yang   30u  IPv6 0x182bca97d55e2c6c      0t0  TCP *:9420 (LISTEN)
+  产物哨兵 2026-10-08 10:37:38 ../weapp-dist/app.js

@@ -1,0 +1,11 @@
+[+0.0s] mode=launch-noreap pid=33618 cli=/Applications/wechatwebdevtools.app/Contents/MacOS/cli dist=/Users/yang/Desktop/Projects/emab/weapp-dist
+[+0.0s] 开跑前本进程后代：[]
+[+9.5s] launch 已连上
+[+9.5s] launch 后本进程后代树：
+  （无）
+[+9.5s] 已 disconnect()：只断本地传输，不碰子进程（复刻现场二的形状）
+[+12.5s] 断连 + 3s 后本进程后代树：
+  （无 —— 链已自行退出，故障形状未出现）
+[+12.5s] mode=launch-noreap 开始等自然退出（看门狗 60s，unref）
+[收尾] 已补一次 CLI 关窗，IDE 状态还原
+exit 事件 code=0，距上一步 6144ms

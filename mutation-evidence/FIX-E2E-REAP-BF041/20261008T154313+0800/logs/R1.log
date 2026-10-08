@@ -1,0 +1,91 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/private/tmp/mut/weapp-reap[39m
+
+ [31m❯[39m tests/scripts/e2e/isolation.test.ts [2m([22m[2m35 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 3054[2mms[22m[39m
+     [32m✓[39m 第一场景复用已校准连接，但仍执行所属阶段的前置[32m 1[2mms[22m[39m
+     [32m✓[39m 后续场景必须先重建并校准，guest/auth 均按自己的阶段执行[32m 0[2mms[22m[39m
+     [32m✓[39m 重建失败不能继续校准或进入场景[32m 1[2mms[22m[39m
+     [32m✓[39m 校准失败不能继续登录或执行场景[32m 0[2mms[22m[39m
+     [32m✓[39m 会话有效性与账号归属前置失败必须原样向上传递[32m 0[2mms[22m[39m
+     [32m✓[39m 计划隔离先断本地连接，只由 CLI 关闭一次窗口，然后重连[32m 0[2mms[22m[39m
+     [32m✓[39m 窗口未关闭成功就停止，不连接另一份模拟器[32m 0[2mms[22m[39m
+     [32m✓[39m 关闭窗口失败前已断本地传输，错误仍向上传递[32m 0[2mms[22m[39m
+     [32m✓[39m 所有关闭入口先断本地，再关闭窗口，禁止 SDK close[32m 0[2mms[22m[39m
+     [32m✓[39m SDK 的 launch 永不返回时，整体启动在上限内失败[32m 6[2mms[22m[39m
+     [32m✓[39m 正常 launch 透传连接[32m 0[2mms[22m[39m
+     [33m[2m✓[22m[39m 仍有活动句柄时，致命失败日志输出后进程必须以 1 退出 [33m 1033[2mms[22m[39m
+     [32m✓[39m 第一次探活通过就复用该连接，不触发关闭或重试[32m 1[2mms[22m[39m
+     [32m✓[39m 失败连接关闭完成后才能启动第二个连接，保留第一次失败[32m 1[2mms[22m[39m
+     [32m✓[39m 关闭失败停止重试，不让新窗口和旧关闭命令重叠[32m 1[2mms[22m[39m
+     [32m✓[39m 两次探活都失败时关闭两份连接并停止，没有第三次重试[32m 1[2mms[22m[39m
+     [32m✓[39m keepWindow 时只断本地传输、不关项目窗口，并留一行读数[32m 0[2mms[22m[39m
+     [32m✓[39m 默认收尾先断传输再关窗，关窗失败原样抛出（不能静默把窗留着）[32m 1[2mms[22m[39m
+     [32m✓[39m 连接还没建立就收尾时不炸（launch 失败的路径也走这里）[32m 1[2mms[22m[39m
+     [32m✓[39m 第一次 launch 抛超时：按项目路径 CLI 关窗 + settle，第二次连上就返回[32m 0[2mms[22m[39m
+     [32m✓[39m launch 没返回句柄时不去关一个不存在的连接[32m 0[2mms[22m[39m
+     [32m✓[39m 探活失败仍走句柄关闭，不误用关窗分支[32m 0[2mms[22m[39m
+     [32m✓[39m 两次都失败仍然有界，并抛回原来那句"通道起不来"[32m 0[2mms[22m[39m
+     [32m✓[39m 不传 closeStaleWindow 也不炸（旧调用方仍可用）[32m 0[2mms[22m[39m
+     [32m✓[39m 没有后代时一个信号都不发[32m 0[2mms[22m[39m
+[31m     [31m×[31m SIGTERM 就退干净时不发 SIGKILL，reaped 记账[39m[33m 2002[2mms[22m[39m
+[31m     [31m×[31m SIGTERM 无效时升级 SIGKILL 并记进 forced[39m[32m 0[2mms[22m[39m
+     [32m✓[39m SIGKILL 也没救回来时如实记 remaining，不把没退干净的算成回收成功[32m 0[2mms[22m[39m
+     [32m✓[39m 发信号瞬间子进程已经消失（kill 抛 ESRCH）时不崩，按缺席记账[32m 0[2mms[22m[39m
+     [32m✓[39m 只按本进程 pid 树逐层取后代，绝不按进程名全局找[32m 0[2mms[22m[39m
+     [32m✓[39m 枚举失败时如实报 error，且不发任何信号（不降级成按名字杀）[32m 0[2mms[22m[39m
+     [32m✓[39m 依赖没注入时直接报错，不猜默认实现[32m 0[2mms[22m[39m
+     [32m✓[39m 只有超过兜底时限才硬退，并带上已算好的退出码[32m 1[2mms[22m[39m
+     [32m✓[39m 默认兜底时限是 10s（按实测排空时间 6.1s 留余量），压回 5s 会让正常轮次天天误报[32m 0[2mms[22m[39m
+     [32m✓[39m 兜底定时器是 unref 的：正常排空时它既不拖住也不强留事件循环[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/isolation.test.ts[2m > [22mreapAutomationChildren（收尾回收 cli auto 子进程链）[2m > [22mSIGTERM 就退干净时不发 SIGKILL，reaped 记账
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 2000, 2001 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   2000,[39m
+[32m-   2001,[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/scripts/e2e/isolation.test.ts:[2m457:28[22m[39m
+    [90m455|[39m       sleep[33m:[39m [35masync[39m () [33m=>[39m {}
+    [90m456|[39m     })
+    [90m457|[39m     [34mexpect[39m(outcome[33m.[39mreaped)[33m.[39m[34mtoEqual[39m([[34m2000[39m[33m,[39m [34m2001[39m])
+    [90m   |[39m                            [31m^[39m
+    [90m458|[39m     [34mexpect[39m(outcome[33m.[39mforced)[33m.[39m[34mtoEqual[39m([])
+    [90m459|[39m     [34mexpect[39m(outcome[33m.[39mremaining)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/scripts/e2e/isolation.test.ts[2m > [22mreapAutomationChildren（收尾回收 cli auto 子进程链）[2m > [22mSIGTERM 无效时升级 SIGKILL 并记进 forced
+[31m[1mAssertionError[22m: expected [ 'SIGKILL' ] to deeply equal [ 'SIGTERM', 'SIGKILL' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SIGTERM",[39m
+[2m    "SIGKILL",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scripts/e2e/isolation.test.ts:[2m476:21[22m[39m
+    [90m474|[39m       graceMs[33m:[39m [34m0[39m
+    [90m475|[39m     })
+    [90m476|[39m     [34mexpect[39m(signals)[33m.[39m[34mtoEqual[39m([[32m'SIGTERM'[39m[33m,[39m [32m'SIGKILL'[39m])
+    [90m   |[39m                     [31m^[39m
+    [90m477|[39m     [34mexpect[39m(outcome[33m.[39mforced)[33m.[39m[34mtoEqual[39m([[34m3000[39m])
+    [90m478|[39m     [34mexpect[39m(outcome[33m.[39mreaped)[33m.[39m[34mtoEqual[39m([[34m3000[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m33 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 16:14:19
+[2m   Duration [22m 3.16s[2m (transform 29ms, setup 0ms, import 40ms, tests 3.05s, environment 0ms)[22m
+

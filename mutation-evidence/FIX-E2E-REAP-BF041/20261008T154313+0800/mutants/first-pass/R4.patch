@@ -1,0 +1,11 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -186,7 +186,7 @@
+     const code = process.exitCode ?? 0
+     log(`事件循环在 ${graceMs}ms 内没排空，按退出码 ${code} 强制退出（上面的日志已落盘）`)
+     done(code)
+-  }, graceMs)
++  }, 0)
+   timer.unref?.()
+   return timer
+ }

@@ -1,0 +1,18 @@
+--- a/scripts/e2e/isolation.mjs
++++ b/scripts/e2e/isolation.mjs
+@@ -135,14 +135,7 @@
+   /** 没有后代就一个信号都不发。行为钉在用例「没有后代时一个信号都不发」上；这条早退本身是等价可删的（变异 R6 存活），留着只为显式表达约定、省掉一轮无谓轮询。 */
+   if (targets.length === 0) return empty
+ 
+-  const signal = (id, name) => {
+-    try {
+-      kill(id, name)
+-      return true
+-    } catch {
+-      return false
+-    }
+-  }
++  const signal = (id, name) => kill(id, name)
+   for (const id of targets) signal(id, 'SIGTERM')
+ 
+   let alive = new Set(targets)
