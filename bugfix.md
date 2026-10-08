@@ -992,7 +992,7 @@ Bugfix
       - 修复记录：2026-09-22 新增包内可见的 `sendEventQuietly(studentId, emitter, event)`：catch `IOException | IllegalStateException` → `log.debug` + `clearSessionInfoIfCurrent(studentId, emitter)`，返回是否写成功；`sendOneGroup` 去掉 `@SneakyThrows`，跳组提示写失败时提前返回、不再继续改组状态。同源的第二处 `VideoInfoServiceImpl.sendEvent`（后台视频上传进度推送）一并按同一方式收口：去掉 `@SneakyThrows`，catch `IOException | IllegalStateException` → `log.debug` + `emitterMap.remove(userId, emitter)`（两参删除，只摘这个已断开的连接）。该类另有两处 `@SneakyThrows` 在 `saveVideoInfo`/`updateVideoInfo` 上，与 SSE 无关，本次未动。接口路径/字段/权限无变化，weapp `pnpm gen:api` 与 back 均不涉及（按工作区联动规则在此说明原因）
       - 自动化验证：`mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 3, Failures: 0, Errors: 0`，BUILD SUCCESS。新增 `ModuleQuestionServiceImplTest` 三条：连接正常返回 true、断流不抛异常且清掉本次会话、旧连接写失败不得清掉已被替换的新会话；新增 `VideoInfoServiceImplTest` 两条（连接正常推送成功、断流不抛且摘掉该连接）。合并执行 `mvn -pl study-biz -am -Dtest=ModuleQuestionServiceImplTest,VideoInfoServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test` → `Tests run: 5, Failures: 0, Errors: 0`，BUILD SUCCESS。模块全量 `mvn -pl study-biz -am test` → `Tests run: 88, Failures: 0, Errors: 0, Skipped: 0`，11 个 Reactor 模块全部 SUCCESS、BUILD SUCCESS，无既有用例被本次改动打红。两处均做过变异验证：删掉 `clearSessionInfoIfCurrent` / `emitterMap.remove(userId, emitter)` 后对应「清会话」「摘连接」用例红（`expected: <null> but was: <Mock for SseEmitter…>`），还原后恢复绿
       - 回归结果：2026-09-22 回归通过（模块练习这一处）。重启 dev 后端（进程 21:49:49 起，晚于两处 class 的 21:42:55，确认跑的是修复后代码）后，用同一测试账号、数学课程同一模块章节实跑：`STUDENT_MOBILE=… pnpm e2e -- --only=03,08` → 两条通过；全量 `pnpm e2e` 第三轮 8/8 通过、0 失败、0 数据不足、153 条断言，SSE 事件序列仍是 `one_group` 正常推组、报告只统计本次快照。为把「断流不得冒成业务接口异常」变成可回归的证据，新增 `../weapp/scripts/e2e/entry.mjs` 的 `expectModuleSubmissionsOk`，在 03/08 收尾回查本轮每一次 `POST /module_question` 的 HTTP 状态：03 实测 20 次全 2xx、08 补报 5 次全 2xx（配套 6 条 harness 单测与 4 个变异验证，见 `../weapp/doc/test-cases.md` 2.2 节）。后端侧再跑 `scripts/api-smoke.sh` → 通过 15、失败 0、跳过 1（SSE 首事件未设 `CHAPTER_ID`）。未覆盖范围：① 视频上传进度那一处（back 管理端链路）只有单测与编译验证，没有后台手工回归，不作为本条关闭依据；② 真机「练习中途退出」仍属人工回归范围；③ Undertow 在异步交换收尾时打印的 `Broken pipe` 无法由业务代码消除（要静音需调 `io.undertow.servlet.spec` 日志级别），不作为本条关闭条件
-    - [ ] BF-013 [待处理，属他人 WIP] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
+    - [ ] BF-013 [待处理，属他人 WIP。**2026-10-08 复核：未复活** —— `study-biz/logs/error.log` 覆盖 10-01 08:47→10-08 13:48，`NoSuchMethodError`/`NoSuchFieldError` 共 0 命中，且 dev 后端 10-08 11:39 刚重启过（PID 93709）。所以它仍是"改跨模块签名后没 install 就重启"那一次，不是常态。下次给 AI 加字段/签名时仍按 `../study/AGENTS.md` 那条先 `mvn install` 再重启] study / AI 建议接口：dev 后端运行期抛 NoSuchMethodError，整片 AI 建议 500
       - 环境：2026-09-25 本机 dev 后端（在 `study/` 根跑 `mvn spring-boot:run -pl study-biz`，默认 dev profile、端口 2097）；MySQL/Redis/Milvus 为本机 docker 容器
       - 测试数据：错题本与学习报告的 AI 建议接口（`/student/error_book_ai_advice`、`/student/study_report_ai_advice`），走学员登录态（账号用别名，不记手机号与 token）
       - 前置条件：工作树里 `AiGenerationLockService` 已改成调 `RedisService.compareAndDelete(...)`，但 `~/.m2` 里那份 `study-common-core-1.0.0.jar` 还没有这个方法（实测 `unzip -p <jar> .../RedisService.class | strings | grep -c compareAndDelete` = 0）
@@ -1827,6 +1827,12 @@ Bugfix
       - **2026-10-01 21:52 受控注入读数 + 一条机制结论（本会话）**：用户在服务商侧主动把 key 失效（工作区没动 —— `application-dev.yml` mtime 仍 17:28、git 无改动、后端仍是 PID 64040），`error.log` 从 **21:52:56** 起出现 AI 业务失败（21:xx 时段 22 条、22:xx 时段 8 条），同窗口的 E2E 整轮 **22/23、场景 24 红在阶段通知页**（现场 `GET /student/study_stage_notice/math → 200 | code=1「AI通知暂不可用，请稍后重试」`，前端降级正确、零 completion、没扣费）；换回可用 key 并重启后端（新 java PID 22776，22:14:18，带 `EXTERNAL_HOST=localhost`）后 22:40 整轮 **23/23、705 条、退出码 0**。
         **机制结论（比"根因待查"更具体）**：`GlobalExceptionHandler` 只记业务码与 `ApiException` 栈（`StudyStageNoticeService.java:97`），**不记上游 HTTP 状态码** —— 于是"上游真故障"与"凭据被拒"在现有日志里是**同一形状、不可区分**，本条历史上那批 401 读数与这次人为失效无法靠日志分开。要定死状态码仍是那两条待选路：(a) 授权拿 dev 里那把 key 直接向上游发一次最小只读请求（失败响应不产生 token 费用，但属"读凭据 + 出网"，需明确授权）；(b) 临时把 `org.springframework.ai` / `web.client` 日志级别调到 DEBUG 后复现一次（要改 dev 配置并重启共享后端）。
         **本条仍不关闭**：剩真机一次（与 RV-7 / RV-12 同批）与历史 401 根因。证据：[test-evidence/BF-045/20261001T224013+0800-strict-23/record.md](test-evidence/BF-045/20261001T224013+0800-strict-23/record.md)
+      - **2026-10-08 又复现一次（只读日志对账，未打上游、未改配置）**：`error.log` 里 `api异常错误码=AI…暂不可用` 按天数是 **10-01 307 条 / 10-07 1 条 / 10-08 41 条**；10-08 这 41 条集中在 **08:04:25 起 39 条**与 **10:50 两条**，四类全中（`AI通知` 25、`AI复盘建议` 7、`AI学习建议` 6、`AI错题复盘` 3）。
+        形状与 09-28/10-01 那批一致：`info.log` 同一窗口 **39 条** `Error while extracting response for type [org.springframework.ai.openai.api.OpenAiApi$ChatCompletion]`。
+        后端 **11:39 重启**（PID 93709）到日志末尾 13:48 之间 0 命中 —— 又一次表现为"重启后暂时好"，与"重启修好根因"不是一回事（这条口径从 09-30 起就一直守着）。
+        顺带把一条老结论复核了一遍：`debug.log` 里按子串数出来的 401/403/429（365/48/1248）**仍是噪音**（端口号与 id 里的数字段），不能当上游状态码 —— 状态码至今取不到。
+        **本条今天多了一层后果**：场景 24 已进常规轮与 `--gate`，这种窗口会把整轮直接判红（这正是它进门禁的意义），但也意味着以后"24 红"要先分流成"上游又间歇了"与"前端回归"两种，别混着记。
+        仍未关闭，且**两条定死状态码的路子还是等你拍**：(a) 授权我拿 `application-dev.yml` 那把 key 向上游发一次最小请求、只读 HTTP 状态码（属"读凭据 + 出网"，策略层会拦，必须你明确同意）；(b) 临时把 `org.springframework.ai` / `web.client` 日志级别调到 DEBUG 后等它自己复现一次（要改 dev 配置并重启共享后端）。
       - 关联：BF-013（那一族是运行期 `NoSuchMethodError` 造成的 AI 500，形状不同：那是代码类路径问题，本条是出网鉴权被拒）、BF-006、BF-035
 
     - [x] BF-043 [已修复并回归通过（2026-10-01：三层判据（护栏两道）+ 五个变异全杀；真实冒烟首包 `reused=false` 且两次 `generatedAt` 逐字相等；前端可见契约已钉 —— 见"页面腿口径订正"）] study / 学习报告 AI 建议：首次生成与复用返回的 generatedAt 不一致
@@ -1895,6 +1901,30 @@ Bugfix
         ② 前端可见契约 —— 按上面的订正口径，18:04 探针已钉。真机不适用（该字段不渲染），不再作为本条的腿。
         另：新 IT **已接进 `.githooks/pre-push` 重层**（2026-10-01 用户拍板，第四个脚本；代价实测 **12.16s**（`-o`、本机 warm），四脚本合计 33.13s —— 先前登记的"约 40s 起库"是估的，高估约 3 倍）；**未接进 CI**（`.gitlab-ci.yml` 仍只有 `test:unit` 与 `test:redis-it`，这条要 MySQL 容器，接进去得另起 job）。
       - 关联：BF-040（10-01 17:17 实测上游鉴权仍被拒，是本法冒烟腿的前置；两条是独立问题）、D48、BF-013（同为 AI 族但形状不同：那是类路径不一致的 500）。
+    - [ ] BF-048 [待拍修法（**只登记未改码**，改成包含会扩大取题范围，属产品口径）] study / 知识点练习取题：`knowledge_point_ids == [k]` 是**数组全等**，多知识点标注的题取不到
+      - 环境：2026-10-08，dev；study HEAD `e3e1944`；`Question.knowledge_point_ids` 类型是 `List<Long>`（`../study/study-api/.../entity/Question.java:90`），Milvus 侧是数组字段
+      - 测试数据：运行中的 dev 集合（库 `question` / 集合 `question_info`），全库已发布题 **298** 条
+      - 操作步骤：经 Milvus REST v2 对同一知识点分别跑两种写法（**只读查询，不写入、不重启、不碰共享容器**）：`knowledge_point_ids == [k]`（知识点练习用的）与 `array_contains_any(knowledge_point_ids, [k])`（模块练习用的）
+      - 预期结果：同一知识点两种写法命中数一致（一个知识点的练习理应包含挂了多个知识点的题），或至少两处入口用同一种语义
+      - 实际结果：
+
+        | 知识点 | `== [k]` | `array_contains_any` | 差 |
+        | --- | --- | --- | --- |
+        | 53 | 16 | 46 | 30 |
+        | 54 | 6 | 26 | 20 |
+        | 56 | 6 | 16 | 10 |
+        | 55 / 57 / 58 / 61 | 6 / 6 / 6 / 12 | 与左同 | 0 |
+
+      - 定位与影响：P2（可绕过、但会伪装成"题库不足"）。`KnowledgePointQuestionServiceImpl:49` 在结果不足 3 道时 `AssertUtil` 抛 `QUESTION_EMPTY`（`code=1`「暂无题目」）——**库存够也会被误判成无题**，这正是模块练习那条 DATA/FAIL 分界上最坏的一种。
+        同一字段在模块入口用 `array_contains_any`、在知识点入口用 `==`，两种语义并存；`== [{}]` 那行早于 BF-026（那次只是给它追加发布闸门），不是近期有意改的。
+      - 修复记录：未改。改成 `array_contains_any(knowledge_point_ids, [k])` 会让 53 的取题范围从 16 扩到 46，属于"这个知识点的练习要不要含跨知识点题"的产品口径，等拍板。
+      - 自动化验证：新增 `../study/study-biz/src/test/java/com/zongdiao/study/biz/study/question/service/MilvusQuestionFilterShapeTest.java` 9 条，**钉的是现状**（完整过滤式字符串相等，不是 `contains`），改这行必然红、红了就要回来改本条与本注释。
+        与既有 `QuestionPublishFilterTest`（BF-026 那批，断"闸门在不在"）不重复：本文件补的是可选 `course_code` 两个分支、模板里写死的 `question_classify` 字面量与枚举是否同源、以及数组比较符语义。
+        反向对照**五个全杀**（归档 [mutation-evidence/STUDY-MILVUS-FILTER/20261008T133038+0800/record.md](mutation-evidence/STUDY-MILVUS-FILTER/20261008T133038+0800/record.md)）：N1 去掉 `isNotBlank(courseCode)` 守卫、N2 改 `QuestionClassifyEnum.SPECIAL` 的值、N3 改成 `array_contains_any`、N4 给名字加转义、N5 把 `course_code ==` 改成 `!=`，各红一条且互不遮蔽。
+        其中 **N2 的读数说明两类判据互补**：只改枚举时**只有**一致性用例红（整条串的用例仍绿，因为模板里是写死的字面量）—— 那正是"字面量写死"的漂移形状。
+        基线 9/9、全量 `mvn -o -pl study-biz -am test` **246 条 0 失败**；变异只在隔离副本 `/tmp/studymut` 施加，共享工作树事后只剩那一个未跟踪测试文件。
+      - 顺带记录（不单列缺陷）：`specialty_name` / `courseCode` / `real_year` 等都是 `StrUtil.format` **原样拼进 Milvus 表达式、没有任何转义**，值里带双引号会改变表达式结构。这些值目前来自管理后台录入与课程配置、不是学员可控输入，故只记现状；N4 就是"将来加转义"这个改动的哨兵。若哪天把专项名/年份开放给 C 端传入，这条要重新评估。
+      - 关联：BF-026（同一批取题入口，那次补的是发布闸门）、BF-003（模块跳组的库存判定同样吃 Milvus 条件）、实施方案 §343「Milvus 表达式单测与必要 IT」
 
 
   - back
@@ -1958,18 +1988,25 @@ Bugfix
       - 定位与影响：测试基础设施，不改产品代码。`pnpm test` 18 → 20 条；A-2 的"必填拦截无自动化覆盖"这条缺口关闭，页面回归只剩下**红字视觉与真实 focus/blur 时序**的人工确认。
       - 自动化验证：`cd ../back && npx vitest run` 20/20；`npx eslint ./tests ./vitest.config.mts` 0 error；两条反向对照见 `mutation-evidence/A-2/20260926T101309+0800-*`
       - 回归结果：不涉及页面（本条是测试环境性质）。教训写进方案 §6：**"我写不出可信断言"要先当成自己的配置问题排查，不要直接升级成环境结论并据此砍掉覆盖**
-    - [ ] BF-046 [待处理（2026-10-08 由新增的契约守卫一次性抓出；**只登记未改码**，因为四条里有两条要产品决定、一条要带凭据才能定死）] back / 接口层：`src/api` 四条请求与后端契约对不上（手写接口层无人对账的历史欠账）
+    - [ ] BF-046 [部分处理（2026-10-08 两批：契约守卫一次性抓出四条 → **三条已改**（尾斜杠 + 两条 0 调用死代码），剩注册一条待产品拍；顺带补掉守卫自身"基线可长不可缩"的洞）] back / 接口层：`src/api` 四条请求与后端契约对不上（手写接口层无人对账的历史欠账）
       - 环境：2026-10-08，macOS；back HEAD `12e3698`（工作树仅本次新增测试）；契约快照 `../study/docs/api-docs.json` 155 条路径，与运行中的 dev 后端 `/v3/api-docs` 逐条比对**双向差集为空**（所以不是快照过期）
       - 判据来源：新增 `../back/tests/api/contract.spec.ts` —— 把 `src/api/**` 每条 `request({...})` 的**路径 + HTTP 方法**逐条对账到契约；back 的接口层是手写 axios、不随后端重新生成（`AGENTS.md` 明写"需要手动调整"），此前没有任何机械对账
-      - 四条读数（逐条给确认程度，不含推断）：
+      - 四条读数（**逐条的确认程度已在下面"修复记录"里更新，这里保留登记时的原始读数**）：
         1. `PUT /sys_user/pwd/`（`admin/user.ts:54`，调用处 `views/admin/user/personal.vue:192`「修改密码」）—— 契约里是 `/sys_user/pwd`，**多一个尾斜杠**。仓库内没有 `pathmatch`/`matching-strategy` 配置，Boot 3 默认 `PathPatternParser` 不匹配尾斜杠 → 高置信度打不通；**但未带凭据探不动**：`PUT /sys_user/pwd`、`PUT /sys_user/pwd/` 与一个瞎写的 `PUT /nope_xyz` 三者都回 401（鉴权发生在路由之前，状态码在这里不携带路由信息），所以"是否 404"这一步没定死，要么给一次带凭据的调用、要么改码后回归。
+           —— 第二轮补记：这条用**白名单接口 + 一条瞎写路径**做对照就定死了，不需要凭据，见下面"尾斜杠这条从推断升级成实测"。
         2. `POST /admin/register/user`（`admin/user.ts:71`，调用处 `views/login/component/register.vue:130`）—— 155 条路径里没有它，白名单里也没有。**注意 back 的路由由后端菜单树动态下发，所以不能断言这个页面不可达**。
+           —— 第二轮补记：可达性已查实，该页**当前确实不可达**（菜单表无匹配行 + 无组件 import），见下面修复记录 ④。
         3. `GET /sys_file/urls/${fileIds}`（`system/file.ts:21`）—— 契约里是 `/sys_file/url` 与 `/sys_file/batch/{fileIds}`，没有复数 `urls`；`getSysFileUrlMap` **全仓 0 调用**（死代码指向不存在的端点）。
         4. `GET /sys_msg/${msgId}`（`system/msg.ts:14`）—— 契约里 `/sys_msg/{msgIds}` **只有 DELETE**，没有任何消息详情 GET 端点；`getSysMsgInfo` **全仓 0 调用**。
            这条是守卫自己抓出来的：**只看"路径是否存在"看不见它**，必须连方法一起对账才会露出来。
       - 定位与影响：P2 三条（两条死代码 + 一条注册路径无端点）、P1 一条待确认（改密码，用户可点）。产品侧：1/2 需要决定"修路径"还是"删函数/删页面入口"，3/4 建议直接删（无调用点）。
-      - 修复记录：未改产品码。守卫以**已知漂移基线**（`KNOWN_DRIFT` 四条，逐条带理由）放行今天的现状，并额外钉了一条"基线只能缩不能长" —— 谁修好了不删条目，用例当场红（反向对照 M4 已验证这条判据有牙）。
-      - 证据：[mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md](mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md)（四个变异全杀；其中 **M1 第一版存活**，逼出了判据收紧）
+      - 修复记录（2026-10-08 第二批）：初版是"只登记未改码，守卫以 `KNOWN_DRIFT` 四条基线放行现状"。**本批把能自证的三条改掉**：
+        ① `src/api/admin/user.ts` 去掉尾斜杠（`PUT /sys_user/pwd`）；② 删 `getSysFileUrlMap`；③ 删 `getSysMsgInfo`（两条都是全仓 0 调用、且指向不存在的端点）。基线从 4 条缩到 1 条。
+        ④ `POST /admin/register/user` **未动**：端点确实不存在，但调用处那个注册页要不要留属产品决定 —— 可达性已查实为"当前不可达"（`sys_menu_info` 96 行没有任何 `menu_path` 能匹配到它，back 的组件是按 `menu_path` 走 `import.meta.glob('../views/**')` 解析的，见 `../back/src/router/back-end.ts:82`；`src` 里也没有任何组件 import 该文件），基线留着直到拍"删页面"还是"接上注册"。
+      - **尾斜杠这条从推断升级成实测（补上一轮写下的"没定死"）**：不需要凭据 —— 拿白名单接口与一条瞎写的路径对比即可。`POST /sys_user/username_login` → **400 + 真实校验消息**（走到控制器）；`POST /sys_user/username_login/` → **401 权限不足**；`POST /sys_user/username_login_x`（不存在）→ **401 权限不足**。带斜杠与不存在路径行为一致，说明放行名单按精确 pattern 匹配、斜杠一变就落到 `anyRequest().authenticated()`，根本进不了路由（带 token 时就是 404）。
+      - **顺带修掉守卫自己的一个洞**：改完码先不动测试跑，预期"基线只能缩"点名那三条 —— 结果 **19 条全绿**。原判据只查"条目是否仍不匹配契约"，没查"条目是否还有调用点"，于是删掉死代码后式子既不在契约里也没人发它，永远不红，**基线变成永久豁免**（正是这条判据要防的事）。补上第二半：每条 `KNOWN_DRIFT` 必须仍能在真实调用点清单里对上 `method + url`。补完同一场景立刻点名三条，清基线后转绿。
+      - 证据：[mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md](mutation-evidence/BACK-API-CONTRACT/20261008T114559+0800/record.md)（初版四变异全杀；**M1 第一版存活**逼出判据收紧）+ [mutation-evidence/BACK-API-CONTRACT/20261008T140225+0800-bf046-shrink/record.md](mutation-evidence/BACK-API-CONTRACT/20261008T140225+0800-bf046-shrink/record.md)（M6 把尾斜杠加回 → 契约对账红；M7 塞一条无调用点的基线条目 → 新判据红；基线与恢复态各 19/19）
+      - 回归结果：back 全量 `npm test` **11 文件 / 73 条 0 失败**（Node 24.19.0，见 BF-047）。**「修改密码」这条流程仍待人工回归**：改动只是去掉一个尾斜杠、判据由契约守卫钉住，但"改密码真的能成功"要点一次带凭据的界面操作，不在我这边自证范围内。
       - 关联：BF-044 在 weapp 侧的 `R<>` 拆壳事故是同一类"手写接口层无人对账"的形状；BF-017（`Enc-Flag` 整包加密零调用点）同属本文件的历史包袱
     - [ ] BF-047 [待用户拍修法（A/B/C 三个选项见下，未擅自动共享测试基建）] back / 测试环境：机器默认 Node 升到 26 后整套件 54/54 全红，红因是 Node 的实验性 `localStorage` 遮蔽了 jsdom 的 Storage
       - 环境：2026-10-08；back HEAD `12e3698`、工作树 clean（**本次改动之前就已经是红的**）、`node_modules` mtime 停在 09-30 11:42（没装也没升依赖）
