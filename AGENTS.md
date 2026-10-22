@@ -10,7 +10,7 @@
 
 本目录（`study-dev/`）：小程序接口联调的开发工作区，存放联调文档（如 `小程序联调差距分析.md`）、产品业务规则文档（`产品业务逻辑与规则.md`）、前端学习笔记（`study前端学习笔记/`）与工作区配置。
 
-- **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
+- **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维，尚未验证完整启动。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
 - `mutation-evidence/`：三端测试反向对照的脱敏归档，按交付项保存基线、变异 diff、失败断言、恢复验证和输入散列；要求与目录格式见 `mutation-evidence/README.md`。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
 - 小程序 AI 功能的两份文档《小程序AI功能接入规则与规划》《AI接口提示词与输出契约》已于 2026-09-20 迁移至 `../study/docs/`（Prompt 集中在 study 后端的 `com.zongdiao.study.biz.common.ai.AiPrompts`，维护规则见 `../study/AGENTS.md`「AI 功能文档与 Prompt 管理」一节），本目录文档中的相关链接均已指向新位置
