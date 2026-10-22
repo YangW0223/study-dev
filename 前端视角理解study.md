@@ -560,10 +560,11 @@ Authorization: Bearer <token>
 1. `mvn -v` 显示 Java 21。
 2. MySQL、Redis、MinIO、Milvus 容器已启动，数据库表结构和基础数据已导入。
 3. Milvus 已创建 `question` 数据库和 `question_info` 集合；题目数据不在 MySQL。
-4. 在 `study/` 目录先执行 `mvn clean install`，再启动唯一可运行的 `study-biz` 模块：
+4. 当前版本在 `study/` 目录先安装 API 模块，并加载有效的 `DASHSCOPE_API_KEY`，再启动 `study-system-biz`。环境变量加载与排错见 [后端启动说明](后端启动说明.md)。下文其他旧模块路径属于合并前结构，阅读时需对照当前源码。
 
    ```bash
-   mvn spring-boot:run -pl study-biz
+   mvn -pl study-system-api -am install -DskipTests
+   EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz
    ```
 
 5. 后端默认使用 `dev` profile，端口是 `2097`；启动后检查 `/v3/api-docs` 和 `/swagger-ui.html`。

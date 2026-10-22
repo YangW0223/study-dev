@@ -945,6 +945,17 @@ Bugfix
       - 顺带实测 study 重层四个脚本（`-o`、本机 warm）：`test-report-mysql.sh` 13.18s、`test-ai-timestamp-mysql.sh` 12.16s、`test-security-redis.sh` 4.92s、`test-ai-lock-redis.sh` 2.87s，**合计 33.13s**；把两个 MySQL IT 合到同一个容器一次跑是 12.32s（两个类 **11/11 全绿、夹具不撞**），省 13.02s。**决定不合并**（13s 换不掉"改并行会话脚本身份 + 两个 IT 永久共库"），合并版脚本只留在归档 `scripts/merged-mysql-it.sh` 没进仓库。台账里先前那句"+约 40s 起库"是估的，**实测 12.16s**。
       - 关联：BF-040（本轮故障源）、BF-043（同一批页面腿）、BF-041（截图通道另一条独立缺口；10-01 17:56 那轮的截图超时**未归因**，18:04 复跑自行恢复）；判据形状与 2026-09-30 那条"AI 卡片降级态的正向半边验不了"是同一个洞
 
+    - [ ] BF-051 [待回归] weapp / 开发编译：全局图标样式触发 Sass @import 弃用警告
+      - 环境：2026-10-22，macOS；weapp 基线 `43991ca`，Node 26.7.0、pnpm 12.5.1、Sass 1.102.0、sass-loader 14.2.1；纯样式编译，不依赖后端和测试账号。
+      - 测试数据与前置条件：本地依赖已安装，入口 `src/app.scss` 引入 `@taroify/icons/index.scss`。
+      - 操作步骤：1. 在 weapp 执行 `pnpm dev:weapp`；2. 查看首轮编译日志。独立复现可用 Sass `compileString` 编译原入口，`loadPaths` 指向 `node_modules`，捕获 logger 的弃用类型。
+      - 预期结果：图标样式正常生成，入口不触发 Sass import 弃用警告。
+      - 实际结果与证据：用户启动日志指向 `src/app.scss:1:9`；本地原入口编译捕获 `import` 弃用警告，迁移后该警告消失。
+      - 定位与影响：前端样式入口，P3；Sass 已弃用 `@import`，当前仍可编译，未来版本将移除。
+      - 修复记录：2026-10-22，`../weapp/src/app.scss` 将 `@import` 改为 `@use`；图标包内部已使用 `@forward`，无需升级依赖。产品规则、后端接口与 back 均不涉及，无新增 D/E 功能缺口。
+      - 自动化验证：Sass 原/新入口的压缩 CSS 逐字节一致（11464 字节），新入口零 Sass 警告；使用当前 Taro `WebpackModule.getBaseSassOptions()` 与实际 sass-loader 单独编译入口，零错误、零警告，产物隔离在 `/tmp/weapp-sass-warning-check/`。`pnpm lint`、`pnpm typecheck` 通过；`pnpm test` 首轮 3 条计时用例超时，相关 140 条复跑通过，再跑全量 72 文件 / 1024 条全部通过，未修改超时或断言。
+      - 回归结果：2026-10-22 自动化验证通过；未运行完整 Taro watch/生产构建，未操作共享开发产物。微信开发者工具图标显示待页面回归，保留待回归状态。
+
   - study
     - [x] BF-003 [回归通过（2026-09-29：按难度补足第 1 章已发布模块题后，新场景 23 连走两次组末决策、49 条断言全绿；后端侧另有 `ModuleGroupDecisionTest`/`ModuleQuestionGroupFlowTest` 钉同一形状）] weapp / study: 课程详情(数学)/模块练习，第一组全对跳过第二组后，下一组部分作答时没有继续下发后续组
       - 环境：后端 dev profile、端口 2097；Milvus `question.question_info`；微信开发者工具页面待用同一数据回归
