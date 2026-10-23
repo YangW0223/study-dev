@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scenario": {
+    "id": "31-graph-course-switch",
+    "name": "知识图谱学科切换保留画布"
+  },
+  "startedAt": 1792740724727,
+  "finishedAt": 1792740731102,
+  "status": "fail",
+  "assertions": 1,
+  "warnings": [],
+  "degradations": [],
+  "degradationFamilyCounts": {},
+  "evidenceGaps": [],
+  "steps": [
+    {
+      "id": 1,
+      "description": "打开 /pages/knowledge/index",
+      "at": "2026-10-23T07:32:04.729Z"
+    }
+  ],
+  "assertionResults": [
+    {
+      "id": "assert-001",
+      "step": 1,
+      "description": "受控三学科入口 .knowledge-page__tab（3 个）",
+      "passed": true,
+      "observedValues": true,
+      "kind": "selector_count",
+      "actual": true,
+      "expected": true,
+      "observation": {
+        "selector": ".knowledge-page__tab",
+        "count": 3,
+        "exactly": 3,
+        "atLeast": 1
+      }
+    }
+  ]
+}
