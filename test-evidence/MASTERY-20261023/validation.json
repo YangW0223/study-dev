@@ -1,0 +1,49 @@
+{
+  "backendTargetedTests": {
+    "passed": 68,
+    "failed": 0
+  },
+  "backendFullTests": {
+    "passed": 392,
+    "failed": 0,
+    "errors": 0
+  },
+  "nonAiHttpSmoke": {
+    "passed": 15,
+    "failed": 0,
+    "optionalSseSkipped": 1
+  },
+  "liveReadOnlyChecks": {
+    "details": 14,
+    "graphColors": 14,
+    "courses": 5,
+    "treePoints": 204,
+    "reportAndCourseDistributions": "matched raw SQL history",
+    "changedLatestYellowNoGreenPointIds": [
+      127
+    ],
+    "legacyGraph": "matched original production palette and source-color path"
+  },
+  "frontendTests": {
+    "files": 75,
+    "passed": 1038,
+    "failed": 0,
+    "lint": "passed",
+    "typecheck": "passed"
+  },
+  "apiGeneration": "completed after restart; OpenAPI JSON semantically identical to original snapshot",
+  "back": "not affected; no consumers of mastery fields or labels in api/views",
+  "learningNotes": "assessed; existing module/login notes do not describe this classifier",
+  "e2e": "not run at user request; page regression assigned to user",
+  "aiHttpSmoke": {
+    "status": "not run; blocked by automatic approval review",
+    "attemptsRejected": 2,
+    "destination": "dashscope.aliyuncs.com",
+    "pendingAuthorization": "send test learner course/practice summary to external model, possible model charges, persist results in five AI result tables"
+  },
+  "sourceSha256": {
+    "study-system-api/src/main/java/com/zongdiao/api/study/doquestion/enums/KnowledgePointMasteryLevelEnum.java": "fd8b6f76782f2f8f8bb020f2ff3c2f7143a49f55f491591f5a043016955ae4fd",
+    "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/util/KnowledgePointMasteryUtil.java": "d44c1114c8960d5eea1e1105a62147ab1748fee0f9ead3e808550a29f63f9eb2",
+    "study-system-biz/src/main/java/com/zongdiao/biz/common/ai/AiPrompts.java": "db9560e2c527f48ea92e4c836c0a31902a77ef981f7003cb389f06d5bef2e7fa"
+  }
+}

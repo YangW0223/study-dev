@@ -10,10 +10,10 @@
 | 功能 | 接口 | 固定提示词入口 | 当前版本 |
 | --- | --- | --- | --- |
 | 课程学习路径通知 | `GET /student/study_stage_notice/{courseCode}` | `AiPrompts.buildStudyStageNoticePrompt` | `v1` |
-| 我的学习报告建议 | `GET /student/study_report_ai_advice` | `AiPrompts.buildStudyReportPrompt` | `v4` |
+| 我的学习报告建议 | `GET /student/study_report_ai_advice` | `AiPrompts.buildStudyReportPrompt` | `v5` |
 | 本次练习报告复盘 | `POST /do_question_result/ai_advice` | `AiPrompts.buildDoQuestionResultPrompt` | `v1` |
 | 课程错题本复盘 | `GET /student/error_book_ai_advice?courseCode=…` | `AiPrompts.buildErrorBookPrompt` | `v2` |
-| 知识点学习建议 | `GET /student/knowledge_point_ai_advice/{knowledgePointId}` | `AiPrompts.buildKnowledgePointPrompt` | `v2` |
+| 知识点学习建议 | `GET /student/knowledge_point_ai_advice/{knowledgePointId}` | `AiPrompts.buildKnowledgePointPrompt` | `v3` |
 | 智能学习助手聊天 | `POST /robot/chat` | `AiPromptConsant.System.STUDY_ROBOT_CHAT` | 源码未定义独立版本常量 |
 | 单题 AI 讲解 | `GET /do_question/ai_explain/{questionId}/{doQuestionId}` | `AiPromptConsant.System.EXPLAIN_ERROR` + `User.EXPLAIN_ERROR` | 源码未定义独立版本常量 |
 
@@ -77,7 +77,7 @@
 ## 4. 我的学习报告 AI 建议
 
 - 接口：`GET /student/study_report_ai_advice`。
-- 来源：`AiPrompts.buildStudyReportPrompt`，版本 `STUDY_REPORT_ADVICE_VERSION=v4`。
+- 来源：`AiPrompts.buildStudyReportPrompt`，版本 `STUDY_REPORT_ADVICE_VERSION=v5`。
 - Service：[StudyReportAdviceService](../study/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudyReportAdviceService.java)。
 - 上下文：后端读取学习报告统计，并构造可跳转目标清单；客户端不提交题目内容。
 
@@ -96,13 +96,13 @@
 8. 未评估或未学习不能表述为不会、能力差或没有掌握。不得把正确率、练习量变化归因于粗心、概念不清、懒惰等输入中没有证据的原因。
 9. 使用"近 7 天"和"前 7 天"，不要替换为"本周"和"上周"。某周期无答题时，不将其 0% 正确率用于能力评价或升降比较。数据缺失不能当作没有练习。
 10. 全课程正确率变化只能描述为整体答题统计变化，不能据此断言某门课程近期进步或整体能力提高；不同周期的课程和题目构成可能不同。
-11. 根据场景选择学习安排：无做题记录时引导首次练习；有待加强/巩固中知识点时推荐具体知识点及复习先后；已练内容表现较好但覆盖较少时建议逐步尝试未评估内容；近期练习减少或暂停时建议一个容易开始的小任务；考前 1~14 天结合已有待加强/巩固中知识点安排复习；考试当天以轻量回顾和节奏安排为主；考试已结束时不再生成考前冲刺建议；近期表现改善时肯定具体数据变化，并给出下一步目标。
+11. 根据场景选择学习安排：无做题记录时引导首次练习；有尚未达标/达标不稳知识点时推荐具体知识点及复习先后；已练内容表现较好但覆盖较少时建议逐步尝试未评估内容；近期练习减少或暂停时建议一个容易开始的小任务；考前 1~14 天结合已有尚未达标/达标不稳知识点安排复习；考试当天以轻量回顾和节奏安排为主；考试已结束时不再生成考前冲刺建议；近期表现改善时肯定具体数据变化，并给出下一步目标。
 12. 多场景同时出现时综合安排，建议之间不能互相矛盾。不展开知识点讲解，不保证提分、通过考试或掌握效果。
 13. action 可选，每条建议最多 1 个；没有可跳转目标时不要产出 action。
 14. action 字段仅输出 {"target":序号}，target 只能引用“可跳转学习目标”清单中的序号。
 15. action 中不要输出 label、type、知识点 ID、课程编码等任何其他字段。
 16. action 指向的目标必须与 text 中建议的行动一致，建议复习哪个知识点就指向哪个知识点。
-17. 待提升列表只包含“待加强”和“巩固中”的知识点；“初步达标”的知识点不在列表中。待提升列表为空时，不得声称“所有知识点均已掌握”，可表述为“当前没有需要加强或复习的知识点”。
+17. 掌握等级按最近最多 3 次练习判定：“尚未达标”表示有记录但没有一次达标，“达标不稳”表示既有达标也有未达标。待提升列表只包含“尚未达标”和“达标不稳”的知识点；“初步达标”的知识点不在列表中。待提升列表为空时，不得声称“所有知识点均已掌握”，可表述为“当前没有需要加强或复习的知识点”。
 ```
 
 ### 4.2 动态输入格式
@@ -111,7 +111,7 @@
 
 ```text
 学习总览：已学习天数={{studyDayCount}}，累计时长秒={{totalStudyDuration}}，累计做题={{totalQuestionCount}}，累计答对={{correctQuestionCount}}，总正确率={{accuracyRate}}%
-知识点状态：总知识点={{totalKnowledgePointCount}}，已评估={{evaluatedKnowledgePointCount}}，未学习={{unlearnedKnowledgePointCount}}，稳定达标={{recentStablePointCount}}，初步达标={{recentPreliminaryPointCount}}，巩固中={{recentConsolidatingPointCount}}，待加强={{recentNeedStrengthenPointCount}}
+知识点状态：总知识点={{totalKnowledgePointCount}}，已评估={{evaluatedKnowledgePointCount}}，未学习={{unlearnedKnowledgePointCount}}，稳定达标={{recentStablePointCount}}，初步达标={{recentPreliminaryPointCount}}，达标不稳={{recentConsolidatingPointCount}}，尚未达标={{recentNeedStrengthenPointCount}}
 前7天汇总：学习天数={{previousPeriod.studyDayCount}}，做题={{previousPeriod.questionCount}}，答对={{previousPeriod.correctCount}}，正确率={{previousPeriod.accuracyRate}}%
 近7天数据状态：{{完整或缺失}}
 近7天汇总：学习天数={{按每日数据计算}}，做题={{按每日数据累计}}，答对={{按每日数据累计}}，正确率={{总答对除以总题数}}%
@@ -120,7 +120,7 @@
 考试日期：{{examDate或无}}
 剩余天数：{{examDaysLeft或无}}
 待提升知识点Top5：{{课程名}}/{{章名}}/{{知识点名}}({{等级中文名}}，最近掌握度={{recentMasteryDegree}}%);{{其余条目}}
-课程表现：{{课程名}}(做题={{questionCount}}，正确率={{accuracyRate}}%，已评估={{evaluatedKnowledgePointCount}}/{{totalKnowledgePointCount}}，待加强={{recentWeakPointCount}});{{其余课程}}
+课程表现：{{课程名}}(做题={{questionCount}}，正确率={{accuracyRate}}%，已评估={{evaluatedKnowledgePointCount}}/{{totalKnowledgePointCount}}，尚未达标={{recentWeakPointCount}});{{其余课程}}
 可跳转学习目标：
 {{target序号}}. {{promptDescription}}
 ```
@@ -239,7 +239,7 @@ summary ≤80 字符；mistakeTypes 1～3 项、每项 ≤24；weakPoints 1～5 
 ## 7. 知识点 AI 学习建议
 
 - 接口：`GET /student/knowledge_point_ai_advice/{knowledgePointId}`。
-- 来源：`AiPrompts.buildKnowledgePointPrompt`，版本 `KNOWLEDGE_POINT_ADVICE_VERSION=v2`。
+- 来源：`AiPrompts.buildKnowledgePointPrompt`，版本 `KNOWLEDGE_POINT_ADVICE_VERSION=v3`。
 - Service：[KnowledgePointAiAdviceService](../study/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/KnowledgePointAiAdviceService.java)。
 - 后端先确认节点存在且类型为知识点，再读取知识点元信息与学员统计。
 
@@ -254,7 +254,7 @@ summary ≤80 字符；mistakeTypes 1～3 项、每项 ≤24；weakPoints 1～5 
 4. commonMistakes、studyTips、nextActions 都是数组，长度为1~3，每项不超过36个汉字。
 5. 所有展示文本必须是中文，必须基于输入数据，不得虚构知识点或学习记录。
 6. AI 只负责解释和建议，不改变系统统计、掌握度、难度或练习规则。
-7. 掌握等级含义：稳定达标=最近至少 2 次练习全部达标；初步达标=仅 1 次练习且达标，证据尚不充分，不得表述为“已掌握/完全掌握”；巩固中=有练习但未稳定达标；待加强=最近练习未达标；未评估=没有练习记录。近期达标率 100% 但仅 1 次练习时，只能说明本次达标，不得声称已掌握。
+7. 掌握等级含义：稳定达标=最近至少 2 次练习全部达标；初步达标=仅 1 次练习且达标，证据尚不充分，不得表述为“已掌握/完全掌握”；达标不稳=最近最多 3 次练习中既有达标也有未达标；尚未达标=最近最多 3 次练习中没有一次达标；未评估=没有练习记录。近期达标率 100% 但仅 1 次练习时，只能说明本次达标，不得声称已掌握。
 ```
 
 ### 7.2 动态输入格式
@@ -291,7 +291,7 @@ summary ≤80 字符；mistakeTypes 1～3 项、每项 ≤24；weakPoints 1～5 
 
 summary ≤80 字符、explanation ≤120 字符；三个数组各 1～3 项、每项 ≤36 字符，展示文案必须非空且含汉字。有效结果保存到 `student_knowledge_point_ai_advice`，按学员、知识点上下文指纹、模型、版本复用。
 
-提示词第 7 条用简写解释掌握等级；准确判定必须以 `KnowledgePointMasteryUtil.calculateLevel` 为准：稳定达标要求最近最多 3 批中至少 2 批且全绿，待加强要求窗口内无绿色且最近一批为红色。不能让模型凭自己的解释改写系统下发的等级。
+提示词第 7 条用简写解释掌握等级；准确判定必须以 `KnowledgePointMasteryUtil.calculateLevel` 为准：稳定达标要求最近最多 3 批中至少 2 批且全绿，尚未达标要求有练习记录且窗口内无绿色，达标不稳要求窗口内既有绿色也有非绿色。不能让模型凭自己的解释改写系统下发的等级。
 
 ## 8. 智能学习助手与单题讲解
 
