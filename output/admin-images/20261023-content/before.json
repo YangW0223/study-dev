@@ -1,0 +1,528 @@
+{
+  "contents": [
+    {
+      "id": 17,
+      "type": "consultation",
+      "title": "2026 级 MBA 提前面试政策解读",
+      "content": "2026 级提前面试批次已公布，首批材料截止 9 月 15 日。建议尽早准备简历与自述短文，可预约一对一材料辅导。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/f89948999dfa4d5cab4bfe5e119422c9.png",
+      "create_time": "2026-08-18 20:36:58.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 20:36:58.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 18,
+      "type": "consultation",
+      "title": "联考数学备考规划直播预告",
+      "content": "本周六晚 20:00 直播讲解联考数学全年备考规划，涵盖基础阶段刷题节奏与真题使用方法，欢迎预约。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/ba7d99d8bdab4de5a948afd82ca03d4b.png",
+      "create_time": "2026-08-18 20:36:58.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 20:36:58.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 19,
+      "type": "new",
+      "title": "数学强化班（2026 届）已上架",
+      "content": "数学强化班共 48 讲，覆盖算术、代数、几何、数据分析四大模块，配套章节练习与模考讲评。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/05bb94693d2349f095b5d01949a84db4.png",
+      "create_time": "2026-08-18 20:36:58.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 20:36:58.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 20,
+      "type": "new",
+      "title": "英语二写作模板课已上架",
+      "content": "英语二写作模板课共 12 讲，含大小作文高分模板与逐句批改示例。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/8ad4bd185a2b4225a8997ec457afc835.png",
+      "create_time": "2026-08-18 20:36:58.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 20:36:58.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 21,
+      "type": "consultation",
+      "title": "（未发布示例）内部通知草稿",
+      "content": "该内容为未发布状态，用于验证 C 端过滤，不应出现在小程序。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/f820f3c975a74b9f99bd084b8a5b7ff0.png",
+      "create_time": "2026-08-18 20:36:58.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": null,
+      "publish_status": "not_publish"
+    },
+    {
+      "id": 22,
+      "type": "teacher",
+      "title": "张老师",
+      "content": "清华数学系硕士，十年 MBA 数学辅导经验，擅长联考数学快速解题技巧。",
+      "subject": "数学",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/20bbf03ae70a451b94cf49ec106489d0.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 23,
+      "type": "teacher",
+      "title": "李老师",
+      "content": "北大英语系博士，专注考研英语写作与阅读，学员平均分提升 20+。",
+      "subject": "英文",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/416a8a8237934aa3a5ecd44b3741c1c9.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 24,
+      "type": "teacher",
+      "title": "王老师",
+      "content": "逻辑学科负责人，前联考命题组成员，授课风格幽默高效。",
+      "subject": "逻辑",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/9b533a9f6bf04f519e32565bfc023ea5.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 25,
+      "type": "student_style",
+      "title": "学员小王",
+      "content": "2024 级学员，联考 238 分上岸清华 MBA，分享备考时间规划心得。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/39c582c0a558447a8a964c1e8085bcdc.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 26,
+      "type": "student_style",
+      "title": "学员小李",
+      "content": "在职备考一年，从数学零基础到模考稳定 60+，经验全记录。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/730d73d571c841e4b8e29a943f740b90.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 27,
+      "type": "review",
+      "title": "课程很系统",
+      "content": "数学课程从基础到冲刺安排得很合理，老师答疑也很及时，五星好评。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/e81a5132271d4fe6998c9e061d7bd62c.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 28,
+      "type": "review",
+      "title": "值得推荐",
+      "content": "英语写作模板非常实用，考场上直接套用，最后成绩超出预期。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/2415d9a6fda44636a90eea2c2c2260a5.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 29,
+      "type": "faq",
+      "title": "课程可以退款吗？",
+      "content": "开课后 7 天内且听课进度未超过 10% 可申请全额退款，详情联系客服。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": null,
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-18 23:04:51.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 30,
+      "type": "faq",
+      "title": "支持哪些设备学习？",
+      "content": "支持微信小程序、手机浏览器和 PC 网页端，学习进度多端同步。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": null,
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-18 23:04:51.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 31,
+      "type": "faq",
+      "title": "有线下课程吗？",
+      "content": "目前以线上课程为主，部分城市开设周末线下冲刺班，以公告为准。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": null,
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-18 23:04:51.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 32,
+      "type": "about",
+      "title": "关于我们",
+      "content": "同研人专注管理类联考辅导十年，累计服务学员 5 万余人，覆盖数学、英语、逻辑、写作全科。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": null,
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-18 23:04:51.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 33,
+      "type": "contact",
+      "title": "联系我们",
+      "content": "公众号：同研人考研\n邮箱：support@example.com\n电话：400-888-8888",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/00162acb876a43978dcc63be5c2f0e2d.png",
+      "create_time": "2026-08-18 23:04:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-18 23:04:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 34,
+      "type": "consultation",
+      "title": "2026 联考大纲变化解读",
+      "content": "2026 年管理类联考大纲已发布，数学部分题型结构保持稳定，逻辑新增分析推理比重，写作评分标准微调。本文逐条解读变化点，并给出对应备考建议，帮助考生及时调整复习方向。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/c508318d73634026b60ed33f8586db0e.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 35,
+      "type": "consultation",
+      "title": "提前面试材料准备清单",
+      "content": "提前面试申请材料包括个人简历、自述短文、推荐信、学历学位证明等。本文整理各院校材料要求差异、常见被刷原因及撰写注意事项，建议提前两个月开始准备。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/d3b5ea22270e4de7acdd70271d52efcc.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 36,
+      "type": "consultation",
+      "title": "在职备考时间规划建议",
+      "content": "在职考生普遍面临时间碎片化问题。建议工作日保证每天 2 小时高效学习，周末安排整块时间进行套题训练；数学和逻辑优先，写作从 9 月开始系统练习即可。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/1d64512bf6dc4d619adaa0fcc1a58be9.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 37,
+      "type": "new",
+      "title": "逻辑推理系统课已上架",
+      "content": "逻辑推理系统课正式上线，覆盖形式逻辑、论证逻辑、分析推理三大模块，共 48 讲。配套章节练习与错题本功能已同步开放，适合基础阶段系统学习。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/aec20be3d974468c8b12b7b16899d478.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 38,
+      "type": "new",
+      "title": "写作素材积累专栏已上架",
+      "content": "写作素材积累专栏上线，每周更新时事热点、名人案例、经典名言三类素材，并附适用话题标注与运用示范，帮助考生解决论证有效性分析与论说文素材匮乏问题。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/1b2570275ff64527abac78e940146b34.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 39,
+      "type": "new",
+      "title": "2025 真题精讲系列已上架",
+      "content": "2025 年管理类联考真题精讲系列上线，数学、逻辑、写作三科逐题精讲，包含命题思路分析、常见错误选项辨析与举一反三拓展训练。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/effa0598a6db4fc48f7e941d16b39717.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 40,
+      "type": "teacher",
+      "title": "陈老师",
+      "content": "陈老师，数学主讲，清华大学硕士。12 年管理类联考数学教学经验，擅长将复杂题型归纳为可复用的解题模型，所带学员数学平均分连续三年位居前列。",
+      "subject": "数学",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/9edbfb74fdb1456990eb2aee9f2b6d68.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 41,
+      "type": "teacher",
+      "title": "刘老师",
+      "content": "刘老师，逻辑主讲，哲学博士。深耕联考逻辑命题研究，独创「题干结构拆解法」，帮助学员快速识别论证缺陷，课程以思路清晰、节奏紧凑著称。",
+      "subject": "逻辑",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/31cdd777dce14b8f9b34e0bbb086fcc9.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 42,
+      "type": "teacher",
+      "title": "周老师",
+      "content": "周老师，写作主讲，资深阅卷组成员。熟悉论说文评分细则，主张「框架先行、素材跟进」的训练方法，每年命中多个写作话题方向，批改反馈细致到段落级。",
+      "subject": "语文",
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/3ff23b3e39bb49f88145b15fdc6287d1.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 43,
+      "type": "student_style",
+      "title": "学员小张",
+      "content": "小张，互联网公司产品经理，备考 8 个月，联考总分 238 分录取至目标院校。经验：碎片时间用 APP 刷题，周末整块时间做套卷，错题本坚持每周复盘。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/f699b668cbaa43bebebb74bdb34b732f.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 44,
+      "type": "student_style",
+      "title": "学员小赵",
+      "content": "小赵，二胎宝妈，全职备考一年后以笔试第一的成绩上岸。她认为最关键的是固定作息：每天清晨 5 点到 7 点是雷打不动的学习时间，效率远高于熬夜。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/bbec99a66fd84cf78157c4c51033df2d.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    },
+    {
+      "id": 45,
+      "type": "student_style",
+      "title": "学员小孙",
+      "content": "小孙，工科跨考 MBA，数学基础薄弱起步。从数学基础班开始跟学，坚持每日一题打卡 300 天，最终数学单科 72 分，顺利过线。",
+      "subject": null,
+      "create_by": "admin",
+      "update_by": "admin",
+      "cover_image": "http://localhost:9001/content-cover/93508bb86d884ca682293f579589e4e4.png",
+      "create_time": "2026-08-19 06:47:51.000000",
+      "update_time": "2026-08-20 13:32:38.000000",
+      "publish_time": "2026-08-19 06:47:51.000000",
+      "publish_status": "publish"
+    }
+  ],
+  "displayEnds": [
+    {
+      "content_id": 17,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 18,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 19,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 20,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 21,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 22,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 23,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 24,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 25,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 26,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 27,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 28,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 29,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 30,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 31,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 32,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 33,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 34,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 35,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 36,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 37,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 38,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 39,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 40,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 41,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 42,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 43,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 44,
+      "display_end": "wx"
+    },
+    {
+      "content_id": 45,
+      "display_end": "wx"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "course-math": {
+    "fileId": "890",
+    "url": "http://localhost:9001/course-avatar/e200f1ffcac7407f9c7297c9c262b813.jpg",
+    "sha256": "d2d26d8aaf43f33eeef8f749b21acc92cc07cb410c45c9eb3f01044ac1ec7d49",
+    "bytes": 167702,
+    "bucket": "course-avatar"
+  },
+  "course-cn": {
+    "fileId": "891",
+    "url": "http://localhost:9001/course-avatar/e16deaf7ef81471aa50be9b44cfe3644.jpg",
+    "sha256": "0778ea67cc6760ff126acf2763ac02ba8c0eb47b7bbb8dcf2835341e4f4f5b92",
+    "bytes": 213065,
+    "bucket": "course-avatar"
+  },
+  "course-en": {
+    "fileId": "892",
+    "url": "http://localhost:9001/course-avatar/42abf1327fb340509c17cd9a35905d54.jpg",
+    "sha256": "885666576e58e3a2190096c649f4dccdce50ef6a01f5164fb707bf790dadbbbe",
+    "bytes": 183266,
+    "bucket": "course-avatar"
+  },
+  "course-logic": {
+    "fileId": "893",
+    "url": "http://localhost:9001/course-avatar/85a6784b77cc4eccb99b3f6d215c405e.jpg",
+    "sha256": "36eb4163d464397e2da991e02a4c1258499994593a360cc37b6485f5a58fe836",
+    "bytes": 192116,
+    "bucket": "course-avatar"
+  },
+  "avatar-01": {
+    "fileId": "894",
+    "url": "http://localhost:9001/student-avatar/0406dd72769c4d38b0a0915fd99f4d34.jpg",
+    "sha256": "4b9792ab087bc35503c2e6b7e6722f59391865019f6efa7d6192badc07018233",
+    "bytes": 56208,
+    "bucket": "student-avatar"
+  },
+  "avatar-02": {
+    "fileId": "895",
+    "url": "http://localhost:9001/student-avatar/993f608da08d4fa0b1b12bc8b44e6537.jpg",
+    "sha256": "132dfba4e3838974b2769303967a76a1258103b8fa8603da1f412008ed9081a7",
+    "bytes": 69035,
+    "bucket": "student-avatar"
+  },
+  "avatar-03": {
+    "fileId": "896",
+    "url": "http://localhost:9001/student-avatar/af86f766c1e74c8baddfa6162b85597c.jpg",
+    "sha256": "2bedd61417c4a147809e6185deedc1e380bec25e690fc6f8b4c9b4d07386de3c",
+    "bytes": 50712,
+    "bucket": "student-avatar"
+  },
+  "avatar-04": {
+    "fileId": "897",
+    "url": "http://localhost:9001/student-avatar/c167fa8b4b544c769a34065c36323427.jpg",
+    "sha256": "5fd6a18ec210a9e3a408f32520fa11b9930e72578aa41ae9bb49b5e59325708e",
+    "bytes": 54602,
+    "bucket": "student-avatar"
+  }
+}

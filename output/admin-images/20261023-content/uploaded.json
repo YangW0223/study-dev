@@ -1,0 +1,170 @@
+{
+  "news-interview": {
+    "fileId": "898",
+    "url": "http://localhost:9001/content-cover/4666f8090c224a008940663a65674d62.jpg",
+    "sha256": "c91ffdea1f0ac70c15f3ed94630ff08a0a7b3fc90e869802ac2e4abbc4fb6398",
+    "bytes": 249409,
+    "bucket": "content-cover"
+  },
+  "news-math-live": {
+    "fileId": "899",
+    "url": "http://localhost:9001/content-cover/102966a3390a4fb88e1f60d105a2c555.jpg",
+    "sha256": "d22bd46232fbb3d04befc837535de0c12b72ba5aa507542fb915610390a330b6",
+    "bytes": 158281,
+    "bucket": "content-cover"
+  },
+  "course-math": {
+    "fileId": "900",
+    "url": "http://localhost:9001/content-cover/51c1c5b139804fdf9c25830fe931f6e2.jpg",
+    "sha256": "d2d26d8aaf43f33eeef8f749b21acc92cc07cb410c45c9eb3f01044ac1ec7d49",
+    "bytes": 167702,
+    "bucket": "content-cover"
+  },
+  "course-en": {
+    "fileId": "901",
+    "url": "http://localhost:9001/content-cover/f523235511444493a7a7b20f20430e9d.jpg",
+    "sha256": "885666576e58e3a2190096c649f4dccdce50ef6a01f5164fb707bf790dadbbbe",
+    "bytes": 183266,
+    "bucket": "content-cover"
+  },
+  "news-draft": {
+    "fileId": "902",
+    "url": "http://localhost:9001/content-cover/2225de27a3814aa894367a6ca233634a.jpg",
+    "sha256": "8dbac9ac24ae7ff6e72eecd3f0e2156295da808fdbd445c4fd9c1ec868ea281d",
+    "bytes": 172926,
+    "bucket": "content-cover"
+  },
+  "teacher-zhang": {
+    "fileId": "903",
+    "url": "http://localhost:9001/content-cover/c8cb0a8f36014f34acb573af0259c739.jpg",
+    "sha256": "87d169b84840010bdf9062c824d544cf07ebf33fa43fa5156a2e3a80c974b682",
+    "bytes": 96596,
+    "bucket": "content-cover"
+  },
+  "teacher-li": {
+    "fileId": "904",
+    "url": "http://localhost:9001/content-cover/e9b9c0d0a7b444cd8c7e888a7befd471.jpg",
+    "sha256": "cafb6c010aa91d757fb3350ea980a16d7b32bc415fcc6a30715d2ad31bdf270e",
+    "bytes": 82391,
+    "bucket": "content-cover"
+  },
+  "teacher-wang": {
+    "fileId": "905",
+    "url": "http://localhost:9001/content-cover/73eae54fbd7e498ea6825eb0630223a5.jpg",
+    "sha256": "e2af8c92f729e97c3a2eb9ba09cee314b80280795cc2d966bb39ce68013311dd",
+    "bytes": 94169,
+    "bucket": "content-cover"
+  },
+  "avatar-01": {
+    "fileId": "906",
+    "url": "http://localhost:9001/content-cover/44935d0830ff44ac8077e58956b71591.jpg",
+    "sha256": "4b9792ab087bc35503c2e6b7e6722f59391865019f6efa7d6192badc07018233",
+    "bytes": 56208,
+    "bucket": "content-cover"
+  },
+  "avatar-02": {
+    "fileId": "907",
+    "url": "http://localhost:9001/content-cover/b66d46c280b044078356fca3b7806f36.jpg",
+    "sha256": "132dfba4e3838974b2769303967a76a1258103b8fa8603da1f412008ed9081a7",
+    "bytes": 69035,
+    "bucket": "content-cover"
+  },
+  "review-system": {
+    "fileId": "908",
+    "url": "http://localhost:9001/content-cover/15c4285df45c4f8e8879adee27d75b29.jpg",
+    "sha256": "0cd0a19b99e58b0c2b34d643c64fab7113bbee0c1d13d7ed7415b86156c39837",
+    "bytes": 106133,
+    "bucket": "content-cover"
+  },
+  "review-english": {
+    "fileId": "909",
+    "url": "http://localhost:9001/content-cover/c2ac5b6b87734586ac628a23aaa6cf83.jpg",
+    "sha256": "b88376bd0418015d6aae54e32625d8db00a25cc6133d3effe3647b0c31a32cac",
+    "bytes": 110686,
+    "bucket": "content-cover"
+  },
+  "news-syllabus": {
+    "fileId": "910",
+    "url": "http://localhost:9001/content-cover/271f8c0331574c20bfd2381e93bb461b.jpg",
+    "sha256": "1f46ce8ce5ecfa823ea213ea2ef3185406cf6c67a5cda1e629cdcacd538e8c2c",
+    "bytes": 155429,
+    "bucket": "content-cover"
+  },
+  "news-materials": {
+    "fileId": "911",
+    "url": "http://localhost:9001/content-cover/c3e9a1d2a9e84c70ba9b5107b512c178.jpg",
+    "sha256": "5680806459b9aa3ab65ac191d42d693bc4bce38f8faf61db1f363c593d49b20e",
+    "bytes": 188951,
+    "bucket": "content-cover"
+  },
+  "news-planning": {
+    "fileId": "912",
+    "url": "http://localhost:9001/content-cover/8fa3bdc6a5c4481ab93abe66cb0a2cb5.jpg",
+    "sha256": "7e491635c6cc4a733660d75d97aea78e1e3cb769ff35522b2c8a0845628b922a",
+    "bytes": 214198,
+    "bucket": "content-cover"
+  },
+  "course-logic": {
+    "fileId": "913",
+    "url": "http://localhost:9001/content-cover/8b0f19d119a04a05bbb3e7fa5a5c7715.jpg",
+    "sha256": "36eb4163d464397e2da991e02a4c1258499994593a360cc37b6485f5a58fe836",
+    "bytes": 192116,
+    "bucket": "content-cover"
+  },
+  "course-cn": {
+    "fileId": "914",
+    "url": "http://localhost:9001/content-cover/11c7d991fc7e4109963c025e47cee7be.jpg",
+    "sha256": "0778ea67cc6760ff126acf2763ac02ba8c0eb47b7bbb8dcf2835341e4f4f5b92",
+    "bytes": 213065,
+    "bucket": "content-cover"
+  },
+  "new-exam": {
+    "fileId": "915",
+    "url": "http://localhost:9001/content-cover/13bb88cd4efb42a383d0aec56cecc68e.jpg",
+    "sha256": "907f8895ab7ad05fb7a0901fdcfad8a5da241b0e7030f5042eea1010dc686d56",
+    "bytes": 197822,
+    "bucket": "content-cover"
+  },
+  "teacher-chen": {
+    "fileId": "916",
+    "url": "http://localhost:9001/content-cover/147dfb4071ca48bd84292e559db2e426.jpg",
+    "sha256": "7372ee1c1e3641d559dfbf3dc9d3173d7056e0bcd3ad8ff2adb7d5ba5f8e79fb",
+    "bytes": 83370,
+    "bucket": "content-cover"
+  },
+  "teacher-liu": {
+    "fileId": "917",
+    "url": "http://localhost:9001/content-cover/0490e6cc1d604bd4b452a7114aefe9c2.jpg",
+    "sha256": "738248cb370f3ce2be55379700e9d7643c8501cd29570f8a6ed0e76240d18353",
+    "bytes": 111172,
+    "bucket": "content-cover"
+  },
+  "teacher-zhou": {
+    "fileId": "918",
+    "url": "http://localhost:9001/content-cover/ad68e79e72394e66a16bc4914ec97e29.jpg",
+    "sha256": "8bb669524e50c55567f3d1f3926b7b4c988dd74707e1a5dbe005035f662833f4",
+    "bytes": 97421,
+    "bucket": "content-cover"
+  },
+  "avatar-03": {
+    "fileId": "919",
+    "url": "http://localhost:9001/content-cover/dad681aee780460980ece9be385fdc3b.jpg",
+    "sha256": "2bedd61417c4a147809e6185deedc1e380bec25e690fc6f8b4c9b4d07386de3c",
+    "bytes": 50712,
+    "bucket": "content-cover"
+  },
+  "avatar-04": {
+    "fileId": "920",
+    "url": "http://localhost:9001/content-cover/037ded6af06f4c4fabc2917c67ef6827.jpg",
+    "sha256": "5fd6a18ec210a9e3a408f32520fa11b9930e72578aa41ae9bb49b5e59325708e",
+    "bytes": 54602,
+    "bucket": "content-cover"
+  },
+  "student-sun": {
+    "fileId": "921",
+    "url": "http://localhost:9001/content-cover/6a138e8851d047078a3359a0632b0958.jpg",
+    "sha256": "4a9b89b2aa4d7ef618b0f447b108c31826a5a1a139b97f1c8c6f87ceaeb2b12b",
+    "bytes": 89153,
+    "bucket": "content-cover"
+  }
+}

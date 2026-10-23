@@ -1,0 +1,160 @@
+{
+  "database": "exact full-content match except intended cover_image values",
+  "adminDetails": [
+    {
+      "contentId": 17,
+      "result": "ok"
+    },
+    {
+      "contentId": 18,
+      "result": "ok"
+    },
+    {
+      "contentId": 19,
+      "result": "ok"
+    },
+    {
+      "contentId": 20,
+      "result": "ok"
+    },
+    {
+      "contentId": 21,
+      "result": "ok"
+    },
+    {
+      "contentId": 22,
+      "result": "ok"
+    },
+    {
+      "contentId": 23,
+      "result": "ok"
+    },
+    {
+      "contentId": 24,
+      "result": "ok"
+    },
+    {
+      "contentId": 25,
+      "result": "ok"
+    },
+    {
+      "contentId": 26,
+      "result": "ok"
+    },
+    {
+      "contentId": 27,
+      "result": "ok"
+    },
+    {
+      "contentId": 28,
+      "result": "ok"
+    },
+    {
+      "contentId": 34,
+      "result": "ok"
+    },
+    {
+      "contentId": 35,
+      "result": "ok"
+    },
+    {
+      "contentId": 36,
+      "result": "ok"
+    },
+    {
+      "contentId": 37,
+      "result": "ok"
+    },
+    {
+      "contentId": 38,
+      "result": "ok"
+    },
+    {
+      "contentId": 39,
+      "result": "ok"
+    },
+    {
+      "contentId": 40,
+      "result": "ok"
+    },
+    {
+      "contentId": 41,
+      "result": "ok"
+    },
+    {
+      "contentId": 42,
+      "result": "ok"
+    },
+    {
+      "contentId": 43,
+      "result": "ok"
+    },
+    {
+      "contentId": 44,
+      "result": "ok"
+    },
+    {
+      "contentId": 45,
+      "result": "ok"
+    }
+  ],
+  "adminLists": [
+    {
+      "type": "consultation",
+      "count": 6,
+      "result": "ok"
+    },
+    {
+      "type": "new",
+      "count": 5,
+      "result": "ok"
+    },
+    {
+      "type": "review",
+      "count": 2,
+      "result": "ok"
+    },
+    {
+      "type": "student_style",
+      "count": 5,
+      "result": "ok"
+    },
+    {
+      "type": "teacher",
+      "count": 6,
+      "result": "ok"
+    }
+  ],
+  "wxLists": [
+    {
+      "type": "consultation",
+      "visibleCount": 5,
+      "result": "ok"
+    },
+    {
+      "type": "new",
+      "visibleCount": 5,
+      "result": "ok"
+    },
+    {
+      "type": "review",
+      "visibleCount": 2,
+      "result": "ok"
+    },
+    {
+      "type": "student_style",
+      "visibleCount": 5,
+      "result": "ok"
+    },
+    {
+      "type": "teacher",
+      "visibleCount": 6,
+      "result": "ok"
+    }
+  ],
+  "hiddenContentIdsStillHidden": [
+    21
+  ],
+  "uploadedImages": "HTTP 200, image content type and SHA-256 verified on upload",
+  "browserPageRegression": "not performed"
+}

@@ -1,0 +1,89 @@
+{
+  "courses": [
+    {
+      "courseId": 1,
+      "api": "ok"
+    },
+    {
+      "courseId": 2,
+      "api": "ok"
+    },
+    {
+      "courseId": 3,
+      "api": "ok"
+    },
+    {
+      "courseId": 4,
+      "api": "ok"
+    }
+  ],
+  "students": [
+    {
+      "studentId": 7,
+      "api": "ok"
+    },
+    {
+      "studentId": 8,
+      "api": "ok"
+    },
+    {
+      "studentId": 9,
+      "api": "ok"
+    },
+    {
+      "studentId": 10,
+      "api": "ok"
+    },
+    {
+      "studentId": 21,
+      "api": "ok"
+    },
+    {
+      "studentId": 23,
+      "api": "ok"
+    },
+    {
+      "studentId": 26,
+      "api": "ok"
+    },
+    {
+      "studentId": 27,
+      "api": "ok"
+    },
+    {
+      "studentId": 28,
+      "api": "ok"
+    },
+    {
+      "studentId": 29,
+      "api": "ok"
+    },
+    {
+      "studentId": 30,
+      "api": "ok"
+    },
+    {
+      "studentId": 31,
+      "api": "ok"
+    },
+    {
+      "studentId": 36,
+      "api": "ok"
+    },
+    {
+      "studentId": 37,
+      "api": "ok"
+    },
+    {
+      "studentId": 38,
+      "api": "ok"
+    },
+    {
+      "studentId": 44,
+      "api": "ok"
+    }
+  ],
+  "studentList": "ok",
+  "databaseImageSnapshot": "exact match",
+  "uploadedImages": "HTTP 200, image content type, SHA-256 match"
+}

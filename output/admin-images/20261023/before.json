@@ -1,0 +1,131 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "code": "math",
+      "course_icon": "http://localhost:9001/course-avatar/bfcdc74fc703495a97e1502b1ae066a6.png",
+      "cover_image": "http://localhost:9001/course-avatar/bfcdc74fc703495a97e1502b1ae066a6.png",
+      "home_banner_image": "http://localhost:9001/course-avatar/17ef48efdb05406596537261162209ed.png"
+    },
+    {
+      "id": 2,
+      "code": "cn",
+      "course_icon": "http://localhost:9001/course-avatar/0a8abbaa02814e989f9a94c7b0e6f72c.png",
+      "cover_image": "http://localhost:9001/course-avatar/0a8abbaa02814e989f9a94c7b0e6f72c.png",
+      "home_banner_image": "http://localhost:9001/course-avatar/90c60d79356f4124b6ddb919cff0fcd8.png"
+    },
+    {
+      "id": 3,
+      "code": "en",
+      "course_icon": "http://localhost:9001/course-avatar/353bced43caa44a1a8aa02f1e2fff0a4.png",
+      "cover_image": "http://localhost:9001/course-avatar/353bced43caa44a1a8aa02f1e2fff0a4.png",
+      "home_banner_image": "http://localhost:9001/course-avatar/9540c22774ed4af6a51e686310dc3eae.png"
+    },
+    {
+      "id": 4,
+      "code": "logic",
+      "course_icon": "http://localhost:9001/course-avatar/755aa36fda9d419c8a66b309a269c3b2.png",
+      "cover_image": "http://localhost:9001/course-avatar/755aa36fda9d419c8a66b309a269c3b2.png",
+      "home_banner_image": "http://localhost:9001/course-avatar/3401fb43af9b446c883c58347ea1c43d.png"
+    },
+    {
+      "id": 6,
+      "code": "e2e_stage_flow",
+      "course_icon": "",
+      "cover_image": null,
+      "home_banner_image": null
+    }
+  ],
+  "students": [
+    {
+      "id": 7,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 8,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 9,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 10,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 21,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 23,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 26,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 27,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 28,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 29,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 30,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 31,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 32,
+      "avatar": "http://localhost:9001/student-avatar/d2b523a00c1f44549e783e4983bf932b.png",
+      "avatar_url": "http://localhost:9001/student-avatar/d2b523a00c1f44549e783e4983bf932b.png"
+    },
+    {
+      "id": 33,
+      "avatar": "http://localhost:9001/student-avatar/b7f0fb1dd5fb4d179ed208e2383d2f63.jpg",
+      "avatar_url": "http://localhost:9001/student-avatar/b7f0fb1dd5fb4d179ed208e2383d2f63.jpg"
+    },
+    {
+      "id": 36,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 37,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 38,
+      "avatar": null,
+      "avatar_url": null
+    },
+    {
+      "id": 44,
+      "avatar": null,
+      "avatar_url": null
+    }
+  ]
+}
