@@ -13,7 +13,7 @@
 - **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维，尚未验证完整启动。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
 - `mutation-evidence/`：三端测试反向对照的脱敏归档，按交付项保存基线、变异 diff、失败断言、恢复验证和输入散列；要求与目录格式见 `mutation-evidence/README.md`。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
-- 小程序 AI 功能的两份文档《小程序AI功能接入规则与规划》《AI接口提示词与输出契约》已于 2026-09-20 迁移至 `../study/docs/`（Prompt 集中在 study 后端的 `com.zongdiao.study.biz.common.ai.AiPrompts`，维护规则见 `../study/AGENTS.md`「AI 功能文档与 Prompt 管理」一节），本目录文档中的相关链接均已指向新位置
+- **文档存放约定（2026-10-22，用户明确要求）**：不再向 `study/docs/` 新增或维护文件，现有副本删除后不重建。产品规则、联调、汇报和学习文档统一放在 `study-dev/`；产品规则只维护本目录的一份，取消双位置同步。AI 提示词与输出约束以当前 `study-system-biz` 中的 `AiPrompts`、Service/VO 和开发环境 `/v3/api-docs` 为准。旧文档或 skill 中指向 `study/docs/` 的历史要求不作为重建该目录的依据。
 
 ### 联调文档维护规则（`小程序联调差距分析.md`）
 
@@ -25,7 +25,7 @@
 ### 产品业务规则文档维护规则（`产品业务逻辑与规则.md`）
 
 - `产品业务逻辑与规则.md` 是用户流程、页面状态变化、统计口径、发布规则和前后端联动行为的统一记录。
-- 该文档有两处存放：`study-dev/产品业务逻辑与规则.md` 和 `../study/docs/产品业务逻辑与规则.md`（2026-09-28 起双位置维护）。**修改产品规则时必须同时更新这两处、保持内容一致**，只改一处视为未完成。
+- 该文档只维护 `study-dev/产品业务逻辑与规则.md` 一份（2026-10-22 起按用户要求取消双位置维护），不再向后端仓库复制。
 - 产品逻辑新增、修改或废弃时，必须在同一项工作中同步更新该文档，并记录日期、变更背景、最终规则、影响范围和验证方式。
 - 文档必须明确区分「当前实现」与「待确认/待开发」；讨论中的方案不能直接写成已生效规则。
 - 若产品逻辑变化同时造成接口、字段、权限或页面缺口，继续在 `小程序接口联调差距分析.md` 登记 TODO，并在两份文档之间互相引用。
@@ -45,7 +45,7 @@
 - `study前端学习笔记/` 面向 `weapp/`、`back/` 前端开发者，帮助从页面和 HTTP 契约理解 `study/` 后端；当前入门篇为《study前端学习笔记-第00课-study项目全貌与目录结构.md》，后续课程按真实页面、接口和数据流组织。
 - 修改 `study/` 后端代码时，必须检查是否影响这些笔记中描述的模块职责、接口契约、权限、业务状态、数据来源、配置或排查流程；受影响时同步更新对应笔记。纯内部重构且前端理解不变时可不改，但完成说明中要注明评估结论。
 - 学习笔记必须区分「当前实现」与「待确认/待开发」，以当前源码、`/v3/api-docs` 和实际配置为准；不能把计划内容写成已上线行为。
-- 学习笔记用于解释和教学，不替代 `产品业务逻辑与规则.md`、`小程序联调差距分析.md` 或 `study/docs/` 中的 API/AI 契约文档。产品规则或接口缺口仍按各自维护规则同步登记，并互相引用。
+- 学习笔记用于解释和教学，不替代 `产品业务逻辑与规则.md`、`小程序联调差距分析.md` 或后端当前接口与 AI 输出契约。产品规则或接口缺口仍按各自维护规则同步登记，并互相引用。
 
 ## 测试阶段与 bugfix 管理
 
@@ -61,7 +61,7 @@
 
 2. **先跑受影响端的自动化检查**
    - `weapp/`：涉及纯逻辑、接口映射、状态计算时必须同步测试；至少执行 `pnpm test`、`pnpm lint`、`pnpm typecheck`。涉及打包配置或发布产物时再执行 `pnpm build:weapp`；构建被本机工具链/系统依赖阻断时，要记录完整错误和环境，不把构建失败伪装成测试通过。
-   - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案与新增 AI 接口的测试要求见 `../study/AGENTS.md`「AI 接口测试方案」。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
+   - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案见本目录《三端自动化测试实施方案.md》，以当前脚本、测试源码和接口实现为准。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
    - `back/`：接口或页面有影响时执行 `npm run check`，涉及构建链路时补充 `npm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
    - 自动化检查只证明代码和接口的某一层没有明显问题，不能替代微信开发者工具中的真实页面回归。
 
@@ -142,7 +142,7 @@ Bugfix
 - 开发：`npm run dev`
 - 构建：`npm run build`
 - 检查：`npm run check`（ESLint --fix + Prettier + `npm test`，2026-09-30 起单测并入 check）
-- 测试：`npm test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（2026-10-08 起：把 `src/api/**` 每条 `request({...})` 的路径 + HTTP 方法逐条对账 `../study/docs/api-docs.json`，跨仓读该文件 —— 快照缺失用例会明确红并提示重新导出，不静默跳过；隔离副本跑变异时要给同级 `study` 挂软链）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
+- 测试：`npm test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（当前实现先读取 `EMBA_DOCS_DIR` 或工作区同级 `docs/` 下的 `api-docs.json`；不存在时使用 back 仓库的 `tests/fixtures/backend-routes.json` 路由夹具，不依赖 `study/docs/`。缺失或漂移按实际测试判定，不得通过重建后端 docs 副本解决）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
 - **Node 版本是硬约束**：back 套件目前只在 **Node ≤ 24** 下绿。机器默认的 Homebrew Node 26 会让 54/54 全红（Node 实验性 `globalThis.localStorage` 遮蔽 jsdom 的 Storage，炸在 `tests/setup.ts`），报错长得像测试写坏了 —— 遇到整片红先 `node -v`，别先改断言。详见 `bugfix.md` BF-047
 - 覆盖率：`npm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch；`src/api/**` 从 1.39% 提到 12.15%（2026-10-08 契约守卫落地后），剩下的盲区主力是 `src/components/upload/**` 与 `src/api` 里未被形状用例点到的 17 个文件）
 - 门禁：husky `pre-commit` 每次提交跑全量单测（临时跳过本次用 `git commit --no-verify`）；用例是按 BF-015~018 等真实缺陷回归写的，改坏而不发现等于测试白写
@@ -164,7 +164,7 @@ Bugfix
 
 ## study/（后端）
 
-项目内部约定（缓存/SQL 直改注意事项等）见 `study/AGENTS.md`，修改该目录前必须先阅读。
+后端工作遵守本工作区规则；若当前后端仓库存在额外 `AGENTS.md`，修改前再阅读。2026-10-22 当前仓库未发现该文件，不据旧链接创建文档。
 
 模块划分：
 
@@ -176,10 +176,10 @@ Bugfix
 
 - 统一使用 Lombok + MapStruct（注解处理已在父 POM 配置）；版本号用 `${revision}`（CI Friendly Versions），不要手改各模块 version
 - 数据库脚本在 `study/sql/`，部署相关在 `study/docker/` 和 `study/docker-compose.yml`
-- 环境搭建与项目结构说明见 `study/docs/`
-- **题目数据存在 Milvus**（库 `question`、集合 `question_info`），**不在 MySQL**（MySQL 没有题目表）；建库建集合、Excel 导入题目的详细方法见 `study/docs/环境搭建.md` 的「初始化 Milvus 题库」和「导入题目（Excel → Milvus）」两节
+- 本地启动见本目录《后端启动说明.md》，项目结构与前端排查说明见 `study前端学习笔记/`；不再维护后端 `docs/` 目录。
+- **题目数据存在 Milvus**（库 `question`、集合 `question_info`），**不在 MySQL**（MySQL 没有题目表）；初始化和导入以当前后端配置、管理后台题目导入入口及实际数据为准，不依赖已取消的后端 docs 文档
 - 接口文档由 springdoc-openapi 自动生成（`study-biz` 引入 `springdoc-openapi-starter-webmvc-ui`），启动后访问 `/v3/api-docs`（JSON）和 `/swagger-ui.html`（可视化）。文档端点**仅 dev 环境可用**：`application.yml` 默认 `springdoc.api-docs.enabled=false` / `springdoc.swagger-ui.enabled=false`，由 `application-dev.yml` 开启；白名单放行在 `OpenApiConfiguration`（`@Profile("dev")`）中注入，生产环境无文档端点
-- `study/docs/api-docs.json` 是 `/v3/api-docs` 的导出快照，供 weapp 的 `pnpm gen:api` 生成接口使用；接口变更后需重启后端、重新导出覆盖该文件（weapp 侧的 `pnpm gen:api` 会优先尝试直连后端 `/v3/api-docs` 自动拉取，拉不到才回退其本地快照）
+- 接口变更后重启后端并执行 weapp 的 `pnpm gen:api`：直连 `/v3/api-docs` 更新 `weapp/api-docs.json`，离线时回退 weapp 自己的快照；不再向 `study/docs/` 导出或复制快照。back 使用独立的契约检查与路由夹具，按其当前脚本更新。
 
 ## 变更要求
 

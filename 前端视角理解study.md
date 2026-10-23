@@ -38,7 +38,7 @@
 
 第一次接触 `study/` 时，可以先读 [第 00 课：study 项目全貌与目录结构](./study前端学习笔记/study前端学习笔记-第00课-study项目全貌与目录结构.md)，先建立目录和数据来源的整体印象；再读 [第 01 课：登录链路](./study前端学习笔记/study前端学习笔记-第01课-登录链路.md)，沿一个真实页面理解完整请求流程。本文继续提供页面与接口的全景映射。
 
-如果你正在学习本项目的 AI 能力，建议先读 [`后端AI框架前端理解.md`](./后端AI框架前端理解.md)，理解后端原本已有的 `study-common-ai`、Spring AI、`AiChatService` 和模型配置；再读 [`小程序AI功能接入规则与规划.md`](../study/docs/小程序AI功能接入规则与规划.md)，看课程详情通知、学习报告建议、本节测评复盘这些已接入业务 AI，以及错题本复盘、知识点讲解等后续规划。
+如果你正在学习本项目的 AI 能力，建议先读 [`后端AI框架前端理解.md`](./后端AI框架前端理解.md)，理解后端原本已有的 `study-common-ai`、Spring AI、`AiChatService` 和模型配置；再读 [产品业务逻辑与规则](产品业务逻辑与规则.md) 的 AI 相关章节，结合 [当前 AiPrompts 源码](../study/study-system-biz/src/main/java/com/zongdiao/biz/common/ai/AiPrompts.java) 和 Service/VO 理解业务与输出约束。2026-10-22 起不再维护后端 docs 目录，当前能力以实际源码和接口为准。
 
 前端最常见的联动场景是：
 
@@ -555,7 +555,7 @@ Authorization: Bearer <token>
 
 #### 第 0 步：准备本地环境
 
-先阅读 [`study/docs/环境搭建.md`](../study/docs/环境搭建.md)，确认：
+先阅读本目录《[后端启动说明](后端启动说明.md)》，确认：
 
 1. `mvn -v` 显示 Java 21。
 2. MySQL、Redis、MinIO、Milvus 容器已启动，数据库表结构和基础数据已导入。

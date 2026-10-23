@@ -1,5 +1,7 @@
 emba 测试
 
+> 文档路径调整（2026-10-22）：按用户要求停止维护 `study/docs/`，其中的快照与产品规则副本删除后不重建；产品规则只维护本目录文件，接口生成使用 `weapp/api-docs.json`。下文带日期的旧路径保留为历史证据，不作为当前维护要求。
+
 - [ ] 完整的测试流程(进行中)
 
 TODO
@@ -1988,6 +1990,18 @@ Bugfix
       - 顺带记录（不单列缺陷）：`POST /student/mobile_login` 与 `POST /sms/send_wx_code`、`POST /sms/send_pc_code` 都在匿名白名单里且**没有滑块**，短信出码的频控有没有做我没查 —— 若哪天要算短信成本，这条要重新评估。
       - 关联：BF-050（back 侧同一接口的载荷形状必然 400，修法要一起拍）、BF-046（back 契约守卫的基线写法与此处 `KNOWN_GAP` 同源）、BF-048（同日另一条"钉现状等拍板"）、RV-2（`EXTERNAL_HOST` 决定 `/sys_file/url` 拼出来的地址能不能被外网直接取走）
 
+
+    - [ ] BF-052 [待回归] back / study：后端合并后 admin 登录加载菜单报“系统繁忙”（旧 Redis 菜单缓存无法反序列化）
+      - 环境：2026-10-23，macOS 本地；back `f2834df`（端口 8888，`/api` 代理至 2097）；study `56bf653`，dev profile、Java 21，`/v3/api-docs` 实测 HTTP 200；Redis 为本地 `study-redis`。
+      - 测试数据：管理员别名 `admin`、管理员 id=1；角色菜单缓存 `menu_info:user:1` 与全量菜单缓存 `menu_info:sys`。不涉及课程、题目与学员数据。
+      - 前置条件：后端已从 `com.zongdiao.study.api` 迁移至 `com.zongdiao.api`，Redis 保留迁移前 JDK 序列化菜单缓存。
+      - 操作步骤：1. 在本地 back 使用 admin 登录。2. 页面请求 `GET http://localhost:8888/api/sys_menu/user_tree`。3. 查询后端同时间错误日志及 Redis 菜单缓存中的序列化类名。
+      - 预期结果：菜单接口返回 `code=0`、有效菜单树，页面加载有权限的菜单。
+      - 实际结果：用户请求返回 `{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"}`；2026-10-23 09:16:36、09:16:50、09:20:08 后端均记录 `Cannot deserialize`，根因为 `ClassNotFoundException: com.zongdiao.study.api.sys.user.vo.SysMenuVo`。
+      - 证据：`../study/study-system-biz/logs/error.log`；现场检查两条缓存均包含旧包名，当前 Service 使用 `com.zongdiao.api.sys.user.vo`。旧缓存 DUMP、TTL 与 SHA-256 已保存于本机 `/tmp/study-menu-cache-20261023-092236/`，未提交仓库。
+      - 定位与影响：后端缓存迁移/环境；P1，阻断管理后台登录后的菜单初始化。调用落点为 `SysMenuInfoServiceImpl.getSysUserMenuTree` 第 59 行的缓存读取；全量菜单树也存在同类旧缓存。
+      - 修复记录：2026-10-23，备份后仅失效上述两条已确认包含旧类名的派生缓存，由原接口从 MySQL 自动重建。未修改三端源码、接口或产品规则；后续部署迁移预防登记于《小程序联调差距分析.md》D49。前端调用与状态处理无缺口，本次无需新增 E 条目。
+      - 回归结果：2026-10-23，复用现有 admin 会话（令牌仅内存使用）；2097 直连 `GET /sys_menu/user_tree`、8888 代理该接口连续两次均为 HTTP 200 / code=0 / 4 个根节点，覆盖重建与缓存命中；代理 `GET /sys_menu/tree`、`GET /sys_user/current_info` 均为 HTTP 200 / code=0；两条重建缓存均为当前包名、无旧包名。无源码变更，未运行 Maven/pnpm/npm 单测和代码检查；无需重启或生成 API。待页面回归：浏览器刷新、登录后菜单展示与菜单导航，尚不能标记“回归通过”。
 
   - back
     - [x] BF-016 [已修复（2026-09-28：两条变异各红自己那条用例、互不遮蔽；back 全量 21 条 + `npm run check` 绿；**页面离线复测待做**）] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
