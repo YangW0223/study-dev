@@ -4,6 +4,7 @@
 > 最后更新：2026-09-17
 > 适用对象：前端同学学习 `study/` 后端 AI 能力
 > 相关资料：[`前端视角理解study.md`](./前端视角理解study.md)、[产品业务逻辑与规则](产品业务逻辑与规则.md)、[当前 AiPrompts 源码](../study/study-system-biz/src/main/java/com/zongdiao/biz/common/ai/AiPrompts.java)。2026-10-22 起不再维护后端 docs 目录，本文其余旧模块名需对照当前源码阅读。
+> 提示词原文、动态输入和输出校验见[后端AI接口提示词说明.md](后端AI接口提示词说明.md)（2026-10-23 按当前源码整理，包含智能学习助手与单题讲解）。
 
 本文档回答一个核心问题：
 
