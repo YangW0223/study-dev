@@ -1,0 +1,177 @@
+[
+  {
+    "key": "dict_item_info:msg_status",
+    "file": "001.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "5c7afd1482096eed9a5637b851f8fc941606da6d27d7d0bd564114a8d3c7133f",
+    "value_sha256": "021853975e422a78a25d12782a37a2caa49a75cbe0537d93c5a5921c5de44f1e"
+  },
+  {
+    "key": "dict_item_info:course_status",
+    "file": "002.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "03e96bbd3a4a7b2c747e1cc59741b066a0c949dcbe366056887d52ac50008cc0",
+    "value_sha256": "80342c0bc8a9f7c0388c0306c545d3d343f096c05ac842bcb2cf7dfe5d38304c"
+  },
+  {
+    "key": "dict_item_info:display_end",
+    "file": "003.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "976701db0f9b1fb9443c19b6365b9a06bf1a70153dd3f60acacc3afe3a9360e8",
+    "value_sha256": "f169c400960c3ca3519000712b751c41e690775363381bd78ed70d3413c028ed"
+  },
+  {
+    "key": "dict_item_info:param_type",
+    "file": "004.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "29a02a530ad1d06fba8401138f83ff1aa9c6deb67e2df8d949cccf6424828482",
+    "value_sha256": "0e9db6e6dbfb7a7eccbcf300b768b2a1a6ed1ef8a991b4c44a7d613b3bd93c32"
+  },
+  {
+    "key": "dict_item_info:question_type",
+    "file": "005.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "8daa23b812f3450c3376a729f6b50f19b8d1c0b74e44faf3e4c916411d25f6c3",
+    "value_sha256": "6214bb6273a12a7f8f13ef23221c13795945616fe3a75a5ccb6c59bff79837ac"
+  },
+  {
+    "key": "dict_item_info:question_classify",
+    "file": "006.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "7e8f23e591648b5a466388edf352bfa681494583e577e6b416c819af4f8b3c3d",
+    "value_sha256": "35285e19ee1c512cb24bc3a06b49327b1af2b9a192373d642c3231ccbce24aca"
+  },
+  {
+    "key": "dict_item_info:knowledge_point_difficulty",
+    "file": "007.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "ce54a5f9ba0905f7e6b05fc42bc5849e9c8a23ea676b80c27dd37be3a393787b",
+    "value_sha256": "6509ead50ba30e00490e5604c80b400ef353a805de8d1164f3929320f224c372"
+  },
+  {
+    "key": "knowledge:graph:math",
+    "file": "008.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "42a9173d78d86f9806aaa2bdacf5f3d1cb34f27e613fa14db8f86063cc920500",
+    "value_sha256": "41928f7c4d130887797fc4dfbfa75b78cca77d5fee357166fc79a0ddd141d1bf"
+  },
+  {
+    "key": "knowledge:graph:logic",
+    "file": "009.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "2379c0bbfedc3214a21f134ea6e035dd47d2366d3a1cf65d1996dc664cc1f728",
+    "value_sha256": "4ba1234fe1e81f239c899d81ac61c109cc04fd4467432db21c3e892505c30122"
+  },
+  {
+    "key": "knowledge:al_tree_no_knowledge:cn",
+    "file": "010.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "ba86cc27fd92e34b2b1ed91e66ba69deb0cec44928bdb5bcfbc21b3a4678975c",
+    "value_sha256": "d9893781740f481b4e3364c7f55e87df664b36f0b3f634135e54ec5877c4f916"
+  },
+  {
+    "key": "knowledge:al_tree_no_knowledge:logic",
+    "file": "011.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "b3339f470b7218c7e09f77a73ca6192d586540ef8c84d37a385185236f043554",
+    "value_sha256": "54ab66571b0228452737de80b92faa667ea0bea8eb1c0e29e7305364dc0a4e05"
+  },
+  {
+    "key": "knowledge:graph:cn",
+    "file": "012.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "1acbd0cece015486084411a8cec5f21d32dfc52691cfae27860ba1bcbc529551",
+    "value_sha256": "773d87fbbe44b8cc5be843dbc0f864e4f727716a88eedfa5ec1c52ee5458273b"
+  },
+  {
+    "key": "dict_item_info:publish_status",
+    "file": "013.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "0219bd202ffa15c8c22cc2503840c4d52b694882fbf8455fc3996500e69e618e",
+    "value_sha256": "162dc9cd7a6298d8967588fa780f417d828a0a41d4d7aebddb04fbd633eb34e3"
+  },
+  {
+    "key": "dict_item_info:yes_or_no",
+    "file": "014.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "28cd028703d582d3331f87df1441e1b92fe209fd001c4011ef01c0a3cedfd6cd",
+    "value_sha256": "82c9d20d248839d5ce2ea1661a7a37955200414915c3e60e46eb1de2ece956bd"
+  },
+  {
+    "key": "knowledge:graph:en",
+    "file": "015.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "17e40087d9b7ec83e584ec67101301bfb05f52e73d4102ee6e47e864c682b8a7",
+    "value_sha256": "28816c55104fa2bfb6c7c5f9d885994aba4156a34b83b04c59643cf1acf92fb0"
+  },
+  {
+    "key": "dict_item_info:msg_type",
+    "file": "016.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "2843fbca8be5860dc3f62f5d75f390524e2a559f95637000e9b24904a74ea3a7",
+    "value_sha256": "f51c382488789c5b163cfdb26be79d009b3041c5e94b1236e257255b0f6de34a"
+  },
+  {
+    "key": "dict_item_info:content_type",
+    "file": "017.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "1a7a76773f2db2950f93081d6da08ac60d002a5280198ee1af9dca6809b8af33",
+    "value_sha256": "6d0c00f2b68659c22bbb80b769809d1a2f8f31b148f18e5f5043ba196d7d4b73"
+  },
+  {
+    "key": "dict_item_info:question_difficulty",
+    "file": "018.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "c11079939885d97d430bdf88647f34023692bcb312ac6914cb8a369588e9a93f",
+    "value_sha256": "30edab5ff50c8837787ac69dd159725116ecff829ac019c8da2e2189946039ae"
+  },
+  {
+    "key": "dict_item_info:knowledge_type",
+    "file": "019.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "5b772922e98a0b9c6e70d6c13716fc161bb97b6ee31b9d8fd946ab689c36a364",
+    "value_sha256": "989070af99dd7c4801ca24773dd465c0c2baaf066768d4f29d6d61f093414ba3"
+  },
+  {
+    "key": "dict_item_info:status",
+    "file": "020.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "b20e61009369af04c61797ab35edac60560bee0c3d666a5036b26b452e86c381",
+    "value_sha256": "5fec907099fead409b2aabd5c3103149cc375ddc8b21f24cc0d48e5e9aa47f81"
+  },
+  {
+    "key": "knowledge:graph:e2e_stage_flow",
+    "file": "021.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "8b4847d32899b03b3c443c5168444fb83376aaeb154bcb3be5dcd5dfb69af28e",
+    "value_sha256": "bf5ad429b5eabd481bcc44b458540575161c6496f376db2e3d97d588b002ea5b"
+  },
+  {
+    "key": "dict_item_info:menu_type",
+    "file": "022.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "1ef01986b8a2ad5c47ad9acf7607b1b66263e7131956d01600029f2fd60d9604",
+    "value_sha256": "1b941a5cefb9212719319419ce87d1918d3fd255b4a778e47f9be7e4f13a93bd"
+  },
+  {
+    "key": "dict_item_info:token_type",
+    "file": "023.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "816185165522012eb161e7fb58c32b4659690d97f26b26444f63c70f2dd5764d",
+    "value_sha256": "58f5d6918465fc7dc4d17c780ff2cdefb7c95270a47803fd5c7104515eb33794"
+  },
+  {
+    "key": "dict_item_info:simulation_difficulty_type",
+    "file": "024.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "af45d57b3843e2b9df9dd607f8eb825c32011d959783b2b4b687c50df515ddd9",
+    "value_sha256": "92780657371b6bd94313e618b07e1bac718f0dece03715a557b4dc0d0626c220"
+  },
+  {
+    "key": "dict_item_info:gender",
+    "file": "025.redis-dump",
+    "pttl": -1,
+    "dump_sha256": "ae776b0c032ae5887489c1018d3beea9f6b9ada63669e41b9e4eaa29632f0091",
+    "value_sha256": "a3ddfd044a7330c9e4150d8794be81c7342728376bbf8b8e66197fdcb7deb53a"
+  }
+]

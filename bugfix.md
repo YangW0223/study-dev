@@ -2003,6 +2003,41 @@ Bugfix
       - 修复记录：2026-10-23，备份后仅失效上述两条已确认包含旧类名的派生缓存，由原接口从 MySQL 自动重建。未修改三端源码、接口或产品规则；后续部署迁移预防登记于《小程序联调差距分析.md》D49。前端调用与状态处理无缺口，本次无需新增 E 条目。
       - 回归结果：2026-10-23，复用现有 admin 会话（令牌仅内存使用）；2097 直连 `GET /sys_menu/user_tree`、8888 代理该接口连续两次均为 HTTP 200 / code=0 / 4 个根节点，覆盖重建与缓存命中；代理 `GET /sys_menu/tree`、`GET /sys_user/current_info` 均为 HTTP 200 / code=0；两条重建缓存均为当前包名、无旧包名。无源码变更，未运行 Maven/pnpm/npm 单测和代码检查；无需重启或生成 API。待页面回归：浏览器刷新、登录后菜单展示与菜单导航，尚不能标记“回归通过”。
 
+    - [ ] BF-053 [待回归] back / study：字典标签接口批量 500，知识图谱/知识树也残留旧包名缓存
+      - 环境：2026-10-23，本地 dev / 2097、back / 8888；study `56bf653`、back `f2834df`。
+      - 测试数据：管理员别名 admin；字典类型 `display_end`、`content_type`、`publish_status`；知识缓存涉及 math、logic、cn、en、e2e_stage_flow，不涉及题目改写。
+      - 前置条件：后端包名迁移完成，Redis 保留旧 JDK 序列化对象。
+      - 操作步骤：1. admin 登录后台。2. 查询 `/api/sys_dict_item/label/display_end`、`content_type`、`publish_status`。3. 检查后端错误日志及派生缓存中保存的类名。
+      - 预期结果：字典查询返回 HTTP 200 / code=0；知识图谱和知识树能正常读取。
+      - 实际结果：三个字典接口均 HTTP 500 / code=1；日志 `ClassNotFoundException: com.zongdiao.study.api.sys.dict.vo.SysDictLabelVo`；扫描发现 18 条字典、7 条知识缓存包含旧包名。
+      - 定位与影响：后端缓存迁移/环境；P1，影响多个表单下拉及知识页面。关联 D50、D49、BF-052。
+      - 修复记录：2026-10-23，按 study-db-backup 技能完成 MySQL、Milvus、MinIO 全量备份至 `sql-backup/20261023-100551/`；另将 25 条旧派生缓存 DUMP、TTL、SHA-256 保存在该目录的 `obsolete-cache/`，随后逐条确认内容未变再失效；保留登录会话、验证码等其他 key。未修改三端源码/接口或产品规则。
+      - 回归结果：2026-10-23，通过 8888 代理验证全部 18 种字典、5 个课程代码的图谱、4 门课程两种知识树查询；原三个字典接口再次命中缓存及 2097 直连均为 HTTP 200 / code=0。修复后扫描派生缓存旧包名残留为 0；全部有效读请求合计 73/73 通过（与 BF-054 共用矩阵），证据见 `环境修复记录/20261023-back-500/http-smoke.json`。待浏览器页面回归，未标记“回归通过”。
+
+    - [ ] BF-054 [待回归] back / study：通知和视频上传任务查询 500，本地缺失合并新增数据库结构
+      - 环境：2026-10-23，本地 dev / 2097、back / 8888；study `56bf653`、back `f2834df`；MySQL `study-mysql` / `study_system`。
+      - 测试数据：管理员别名 admin、userId=1；现有库 37 张表，对照当前仓库结构 41 张表。
+      - 前置条件：代码已合并，本地仍使用合并前数据库结构。
+      - 操作步骤：1. admin 登录。2. 查询 `GET /api/sys_notice/unread_count`。3. 进入视频页，查询 `GET /api/video_upload_task/uploading_count`。4. 比对当前结构与 `sql/reconciliation/target-schema.json`。
+      - 预期结果：计数、通知分页及上传任务分页正常查询，无记录时返回 0 或空分页。
+      - 实际结果：日志通知计数出现 `Table 'study_system.sys_notice_info' doesn't exist`；上传计数出现 `Table 'study_system.video_upload_task_info' doesn't exist`。结构比对还发现缺少 `video_upload_chunk_info`、`robot_chat_action`、`video_info.knowledge_point_id`。
+      - 证据：2026-10-23 后端 `study-system-biz/logs/error.log`；只读迁移预览共 8 项 DDL，其中 5 项为本次待补新增表/字段，另 3 项为学员字段定义差异，未纳入本次定向修复。
+      - 定位与影响：本地数据库迁移/环境；P1。关联 D51。
+      - 修复记录：2026-10-23，完整备份同 BF-053；以当前仓库结构为依据，创建 4 张缺表、补 `video_info.knowledge_point_id`，库表数 37→41；原 37 张表的记录数逐表核验不变，未运行历史数据回填或权限变更。SQL 与结果在 `环境修复记录/20261023-back-500/`。仍保留 3 项学员字段定义差异，D51 继续跟踪全量迁移验收。
+      - 回归结果：2026-10-23，通知未读计数/分页、上传中计数/任务分页、视频分页、课程导航、内容分页、题目分页以及相关管理列表全部 HTTP 200 / code=0；有效只读请求合计 73/73 通过（含重建后再次读取与后端直连）。无源码或接口变化，未执行 Maven/npm/pnpm 检查、未重启、无需生成 API；上传/写入完整闭环、浏览器页面回归尚未执行，状态为“待回归”。
+
+    - [ ] BF-055 [已复现] study：管理员访问学员课程列表 `/course/list` 返回 500
+      - 环境：2026-10-23，本地 dev / 2097、back 代理 / 8888；study `56bf653`。本次扩展接口探测发现，非用户原始页面报错。
+      - 测试数据：现有 admin 会话（管理员身份），不改学员与课程数据。
+      - 前置条件：使用管理员令牌访问需要学员上下文的课程列表；链级允许已登录管理员进入。
+      - 操作步骤：1. admin 登录。2. 携带当前令牌请求 `GET http://localhost:8888/api/course/list?courseName=`。3. 核对后端 2026-10-23 10:08:43.387 日志。
+      - 预期结果：按接口明确身份边界返回可理解的鉴权/业务错误，不因学员身份为空出现系统异常。
+      - 实际结果：HTTP 500 / code=1 / “系统繁忙，请稍后重试”；`CourseInfoServiceImpl.getCourseInfos` 第 69 行 `SecurityUtil.getStudentUser().getStudentId()` 因学员身份为 null 抛 NPE；近期契约分支也依赖学员身份。
+      - 证据：`环境修复记录/20261023-back-500/diagnostic-probes.json` 与 `log-summary.json`；当前 back 的课程接口层实际调用 `/course/navs`、`/course/select`，未发现消费 `/course/list`。
+      - 定位与影响：后端登录类型边界；P2，不阻断当前 back 课程页面。关联 D52；与本次旧缓存和缺表问题分开处理。
+      - 修复记录：只登记，未改后端代码；最终身份契约与修法待确认。前端无待开发交互缺口，不新增 E 项。
+      - 回归结果：管理员误调用已复现；back 实际课程导航 `/course/navs` HTTP 200 / code=0 / 5 条。后端修复与页面回归未执行，不计入本次 73 条成功接口矩阵。
+
   - back
     - [x] BF-016 [已修复（2026-09-28：两条变异各红自己那条用例、互不遮蔽；back 全量 21 条 + `npm run check` 绿；**页面离线复测待做**）] back / 全局请求层：网络层失败时抛二次 TypeError，调用方拿不到可识别的错误
       - 编号说明：本应叫 BF-014/015，但 2026-09-25 有若干条「文件已被修改」通知里贴出的 `bugfix.md` 内容声称 014/015 已被占用，而磁盘上的真实文件只到 BF-013（`grep -c BF-014 bugfix.md` = 0）。为避免与并行编辑者撞号，这里从 016 起，留出 014/015 给那位编辑者。

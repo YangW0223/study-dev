@@ -1,0 +1,76 @@
+[
+  {
+    "cause": "java.lang.ClassNotFoundException: com.zongdiao.study.api.sys.user.vo.SysMenuVo",
+    "count": 3,
+    "first": "2026-10-23 09:16:36.971",
+    "last": "2026-10-23 09:20:08.609",
+    "frames": [
+      "com.zongdiao.biz.common.service.RedisService.get(RedisService.java:88)",
+      "com.zongdiao.biz.sys.user.service.SysMenuInfoServiceImpl$$SpringCGLIB$$0.getSysUserMenuTree(<generated>)",
+      "com.zongdiao.biz.sys.user.service.SysMenuInfoServiceImpl.getSysUserMenuTree(SysMenuInfoServiceImpl.java:57)",
+      "com.zongdiao.biz.sys.user.service.SysMenuInfoServiceImpl.lambda$getSysUserMenuTree$0(SysMenuInfoServiceImpl.java:59)"
+    ]
+  },
+  {
+    "cause": "java.sql.SQLSyntaxErrorException: Table 'study_system.sys_notice_info' doesn't exist",
+    "count": 52,
+    "first": "2026-10-23 09:23:49.474",
+    "last": "2026-10-23 10:07:08.393",
+    "frames": [
+      "com.zongdiao.biz.sys.notice.controller.SysNoticeInfoController$$SpringCGLIB$$0.getSysNoticeUnreadCount(<generated>)",
+      "com.zongdiao.biz.sys.notice.controller.SysNoticeInfoController.getSysNoticeUnreadCount(SysNoticeInfoController.java:50)",
+      "com.zongdiao.biz.sys.notice.service.SysNoticeInfoServiceImpl$$SpringCGLIB$$0.getSysNoticeUnreadCount(<generated>)",
+      "com.zongdiao.biz.sys.notice.service.SysNoticeInfoServiceImpl.getSysNoticeUnreadCount(SysNoticeInfoServiceImpl.java:66)"
+    ]
+  },
+  {
+    "cause": "java.lang.ClassNotFoundException: com.zongdiao.study.api.sys.dict.vo.SysDictLabelVo",
+    "count": 128,
+    "first": "2026-10-23 09:23:59.912",
+    "last": "2026-10-23 10:04:28.986",
+    "frames": [
+      "com.zongdiao.biz.common.service.RedisService.get(RedisService.java:88)",
+      "com.zongdiao.biz.sys.dict.controller.SysDictItemInfoController.getSysDictLabels(SysDictItemInfoController.java:63)",
+      "com.zongdiao.biz.sys.dict.service.SysDictItemInfoServiceImpl$$SpringCGLIB$$0.getSysDictLabels(<generated>)",
+      "com.zongdiao.biz.sys.dict.service.SysDictItemInfoServiceImpl.getSysDictLabels(SysDictItemInfoServiceImpl.java:69)"
+    ]
+  },
+  {
+    "cause": "java.sql.SQLSyntaxErrorException: Table 'study_system.video_upload_task_info' doesn't exist",
+    "count": 4,
+    "first": "2026-10-23 09:24:22.499",
+    "last": "2026-10-23 09:32:59.448",
+    "frames": [
+      "com.zongdiao.biz.study.video.controller.VideoUploadTaskInfoController$$SpringCGLIB$$0.getUploadingTaskCount(<generated>)",
+      "com.zongdiao.biz.study.video.controller.VideoUploadTaskInfoController.getUploadingTaskCount(VideoUploadTaskInfoController.java:53)",
+      "com.zongdiao.biz.study.video.service.VideoUploadTaskServiceImpl$$SpringCGLIB$$1.getUploadingTaskCount(<generated>)",
+      "com.zongdiao.biz.study.video.service.VideoUploadTaskServiceImpl.getUploadingTaskCount(VideoUploadTaskServiceImpl.java:139)"
+    ]
+  },
+  {
+    "cause": "java.lang.NullPointerException: Cannot invoke \"com.zongdiao.api.common.base.StudentUser.getStudentId()\" because the return value of \"com.zongdiao.api.common.util.SecurityUtil.getStudentUser()\" is null",
+    "count": 1,
+    "first": "2026-10-23 10:08:43.387",
+    "last": "2026-10-23 10:08:43.387",
+    "frames": [
+      "com.zongdiao.biz.study.course.controller.CourseInfoController.getCourseInfos(CourseInfoController.java:44)",
+      "com.zongdiao.biz.study.course.service.CourseInfoServiceImpl$$SpringCGLIB$$0.getCourseInfos(<generated>)",
+      "com.zongdiao.biz.study.course.service.CourseInfoServiceImpl.getCourseInfos(CourseInfoServiceImpl.java:69)",
+      "com.zongdiao.biz.study.course.service.CourseInfoServiceImpl.getCourseInfos(CourseInfoServiceImpl.java:87)"
+    ]
+  },
+  {
+    "cause": "2026-10-23 10:08:43.396 ERROR [XNIO-1 task-7] c.z.b.c.handle.GlobalExceptionHandler : 参数绑定异常信息=内容类型不能为空",
+    "count": 1,
+    "first": "2026-10-23 10:08:43.396",
+    "last": "2026-10-23 10:08:43.396",
+    "frames": []
+  },
+  {
+    "cause": "2026-10-23 10:08:43.396 ERROR [XNIO-1 task-2] c.z.b.c.handle.GlobalExceptionHandler : 参数绑定异常信息=知识id不能为空",
+    "count": 1,
+    "first": "2026-10-23 10:08:43.396",
+    "last": "2026-10-23 10:08:43.396",
+    "frames": []
+  }
+]

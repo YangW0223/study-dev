@@ -1,0 +1,797 @@
+{
+  "started_at": "2026-10-23T10:08:43.305476+08:00",
+  "finished_at": "2026-10-23T10:08:44.508013+08:00",
+  "requests": 73,
+  "unique_paths": 61,
+  "passed": 70,
+  "failed": 3,
+  "results": [
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/msg_status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/course_status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/display_end",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/param_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/question_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/question_classify",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 5
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 5
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/publish_status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/yes_or_no",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/msg_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/content_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 8
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/question_difficulty",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 10
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/knowledge_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/menu_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/token_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/gender",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_notice/unread_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_notice/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "0"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/video_upload_task/uploading_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/video_upload_task/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "0"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_menu/user_tree",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_menu/tree",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_user/current_info",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_user/select",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_user/page?current=1&size=2&name=",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "4"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_role/select",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 1
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_role/page?current=1&size=2&roleName=",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "1"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_param/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "1"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict/list?dictName=",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 19
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_config_dict/list?configDictName=",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 41
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_config_dict/select",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 41
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_config/tree",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 5
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_config/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "41"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_config_nav/tree?configNavName=",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 5
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_file/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "220"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_msg/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "54"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_msg_template/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "1"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_token/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "2"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/student/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "17"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/course/list?courseName=",
+      "http": 500,
+      "code": 1,
+      "msg": "系统繁忙，请稍后重试",
+      "data_summary": {
+        "type": "NoneType"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/course/select",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 5
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/content/page?current=1&size=2",
+      "http": 400,
+      "code": 1,
+      "msg": "内容类型不能为空",
+      "data_summary": {
+        "type": "NoneType"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/content/wx/subjects",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/video/page?current=1&size=2",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "161"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/page?current=1&size=2&courseCode=math",
+      "http": 400,
+      "code": 1,
+      "msg": "知识id不能为空",
+      "data_summary": {
+        "type": "NoneType"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/question/page?current=1&size=2&courseCode=math",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict",
+        "total": "330"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=math",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=logic",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=cn",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=en",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=e2e_stage_flow",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/math/true",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 33
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/math/false",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 33
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/logic/true",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/logic/false",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/cn/true",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/cn/false",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/en/true",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/en/false",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 4
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/display_end",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/content_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 8
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_dict_item/label/publish_status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/sys_notice/unread_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/video_upload_task/uploading_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/graph?courseCode=math",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "dict"
+      }
+    },
+    {
+      "base": "http://localhost:8888/api",
+      "path": "/knowledge/tree/cn/false",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 3
+      }
+    },
+    {
+      "base": "http://localhost:2097",
+      "path": "/sys_dict_item/label/display_end",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:2097",
+      "path": "/sys_dict_item/label/content_type",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 8
+      }
+    },
+    {
+      "base": "http://localhost:2097",
+      "path": "/sys_dict_item/label/publish_status",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "list",
+        "length": 2
+      }
+    },
+    {
+      "base": "http://localhost:2097",
+      "path": "/sys_notice/unread_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    },
+    {
+      "base": "http://localhost:2097",
+      "path": "/video_upload_task/uploading_count",
+      "http": 200,
+      "code": 0,
+      "msg": null,
+      "data_summary": {
+        "type": "str"
+      }
+    }
+  ]
+}
