@@ -1,0 +1,15 @@
+{
+  "studentId": "45",
+  "questionId": "05135165-0a53-44e5-8699-3e50806e1a56",
+  "recordId": "3467",
+  "checks": [
+    {
+      "check": "原版开启自动移除后题目隐藏",
+      "passed": true
+    },
+    {
+      "check": "原版关闭开关后同一条错题重新出现（缺陷复现）",
+      "passed": true
+    }
+  ]
+}
