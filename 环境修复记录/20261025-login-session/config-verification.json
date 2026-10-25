@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-25T10:33:43.421070+08:00",
+  "fresh_shell_load_matches_running_backend": [
+    true,
+    true
+  ],
+  "startup_command_zsh_syntax_valid": true,
+  "startup_command_loads_fixed_env": true,
+  "startup_command_has_random_token_fallback": false,
+  "env_file_mode": "0o600",
+  "backend_restarted": false,
+  "page_regression": "pending",
+  "redis_sessions_mutated": false
+}
