@@ -1,0 +1,222 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] study-system                                                       [pom]
+[INFO] study-system-api                                                   [jar]
+[INFO] study-system-biz                                                   [jar]
+[INFO] 
+[INFO] ---------------------< com.zongdiao:study-system >----------------------
+[INFO] Building study-system 1.0.0                                        [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ study-system ---
+[INFO] 
+[INFO] --- flatten:1.6.0:clean (flatten.clean) @ study-system ---
+[INFO] Deleting /Users/yang/Desktop/Projects/emab/study/.flattened-pom.xml
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-system ---
+[INFO] Generating flattened POM of project com.zongdiao:study-system:pom:1.0.0...
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ study-system ---
+[INFO] Installing /Users/yang/Desktop/Projects/emab/study/.flattened-pom.xml to /Users/yang/.m2/repository/com/zongdiao/study-system/1.0.0/study-system-1.0.0.pom
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-system-api >--------------------
+[INFO] Building study-system-api 1.0.0                                    [2/3]
+[INFO]   from study-system-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ study-system-api ---
+[INFO] Deleting /Users/yang/Desktop/Projects/emab/study/study-system-api/target
+[INFO] 
+[INFO] --- flatten:1.6.0:clean (flatten.clean) @ study-system-api ---
+[INFO] Deleting /Users/yang/Desktop/Projects/emab/study/study-system-api/.flattened-pom.xml
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-system-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-system-api ---
+[INFO] Generating flattened POM of project com.zongdiao:study-system-api:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-system-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 350 source files with javac [debug target 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-system-api ---
+[INFO] skip non existing resourceDirectory /Users/yang/Desktop/Projects/emab/study/study-system-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-system-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ study-system-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ study-system-api ---
+[INFO] Building jar: /Users/yang/Desktop/Projects/emab/study/study-system-api/target/study-system-api.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ study-system-api ---
+[INFO] Installing /Users/yang/Desktop/Projects/emab/study/study-system-api/.flattened-pom.xml to /Users/yang/.m2/repository/com/zongdiao/study-system-api/1.0.0/study-system-api-1.0.0.pom
+[INFO] Installing /Users/yang/Desktop/Projects/emab/study/study-system-api/target/study-system-api.jar to /Users/yang/.m2/repository/com/zongdiao/study-system-api/1.0.0/study-system-api-1.0.0.jar
+[INFO] 
+[INFO] -------------------< com.zongdiao:study-system-biz >--------------------
+[INFO] Building study-system-biz 1.0.0                                    [3/3]
+[INFO]   from study-system-biz/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ study-system-biz ---
+[INFO] Deleting /Users/yang/Desktop/Projects/emab/study/study-system-biz/target
+[INFO] 
+[INFO] --- flatten:1.6.0:clean (flatten.clean) @ study-system-biz ---
+[INFO] Deleting /Users/yang/Desktop/Projects/emab/study/study-system-biz/.flattened-pom.xml
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ study-system-biz ---
+[INFO] Copying 15 resources from src/main/resources to target/classes
+[INFO] Copying 15 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.6.0:flatten (flatten) @ study-system-biz ---
+[INFO] Generating flattened POM of project com.zongdiao:study-system-biz:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ study-system-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 212 source files with javac [debug target 21] to target/classes
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ study-system-biz ---
+[INFO] Copying 5 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ study-system-biz ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 93 source files with javac [debug target 21] to target/test-classes
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[76,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[76,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[76,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[76,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[76,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[79,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[79,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[79,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[79,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[79,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[82,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[82,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[82,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[82,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/ai/StudyReportAdviceTimestampMysqlIT.java:[82,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/BrowserFixtureIT.java:[44,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/BrowserFixtureIT.java:[44,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/BrowserFixtureIT.java:[44,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/BrowserFixtureIT.java:[44,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/BrowserFixtureIT.java:[44,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/DualSourceHttpIT.java:[66,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/DualSourceHttpIT.java:[66,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/DualSourceHttpIT.java:[66,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/DualSourceHttpIT.java:[66,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/DualSourceHttpIT.java:[66,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[69,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[69,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[69,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[69,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[69,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[71,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[71,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[71,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[71,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[71,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[74,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[74,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[74,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[74,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/GiteeBaselineHttpIT.java:[74,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java:[30,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java:[30,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java:[30,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java:[30,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java:[30,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[50,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[50,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[50,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[50,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[50,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[51,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[51,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[51,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[51,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[51,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[53,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[53,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[53,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[53,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/StudentRegistrationConcurrencyHttpIT.java:[53,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.SpyBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/WxPhoneContractHttpIT.java:[23,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/WxPhoneContractHttpIT.java:[23,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/WxPhoneContractHttpIT.java:[23,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/WxPhoneContractHttpIT.java:[23,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/WxPhoneContractHttpIT.java:[23,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[86,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[86,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[86,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[86,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[86,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[89,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[89,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[89,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[89,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ModuleReportMysqlIT.java:[89,52] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[110,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[110,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[110,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[110,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[110,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[113,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[113,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[113,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[113,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[113,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[116,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[116,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[116,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[116,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[116,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[119,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[119,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[119,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[119,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[119,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[122,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[122,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[122,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[122,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[WARNING] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java:[122,10] org.springframework.boot.test.mock.mockito 中的 org.springframework.boot.test.mock.mockito.MockBean 已过时, 且标记为待删除
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/reconciliation/NativeWxPhoneHttpIT.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/it/security/SecurityChainRedisIT.java: 某些输入文件额外使用或覆盖了标记为待删除的已过时 API。
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/common/strategy/service/impl/ImportQuestionCheckStrategServiceImplTest.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /Users/yang/Desktop/Projects/emab/study/study-system-biz/src/test/java/com/zongdiao/biz/common/strategy/service/impl/ImportQuestionCheckStrategServiceImplTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ study-system-biz ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ study-system-biz ---
+[INFO] Building jar: /Users/yang/Desktop/Projects/emab/study/study-system-biz/target/study-system-biz.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (default) @ study-system-biz ---
+[INFO] Replacing main artifact /Users/yang/Desktop/Projects/emab/study/study-system-biz/target/study-system-biz.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yang/Desktop/Projects/emab/study/study-system-biz/target/study-system-biz.jar.original
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ study-system-biz ---
+[INFO] Installing /Users/yang/Desktop/Projects/emab/study/study-system-biz/.flattened-pom.xml to /Users/yang/.m2/repository/com/zongdiao/study-system-biz/1.0.0/study-system-biz-1.0.0.pom
+[INFO] Installing /Users/yang/Desktop/Projects/emab/study/study-system-biz/target/study-system-biz.jar to /Users/yang/.m2/repository/com/zongdiao/study-system-biz/1.0.0/study-system-biz-1.0.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for study-system 1.0.0:
+[INFO] 
+[INFO] study-system ....................................... SUCCESS [  0.145 s]
+[INFO] study-system-api ................................... SUCCESS [  2.881 s]
+[INFO] study-system-biz ................................... SUCCESS [  4.722 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.864 s
+[INFO] Finished at: 2026-10-24T22:17:08+08:00
+[INFO] ------------------------------------------------------------------------

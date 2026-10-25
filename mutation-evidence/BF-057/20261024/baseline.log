@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /private/var/folders/sl/qszl4pgj7353026mzy4kxyrr0000gn/T/bf057-unit-9dpu93js
+
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  21:59:36
+   Duration  86ms (transform 29ms, setup 0ms, import 39ms, tests 5ms, environment 0ms)
+

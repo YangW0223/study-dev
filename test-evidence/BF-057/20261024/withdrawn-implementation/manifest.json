@@ -1,0 +1,84 @@
+{
+  "study": {
+    "head": "b626b2a55c34ee6e5d8765c2cb9cc85512549fc9",
+    "tracked": [
+      "sql/reconciliation/target-schema.json",
+      "sql/reconciliation/target-schema.sql",
+      "study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java",
+      "study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java",
+      "study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml",
+      "study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java"
+    ],
+    "new": [
+      "scripts/test-error-book-mysql.sh",
+      "sql/20261024_d53_error_book_membership.sql",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/StudentErrorBookMapper.java",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/StudentErrorBookService.java",
+      "study-system-biz/src/test/java/com/zongdiao/biz/it/errorbook/ErrorBookMysqlIT.java"
+    ],
+    "sha256": {
+      "sql/reconciliation/target-schema.json": "7486a16be964149237b01a5cc1ec2b57ae12c7f16a5687287a31deec74b8f2d7",
+      "sql/reconciliation/target-schema.sql": "9b88420d10f075d926fed0e043d71df499777897504ab291f428a3742afcdf80",
+      "study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java": "065dbde39e25a5e70100c3f72036f8d9825082cc293131c4907fadace4663558",
+      "study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java": "87a153697c28a7db0eda543f0c974547929fc155876ccd59a709c31505e82af2",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java": "6a94f10579a8d7bfb69261312ceaa38f390e9234766fc921951f896639c8ac35",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java": "35eb6349477c18148b476471b3724f181f29f7467633533f49bcb56e48833775",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java": "d938c40f596a5f78be5137904621dc82f08375dc3b6cdbdefe1db5df1c086f5d",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java": "7b57ee41e09fb1eb2d1383df11f322b1cffdee21683cfc36a52a7eb368cbca4c",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java": "ff3eb88130dab792a986e5666ffe97954dcb1d42b86e003e9506997e67731ce9",
+      "study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml": "010ab7978062371988e297047298df3d01dc43a10db700889b5b727fbe194478",
+      "study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java": "6d2b9ab45e1aadf36ba8a64e74b58340519d9edd5894e56dfc1bd7324c8507be",
+      "scripts/test-error-book-mysql.sh": "addbccc069aeb313e7df71501b0931eb673d156b558e54d09f33fa3fe761fe5f",
+      "sql/20261024_d53_error_book_membership.sql": "b13b7ec7488b102c5069d9efcaa0d9edfbc2044571c0a291c2acc35b8618088c",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/StudentErrorBookMapper.java": "40dce9e17f67e0a86363b39423f3e70441cd68d7c24559479a3312f20eb45be9",
+      "study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/StudentErrorBookService.java": "03121fd65720d6e27416b9102757704e3e0d4dc97a1d53c3e11ab1c1173f0e43",
+      "study-system-biz/src/test/java/com/zongdiao/biz/it/errorbook/ErrorBookMysqlIT.java": "6e1fc952aa8bca83cdffbb1750736a0db270ec9fca6bebb0c81277665de17baa"
+    }
+  },
+  "weapp": {
+    "head": "7ebac294f5e86474ecd67293fef6ad4f3af9d549",
+    "tracked": [
+      "AGENTS.md",
+      "api-docs.json",
+      "doc/test-cases.md",
+      "scripts/e2e/correction.mjs",
+      "scripts/e2e/scenarios/04-mistake-book.mjs",
+      "scripts/e2e/selectors.mjs",
+      "src/services/gen/types.ts",
+      "src/services/learn.ts",
+      "src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss",
+      "src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx",
+      "src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss",
+      "src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx",
+      "src/subpackages/learn/pages/exercise/index.tsx",
+      "tests/scripts/e2e/correction.test.ts"
+    ],
+    "new": [
+      "src/utils/correctionSaver.ts",
+      "tests/utils/correctionSaver.test.ts"
+    ],
+    "sha256": {
+      "AGENTS.md": "12a0c33c81b2fb9f449e2edf35ed875fa4062cb74b8ae6a2188b967015de10bd",
+      "api-docs.json": "713f29df93f9482425589556745971ccb0b09b30496d5d9814b8398e444f0a42",
+      "doc/test-cases.md": "f8988e78c493d757027ca34bf508e88e144829b3a16bf310dd17a115824a21ed",
+      "scripts/e2e/correction.mjs": "5d60aa72c3f938b963ae0d68bbe834213843722a00eb41949ff2ae1ef5080a46",
+      "scripts/e2e/scenarios/04-mistake-book.mjs": "3db335756299464c7a5bc65755ddc3859afcea9143499f8fb7749e8d79e0e2f5",
+      "scripts/e2e/selectors.mjs": "d677b0e321c9ca97d1d48f352f9c436646d71fff864512bd46f50205b42dcedf",
+      "src/services/gen/types.ts": "03092f00de888c83f636199e35572705f62ecd2621d37b89b92066c6adced771",
+      "src/services/learn.ts": "ff4aaf95547bb7b2a7fa604817e44656a28ba7839827bca7ae59187bf85ffa4c",
+      "src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss": "e0baa9c2a29ee9e017c146e011168f6f13dd393a1ddb5e728d68b42525859937",
+      "src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx": "874110593ddb6c567afd5b38cd14af332636164429a4b26e78ec1108121a5454",
+      "src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss": "cd6069364bb6e2ab6ea9da16c0120ada7a1337d6b119b22fafea6edea6817588",
+      "src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx": "f98fa9709a4d8dcd48fe98d5b6a090b2e50a325dd69f09713a2c544d4eb466df",
+      "src/subpackages/learn/pages/exercise/index.tsx": "707418c48bb4b45c0e8c1a5b139d62816e51f1f9bd66ecbe2e6a8fb9f6ef4fca",
+      "tests/scripts/e2e/correction.test.ts": "bc87b7476cf078c9a1aabf2fceadab12100d7b14dcc704cca7996b96ab01cdab",
+      "src/utils/correctionSaver.ts": "ac76b21d017acdd0620ea869d202e022dfe3886a35f5d6b91b6d822c843a8fd5",
+      "tests/utils/correctionSaver.test.ts": "ac9b23d36590b8d71bd794a1e27c21f0f3e46fd1a6767265301cb78fac9bf9ee"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+$ node scripts/gen-api.mjs && openapi
+[gen-api] 已从后端拉取最新接口文档并更新本地快照: http://localhost:2097/v3/api-docs
+  [openAPI]: ✅ 成功生成 api 文件目录-> 
+  ./src/services/gen

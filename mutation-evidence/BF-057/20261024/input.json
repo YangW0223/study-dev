@@ -1,0 +1,26 @@
+{
+  "head": "7ebac294f5e86474ecd67293fef6ad4f3af9d549",
+  "dirty": " M AGENTS.md\n M api-docs.json\n M doc/test-cases.md\n M scripts/e2e/correction.mjs\n M scripts/e2e/scenarios/04-mistake-book.mjs\n M scripts/e2e/selectors.mjs\n M src/services/gen/types.ts\n M src/services/learn.ts\n M src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss\n M src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx\n M src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss\n M src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx\n M src/subpackages/learn/pages/exercise/index.tsx\n M tests/scripts/e2e/correction.test.ts\n?? src/utils/correctionSaver.ts\n?? tests/utils/correctionSaver.test.ts\n",
+  "inputs": {
+    "src/utils/correctionSaver.ts": "ac76b21d017acdd0620ea869d202e022dfe3886a35f5d6b91b6d822c843a8fd5",
+    "tests/utils/correctionSaver.test.ts": "ac9b23d36590b8d71bd794a1e27c21f0f3e46fd1a6767265301cb78fac9bf9ee",
+    "scripts/e2e/correction.mjs": "5d60aa72c3f938b963ae0d68bbe834213843722a00eb41949ff2ae1ef5080a46",
+    "tests/scripts/e2e/correction.test.ts": "bc87b7476cf078c9a1aabf2fceadab12100d7b14dcc704cca7996b96ab01cdab"
+  },
+  "lockSha256": "2bcb977b1b8e4dacb40c8051067133f13cb321412fb14815725d015af6968177",
+  "node": "v24.19.0",
+  "os": "macOS-26.7.1-arm64-arm-64bit",
+  "command": [
+    "/Users/yang/Desktop/Projects/emab/weapp/node_modules/.bin/vitest",
+    "run",
+    "--config",
+    "/var/folders/sl/qszl4pgj7353026mzy4kxyrr0000gn/T/bf057-unit-9dpu93js/vitest.config.mts"
+  ],
+  "baselineExit": 0,
+  "mutations": {
+    "skip-save-wait": 1,
+    "skip-current-count": 1
+  },
+  "restoredExit": 0,
+  "workspaceUnchanged": true
+}

@@ -1,0 +1,485 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index fdb2aab..aa240c1 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -321,3 +321,5 @@ Taro 的运行时模型：React reconciliation 在逻辑层执行，结果经 `s
+ 掌握度展示验收使用 `scripts/e2e/mastery-evidence.mjs` 的独立中文预期，实际读取原生 Text 与提示，不能只数 class 或从应用标签映射生成 expected。SDK 的原生节点查询和文字读取都必须受 `callTimeoutMs` 限制；受控树与真实树须分别记录请求来源。收卷反向等待结束后还要读取实际练习页路由，误跳到其他页面不能作为“未跳报告”通过。
+ 
+ **原生 E2E 启动一致性（2026-10-17）**：SDK/服务层路由、Taro事件入口与测试专用上下文代次须在原探活超时内连续一致1000ms；一次瞬时就绪不能提前开测。只在测试环境写入独立代次标记，不改业务状态。SDK异常事件仅记录发生与会话，禁止记录负载；场景中丢失观测上下文仍保留失败，不静默重跑业务。该检测降低启动期竞态，不能据此宣称消除了开发者工具的所有重启。
++
++**错题永久移出契约（2026-10-24）**：`weapp-v1` 的 `POST /do_question_correction` 必须传本次 `requestId`，失败重试沿用同一标识和请求体；即时判分与保存状态分开，保存失败可重试，完成前等待全部订正成功。`errorAutoRemove` 只控制之后订正是否删除个人错题本成员，切换开关不恢复已移出题；再次做错才重新入本。当前错题数量来自在本成员，历史答题统计保留。产品规则见 `../study-dev/产品业务逻辑与规则.md` 2.4 节，D53/E20、BF-057；页面回归由用户执行，本轮不再运行 E2E。
+diff --git a/api-docs.json b/api-docs.json
+index 76e243a..77788e7 100644
+--- a/api-docs.json
++++ b/api-docs.json
+@@ -3603,7 +3603,17 @@
+               }
+             }
+           }
+-        }
++        },
++        "parameters": [
++          {
++            "name": "X-Emba-Client-Contract",
++            "in": "header",
++            "required": false,
++            "schema": {
++              "type": "string"
++            }
++          }
++        ]
+       }
+     },
+     "/do_question": {
+@@ -14205,6 +14215,10 @@
+           },
+           "correctionUseTime": {
+             "type": "string"
++          },
++          "requestId": {
++            "type": "string",
++            "pattern": "[A-Za-z0-9_-]{1,64}"
+           }
+         }
+       },
+diff --git a/doc/test-cases.md b/doc/test-cases.md
+index 633a737..d5165aa 100644
+--- a/doc/test-cases.md
++++ b/doc/test-cases.md
+@@ -992,3 +992,11 @@ BF007_MODE=survey     BF007_POINTS=64,66,71,136 STUDENT_MOBILE=… pnpm e2e -- -
+ 换号扩展复查的模块SSE三个有效负控制：卸载后的尾包仍送题、终止事件后的同包残留分组仍送题、切换令牌后旧流仍分发题目。旧版三条失败，修复后流解析/看门狗41条通过；以原生11/14/15/16/18/19等既有场景继续验证真实页面收场。新增身份/终止守卫清除缓冲和看门狗，主动abort去重，阈值未变化。
+ 
+ 2026-10-17 证据补充：登录/退出前置也按独立开始时间写成功或失败执行记录，保留原异常和真实断言，写入失败阻断。请求存在记录实际方法/路径/seq及mock来源（去除私有query），无请求记录实际零计数，SSE存在性保留实际事件列表且不宣称顺序验证。新增5条纯逻辑回归后63文件/925测试、lint、类型检查通过；新证据采集仍需随下一冻结候选原生验证，不补写过去缺失的实际值。
++
++
++### 2026-10-24：错题永久移出（BF-057）
++
++- `tests/utils/correctionSaver.test.ts` 5 项：完成前等待、失败阻断、原标识原请求体重试、重复提交防护、多题只重试失败项、同步异常（部分边界在同一用例）。
++- `tests/scripts/e2e/correction.test.ts` 新增当前错题数量必须随移出减少的反向断言；场景 `04-mistake-book` 补关闭/重新开启开关后同题及数量均不恢复，`finally` 恢复原设置。真实保存成功和列表回读完成均需等待。
++- 本次前端全量 76 文件 / 1049 项通过，lint、typecheck 通过。E2E 曾在校准查询入口超时，业务场景未执行；用户明确不再运行 E2E，由用户自行页面验证，待页面回归。不能把场景代码存在或纯函数通过当作真实页面已通过。
++- 独立副本两项反向对照与恢复见 `../study-dev/mutation-evidence/BF-057/20261024/`；真实接口、迁移与备份记录见 `../study-dev/test-evidence/BF-057/20261024/`。
+diff --git a/scripts/e2e/correction.mjs b/scripts/e2e/correction.mjs
+index 2cd65fb..4f3c960 100644
+--- a/scripts/e2e/correction.mjs
++++ b/scripts/e2e/correction.mjs
+@@ -19,6 +19,13 @@ export function reconcileCorrection({ question, before, after, submitted, autoRe
+   if (typeof autoRemove !== 'boolean') errors.push('无法确认错题自动移除设置')
+   const remaining = after.questions.filter((row) => String(row.doQuestionId) === doQuestionId)
+   if (autoRemove === true && remaining.length !== 0) errors.push('订正正确后该错题记录仍在列表中')
++  if (
++    autoRemove === true &&
++    Number.isFinite(before.totalErrorCount) &&
++    after.totalErrorCount !== before.totalErrorCount - 1
++  ) {
++    errors.push('移出后的当前错题数未同步减少')
++  }
+   if (autoRemove === false && (remaining.length !== 1 || remaining[0].corrected !== true)) {
+     errors.push('关闭自动移除时该错题记录应保留且标记 corrected=true')
+   }
+diff --git a/scripts/e2e/scenarios/04-mistake-book.mjs b/scripts/e2e/scenarios/04-mistake-book.mjs
+index 21cb6eb..fe78528 100644
+--- a/scripts/e2e/scenarios/04-mistake-book.mjs
++++ b/scripts/e2e/scenarios/04-mistake-book.mjs
+@@ -21,7 +21,7 @@ export default {
+   allowResponses: [
+     {
+       needle: '/student/error_book?',
+-      pick: ['questions'],
++      pick: ['questions', 'totalErrorCount'],
+       itemPick: { questions: ['questionId', 'doQuestionId', 'corrected'] }
+     },
+     { needle: '/question/list?', pick: ['questionId', 'questionAnswer', 'questionOptions'] },
+@@ -128,6 +128,66 @@ export default {
+       0,
+       `同题订正落地与刷新对账：${mismatches.join('；') || '业务 id、正确答案、自动移除/保留及其他错题均一致'}`
+     )
++    if (autoRemove) {
++      // 永久移出：真实点击关闭再开启；操作后从后端回读，原错题都不得恢复。
++      try {
++        for (const nextMode of [false, true]) {
++          await ctx.tap(S.errorBook.setting, { label: '打开错题移除设置' })
++          await ctx.expect.element(S.errorBook.removeChecked, {
++            exactly: nextMode ? 0 : 1,
++            label: '开关初始状态与上次保存一致'
++          })
++          await ctx.tap(S.errorBook.removeOption, { label: '切换自动移出选项' })
++          const modeApi = { method: 'PUT', path: '/student/error_remove_mode' }
++          const saves = await ctx.countRequests(modeApi)
++          const loads = await ctx.countRequests(ERROR_BOOK_API)
++          await ctx.tap(S.errorBook.removeConfirm, { label: '保存移出规则' })
++          await ctx.waitForRequestCountAtLeast(modeApi, saves + 1)
++          await ctx.expect.equal(
++            await ctx.waitUntil(
++              async () => requestOutcome(await ctx.lastRequestRecord(modeApi)) !== 'pending'
++            ),
++            true,
++            '设置保存完成'
++          )
++          await ctx.expect.equal(
++            requestOutcome(await ctx.lastRequestRecord(modeApi)),
++            'ok',
++            '设置真实保存成功'
++          )
++          await ctx.waitForRequestCountAtLeast(ERROR_BOOK_API, loads + 1)
++          await ctx.expect.equal(
++            await ctx.waitUntil(
++              async () => requestOutcome(await ctx.lastRequestRecord(ERROR_BOOK_API)) !== 'pending'
++            ),
++            true,
++            '新规则保存后的列表回读完成'
++          )
++          const refreshed = await ctx.response('/student/error_book?')
++          await ctx.expect.equal(refreshed?.code, 0, '切换开关后的列表响应成功')
++          await ctx.expect.equal(
++            reconcileCorrection({
++              question,
++              before: bookBefore.data,
++              after: refreshed.data,
++              submitted,
++              autoRemove: true
++            }).length,
++            0,
++            '切换开关后已移出的同一错题保持移出且数量不恢复'
++          )
++        }
++      } finally {
++        const setting = await ctx.observer.requestFromApp({
++          apiBase: ctx.config.apiBase,
++          method: 'PUT',
++          path: '/student/error_remove_mode',
++          body: { errorAutoRemove: autoRemove }
++        })
++        await ctx.expect.equal(setting?.statusCode, 200, '恢复原移出设置的 HTTP 成功')
++        await ctx.expect.equal(setting?.data?.code, 0, '恢复原移出设置的业务码成功')
++      }
++    }
+     ctx.log(
+       `订正记录 ${submitted?.doQuestionId} / 题目 ${question.questionId} 已对账；叶子分组 ${beforeCount} → ${afterCount}`
+     )
+diff --git a/scripts/e2e/selectors.mjs b/scripts/e2e/selectors.mjs
+index 2bb5b55..742816b 100644
+--- a/scripts/e2e/selectors.mjs
++++ b/scripts/e2e/selectors.mjs
+@@ -117,6 +117,10 @@ export const S = Object.freeze({
+     sheetCell: '.exercise-container__sheet-cell-text'
+   },
+   errorBook: {
++    setting: '.filter-bar__setting',
++    removeOption: '.error-remove-sheet__option',
++    removeConfirm: '.error-remove-sheet__btn--primary',
++    removeChecked: '.error-remove-sheet__radio.is-checked',
+     filterButton: '.filter-bar__btn',
+     filterPanel: '.filter-bar__panel',
+     filterOption: '.filter-bar__option',
+diff --git a/src/services/gen/types.ts b/src/services/gen/types.ts
+index 124001d..9693dc5 100644
+--- a/src/services/gen/types.ts
++++ b/src/services/gen/types.ts
+@@ -717,6 +717,7 @@ export type DoQuestionAiExplainQuestionIdDoQuestionIdUsingGetResponses = {
+ 
+ export type DoQuestionCorrectionDto = {
+   doQuestionId: number;
++  requestId?: string;
+   correctionResult: 'success' | 'error';
+   correctionAnswer: string;
+   correctionOutTimeFlag: 'yes' | 'no';
+diff --git a/src/services/learn.ts b/src/services/learn.ts
+index a4e6a2b..0418474 100644
+--- a/src/services/learn.ts
++++ b/src/services/learn.ts
+@@ -428,6 +428,8 @@ export async function fetchErrorBook(
+  * correctionUseTime 是 LocalTime 线格式 "HH:mm:ss"，与 gen 类型不符。
+  */
+ export interface CorrectionSubmitBody {
++  /** 同一次订正及失败重试沿用该标识，避免重复移出或旧请求影响新错题。 */
++  requestId: string
+   /** 做题记录 id（错题本题目里的 doQuestionId，Long 线格式为字符串） */
+   doQuestionId: string
+   /** 修正结果："success" | "error" */
+@@ -442,7 +444,7 @@ export interface CorrectionSubmitBody {
+ 
+ /**
+  * 提交一道错题的修正结果（错题本「重新作答」时调用）。需要登录态。
+- * 修正成功（success）后后端「待修正」数会减少。
++ * 修正成功后，后端按当时开关永久移出错题本或保留并标记已订正。
+  * silent：失败不弹 toast，由调用方 catch 兜底提示。
+  */
+ export async function submitCorrection(body: CorrectionSubmitBody): Promise<void> {
+diff --git a/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss b/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss
+index 1c0dbad..6f80598 100644
+--- a/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss
++++ b/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.scss
+@@ -69,6 +69,13 @@ $text-main: #323233;
+     color: $text-main;
+   }
+ 
++  &__hint {
++    display: block;
++    font-size: 24px;
++    line-height: 1.6;
++    color: #969799;
++  }
++
+   &__footer {
+     display: flex;
+     margin-top: 32px;
+diff --git a/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx b/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx
+index 3b8681f..ef21737 100644
+--- a/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx
++++ b/src/subpackages/learn/pages/detail/components/ErrorRemoveSettingSheet/index.tsx
+@@ -39,8 +39,11 @@ function ErrorRemoveSettingSheet({
+           <View className={`error-remove-sheet__radio ${draft ? 'is-checked' : ''}`}>
+             {draft && <Icon name="check" className="error-remove-sheet__radio-icon" color="#fff" />}
+           </View>
+-          <Text className="error-remove-sheet__option-text">订正正确自动移除错题</Text>
++          <Text className="error-remove-sheet__option-text">订正正确后自动移出错题本</Text>
+         </View>
++        <Text className="error-remove-sheet__hint">
++          仅影响之后的订正。已移出的题不会因关闭此选项恢复，再次做错会重新加入。
++        </Text>
+         <View className="error-remove-sheet__footer">
+           <View className="error-remove-sheet__btn" onClick={onCancel}>
+             <Text className="error-remove-sheet__btn-text">取消</Text>
+diff --git a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss
+index 8335f11..3bf44f0 100644
+--- a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss
++++ b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.scss
+@@ -567,3 +567,22 @@ $red: #ee0a24;
+     }
+   }
+ }
++
++.exercise-container__correction-notice {
++  position: fixed;
++  right: 24px;
++  bottom: calc(130px + env(safe-area-inset-bottom));
++  left: 24px;
++  z-index: 20;
++  padding: 16px 24px;
++  font-size: 26px;
++  line-height: 1.5;
++  color: #576b95;
++  background: #edf4ff;
++  border-radius: 12px;
++
++  &.is-error {
++    color: #b54708;
++    background: #fff4e5;
++  }
++}
+diff --git a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
+index 6dd758b..f90baac 100644
+--- a/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
++++ b/src/subpackages/learn/pages/exercise/components/ExerciseContainer/index.tsx
+@@ -11,6 +11,7 @@ import { buildQuestionResults } from '@/utils/exerciseResult'
+ import { buildExerciseReportSnapshot } from '@/utils/exerciseReport'
+ import { saveExerciseReportSnapshot } from '@/utils/exerciseReportStorage'
+ import { resolveQuestionClassify } from '@/utils/questionClassify'
++import type { CorrectionSaveState } from '@/utils/correctionSaver'
+ import {
+   getExerciseSubmitBlockReason,
+   isModuleGroupEnd,
+@@ -111,6 +112,8 @@ interface ExerciseContainerProps {
+   onComplete?: () => void
+   /** 报告页标题，来自练习入口的课程/章节/练习类型名称 */
+   reportTitle?: string
++  correctionSaveState?: CorrectionSaveState
++  onRetryCorrections?: () => void
+ }
+ 
+ /** 秒数 → LocalTime 线格式 "HH:mm:ss"（错题订正提交也复用，故导出） */
+@@ -145,7 +148,9 @@ export default function ExerciseContainer({
+   onQuestionChecked,
+   onFinish,
+   onComplete,
+-  reportTitle
++  reportTitle,
++  correctionSaveState,
++  onRetryCorrections
+ }: ExerciseContainerProps) {
+   /** 是否已交卷（交卷后进入逐题回顾） */
+   const [submitted, setSubmitted] = useState(false)
+@@ -193,6 +198,7 @@ export default function ExerciseContainer({
+   const lastAdvanceAtRef = useRef(0)
+   const submittedRef = useRef(false)
+   const savingResultRef = useRef(false)
++  const checkingFinishRef = useRef(false)
+   const reportAfterSaveRef = useRef<(() => void) | null>(null)
+   /** 全错学习提示在同一次模块练习中只展示一次。 */
+   const allWrongPromptedRef = useRef(false)
+@@ -309,7 +315,7 @@ export default function ExerciseContainer({
+    */
+   const handleSelect = useCallback(
+     (key: string) => {
+-      if (submitted || savingResult || waitingForNextGroup) return
++      if (submitted || savingResult || waitingForNextGroup || checkingFinishRef.current) return
+       const firstAnswer = !answers[currentIndex]?.selected
+       setAnswers((prev) => ({
+         ...prev,
+@@ -458,7 +464,7 @@ export default function ExerciseContainer({
+       // waitingForNextGroup 仍可能为 true；仅普通手动交卷需要受等待态保护。
+       if (
+         getExerciseSubmitBlockReason({
+-          savingResult: savingResultRef.current,
++          savingResult: savingResultRef.current || checkingFinishRef.current,
+           waitingForNextGroup,
+           skipConfirm
+         })
+@@ -470,7 +476,13 @@ export default function ExerciseContainer({
+ 
+       // 交卷前置钩子（模块练习断开 SSE 取题流）
+       if (onFinish) {
+-        const proceed = await onFinish()
++        checkingFinishRef.current = true
++        let proceed: boolean
++        try {
++          proceed = await onFinish()
++        } finally {
++          checkingFinishRef.current = false
++        }
+         if (!proceed) return
+       }
+ 
+@@ -777,7 +789,7 @@ export default function ExerciseContainer({
+   /** 答题卡：点题号跳题（未交卷时先累计当前题用时） */
+   const handleJumpTo = useCallback(
+     (index: number) => {
+-      if (waitingForNextGroup) return
++      if (waitingForNextGroup || checkingFinishRef.current) return
+       if (index === currentIndex) {
+         setShowCard(false)
+         return
+@@ -798,6 +810,7 @@ export default function ExerciseContainer({
+ 
+   const handleTouchEnd: CommonEventFunction = useCallback(
+     (event) => {
++      if (checkingFinishRef.current) return
+       const start = touchStartRef.current
+       touchStartRef.current = null
+       const touch = (event as ITouchEvent).changedTouches?.[0]
+@@ -985,6 +998,18 @@ export default function ExerciseContainer({
+         </View>
+       )}
+ 
++      {correctionSaveState &&
++        (correctionSaveState.pending > 0 || correctionSaveState.failed > 0) && (
++          <View
++            className={`exercise-container__correction-notice${correctionSaveState.failed > 0 ? ' is-error' : ''}`}
++            onClick={correctionSaveState.failed > 0 ? onRetryCorrections : undefined}
++          >
++            <Text>
++              {correctionSaveState.failed > 0 ? '订正结果未保存，点击重试' : '正在保存订正…'}
++            </Text>
++          </View>
++        )}
++
+       {/* 答题卡底部弹层 */}
+       {!immediateFeedback && showCard && (
+         <View className="exercise-container__sheet-root">
+diff --git a/src/subpackages/learn/pages/exercise/index.tsx b/src/subpackages/learn/pages/exercise/index.tsx
+index c33b5e0..447bb16 100644
+--- a/src/subpackages/learn/pages/exercise/index.tsx
++++ b/src/subpackages/learn/pages/exercise/index.tsx
+@@ -16,6 +16,7 @@ import {
+   type ExerciseQuestionItem
+ } from '@/services/learn'
+ import { getUserProfile } from '@/services/user'
++import { createCorrectionSaver, type CorrectionSaveState } from '@/utils/correctionSaver'
+ import {
+   exerciseListStorageKey,
+   parseExerciseList,
+@@ -92,6 +93,14 @@ export default function ExercisePage() {
+   const doQuestionIdMapRef = useRef<Record<string, string>>({})
+   /** type=list：写入方带上的 courseCode（/question/list 的 VO 不含课程字段） */
+   const [listCourseCode, setListCourseCode] = useState('')
++  const [correctionSaveState, setCorrectionSaveState] = useState<CorrectionSaveState>({
++    pending: 0,
++    failed: 0
++  })
++  const [correctionSaver] = useState(() =>
++    createCorrectionSaver(submitCorrection, setCorrectionSaveState)
++  )
++  const correctionMappingError = useRef(false)
+ 
+   useDidHide(() => {
+     // 离开页面（含跳报告页）时断开 SSE
+@@ -250,7 +259,7 @@ export default function ExercisePage() {
+ 
+   /**
+    * 错题订正（type=list&source=error）：每题首次判定后按 doQuestionId 映射
+-   * 追加提交 /do_question_correction，驱动「订正正确自动移除」；失败静默 warn 不阻断答题
++   * 订正即时保存；同次重试沿用 requestId，失败可见并阻止完成练习。
+    */
+   const handleErrorQuestionChecked = useCallback(
+     (
+@@ -262,18 +271,36 @@ export default function ExercisePage() {
+       const doQuestionId = question.questionId
+         ? doQuestionIdMapRef.current[question.questionId]
+         : undefined
+-      if (!doQuestionId) return
+-      submitCorrection({
++      if (!doQuestionId) {
++        correctionMappingError.current = true
++        Taro.showToast({ title: '原错题记录缺失，请返回后重试', icon: 'none' })
++        return
++      }
++      void correctionSaver.save(doQuestionId, {
++        requestId: `correction-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`,
+         doQuestionId,
+         correctionResult: result,
+         correctionAnswer: answer,
+         correctionOutTimeFlag: 'no',
+         correctionUseTime: formatUseTime(useSeconds)
+-      }).catch((error) => console.warn('提交错题订正失败', error))
++      })
+     },
+-    []
++    [correctionSaver]
+   )
+ 
++  const handleCorrectionFinish = useCallback(async () => {
++    const saved = await correctionSaver.flush()
++    if (!saved || correctionMappingError.current) {
++      Taro.showToast({ title: '订正尚未保存，请重试后完成练习', icon: 'none' })
++      return false
++    }
++    return true
++  }, [correctionSaver])
++
++  const retryCorrections = useCallback(() => {
++    void correctionSaver.retryFailed()
++  }, [correctionSaver])
++
+   if (state === 'loading') {
+     return (
+       <View className="exercise-page exercise-page--tip">
+@@ -334,7 +361,9 @@ export default function ExercisePage() {
+             ? handleErrorQuestionChecked
+             : undefined
+       }
+-      onFinish={isModule ? handleModuleFinish : undefined}
++      onFinish={isModule ? handleModuleFinish : isErrorList ? handleCorrectionFinish : undefined}
++      correctionSaveState={isErrorList ? correctionSaveState : undefined}
++      onRetryCorrections={isErrorList ? retryCorrections : undefined}
+     />
+   )
+ }
+diff --git a/tests/scripts/e2e/correction.test.ts b/tests/scripts/e2e/correction.test.ts
+index aab1c41..d91becc 100644
+--- a/tests/scripts/e2e/correction.test.ts
++++ b/tests/scripts/e2e/correction.test.ts
+@@ -73,4 +73,14 @@ describe('reconcileCorrection 同题订正对账', () => {
+       '无法确认错题自动移除设置'
+     )
+   })
++  it('移出后当前错题数量也必须减少，不能保留历史累计数冒充当前数', () => {
++    const value = {
++      ...input(),
++      before: { questions: [target, other], totalErrorCount: 2 },
++      after: { questions: [other], totalErrorCount: 2 }
++    }
++    expect(reconcileCorrection(value)).toContain('移出后的当前错题数未同步减少')
++    value.after.totalErrorCount = 1
++    expect(reconcileCorrection(value)).toEqual([])
++  })
+ })

@@ -1,0 +1,23 @@
+$ node scripts/e2e/run.mjs -- --only=04 --strict
+[E2E] 截图目录：/Users/yang/Desktop/Projects/emab/study-dev/test-evidence/BF-057/20261024/e2e
+[E2E] 启动微信开发者工具｜CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli｜项目=/Users/yang/Desktop/Projects/emab/weapp-dist｜场景=1 个
+[E2E] 生命周期日志：/Users/yang/Desktop/Projects/emab/study-dev/test-evidence/BF-057/20261024/e2e/lifecycle.jsonl
+[E2E] 微信开发者工具已连接
+[E2E] 自动化页面就绪：SDK/服务层路由一致且 eh 已持续注册 1024ms（5 次观测、1058ms）
+[E2E] 已在小程序上下文内安装观测项：modal、dialog、nav、request、chunk、error
+  [1] 校准预检：逐条量 harness 的底层契约
+[E2E] ✓ 校准[nav] reLaunch pages/index/index → subpackages/user/pages/login/index
+[E2E] ✗ 校准[query] 检查器自身抛错：查询 .login__input 超时 30000ms（连接可能已卡死）
+[E2E] ✓ 校准[screenshot] 截图 1198765 字节
+[E2E] ✓ 校准[timer] 快组 目标 10ms×30：中位 12／p95 13／最大 13｜慢组 目标 100ms×5：中位 104／p95 105／最大 105｜阈值未登记（E2E_TIMER_P95_MS），本契约只落读数不判定
+[E2E] ✓ 校准[observe] 哨兵调用经 modal 入口落记录，注入在跑
+[E2E] ✓ 校准[mock] 一次性 mock 劫持并回包（200/code=0）；SSE 推流 20 字节、按 close 收场并落 chunks
+[E2E] ✓ 校准[libversion] 实际基础库 3.17.3，与 产物目录 project.config.json 声明一致
+[E2E] ✗ 校准预检：通过 6、降级 0、失败 1｜IDE 2.01.2510290｜微信 8.0.5｜基础库 3.17.3
+[E2E] 校准记录：/Users/yang/Desktop/Projects/emab/study-dev/test-evidence/BF-057/20261024/e2e/calibration.json
+[E2E] ✗ 校准预检未过：断言的根基已不可信，先按上面的失败项修环境/适配，再跑场景
+[E2E] 执行失败：校准预检未过
+    at calibrateSession (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/run.mjs:572:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (file:///Users/yang/Desktop/Projects/emab/weapp/scripts/e2e/run.mjs:584:5)
+[ELIFECYCLE] Command failed with exit code 1.

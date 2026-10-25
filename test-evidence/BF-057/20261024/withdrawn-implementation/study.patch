@@ -1,0 +1,377 @@
+diff --git a/sql/reconciliation/target-schema.json b/sql/reconciliation/target-schema.json
+index 35bde21..65133cc 100644
+--- a/sql/reconciliation/target-schema.json
++++ b/sql/reconciliation/target-schema.json
+@@ -66,10 +66,12 @@
+         "create_by": "`create_by` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '创建人'",
+         "create_time": "`create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间（由数据库控制）'",
+         "update_by": "`update_by` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '更新人'",
+-        "update_time": "`update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间(由数据库控制)'"
++        "update_time": "`update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间(由数据库控制)'",
++        "request_id": "`request_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL COMMENT '订正重试标识'"
+       },
+       "indices": [
+-        "PRIMARY KEY (`correction_id`) USING BTREE"
++        "PRIMARY KEY (`correction_id`) USING BTREE",
++        "UNIQUE KEY `uk_correction_request` (`request_id`)"
+       ],
+       "suffix": "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='做题修正信息'"
+     },
+@@ -278,6 +280,20 @@
+       ],
+       "suffix": "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='学员错题本AI复盘当前结果表'"
+     },
++    "student_error_book_entry": {
++      "columns": {
++        "student_id": "`student_id` bigint NOT NULL",
++        "course_code": "`course_code` varchar(64) NOT NULL",
++        "question_id": "`question_id` varchar(255) NOT NULL",
++        "do_question_id": "`do_question_id` bigint NOT NULL",
++        "last_error_time": "`last_error_time` datetime(6) NOT NULL"
++      },
++      "indices": [
++        "PRIMARY KEY (`student_id`,`course_code`,`question_id`)",
++        "UNIQUE KEY `uk_error_book_record` (`do_question_id`)"
++      ],
++      "suffix": "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='个人错题本当前成员'"
++    },
+     "student_info": {
+       "columns": {
+         "student_id": "`student_id` bigint NOT NULL AUTO_INCREMENT COMMENT '学员id'",
+diff --git a/sql/reconciliation/target-schema.sql b/sql/reconciliation/target-schema.sql
+index 2c59412..ec8fd7b 100644
+--- a/sql/reconciliation/target-schema.sql
++++ b/sql/reconciliation/target-schema.sql
+@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS `do_question_correction_info` (
+   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间（由数据库控制）',
+   `update_by` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '更新人',
+   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间(由数据库控制)',
++  `request_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL COMMENT '订正重试标识',
++  UNIQUE KEY `uk_correction_request` (`request_id`),
+   PRIMARY KEY (`correction_id`) USING BTREE
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='做题修正信息';
+ 
+@@ -559,3 +561,13 @@ CREATE TABLE IF NOT EXISTS `video_upload_task_info` (
+   `exclusive_binding` tinyint(1) NOT NULL DEFAULT '1' COMMENT '是否拒绝知识点已有其他视频关联',
+   PRIMARY KEY (`task_id`)
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='视频上传任务信息';
++
++CREATE TABLE IF NOT EXISTS `student_error_book_entry` (
++  `student_id` bigint NOT NULL,
++  `course_code` varchar(64) NOT NULL,
++  `question_id` varchar(255) NOT NULL,
++  `do_question_id` bigint NOT NULL,
++  `last_error_time` datetime(6) NOT NULL,
++  PRIMARY KEY (`student_id`,`course_code`,`question_id`),
++  UNIQUE KEY `uk_error_book_record` (`do_question_id`)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='个人错题本当前成员';
+diff --git a/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java b/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java
+index 7094b24..4df170e 100644
+--- a/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java
++++ b/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/dto/DoQuestionCorrectionDto.java
+@@ -4,6 +4,7 @@ import com.zongdiao.api.common.enums.YesOrNoEnum;
+ import com.zongdiao.api.study.doquestion.enums.QuestionResultEnum;
+ import jakarta.validation.constraints.NotBlank;
+ import jakarta.validation.constraints.NotNull;
++import jakarta.validation.constraints.Pattern;
+ import lombok.Getter;
+ import lombok.Setter;
+ 
+@@ -25,6 +26,10 @@ public class DoQuestionCorrectionDto {
+ 	@NotNull(message = "做题id不能为空")
+ 	private Long doQuestionId;
+ 
++	/** weapp-v1 必填；同一次订正及其重试必须使用相同标识。 */
++	@Pattern(regexp = "[A-Za-z0-9_-]{1,64}", message = "订正请求标识格式错误")
++	private String requestId;
++
+ 	/**
+ 	 * 修正结果
+ 	 */
+diff --git a/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java b/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java
+index 733a009..cb1f2e8 100644
+--- a/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java
++++ b/study-system-api/src/main/java/com/zongdiao/api/study/doquestion/entity/DoQuestionCorrectionInfo.java
+@@ -30,6 +30,9 @@ public class DoQuestionCorrectionInfo extends BaseEntity {
+ 	 */
+ 	private Long doQuestionId;
+ 
++	/** 本次订正请求标识；重试沿用，旧客户端允许为空。 */
++	private String requestId;
++
+ 	/**
+ 	 * 修正结果
+ 	 */
+diff --git a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java
+index e4f2177..b497794 100644
+--- a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java
++++ b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/controller/DoQuestionCorrectionInfoController.java
+@@ -3,12 +3,14 @@ package com.zongdiao.biz.study.doquestion.controller;
+ import com.zongdiao.api.common.util.R;
+ import com.zongdiao.api.study.doquestion.dto.DoQuestionCorrectionDto;
+ import com.zongdiao.biz.study.doquestion.service.DoQuestionCorrectionInfoServiceImpl;
++import com.zongdiao.biz.common.web.ClientContract;
+ import lombok.RequiredArgsConstructor;
+ import org.springframework.validation.annotation.Validated;
+ import org.springframework.web.bind.annotation.PostMapping;
+ import org.springframework.web.bind.annotation.RequestBody;
+ import org.springframework.web.bind.annotation.RequestMapping;
+ import org.springframework.web.bind.annotation.RestController;
++import org.springframework.web.bind.annotation.RequestHeader;
+ 
+ /**
+  * 做题修正信息管理
+@@ -29,8 +31,9 @@ public class DoQuestionCorrectionInfoController {
+ 	 * @return 响应信息主体
+ 	 */
+ 	@PostMapping
+-	public R<?> saveDoQuestionCorrectionInfo(@RequestBody @Validated DoQuestionCorrectionDto dto) {
+-		doQuestionCorrectionInfoService.saveDoQuestionCorrectionInfo(dto);
++	public R<?> saveDoQuestionCorrectionInfo(@RequestBody @Validated DoQuestionCorrectionDto dto,
++		@RequestHeader(value = ClientContract.HEADER, required = false) String contract) {
++		doQuestionCorrectionInfoService.saveDoQuestionCorrectionInfo(dto, ClientContract.fromHeader(contract).usesRecentStatistics());
+ 		return R.ok();
+ 	}
+ 
+diff --git a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java
+index b2773a2..58c2d9c 100644
+--- a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java
++++ b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/mapper/DoQuestionInfoMapper.java
+@@ -22,6 +22,10 @@ import java.util.List;
+  */
+ public interface DoQuestionInfoMapper extends BaseMapper<DoQuestionInfo> {
+ 
++	/** 仅返回个人错题本中的当前成员，不从历史记录重建。 */
++	List<StudentErrorQuestionVo> getCurrentErrorBookQuestions(@Param("studentId") Long studentId,
++		@Param("query") StudentErrorQuestionDto query);
++
+ 	/**
+ 	 * 获取学员最后一次做题日期
+ 	 * @param studentId 学员id
+diff --git a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java
+index 07516fe..0dea3f3 100644
+--- a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java
++++ b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionCorrectionInfoServiceImpl.java
+@@ -5,11 +5,17 @@ import com.baomidou.mybatisplus.spring.service.IService;
+ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+ import com.zongdiao.api.study.doquestion.dto.DoQuestionCorrectionDto;
+ import com.zongdiao.api.study.doquestion.entity.DoQuestionCorrectionInfo;
++import com.zongdiao.api.study.doquestion.entity.DoQuestionInfo;
++import com.zongdiao.api.common.util.AssertUtil;
++import com.zongdiao.api.common.util.SecurityUtil;
+ import com.zongdiao.api.study.doquestion.enums.QuestionResultEnum;
+ import com.zongdiao.api.study.doquestion.mapstruct.DoQuestionCorrectionMapstruct;
+ import com.zongdiao.biz.study.doquestion.mapper.DoQuestionCorrectionInfoMapper;
++import com.zongdiao.biz.study.doquestion.mapper.DoQuestionInfoMapper;
+ import lombok.RequiredArgsConstructor;
+ import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++import java.util.Objects;
+ 
+ import java.util.List;
+ import java.util.Map;
+@@ -29,6 +35,10 @@ public class DoQuestionCorrectionInfoServiceImpl
+ 
+ 	private final DoQuestionCorrectionMapstruct doQuestionCorrectionMapstruct;
+ 
++	private final DoQuestionInfoMapper doQuestionInfoMapper;
++
++	private final StudentErrorBookService studentErrorBookService;
++
+ 	/**
+ 	 * 获取做题修正map
+ 	 * @param doQuestionIds 做题id列表
+@@ -66,4 +76,35 @@ public class DoQuestionCorrectionInfoServiceImpl
+ 		save(doQuestionCorrectionMapstruct.toEntity(dto));
+ 	}
+ 
++	/** 生产兼容分支不变；小程序订正成功时执行一次持久移出。 */
++	@Transactional(rollbackFor = Exception.class)
++	public void saveDoQuestionCorrectionInfo(DoQuestionCorrectionDto dto, boolean weapp) {
++		if (!weapp) {
++			saveDoQuestionCorrectionInfo(dto);
++			return;
++		}
++		AssertUtil.isBlank(dto.getRequestId(), "缺少订正请求标识，请更新客户端后重试");
++		Long studentId = SecurityUtil.getStudentUser().getStudentId();
++		boolean autoRemove = studentErrorBookService.lockStudent(studentId);
++		DoQuestionInfo original = doQuestionInfoMapper.selectById(dto.getDoQuestionId());
++		AssertUtil.isTrue(original == null || !Objects.equals(original.getStudentId(), studentId)
++			|| original.getDoQuestionResult() != QuestionResultEnum.ERROR, "原错题记录不可用");
++		DoQuestionCorrectionInfo existing = getOne(Wrappers.<DoQuestionCorrectionInfo>lambdaQuery()
++			.eq(DoQuestionCorrectionInfo::getRequestId, dto.getRequestId()));
++		if (existing != null) {
++			AssertUtil.isTrue(!Objects.equals(existing.getDoQuestionId(), dto.getDoQuestionId())
++				|| existing.getCorrectionResult() != dto.getCorrectionResult()
++				|| !Objects.equals(existing.getCorrectionAnswer(), dto.getCorrectionAnswer())
++				|| existing.getCorrectionOutTimeFlag() != dto.getCorrectionOutTimeFlag()
++				|| !Objects.equals(existing.getCorrectionUseTime(), dto.getCorrectionUseTime()),
++				"订正请求标识已用于其他作答");
++			return;
++		}
++		AssertUtil.isTrue(!save(doQuestionCorrectionMapstruct.toEntity(dto)), "订正保存失败，请重试");
++		if (autoRemove && dto.getCorrectionResult() == QuestionResultEnum.SUCCESS) {
++			// 仅删除对应的当前错题；迟到的旧请求不能删掉再次做错后的新记录。
++			studentErrorBookService.removeCorrectedQuestion(original);
++		}
++	}
++
+ }
+diff --git a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java
+index 15633c2..d58ab2f 100644
+--- a/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java
++++ b/study-system-biz/src/main/java/com/zongdiao/biz/study/doquestion/service/DoQuestionInfoServiceImpl.java
+@@ -56,6 +56,8 @@ public class DoQuestionInfoServiceImpl extends ServiceImpl<DoQuestionInfoMapper,
+ 
+ 	private final MilvusService milvusService;
+ 
++	private final StudentErrorBookService studentErrorBookService;
++
+ 	/**
+ 	 * 做题 AI 讲解
+ 	 * @param questionId 题目id
+@@ -222,6 +224,10 @@ public class DoQuestionInfoServiceImpl extends ServiceImpl<DoQuestionInfoMapper,
+ 		return baseMapper.getStudentErrorQuestionInfos(studentId, dto);
+ 	}
+ 
++	public List<StudentErrorQuestionVo> getCurrentErrorBookQuestions(Long studentId, StudentErrorQuestionDto dto) {
++		return baseMapper.getCurrentErrorBookQuestions(studentId, dto);
++	}
++
+ 	/**
+ 	 * 获取学员总错题数（含已订正成功）
+ 	 * @param studentId 学员id
+@@ -284,9 +290,11 @@ public class DoQuestionInfoServiceImpl extends ServiceImpl<DoQuestionInfoMapper,
+ 	@Transactional(rollbackFor = Exception.class)
+ 	public Long saveDoQuestionInfo(DoQuestionDto dto) {
+ 		Long studentId = SecurityUtil.getStudentUser().getStudentId();
++		studentErrorBookService.lockStudent(studentId);
+ 		DoQuestionInfo doQuestionInfo = doQuestionMapstruct.toEntity(dto);
+ 		doQuestionInfo.setStudentId(studentId);
+ 		save(doQuestionInfo);
++		studentErrorBookService.recordQuestion(doQuestionInfo);
+ 		Long doQuestionInfoId = doQuestionInfo.getDoQuestionId();
+ 		doQuestionKnowledgePointService.saveDoQuestionKnowledgePoints(doQuestionInfoId,
+ 			dto.getKnowledgePointIds());
+diff --git a/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java b/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java
+index 2f1609c..3dc802c 100644
+--- a/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java
++++ b/study-system-biz/src/main/java/com/zongdiao/biz/study/student/service/StudentInfoServiceImpl.java
+@@ -727,7 +727,7 @@ public class StudentInfoServiceImpl extends ServiceImpl<StudentInfoMapper, Stude
+ 		// 获取学员错题信息
+ 		Long studentId = SecurityUtil.getStudentUser().getStudentId();
+ 		List<StudentErrorQuestionVo> errorQuestionInfos = doQuestionInfoService
+-			.getStudentErrorQuestionInfos(studentId, dto);
++			.getCurrentErrorBookQuestions(studentId, dto);
+ 
+ 		// 没有错题需要修订
+ 		List<Long> doQuestionIds = errorQuestionInfos.stream()
+@@ -736,11 +736,6 @@ public class StudentInfoServiceImpl extends ServiceImpl<StudentInfoMapper, Stude
+ 			return empty;
+ 		}
+ 
+-		// 错题自动移除设置（null 视为默认自动移除）
+-		StudentInfo studentInfo = getById(studentId);
+-		boolean errorAutoRemove = ObjectUtil.isNull(studentInfo.getErrorAutoRemove()) ||
+-			studentInfo.getErrorAutoRemove();
+-
+ 		// 获取做题修正map并标记是否已订正正确
+ 		Map<Long, List<QuestionResultEnum>> correctionMap = doQuestionCorrectionInfoService
+ 			.getDoQuestionCorrectionMap(doQuestionIds);
+@@ -749,17 +744,8 @@ public class StudentInfoServiceImpl extends ServiceImpl<StudentInfoMapper, Stude
+ 			item.setCorrected(CollUtil.isNotEmpty(questionResults) &&
+ 				CollUtil.contains(questionResults, QuestionResultEnum.SUCCESS));
+ 		});
+-		if (errorAutoRemove) {
+-			// 自动移除：当前题目没有修正信息 or 修正信息中没有修正成功的 视为错题
+-			errorQuestionInfos.forEach(item -> {
+-				if (! Boolean.TRUE.equals(item.getCorrected())) {
+-					filterQuestions.add(item);
+-				}
+-			});
+-		} else {
+-			// 不移除：全部返回，由 corrected 标记供前端展示「已订正」
+-			filterQuestions.addAll(errorQuestionInfos);
+-		}
++		// 成员关系已在订正事务中永久移出；切换开关不影响当前成员。
++		filterQuestions.addAll(errorQuestionInfos);
+ 
+ 		// 获取题目知识点map、做题信息map
+ 		Map<Long, List<String>> knowledgePointMap = doQuestionKnowledgePointService
+@@ -797,14 +783,14 @@ public class StudentInfoServiceImpl extends ServiceImpl<StudentInfoMapper, Stude
+ 
+ 		});
+ 
+-		// 按最新错题去重后的题目计数，重复订正不重复累加；移除开关只控制列表展示。
++		// 当前在本题数，移出后同步减少；历史答题统计仍使用 do_question_info。
+ 		int errorCount = errorQuestionInfos.size();
+ 		int notCorrectionCount = Convert.toInt(errorQuestionInfos.stream()
+ 			.filter(item -> !Boolean.TRUE.equals(item.getCorrected())).count());
+ 
+ 		//  今日新增错题数
+-		int todayNewErrorCount = Convert.toInt(doQuestionInfoService
+-			.getStudentTodayNewErrorCount(studentId, dto.getCourseCode()), DigitalConstant.Int.ZERO);
++		int todayNewErrorCount = (int) errorQuestionInfos.stream()
++			.filter(item -> LocalDate.now().equals(item.getCreateTime())).count();
+ 
+ 		return new StudentErrorQuestionBookVo(errorCount, notCorrectionCount, todayNewErrorCount, filterQuestions);
+ 	}
+@@ -1164,9 +1150,9 @@ public class StudentInfoServiceImpl extends ServiceImpl<StudentInfoMapper, Stude
+ 	 * @param dto 学员错题自动移除设置dto
+ 	 */
+ 	public void setStudentErrorAutoRemove(StudentErrorAutoRemoveSetDto dto) {
+-		StudentInfo studentInfo = getById(SecurityUtil.getStudentUser().getStudentId());
+-		studentInfo.setErrorAutoRemove(dto.getErrorAutoRemove());
+-		updateById(studentInfo);
++		update(Wrappers.<StudentInfo>lambdaUpdate()
++			.eq(StudentInfo::getStudentId, SecurityUtil.getStudentUser().getStudentId())
++			.set(StudentInfo::getErrorAutoRemove, dto.getErrorAutoRemove()));
+ 	}
+ 
+ 	/**
+diff --git a/study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml b/study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml
+index 735bfd6..664da22 100644
+--- a/study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml
++++ b/study-system-biz/src/main/resources/mapper/study/DoQuestionInfoMapper.xml
+@@ -168,6 +168,29 @@
+ 		</choose>
+ 	</select>
+ 
++	<select id="getCurrentErrorBookQuestions" resultType="com.zongdiao.api.study.doquestion.vo.StudentErrorQuestionVo">
++		select q.do_question_id, q.question_id, q.question_classify, q.question_type,
++		q.question_difficulty, q.question_content, q.question_options as questionOptionsStr,
++		q.question_answer, q.question_analysis, date(q.create_time) as create_time
++		from do_question_info q inner join student_error_book_entry b
++		on b.do_question_id = q.do_question_id and b.student_id = q.student_id
++		and b.course_code = q.course_code and b.question_id = q.question_id
++		<include refid="studentErrorQuestionWhere"/>
++		<if test="query.knowledgePointIds != null and query.knowledgePointIds.size() > 0">
++			and exists (select 1 from do_question_knowledge_point k
++			where k.do_question_id = q.do_question_id and k.knowledge_point_id in
++			<foreach collection="query.knowledgePointIds" item="knowledgePointId" open="(" separator="," close=")">
++				#{knowledgePointId}
++			</foreach>)
++		</if>
++		<if test="query.startDate != null">and q.create_time &gt;= #{query.startDate}</if>
++		<if test="query.endDate != null">and q.create_time &lt; date_add(#{query.endDate}, interval 1 day)</if>
++		<choose>
++			<when test="query.sortOrder != null and query.sortOrder == 'asc'">order by q.create_time asc, q.do_question_id asc</when>
++			<otherwise>order by q.create_time desc, q.do_question_id desc</otherwise>
++		</choose>
++	</select>
++
+ 	<select id="getStudentErrorQuestionCount" resultType="java.lang.Long">
+ 		select count(*) from (<include refid="studentErrorQuestionRanked"/>) q
+ 		<include refid="studentErrorQuestionLatestWhere"/>
+diff --git a/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java b/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java
+index 64ba119..6a39cc9 100644
+--- a/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java
++++ b/study-system-biz/src/test/java/com/zongdiao/biz/it/report/ReportItApplication.java
+@@ -66,6 +66,7 @@ import org.springframework.context.annotation.Import;
+ @Import({
+ 	// 被测写入链：逐题提交 → 提交本次报告
+ 	DoQuestionInfoServiceImpl.class,
++	com.zongdiao.biz.study.doquestion.service.StudentErrorBookService.class,
+ 	DoQuestionKnowledgePointServiceImpl.class,
+ 	DoQuestionResultServiceImpl.class,
+ 	DoQuestionResultKnowledgePointServiceImpl.class,

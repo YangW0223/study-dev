@@ -1,0 +1,14 @@
+{"seq":1,"at":"2026-10-24T13:54:44.878Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":2,"at":"2026-10-24T13:54:44.884Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":3,"at":"2026-10-24T13:54:56.162Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"connected","session":"session-1"}
+{"seq":4,"at":"2026-10-24T13:54:56.196Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"app-readiness"}
+{"seq":5,"at":"2026-10-24T13:54:56.450Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"app-readiness"}
+{"seq":6,"at":"2026-10-24T13:54:56.707Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"app-readiness"}
+{"seq":7,"at":"2026-10-24T13:54:56.962Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"app-readiness"}
+{"seq":8,"at":"2026-10-24T13:54:57.220Z","stage":"launch","scenario":"bootstrap","phase":"auth","event":"app-readiness"}
+{"seq":9,"at":"2026-10-24T13:54:57.257Z","stage":"calibration","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":10,"at":"2026-10-24T13:55:32.397Z","stage":"finish","scenario":"bootstrap","phase":"auth","event":"context"}
+{"seq":11,"at":"2026-10-24T13:55:32.398Z","stage":"finish","scenario":"bootstrap","phase":"auth","event":"local-disconnect","session":"session-1"}
+{"seq":12,"at":"2026-10-24T13:55:32.398Z","stage":"finish","scenario":"bootstrap","phase":"auth","event":"cli-close-request","session":"session-1"}
+{"seq":13,"at":"2026-10-24T13:55:32.566Z","stage":"finish","scenario":"bootstrap","phase":"auth","event":"cli-close-result","session":"session-1","outcome":"success"}
+{"seq":14,"at":"2026-10-24T13:55:32.576Z","stage":"finish","scenario":"bootstrap","phase":"auth","event":"transport-close","session":"session-1","code":1000,"expected":true,"initiator":"local-disconnect"}
