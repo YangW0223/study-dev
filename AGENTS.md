@@ -40,7 +40,7 @@
 
 1. 重启后端，保证 `http://localhost:2097/v3/api-docs` 可访问。
 2. 在 `weapp/` 执行 `pnpm gen:api`：它会先直连后端 `/v3/api-docs` 拉取最新文档并覆盖本地 `api-docs.json` 快照（后端不在线时才回退用旧快照），无需手动导出；随后根据变更的接口调整受影响的页面/调用处，改完跑 `pnpm lint` / `pnpm typecheck` 验证。
-3. 检查 `back/`（管理后台）是否用到该接口（搜 `back/src/api/` 及页面引用）：back 的接口层是手写 axios，不会自动生成，**需要手动调整** `back/src/api/` 的接口定义和受影响的页面，改完跑 `npm run check` 验证。
+3. 检查 `back/`（管理后台）是否用到该接口（搜 `back/src/api/` 及页面引用）：back 的接口层是手写 axios，不会自动生成，**需要手动调整** `back/src/api/` 的接口定义和受影响的页面，改完跑 `pnpm run check` 验证。
 4. 若某端本次确实不涉及（如纯 C 端新接口 back 不用），在完成备注中说明原因，不要静默跳过。
 
 ### study 前端学习笔记维护规则
@@ -65,7 +65,7 @@
 2. **先跑受影响端的自动化检查**
    - `weapp/`：涉及纯逻辑、接口映射、状态计算时必须同步测试；至少执行 `pnpm test`、`pnpm lint`、`pnpm typecheck`。涉及打包配置或发布产物时再执行 `pnpm build:weapp`；构建被本机工具链/系统依赖阻断时，要记录完整错误和环境，不把构建失败伪装成测试通过。
    - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案见本目录《三端自动化测试实施方案.md》，以当前脚本、测试源码和接口实现为准。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
-   - `back/`：接口或页面有影响时执行 `npm run check`，涉及构建链路时补充 `npm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
+   - `back/`：接口或页面有影响时执行 `pnpm run check`，涉及构建链路时补充 `pnpm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
    - 自动化检查只证明代码和接口的某一层没有明显问题，不能替代微信开发者工具中的真实页面回归。
 
 3. **接口冒烟和页面回归**
@@ -132,7 +132,7 @@ Bugfix
 
 - 各子项目是独立 git 仓库（`back/`、`weapp/`、`study/` 各自有 `.git`），提交、分支操作要进入对应目录，不要在根目录执行 git 操作。
 - 各项目包管理器不同，不要混用：
-  - `back/`：npm（`package-lock.json`，Node >= 18）
+  - `back/`：pnpm（`pnpm-lock.yaml`，版本由 `back/package.json` 的 `packageManager` 固定；Node >= 18，测试通过上限为 24）
   - `weapp/`：pnpm（`pnpm-lock.yaml`）
   - `study/`：Maven（Java 21）
 - 密码、密钥、环境配置只写进各项目的本地环境文件（如 `back/.env`），禁止提交真实密钥到仓库。**例外**：`study/` 的微信小程序 AppSecret 经用户确认直接写在 `application-dev.yml` / `application-prod.yml` 并随仓库提交（团队私有 GitLab）。
@@ -142,12 +142,12 @@ Bugfix
 
 常用命令（在 `back/` 下执行）：
 
-- 开发：`npm run dev`
-- 构建：`npm run build`
-- 检查：`npm run check`（ESLint --fix + Prettier + `npm test`，2026-09-30 起单测并入 check）
-- 测试：`npm test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（当前实现先读取 `EMBA_DOCS_DIR` 或工作区同级 `docs/` 下的 `api-docs.json`；不存在时使用 back 仓库的 `tests/fixtures/backend-routes.json` 路由夹具，不依赖 `study/docs/`。缺失或漂移按实际测试判定，不得通过重建后端 docs 副本解决）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
+- 开发：`pnpm run dev`
+- 构建：`pnpm run build`
+- 检查：`pnpm run check`（ESLint --fix + Prettier + `pnpm run test`，2026-09-30 起单测并入 check）
+- 测试：`pnpm run test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（当前实现先读取 `EMBA_DOCS_DIR` 或工作区同级 `docs/` 下的 `api-docs.json`；不存在时使用 back 仓库的 `tests/fixtures/backend-routes.json` 路由夹具，不依赖 `study/docs/`。缺失或漂移按实际测试判定，不得通过重建后端 docs 副本解决）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
 - **Node 版本是硬约束**：back 套件目前只在 **Node ≤ 24** 下绿。机器默认的 Homebrew Node 26 会让 54/54 全红（Node 实验性 `globalThis.localStorage` 遮蔽 jsdom 的 Storage，炸在 `tests/setup.ts`），报错长得像测试写坏了 —— 遇到整片红先 `node -v`，别先改断言。详见 `bugfix.md` BF-047
-- 覆盖率：`npm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch；`src/api/**` 从 1.39% 提到 12.15%（2026-10-08 契约守卫落地后），剩下的盲区主力是 `src/components/upload/**` 与 `src/api` 里未被形状用例点到的 17 个文件）
+- 覆盖率：`pnpm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch；`src/api/**` 从 1.39% 提到 12.15%（2026-10-08 契约守卫落地后），剩下的盲区主力是 `src/components/upload/**` 与 `src/api` 里未被形状用例点到的 17 个文件）
 - 门禁：husky `pre-commit` 每次提交跑全量单测（临时跳过本次用 `git commit --no-verify`）；用例是按 BF-015~018 等真实缺陷回归写的，改坏而不发现等于测试白写
 
 目录结构（`back/src/`）：

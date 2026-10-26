@@ -675,7 +675,7 @@ Mapper 或外部服务：
 1. 重启后端，确认 `http://localhost:2097/v3/api-docs` 已更新。
 2. 在 `weapp/` 执行 `pnpm gen:api`，再按影响范围修改 services 和页面。
 3. 检查 `back/src/api/` 及页面引用；后台接口是手写 axios，需要手动同步。
-4. 按受影响端执行 `pnpm test`、`pnpm lint`、`pnpm typecheck` 或 `npm run check`。
+4. 按受影响端执行 `pnpm test`、`pnpm lint`、`pnpm typecheck` 或 `pnpm run check`。
 5. 用 Swagger/curl 和微信开发者工具分别验证请求、响应和页面状态。
 
 学习过程中始终记住：后端 Long ID 在前端通常按字符串处理；枚举要区分 label 和 value；`{ code: 0, data, msg }` 才是项目的成功响应；直接 SQL 修改带缓存的数据后，可能需要清理 Redis。
