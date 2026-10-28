@@ -1,0 +1,159 @@
+{
+  "name": "role-permission-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T12:41:27.542Z",
+  "checks": [
+    {
+      "id": "stored-ancestors-render-half-without-selecting-siblings",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "parent-selects-all-and-child-changes-parent-state",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "filtered-leaf-uncheck-keeps-other-grants",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "filtered-parent-cascades-within-branch-and-keeps-siblings",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "no-match-disables-bulk-and-does-not-clear-grants",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "save-includes-half-ancestors-and-reopen-preserves-half",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "expand-collapse-buttons-follow-actual-tree",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dialog-controls-fit-360",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dialog-controls-fit-700",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dialog-controls-fit-1440",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dark-theme-permission-controls",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "other-picker-still-supports-independent-checking",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793191288177,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793191288181,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793191288301,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793191288363,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793191288954,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793191288954,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu",
+      "method": "PUT",
+      "query": {},
+      "time": 1793191290074,
+      "bodyKeys": [
+        "roleId",
+        "menuIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793191290902,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793191290903,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793191294670,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T12:41:35.149Z"
+}

@@ -1,0 +1,129 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/components/query-tree.spec.ts (6 tests | 6 failed) 102ms
+   × 权限树批量操作 > 父子独立回显，部分选择时全选显示半选，手动更改后同步 46ms
+     → expected false to be true // Object.is equality
+   × 权限树批量操作 > 搜索仅批量选择名称匹配项，保留隐藏已选权限及未匹配父级的原状态 18ms
+     → expected '全选/不全选' to be '全选匹配项' // Object.is equality
+   × 权限树批量操作 > 搜索无匹配禁用全选，不清空原有选择 10ms
+     → expected false to be true // Object.is equality
+   × 权限树批量操作 > 展开／折叠按钮随手动展开和收起同步 7ms
+     → Cannot read properties of undefined (reading 'attributes')
+   × 权限树批量操作 > 禁用节点的已选状态不受全选或取消影响，外部禁用期间操作锁定 12ms
+     → expected [ 'add', 'course', 'knowledge', …(2) ] to include 'system'
+   × 权限树批量操作 > 其他调用方默认保留整树批量选择范围 10ms
+     → expected '全选/不全选' to be '全选' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 父子独立回显，部分选择时全选显示半选，手动更改后同步
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/query-tree.spec.ts:34:42
+     32|     const { wrapper, tree, all, keys } = await setup({ defaultCheckedK…
+     33|     expect(keys()).toEqual(["course"]);
+     34|     expect(all().props("indeterminate")).toBe(true);
+       |                                          ^
+     35|     await all().find("input").setValue(true);
+     36|     expect(keys()).toEqual(["add", "course", "knowledge", "question", …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 搜索仅批量选择名称匹配项，保留隐藏已选权限及未匹配父级的原状态
+AssertionError: expected '全选/不全选' to be '全选匹配项' // Object.is equality
+
+Expected: "全选匹配项"
+Received: "全选/不全选"
+
+ ❯ tests/components/query-tree.spec.ts:50:26
+     48|     await wrapper.find("input.el-input__inner").setValue(" 查看 ");
+     49|     await flushPromises();
+     50|     expect(all().text()).toBe("全选匹配项");
+       |                          ^
+     51|     expect(all().props("modelValue")).toBe(false);
+     52|     await all().find("input").setValue(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 搜索无匹配禁用全选，不清空原有选择
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/query-tree.spec.ts:62:37
+     60|     const { wrapper, all, keys } = await setup({ defaultCheckedKeys: […
+     61|     await wrapper.find("input.el-input__inner").setValue("不存在");
+     62|     expect(all().props("disabled")).toBe(true);
+       |                                     ^
+     63|     expect(all().props("modelValue")).toBe(false);
+     64|     expect(all().props("indeterminate")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 展开／折叠按钮随手动展开和收起同步
+TypeError: Cannot read properties of undefined (reading 'attributes')
+ ❯ tests/components/query-tree.spec.ts:69:25
+     67|   it("展开／折叠按钮随手动展开和收起同步", async () => {
+     68|     const { tree, button } = await setup();
+     69|     expect(button("全部折叠").attributes("disabled")).toBeDefined();
+       |                         ^
+     70|     await button("全部展开").trigger("click");
+     71|     expect(tree.getNode("knowledge").expanded).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 禁用节点的已选状态不受全选或取消影响，外部禁用期间操作锁定
+AssertionError: expected [ 'add', 'course', 'knowledge', …(2) ] to include 'system'
+ ❯ tests/components/query-tree.spec.ts:83:20
+     81|     const { wrapper, all, keys, button } = await setup({ defaultChecke…
+     82|     await all().find("input").setValue(true);
+     83|     expect(keys()).toContain("system");
+       |                    ^
+     84|     await all().find("input").setValue(false);
+     85|     expect(keys()).toEqual(["system"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 其他调用方默认保留整树批量选择范围
+AssertionError: expected '全选/不全选' to be '全选' // Object.is equality
+
+Expected: "全选"
+Received: "全选/不全选"
+
+ ❯ tests/components/query-tree.spec.ts:93:26
+     91|     const { wrapper, all, keys } = await setup({ selectFilteredOnly: f…
+     92|     await wrapper.find("input.el-input__inner").setValue("查看");
+     93|     expect(all().text()).toBe("全选");
+       |                          ^
+     94|     await all().find("input").setValue(true);
+     95|     expect(keys()).toEqual(["add", "course", "knowledge", "question", …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  20:30:05
+   Duration  1.69s (transform 854ms, setup 32ms, collect 1.26s, tests 102ms, environment 133ms, prepare 33ms)
+
