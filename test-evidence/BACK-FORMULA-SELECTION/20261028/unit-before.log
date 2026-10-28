@@ -1,0 +1,54 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+ ❯ tests/utils/mathjax-editor.spec.ts (5 tests | 3 failed) 15ms
+   × 公式编辑器选区删除 > Backspace 清除选区中的文字和公式并同步一次 9ms
+     → expected false to be true // Object.is equality
+   × 公式编辑器选区删除 > Delete 清除选区中的文字和公式并同步一次 2ms
+     → expected false to be true // Object.is equality
+   × 公式编辑器选区删除 > 删除部分选区时保留选区外的文字和公式 1ms
+     → expected '保留删除' to be '保留' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Backspace 清除选区中的文字和公式并同步一次
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Delete 清除选区中的文字和公式并同步一次
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/utils/mathjax-editor.spec.ts:30:36
+     28|     const event = new KeyboardEvent("keydown", { key, bubbles: true, c…
+     29|     editor.dispatchEvent(event);
+     30|     expect(event.defaultPrevented).toBe(true);
+       |                                    ^
+     31|     expect(editor.querySelector("[data-latex]")).toBeNull();
+     32|     expect(editor.textContent).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 删除部分选区时保留选区外的文字和公式
+AssertionError: expected '保留删除' to be '保留' // Object.is equality
+
+Expected: "保留"
+Received: "保留删除"
+
+ ❯ tests/utils/mathjax-editor.spec.ts:43:32
+     41|     window.getSelection()!.addRange(range);
+     42|     editor.dispatchEvent(new KeyboardEvent("keydown", { key: "Backspac…
+     43|     expect(editor.textContent).toBe("保留");
+       |                                ^
+     44|     expect([...editor.querySelectorAll("[data-latex]")].map(el => el.g…
+     45|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  12:31:00
+   Duration  449ms (transform 40ms, setup 29ms, collect 11ms, tests 15ms, environment 202ms, prepare 34ms)
+

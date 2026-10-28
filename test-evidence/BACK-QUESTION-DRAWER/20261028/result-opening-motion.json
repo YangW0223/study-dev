@@ -1,0 +1,16 @@
+{
+  "steps": [],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "mockSubmissions": [],
+  "failure": "Error: 抽屉或底部按钮不可达 {\"width\":1440,\"height\":900,\"position\":\"top\",\"layout\":{\"x\":1066.3543701171875,\"right\":2186.3544921875,\"y\":0,\"bottom\":900,\"footerY\":835,\"footerBottom\":900,\"scrollHeight\":2326,\"bodyHeight\":770,\"columns\":2}}"
+}
