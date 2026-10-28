@@ -1,0 +1,967 @@
+{
+  "steps": [
+    {
+      "path": "/course/question",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "题目分类",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目难度",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/course/question",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "题目分类",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目难度",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/course/question",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "题目分类",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "题目难度",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/course/content",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "内容类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "展示端",
+          "tags": 0,
+          "text": "微信、网页"
+        }
+      ]
+    },
+    {
+      "path": "/course/content",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "内容类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "展示端",
+          "tags": 0,
+          "text": "微信、网页"
+        }
+      ]
+    },
+    {
+      "path": "/course/content",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "内容类型",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "展示端",
+          "tags": 0,
+          "text": "微信、网页"
+        }
+      ]
+    },
+    {
+      "path": "/course/video",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识点",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/course/video",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识点",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/course/video",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识点",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "消息类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "消息类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "消息类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/student",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识水平",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/student",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识水平",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/student",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "知识水平",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/admin/user",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "性别",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "角色",
+          "tags": 0,
+          "text": "运营、审核"
+        }
+      ]
+    },
+    {
+      "path": "/admin/user",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "性别",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "角色",
+          "tags": 0,
+          "text": "运营、审核"
+        }
+      ]
+    },
+    {
+      "path": "/admin/user",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "性别",
+          "tags": 0,
+          "text": "普通类型"
+        },
+        {
+          "label": "角色",
+          "tags": 0,
+          "text": "运营、审核"
+        }
+      ]
+    },
+    {
+      "path": "/admin/role",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/admin/role",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/admin/role",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/admin/menu",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": [
+        {
+          "label": "菜单类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/admin/menu",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": [
+        {
+          "label": "菜单类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/admin/menu",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": [
+        {
+          "label": "菜单类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/param",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "参数类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/param",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "参数类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/param",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "参数类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/file",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/file",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/file",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/token",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/token",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/token",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/msg/template",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "模板类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/msg/template",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "模板类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/msg/template",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": null
+      },
+      "ordinary": [
+        {
+          "label": "模板类型",
+          "tags": 0,
+          "text": "普通类型"
+        }
+      ]
+    },
+    {
+      "path": "/system/config/nav",
+      "width": 1440,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/config/nav",
+      "width": 700,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    },
+    {
+      "path": "/system/config/nav",
+      "width": 360,
+      "styles": {
+        "text": {
+          "header": "left",
+          "body": "left"
+        },
+        "center": {
+          "header": "center",
+          "body": "center"
+        },
+        "number": {
+          "header": "right",
+          "body": "right"
+        }
+      },
+      "ordinary": []
+    }
+  ],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/content/page",
+      "params": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/video/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_msg/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/student/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_user/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_role/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_menu/tree",
+      "params": {}
+    },
+    {
+      "path": "/sys_param/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_file/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_token/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_msg_template/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "params": {}
+    }
+  ],
+  "errors": [],
+  "writes": []
+}

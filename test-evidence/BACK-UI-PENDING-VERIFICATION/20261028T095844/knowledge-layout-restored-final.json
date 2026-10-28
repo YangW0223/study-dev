@@ -1,0 +1,167 @@
+{
+  "name": "knowledge-layout-restored-final",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:07:07.294Z",
+  "checks": [
+    {
+      "id": "knowledge-original-three-columns",
+      "status": "passed",
+      "details": {
+        "panes": [
+          {
+            "x": 254,
+            "y": 109,
+            "w": 286,
+            "h": 767
+          },
+          {
+            "x": 549,
+            "y": 109,
+            "w": 343.1953125,
+            "h": 767
+          },
+          {
+            "x": 901.1953125,
+            "y": 109,
+            "w": 514.8046875,
+            "h": 767
+          }
+        ]
+      }
+    },
+    {
+      "id": "knowledge-original-graph-split",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "knowledge-original-no-container-breakpoint",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793156827918,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793156827923,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828061,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828092,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828153,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828154,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828154,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828155,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828175,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828205,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/B/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793156828777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/page",
+      "method": "GET",
+      "query": {
+        "knowledgeId": "node-B",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793156828967,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "B"
+      },
+      "time": 1793156829096,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/B/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793156829160,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:07:09.593Z"
+}

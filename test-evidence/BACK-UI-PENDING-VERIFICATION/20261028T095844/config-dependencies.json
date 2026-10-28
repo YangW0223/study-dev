@@ -1,0 +1,209 @@
+{
+  "name": "config-dependencies",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:52:13.387Z",
+  "checks": [
+    {
+      "id": "UI17-04--sys_config_dict-select",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI17-04--sys_config_nav-tree",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI17-04-dict-options-retry-preserves-edits",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI17-04-dict-options-late-A-B",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934544,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934575,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934576,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934576,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934960,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934960,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155934960,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155935004,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155935854,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155935854,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155935854,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155936225,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155936225,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155936225,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155936246,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937119,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937119,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937119,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937129,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937525,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/C",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937596,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/label/B",
+      "method": "GET",
+      "query": {},
+      "time": 1793155937661,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:52:17.729Z"
+}

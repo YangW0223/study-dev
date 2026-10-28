@@ -1,0 +1,2 @@
+import {browserSuite,createPage,harness} from './base.mjs';
+await browserSuite('delete-probe',async({browser,report})=>{const {page,context}=await createPage(browser,report);try{await harness(page,'DeleteRole');console.log(await page.evaluate(()=>{const v=window.qa.getInstance();return{keys:Object.keys(v?.$?.setupState??{}),deleting:v?.$?.setupState?.deleting};}));}finally{await context.close();}});

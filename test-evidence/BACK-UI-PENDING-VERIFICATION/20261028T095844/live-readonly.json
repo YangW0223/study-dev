@@ -1,0 +1,751 @@
+{
+  "mode": "live-authenticated-readonly",
+  "checks": [
+    {
+      "id": "live:/system/msg/info/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/msg/info/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/msg/template/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/msg/template/index",
+        "rows": 1,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/course/knowledge/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/course/knowledge/index",
+        "rows": 0,
+        "loading": 2,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/course/question/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/course/question/index",
+        "rows": 0,
+        "loading": 1,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/course/video/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/course/video/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/course/content/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/course/content/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/admin/user/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/admin/user/index",
+        "rows": 4,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/admin/role/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/admin/role/index",
+        "rows": 1,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/admin/menu/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/admin/menu/index",
+        "rows": 90,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/param/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/param/index",
+        "rows": 1,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/dict/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/dict/index",
+        "rows": 0,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/file/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/file/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/token/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/token/index",
+        "rows": 4,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/student/index",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/student/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system/msg",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/msg/info/index",
+        "rows": 10,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/home",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/home",
+        "rows": 0,
+        "loading": 0,
+        "errors": [],
+        "outline": []
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/course",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/course/knowledge/index",
+        "rows": 0,
+        "loading": 1,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/admin",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/admin/user/index",
+        "rows": 4,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    },
+    {
+      "id": "live:/system",
+      "status": "passed",
+      "scope": "authenticated menu navigation and GET rendering; not full scenario acceptance",
+      "details": {
+        "route": "/system/param/index",
+        "rows": 1,
+        "loading": 0,
+        "errors": [],
+        "outline": [
+          {
+            "outline": "none"
+          },
+          {
+            "outline": "none"
+          }
+        ]
+      },
+      "httpErrors": [],
+      "runtimeErrors": []
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/msg_status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_msg/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_msg_template/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/course/select",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/knowledge/tree/math/false",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/course_status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/specialty_question/names",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/real_question/years",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/question/node_names",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/question/chapter_names",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/video/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/video_upload_task/uploading_count",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/task_status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/question/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/content_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/display_end",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/content/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_user/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/gender",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_role/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_menu/tree",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/param_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_param/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict/list",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_file/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_dict_item/label/token_type",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_token/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/student/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_msg/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/course/select",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/knowledge/tree/math/false",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_user/page",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/sys_param/page",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "blockedWrites": [],
+  "startedAt": "2026-10-28T02:07:28.812Z",
+  "routes": [
+    {
+      "path": "/system/msg/info/index",
+      "title": "消息内容",
+      "cache": false
+    },
+    {
+      "path": "/system/msg/template/index",
+      "title": "消息模板",
+      "cache": false
+    },
+    {
+      "path": "/course/knowledge/index",
+      "title": "知识管理",
+      "cache": false
+    },
+    {
+      "path": "/course/question/index",
+      "title": "题目管理",
+      "cache": false
+    },
+    {
+      "path": "/course/video/index",
+      "title": "视频管理",
+      "cache": false
+    },
+    {
+      "path": "/course/content/index",
+      "title": "内容管理",
+      "cache": false
+    },
+    {
+      "path": "/admin/user/index",
+      "title": "用户管理",
+      "cache": false
+    },
+    {
+      "path": "/admin/role/index",
+      "title": "角色管理",
+      "cache": false
+    },
+    {
+      "path": "/admin/menu/index",
+      "title": "菜单管理",
+      "cache": false
+    },
+    {
+      "path": "/system/param/index",
+      "title": "参数管理",
+      "cache": false
+    },
+    {
+      "path": "/system/dict/index",
+      "title": "字典管理",
+      "cache": false
+    },
+    {
+      "path": "/system/file/index",
+      "title": "文件管理",
+      "cache": false
+    },
+    {
+      "path": "/system/token/index",
+      "title": "令牌管理",
+      "cache": false
+    },
+    {
+      "path": "/student/index",
+      "title": "学员管理",
+      "cache": false
+    },
+    {
+      "path": "/system/msg",
+      "title": "消息管理",
+      "cache": false
+    },
+    {
+      "path": "/login",
+      "title": "登录",
+      "cache": false
+    },
+    {
+      "path": "/home",
+      "title": "首页",
+      "cache": true
+    },
+    {
+      "path": "/course",
+      "title": "课程管理",
+      "cache": false
+    },
+    {
+      "path": "/admin",
+      "title": "权限管理",
+      "cache": false
+    },
+    {
+      "path": "/system",
+      "title": "系统管理",
+      "cache": false
+    }
+  ]
+}

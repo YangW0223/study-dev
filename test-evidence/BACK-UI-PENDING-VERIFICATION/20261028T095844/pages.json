@@ -1,0 +1,531 @@
+{
+  "name": "pages",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:08:27.065Z",
+  "checks": [
+    {
+      "id": "UI12-01",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('验证章A', { exact: true }).first() to be visible\u001b[22m\n",
+      "screenshot": "UI12-01.png"
+    },
+    {
+      "id": "UI12-02",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '刷新', exact: true }).first()\u001b[22m\n",
+      "screenshot": "UI12-02.png"
+    },
+    {
+      "id": "UI13-01-and-BF099",
+      "status": "passed",
+      "details": {
+        "inputs": 4,
+        "extraOutlinesRemoved": true
+      }
+    },
+    {
+      "id": "UI18-01-and-UI19-01",
+      "status": "failed",
+      "error": "Error: A 缓存未恢复",
+      "screenshot": "UI18-01-and-UI19-01.png"
+    },
+    {
+      "id": "UI18-02-and-UI19-02-refresh",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '刷新题目管理', exact: true })\u001b[22m\n",
+      "screenshot": "UI18-02-and-UI19-02-refresh.png"
+    },
+    {
+      "id": "UI28-01-and-UI28-02",
+      "status": "passed",
+      "details": {
+        "pages": 3,
+        "stacked": true,
+        "contextCleared": true
+      }
+    },
+    {
+      "id": "UI32-01-02",
+      "status": "failed",
+      "error": "Error: 展开新增树请求",
+      "screenshot": "UI32-01-02.png"
+    },
+    {
+      "id": "UI21-01-03",
+      "status": "failed",
+      "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: /验证课程B/ }) resolved to 2 elements:\n    1) <button type=\"button\" data-v-e349cb53=\"\" aria-pressed=\"false\" class=\"course-choice\">…</button> aka getByRole('button', { name: '验证课程B 3个知识点' })\n    2) <button tabindex=\"0\" type=\"button\" role=\"button\" data-v-e349cb53=\"\" id=\"el-id-6874-687\" aria-haspopup=\"menu\" aria-label=\"验证课程B的操作\" aria-expanded=\"false\" aria-controls=\"el-id-6874-688\" class=\"course-actions el-tooltip__trigger el-tooltip__trigger\">…</button> aka getByRole('button', { name: '验证课程B的操作' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /验证课程B/ })\u001b[22m\n",
+      "screenshot": "UI21-01-03.png"
+    },
+    {
+      "id": "UI38-01-02-03",
+      "status": "failed",
+      "error": "TimeoutError: locator.isDisabled: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.list-filter').locator('.el-tree-select').locator('input').first()\u001b[22m\n",
+      "screenshot": "UI38-01-02-03.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793153307728,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793153307731,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793153308040,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793153308040,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153308140,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793153308220,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153321446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793153321446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793153321446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153321446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322013,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322013,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153322013,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153322591,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322713,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322714,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322714,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322714,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322754,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322755,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153322755,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793153322777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793153329820,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/page",
+      "method": "GET",
+      "query": {
+        "dictId": "A",
+        "dictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153330287,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/page",
+      "method": "GET",
+      "query": {
+        "dictId": "B",
+        "dictType": "verifyB",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153330329,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/page",
+      "method": "GET",
+      "query": {
+        "dictId": "B",
+        "dictType": "verifyB",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153330394,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793153331182,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153331594,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793153331603,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153331611,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332101,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332947,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332972,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332990,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332990,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332991,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793153332992,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793153333052,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793153333463,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793153333463,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793153333492,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793153333495,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793153333521,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793153334186,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/B/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793153334622,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [
+    "Cannot read properties of undefined (reading 'icon')",
+    "Cannot read properties of undefined (reading 'icon')",
+    "Cannot read properties of undefined (reading 'icon')",
+    "Cannot destructure property 'type' of 'vnode' as it is null.",
+    "Cannot destructure property 'type' of 'vnode' as it is null.",
+    "Cannot read properties of undefined (reading 'icon')",
+    "Cannot read properties of undefined (reading 'icon')",
+    "Cannot read properties of undefined (reading 'icon')"
+  ],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:09:00.754Z"
+}

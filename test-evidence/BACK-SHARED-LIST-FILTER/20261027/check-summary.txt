@@ -1,0 +1,8 @@
+
+ ✓ tests/views/course/question/form.spec.ts (4 tests) 809ms
+
+ Test Files  18 passed (18)
+      Tests  126 passed (126)
+   Start at  17:31:16
+   Duration  4.23s (transform 3.05s, setup 172ms, collect 18.05s, tests 4.02s, environment 5.24s, prepare 902ms)
+

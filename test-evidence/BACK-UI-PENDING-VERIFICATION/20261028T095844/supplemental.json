@@ -1,0 +1,309 @@
+{
+  "name": "supplemental",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:55:12.264Z",
+  "checks": [
+    {
+      "id": "UI21-02-empty-failure-forbidden",
+      "status": "failed",
+      "error": "Error: locator.waitFor: Error: strict mode violation: getByText('暂无数据', { exact: true }) resolved to 3 elements:\n    1) <p>暂无数据</p> aka getByRole('paragraph')\n    2) <p>暂无数据</p> aka getByLabel('列表/更新').getByText('暂无数据')\n    3) <p>暂无数据</p> aka locator('span').filter({ hasText: '暂无数据刷新列表' }).locator('p')\n\nCall log:\n\u001b[2m  - waiting for getByText('暂无数据', { exact: true }) to be visible\u001b[22m\n",
+      "screenshot": "UI21-02-empty-failure-forbidden.png"
+    },
+    {
+      "id": "UI21-03-graph-error-empty-retry",
+      "status": "passed",
+      "details": {
+        "networkFailure": true,
+        "empty": true,
+        "retryRenders": true,
+        "drawingFailureNotInjected": true
+      }
+    },
+    {
+      "id": "UI22-01-rename-no-detail-dependency",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI22-03-banner-lock-failure-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI23-03-optional-subject-failure",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI26-03-selected-all-contract-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI14-03-knowledge-picker-gates-type",
+      "status": "failed",
+      "error": "Error: page.evaluate: TypeError: window.qa.getInstance(...).$.setupState.knowledgeTreeRef.setCheckedKeys is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:59)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "screenshot": "UI14-03-knowledge-picker-gates-type.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118061,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118067,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118068,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118068,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118068,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793156118072,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "A"
+      },
+      "time": 1793156118873,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "A"
+      },
+      "time": 1793156119253,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "A"
+      },
+      "time": 1793156119330,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793156120115,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/name",
+      "method": "PUT",
+      "query": {},
+      "time": 1793156120524,
+      "bodyKeys": [
+        "courseId",
+        "courseName",
+        "courseCode",
+        "courseIcon",
+        "coverImage",
+        "homeBannerImage",
+        "courseDesc",
+        "courseStatus",
+        "freeFlag",
+        "featuredFlag",
+        "lectureCount",
+        "purchaseCount"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/course/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793156121330,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "A"
+      },
+      "time": 1793156121724,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/graph",
+      "method": "GET",
+      "query": {
+        "courseCode": "A"
+      },
+      "time": 1793156121769,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793156122209,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793156122996,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793156122996,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793156122997,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/wx/subjects",
+      "method": "GET",
+      "query": {},
+      "time": 1793156123018,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793156123018,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/wx/subjects",
+      "method": "GET",
+      "query": {},
+      "time": 1793156123055,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793156123868,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793156124771,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793156124871,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793156125669,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793156126039,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793156126791,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:55:26.980Z"
+}

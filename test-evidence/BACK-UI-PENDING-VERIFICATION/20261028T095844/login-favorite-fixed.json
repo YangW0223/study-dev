@@ -1,0 +1,112 @@
+{
+  "name": "login-favorite-fixed",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:50:09.774Z",
+  "checks": [
+    {
+      "id": "UI34-01-required-toggle-repeat",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI34-02-resource-failure-and-stale",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI34-03-login-error-retry-menu-wait",
+      "status": "failed",
+      "error": "Error: 无菜单未清 token",
+      "screenshot": "UI34-03-login-error-retry-menu-wait.png"
+    },
+    {
+      "id": "UI34-02-unmount-late-success",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI41-01-layout-colors-keyboard",
+      "status": "passed",
+      "details": {
+        "breakpoints": 3,
+        "colorsStable": true,
+        "removeDoesNotNavigate": true,
+        "keyboardNavigate": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155811177,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155811274,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793155811288,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155811290,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155812193,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793155812253,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155812255,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:50:13.459Z"
+}

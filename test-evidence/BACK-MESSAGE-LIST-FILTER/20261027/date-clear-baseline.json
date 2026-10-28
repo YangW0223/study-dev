@@ -1,0 +1,12 @@
+{
+  "revision": "ffb5c5c238f51e0e739ea8ba61fa4c9cc691c1f5",
+  "sourceSha256": "7601a7f77d20a1fd004d84137672ce7656822509b6a81ca7bf1f79a050ade6f8",
+  "scope": "旧源码日期处理函数接收实际清空事件的 null 值；非旧版页面回放",
+  "cases": [
+    {
+      "name": "dateChange",
+      "input": null,
+      "failure": "TypeError: Cannot read properties of null (reading '0')"
+    }
+  ]
+}

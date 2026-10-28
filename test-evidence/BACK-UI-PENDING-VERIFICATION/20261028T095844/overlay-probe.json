@@ -1,0 +1,121 @@
+{
+  "name": "overlay-probe",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:58:16.789Z",
+  "checks": [
+    {
+      "id": "open",
+      "details": {
+        "visible": true,
+        "deactivated": false,
+        "dialogs": [
+          {
+            "display": "flex",
+            "parentDisplay": "flex",
+            "classes": "el-overlay-dialog",
+            "rect": {
+              "w": 560,
+              "h": 469
+            }
+          }
+        ],
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "deactivated",
+      "details": {
+        "visible": false,
+        "deactivated": true,
+        "dialogs": [],
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "closed-settled",
+      "details": {
+        "visible": false,
+        "deactivated": true,
+        "dialogs": [],
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "activated",
+      "details": {
+        "visible": false,
+        "deactivated": false,
+        "dialogs": [
+          {
+            "display": "flex",
+            "parentDisplay": "flex",
+            "classes": "el-overlay-dialog",
+            "rect": {
+              "w": 0,
+              "h": 0
+            }
+          }
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "return-settled",
+      "details": {
+        "visible": false,
+        "deactivated": false,
+        "dialogs": [
+          {
+            "display": "flex",
+            "parentDisplay": "flex",
+            "classes": "el-overlay-dialog",
+            "rect": {
+              "w": 0,
+              "h": 0
+            }
+          }
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_role/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793156297967,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:58:19.598Z"
+}

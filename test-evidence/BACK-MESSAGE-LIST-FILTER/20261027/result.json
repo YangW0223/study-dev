@@ -1,0 +1,146 @@
+{
+  "baseline": false,
+  "steps": [
+    {
+      "name": "default-empty-query-and-first-row"
+    },
+    {
+      "name": "mouse-date-and-collapsed-query",
+      "range": [
+        "2026-10-01 00:00:00",
+        "2026-10-02 00:00:00"
+      ]
+    },
+    {
+      "name": "resize-recounts-hidden-conditions"
+    },
+    {
+      "name": "clear-date-omits-start-and-end"
+    },
+    {
+      "name": "collapsed-reset-all-conditions"
+    },
+    {
+      "name": "search-visibility-and-enter-query"
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 2048,
+      "expanded": false,
+      "columns": 5
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 1440,
+      "expanded": false,
+      "columns": 3
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 1440,
+      "expanded": true,
+      "columns": 3
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 1280,
+      "expanded": false,
+      "columns": 2
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 1280,
+      "expanded": true,
+      "columns": 2
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 700,
+      "expanded": false,
+      "columns": 1
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 700,
+      "expanded": true,
+      "columns": 1
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 360,
+      "expanded": false,
+      "columns": 1
+    },
+    {
+      "name": "responsive-message-filters",
+      "width": 360,
+      "expanded": true,
+      "columns": 1
+    },
+    {
+      "name": "restore-expanded-and-collapsed-on-refresh"
+    },
+    {
+      "name": "independent-preference-on-return"
+    },
+    {
+      "name": "dark-theme"
+    }
+  ],
+  "requests": [
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "msgTitle": "消息筛选测试",
+      "msgType": "sms",
+      "msgReceiver": "接收人测试",
+      "msgStatus": "sent",
+      "startTime": "2026-10-01 00:00:00",
+      "endTime": "2026-10-02 00:00:00",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "msgTitle": "消息筛选测试",
+      "msgType": "sms",
+      "msgReceiver": "接收人测试",
+      "msgStatus": "sent",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "msgTitle": "回车测试",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "contentType": "all",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "errors": [],
+  "writes": []
+}

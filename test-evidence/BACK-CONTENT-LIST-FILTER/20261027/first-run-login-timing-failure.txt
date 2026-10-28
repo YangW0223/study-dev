@@ -1,0 +1,25 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > 两项都空就点登录：被必填校验拦下，不 emit open-captcha，行内错误可见
+AssertionError: expected '请输入用户名' to contain '请输入密码'
+
+Expected: "请输入密码"
+Received: "请输入用户名"
+
+ ❯ tests/views/login/password.spec.ts:70:30
+     68|     );
+     69|     expect(errors.join("|")).toContain("请输入用户名");
+     70|     expect(errors.join("|")).toContain("请输入密码");
+       |                              ^
+     71| 
+     72|     // 反向对照：补上有效值后同一条路径要能走到验证码，避免「永远拦」…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 136 passed (137)
+   Start at  18:06:40
+   Duration  4.58s (transform 3.12s, setup 350ms, collect 20.31s, tests 5.63s, environment 5.63s, prepare 1.00s)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

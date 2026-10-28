@@ -1,0 +1,28 @@
+ 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/system/msg/filter.spec.ts > 消息内容接入公共筛选 > 隐藏状态重置全部条件及日期，保持收起偏好
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/views/system/msg/filter.spec.ts:114:96
+    112|     expect(api.page).toHaveBeenLastCalledWith({ current: 1, size: 10 }…
+    113|     expect(wrapper.findComponent(ElDatePicker).props("modelValue")).to…
+    114|     expect(wrapper.findAllComponents(ElSelect).every(item => item.prop…
+       |                                                                                                ^
+    115|     expect(button(wrapper, /更多筛选/).attributes("aria-expanded")).to…
+    116|     expect(button(wrapper, /更多筛选/).text()).not.toContain("（");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 140 passed (141)
+   Start at  18:27:27
+   Duration  4.80s (transform 3.08s, setup 393ms, collect 21.35s, tests 6.65s, environment 5.85s, prepare 948ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

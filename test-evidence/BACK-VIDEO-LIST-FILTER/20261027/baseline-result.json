@@ -1,0 +1,23 @@
+{
+  "baseline": true,
+  "baselineRevision": "ffb5c5c",
+  "steps": [
+    {
+      "name": "未选课程点击知识点-校验提示及页面错误",
+      "errors": [
+        "Object"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "treeRequests": [],
+  "errors": [
+    "Object"
+  ],
+  "writes": []
+}

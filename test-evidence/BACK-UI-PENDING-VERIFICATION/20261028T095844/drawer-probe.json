@@ -1,0 +1,92 @@
+{
+  "name": "drawer-probe",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:17:54.574Z",
+  "checks": [
+    {
+      "id": "1440",
+      "status": "observed",
+      "data": {
+        "box": {
+          "x": 880,
+          "y": 0,
+          "width": 560,
+          "height": 900,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "left": 880
+        },
+        "width": "560px",
+        "transform": "none",
+        "style": "width: min(560px, -16px + 100vw);",
+        "className": "personal-drawer el-drawer rtl open",
+        "innerWidth": 1440
+      }
+    },
+    {
+      "id": "700",
+      "status": "observed",
+      "data": {
+        "box": {
+          "x": 140,
+          "y": 0,
+          "width": 560,
+          "height": 600,
+          "top": 0,
+          "right": 700,
+          "bottom": 600,
+          "left": 140
+        },
+        "width": "560px",
+        "transform": "none",
+        "style": "width: min(560px, -16px + 100vw);",
+        "className": "personal-drawer el-drawer rtl open",
+        "innerWidth": 700
+      }
+    },
+    {
+      "id": "360",
+      "status": "observed",
+      "data": {
+        "box": {
+          "x": 16,
+          "y": 0,
+          "width": 344,
+          "height": 600,
+          "top": 0,
+          "right": 360,
+          "bottom": 600,
+          "left": 16
+        },
+        "width": "344px",
+        "transform": "none",
+        "style": "width: min(560px, -16px + 100vw);",
+        "className": "personal-drawer el-drawer rtl open",
+        "innerWidth": 360
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793153875722,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793153875742,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:17:57.860Z"
+}

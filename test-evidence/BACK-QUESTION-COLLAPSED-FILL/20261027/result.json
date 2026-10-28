@@ -1,0 +1,870 @@
+{
+  "baseline": false,
+  "steps": [
+    {
+      "name": "default-common-filters",
+      "labels": [
+        "题目内容",
+        "所属章",
+        "发布状态"
+      ],
+      "collapsedHeight": 146
+    },
+    {
+      "name": "expand-only",
+      "labels": [
+        "题目内容",
+        "所属章",
+        "发布状态",
+        "来源或引用文件",
+        "所属节",
+        "题目分类",
+        "题目类型",
+        "题目难度",
+        "题目解析"
+      ],
+      "expandedHeight": 306
+    },
+    {
+      "name": "collapse-retains-six-fields"
+    },
+    {
+      "name": "collapsed-query-keeps-all-nine-parameters"
+    },
+    {
+      "name": "keyboard-and-toolbar-preserve-state"
+    },
+    {
+      "name": "reset-clears-hidden-and-visible-fields"
+    },
+    {
+      "name": "enter-query-in-common-and-advanced-fields"
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 2048,
+      "expanded": false,
+      "height": 146,
+      "grid": {
+        "columns": 3,
+        "template": "557.328px 557.336px 557.328px 0px 0px 0px",
+        "right": 1986,
+        "rows": [
+          {
+            "y": 195,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 282,
+                "y": 195,
+                "width": 557.328125,
+                "right": 839.328125
+              },
+              {
+                "label": "所属章",
+                "x": 855.328125,
+                "y": 195,
+                "width": 557.3359375,
+                "right": 1412.6640625
+              },
+              {
+                "label": "发布状态",
+                "x": 1428.6640625,
+                "y": 195,
+                "width": 557.328125,
+                "right": 1985.9921875
+              }
+            ]
+          }
+        ],
+        "widths": [
+          557.328125,
+          557.3359375,
+          557.328125
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 2048,
+      "expanded": true,
+      "height": 226,
+      "grid": {
+        "columns": 6,
+        "template": "270.664px 270.664px 270.664px 270.672px 270.664px 270.664px",
+        "right": 1986,
+        "rows": [
+          {
+            "y": 195,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 282,
+                "y": 195,
+                "width": 270.6640625,
+                "right": 552.6640625
+              },
+              {
+                "label": "所属章",
+                "x": 568.6640625,
+                "y": 195,
+                "width": 270.6640625,
+                "right": 839.328125
+              },
+              {
+                "label": "发布状态",
+                "x": 855.328125,
+                "y": 195,
+                "width": 270.6640625,
+                "right": 1125.9921875
+              },
+              {
+                "label": "来源或引用文件",
+                "x": 1141.9921875,
+                "y": 195,
+                "width": 270.671875,
+                "right": 1412.6640625
+              },
+              {
+                "label": "所属节",
+                "x": 1428.6640625,
+                "y": 195,
+                "width": 270.6640625,
+                "right": 1699.328125
+              },
+              {
+                "label": "题目分类",
+                "x": 1715.328125,
+                "y": 195,
+                "width": 270.6640625,
+                "right": 1985.9921875
+              }
+            ]
+          },
+          {
+            "y": 275,
+            "items": [
+              {
+                "label": "题目类型",
+                "x": 282,
+                "y": 275,
+                "width": 270.6640625,
+                "right": 552.6640625
+              },
+              {
+                "label": "题目难度",
+                "x": 568.6640625,
+                "y": 275,
+                "width": 270.6640625,
+                "right": 839.328125
+              },
+              {
+                "label": "题目解析",
+                "x": 855.328125,
+                "y": 275,
+                "width": 270.6640625,
+                "right": 1125.9921875
+              }
+            ]
+          }
+        ],
+        "widths": [
+          270.6640625,
+          270.6640625,
+          270.6640625,
+          270.671875,
+          270.6640625,
+          270.6640625,
+          270.6640625,
+          270.6640625,
+          270.6640625
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 1440,
+      "expanded": false,
+      "height": 146,
+      "grid": {
+        "columns": 3,
+        "template": "354.664px 354.664px 354.664px 0px",
+        "right": 1378,
+        "rows": [
+          {
+            "y": 195,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 282,
+                "y": 195,
+                "width": 354.6640625,
+                "right": 636.6640625
+              },
+              {
+                "label": "所属章",
+                "x": 652.6640625,
+                "y": 195,
+                "width": 354.6640625,
+                "right": 1007.328125
+              },
+              {
+                "label": "发布状态",
+                "x": 1023.328125,
+                "y": 195,
+                "width": 354.6640625,
+                "right": 1377.9921875
+              }
+            ]
+          }
+        ],
+        "widths": [
+          354.6640625,
+          354.6640625,
+          354.6640625
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 1440,
+      "expanded": true,
+      "height": 306,
+      "grid": {
+        "columns": 4,
+        "template": "262px 262px 262px 262px",
+        "right": 1378,
+        "rows": [
+          {
+            "y": 195,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 282,
+                "y": 195,
+                "width": 262,
+                "right": 544
+              },
+              {
+                "label": "所属章",
+                "x": 560,
+                "y": 195,
+                "width": 262,
+                "right": 822
+              },
+              {
+                "label": "发布状态",
+                "x": 838,
+                "y": 195,
+                "width": 262,
+                "right": 1100
+              },
+              {
+                "label": "来源或引用文件",
+                "x": 1116,
+                "y": 195,
+                "width": 262,
+                "right": 1378
+              }
+            ]
+          },
+          {
+            "y": 275,
+            "items": [
+              {
+                "label": "所属节",
+                "x": 282,
+                "y": 275,
+                "width": 262,
+                "right": 544
+              },
+              {
+                "label": "题目分类",
+                "x": 560,
+                "y": 275,
+                "width": 262,
+                "right": 822
+              },
+              {
+                "label": "题目类型",
+                "x": 838,
+                "y": 275,
+                "width": 262,
+                "right": 1100
+              },
+              {
+                "label": "题目难度",
+                "x": 1116,
+                "y": 275,
+                "width": 262,
+                "right": 1378
+              }
+            ]
+          },
+          {
+            "y": 355,
+            "items": [
+              {
+                "label": "题目解析",
+                "x": 282,
+                "y": 355,
+                "width": 262,
+                "right": 544
+              }
+            ]
+          }
+        ],
+        "widths": [
+          262,
+          262,
+          262,
+          262,
+          262,
+          262,
+          262,
+          262,
+          262
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 1280,
+      "expanded": false,
+      "height": 146,
+      "grid": {
+        "columns": 3,
+        "template": "309.328px 309.336px 309.336px",
+        "right": 1230,
+        "rows": [
+          {
+            "y": 183,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 270,
+                "y": 183,
+                "width": 309.328125,
+                "right": 579.328125
+              },
+              {
+                "label": "所属章",
+                "x": 595.328125,
+                "y": 183,
+                "width": 309.3359375,
+                "right": 904.6640625
+              },
+              {
+                "label": "发布状态",
+                "x": 920.6640625,
+                "y": 183,
+                "width": 309.3359375,
+                "right": 1230
+              }
+            ]
+          }
+        ],
+        "widths": [
+          309.328125,
+          309.3359375,
+          309.3359375
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 1280,
+      "expanded": true,
+      "height": 306,
+      "grid": {
+        "columns": 3,
+        "template": "309.328px 309.336px 309.336px",
+        "right": 1230,
+        "rows": [
+          {
+            "y": 183,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 270,
+                "y": 183,
+                "width": 309.328125,
+                "right": 579.328125
+              },
+              {
+                "label": "所属章",
+                "x": 595.328125,
+                "y": 183,
+                "width": 309.3359375,
+                "right": 904.6640625
+              },
+              {
+                "label": "发布状态",
+                "x": 920.6640625,
+                "y": 183,
+                "width": 309.3359375,
+                "right": 1230
+              }
+            ]
+          },
+          {
+            "y": 263,
+            "items": [
+              {
+                "label": "来源或引用文件",
+                "x": 270,
+                "y": 263,
+                "width": 309.328125,
+                "right": 579.328125
+              },
+              {
+                "label": "所属节",
+                "x": 595.328125,
+                "y": 263,
+                "width": 309.3359375,
+                "right": 904.6640625
+              },
+              {
+                "label": "题目分类",
+                "x": 920.6640625,
+                "y": 263,
+                "width": 309.3359375,
+                "right": 1230
+              }
+            ]
+          },
+          {
+            "y": 343,
+            "items": [
+              {
+                "label": "题目类型",
+                "x": 270,
+                "y": 343,
+                "width": 309.328125,
+                "right": 579.328125
+              },
+              {
+                "label": "题目难度",
+                "x": 595.328125,
+                "y": 343,
+                "width": 309.3359375,
+                "right": 904.6640625
+              },
+              {
+                "label": "题目解析",
+                "x": 920.6640625,
+                "y": 343,
+                "width": 309.3359375,
+                "right": 1230
+              }
+            ]
+          }
+        ],
+        "widths": [
+          309.328125,
+          309.3359375,
+          309.3359375,
+          309.328125,
+          309.3359375,
+          309.3359375,
+          309.328125,
+          309.3359375,
+          309.3359375
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 700,
+      "expanded": false,
+      "height": 226,
+      "grid": {
+        "columns": 2,
+        "template": "300px 300px",
+        "right": 658,
+        "rows": [
+          {
+            "y": 171,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 42,
+                "y": 171,
+                "width": 300,
+                "right": 342
+              },
+              {
+                "label": "所属章",
+                "x": 358,
+                "y": 171,
+                "width": 300,
+                "right": 658
+              }
+            ]
+          },
+          {
+            "y": 251,
+            "items": [
+              {
+                "label": "发布状态",
+                "x": 42,
+                "y": 251,
+                "width": 300,
+                "right": 342
+              }
+            ]
+          }
+        ],
+        "widths": [
+          300,
+          300,
+          300
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 700,
+      "expanded": true,
+      "height": 466,
+      "grid": {
+        "columns": 2,
+        "template": "300px 300px",
+        "right": 658,
+        "rows": [
+          {
+            "y": 171,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 42,
+                "y": 171,
+                "width": 300,
+                "right": 342
+              },
+              {
+                "label": "所属章",
+                "x": 358,
+                "y": 171,
+                "width": 300,
+                "right": 658
+              }
+            ]
+          },
+          {
+            "y": 251,
+            "items": [
+              {
+                "label": "发布状态",
+                "x": 42,
+                "y": 251,
+                "width": 300,
+                "right": 342
+              },
+              {
+                "label": "来源或引用文件",
+                "x": 358,
+                "y": 251,
+                "width": 300,
+                "right": 658
+              }
+            ]
+          },
+          {
+            "y": 331,
+            "items": [
+              {
+                "label": "所属节",
+                "x": 42,
+                "y": 331,
+                "width": 300,
+                "right": 342
+              },
+              {
+                "label": "题目分类",
+                "x": 358,
+                "y": 331,
+                "width": 300,
+                "right": 658
+              }
+            ]
+          },
+          {
+            "y": 411,
+            "items": [
+              {
+                "label": "题目类型",
+                "x": 42,
+                "y": 411,
+                "width": 300,
+                "right": 342
+              },
+              {
+                "label": "题目难度",
+                "x": 358,
+                "y": 411,
+                "width": 300,
+                "right": 658
+              }
+            ]
+          },
+          {
+            "y": 491,
+            "items": [
+              {
+                "label": "题目解析",
+                "x": 42,
+                "y": 491,
+                "width": 300,
+                "right": 342
+              }
+            ]
+          }
+        ],
+        "widths": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 360,
+      "expanded": false,
+      "height": 306,
+      "grid": {
+        "columns": 1,
+        "template": "276px",
+        "right": 318,
+        "rows": [
+          {
+            "y": 171,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 42,
+                "y": 171,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 251,
+            "items": [
+              {
+                "label": "所属章",
+                "x": 42,
+                "y": 251,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 331,
+            "items": [
+              {
+                "label": "发布状态",
+                "x": 42,
+                "y": 331,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          }
+        ],
+        "widths": [
+          276,
+          276,
+          276
+        ]
+      }
+    },
+    {
+      "name": "responsive-unified-grid",
+      "width": 360,
+      "expanded": true,
+      "height": 786,
+      "grid": {
+        "columns": 1,
+        "template": "276px",
+        "right": 318,
+        "rows": [
+          {
+            "y": -157,
+            "items": [
+              {
+                "label": "题目内容",
+                "x": 42,
+                "y": -157,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": -77,
+            "items": [
+              {
+                "label": "所属章",
+                "x": 42,
+                "y": -77,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 3,
+            "items": [
+              {
+                "label": "发布状态",
+                "x": 42,
+                "y": 3,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 83,
+            "items": [
+              {
+                "label": "来源或引用文件",
+                "x": 42,
+                "y": 83,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 163,
+            "items": [
+              {
+                "label": "所属节",
+                "x": 42,
+                "y": 163,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 243,
+            "items": [
+              {
+                "label": "题目分类",
+                "x": 42,
+                "y": 243,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 323,
+            "items": [
+              {
+                "label": "题目类型",
+                "x": 42,
+                "y": 323,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 403,
+            "items": [
+              {
+                "label": "题目难度",
+                "x": 42,
+                "y": 403,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          },
+          {
+            "y": 483,
+            "items": [
+              {
+                "label": "题目解析",
+                "x": 42,
+                "y": 483,
+                "width": 276,
+                "right": 318
+              }
+            ]
+          }
+        ],
+        "widths": [
+          276,
+          276,
+          276,
+          276,
+          276,
+          276,
+          276,
+          276,
+          276
+        ]
+      }
+    },
+    {
+      "name": "dark-theme"
+    }
+  ],
+  "requests": [
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "source": "测试来源",
+      "chapterName": "测试章A",
+      "nodeName": "测试节A",
+      "questionType": "1",
+      "questionDifficulty": "0",
+      "questionClassify": "module",
+      "questionContent": "测试题干",
+      "questionAnalysis": "解析关键词",
+      "publishStatus": "publish",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "questionAnalysis": "回车查询",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "questionContent": "常用回车",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "errors": [],
+  "writes": []
+}

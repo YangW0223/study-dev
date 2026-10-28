@@ -1,0 +1,60 @@
+$ node scripts/ensure-workspace-docs.mjs && vitest run tests/hooks/table.spec.ts
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+ ❯ tests/hooks/table.spec.ts (2 tests | 2 failed) 12ms
+   × 列表请求顺序与状态 > 较旧查询晚到时不能覆盖最新结果 9ms
+     → expected [ { name: '过期结果' } ] to deeply equal [ { name: '最新结果' } ]
+   × 列表请求顺序与状态 > 旧请求先结束不能解除尚在等待的新请求加载状态 2ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 较旧查询晚到时不能覆盖最新结果
+AssertionError: expected [ { name: '过期结果' } ] to deeply equal [ { name: '最新结果' } ]
+
+- Expected
++ Received
+
+  Array [
+    Object {
+-     "name": "最新结果",
++     "name": "过期结果",
+    },
+  ]
+
+ ❯ tests/hooks/table.spec.ts:32:28
+     30|     second.resolve(rows("最新结果")); await flushPromises();
+     31|     first.resolve(rows("过期结果")); await flushPromises();
+     32|     expect(state.dataList).toEqual([{ name: "最新结果" }]);
+       |                            ^
+     33|   });
+     34| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 旧请求先结束不能解除尚在等待的新请求加载状态
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/hooks/table.spec.ts:41:29
+     39|     try {
+     40|       first.resolve(rows("过期结果")); await flushPromises();
+     41|       expect(state.loading).toBe(true);
+       |                             ^
+     42|     } finally { second.resolve(rows("新结果")); await flushPromises();…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  20:04:22
+   Duration  485ms (transform 59ms, setup 32ms, collect 78ms, tests 12ms, environment 125ms, prepare 30ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

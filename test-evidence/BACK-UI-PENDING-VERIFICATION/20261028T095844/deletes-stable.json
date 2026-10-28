@@ -1,0 +1,1427 @@
+{
+  "name": "deletes-stable",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:46:36.453Z",
+  "checks": [
+    {
+      "id": "UI39-DeleteQuestion-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteQuestion-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteQuestion-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteContent-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteContent-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteContent-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteVideo-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteVideo-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteVideo-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteCourse-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteCourse-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteCourse-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteKnowledgeTree-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteKnowledgeTree-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteKnowledgeTree-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-KnowledgeTable-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-KnowledgeTable-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-KnowledgeTable-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteUser-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteUser-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteUser-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteRole-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteRole-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteRole-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteMenu-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteMenu-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteMenu-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteParam-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteParam-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteParam-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteFile-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteFile-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteFile-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteMsg-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteMsg-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteMsg-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteTemplate-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteTemplate-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteTemplate-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteDict-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteDict-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteDict-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteDictItem-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteDictItem-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteDictItem-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfigDict-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfigDict-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteConfigDict-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfigItem-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfigItem-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteConfigItem-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfig-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteConfig-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteConfig-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteNav-cancel-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-DeleteNav-failure-retry-snapshot",
+      "status": "passed",
+      "details": {
+        "snapshot": true,
+        "failureRecoverable": true,
+        "onlyOneInFlight": true
+      }
+    },
+    {
+      "id": "UI39-DeleteNav-leave-before-confirm",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI39-read-and-write-independent",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597695,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597695,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597695,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597695,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597696,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155597697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597742,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597742,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597742,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793155597742,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155598118,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155598349,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155598535,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155599697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155599697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793155599697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155599697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155600016,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155600250,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155600437,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155601554,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793155601554,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155601554,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793155601573,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793155601573,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155601575,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155601867,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155601983,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155602064,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793155602305,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603065,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603088,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603104,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603104,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603105,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603105,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603106,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155603383,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155603500,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793155603585,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155604596,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793155604596,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793155604600,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155605018,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155605251,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793155605433,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/page",
+      "method": "GET",
+      "query": {
+        "knowledgeId": "A",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155606550,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155606559,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793155606559,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155606985,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155607201,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/page",
+      "method": "GET",
+      "query": {
+        "knowledgeId": "A",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155607389,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155608493,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793155608505,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155608505,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155608921,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155609151,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155609336,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155610465,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155610887,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155611002,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155611082,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793155612180,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155612180,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155612182,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793155612182,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155612605,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155612836,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155613022,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155614138,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155614138,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155614555,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155614670,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155614855,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155615981,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155616406,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155616621,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155616807,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155617939,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793155617940,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155617940,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155618255,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155618370,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155618450,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155619585,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg_template/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155619585,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg_template/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155619905,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg_template/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155620121,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg_template/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155620202,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793155621191,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155621608,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155621840,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793155622026,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/page",
+      "method": "GET",
+      "query": {
+        "dictId": "A",
+        "dictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155623134,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155623557,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155623790,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/page",
+      "method": "GET",
+      "query": {
+        "dictId": "A",
+        "dictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155623974,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793155624959,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155625375,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155625606,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793155625794,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/page",
+      "method": "GET",
+      "query": {
+        "configDictId": "A",
+        "configDictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155626906,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155627326,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155627558,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/page",
+      "method": "GET",
+      "query": {
+        "configDictId": "A",
+        "configDictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155627740,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155628835,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155628847,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793155628848,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155629158,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155629374,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155629557,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155630644,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155631060,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155631274,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155631354,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155632455,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/A",
+      "method": "DELETE",
+      "query": {},
+      "time": 1793155632507,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793155632688,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:47:12.840Z"
+}

@@ -1,0 +1,126 @@
+{
+  "baseline": false,
+  "baselineRevision": "ffb5c5c",
+  "steps": [
+    {
+      "name": "未选课程点击知识点-校验提示及页面错误",
+      "errors": []
+    },
+    {
+      "name": "收起完整提交课程名称状态及两个知识点"
+    },
+    {
+      "name": "窄屏计数和隐藏重置课程知识点树及全部条件"
+    },
+    {
+      "name": "切换课程清空旧值并丢弃过期树响应"
+    },
+    {
+      "name": "重置丢弃在途响应"
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 2048,
+      "columns": 4,
+      "expanded": true
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 1440,
+      "columns": 4,
+      "expanded": true
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 1280,
+      "columns": 3,
+      "expanded": false
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 1280,
+      "columns": 3,
+      "expanded": true
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 700,
+      "columns": 2,
+      "expanded": false
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 700,
+      "columns": 2,
+      "expanded": true
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 360,
+      "columns": 1,
+      "expanded": false
+    },
+    {
+      "name": "响应式首行及展开",
+      "width": 360,
+      "columns": 1,
+      "expanded": true
+    },
+    {
+      "name": "刷新与重进恢复独立偏好且不缓存条件",
+      "prefs": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "搜索显隐与回车查询"
+    }
+  ],
+  "requests": [
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "courseCode": "math",
+      "videoName": "筛选验证",
+      "publishStatus": "publish",
+      "knowledgePointIds": [
+        "math-point-1",
+        "math-point-2"
+      ],
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "回车测试",
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "treeRequests": [
+    "math",
+    "math",
+    "en",
+    "math"
+  ],
+  "errors": [],
+  "writes": []
+}

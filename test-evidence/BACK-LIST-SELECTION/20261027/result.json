@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "path": "/course/question",
+      "width": 1440,
+      "selection": 3
+    },
+    {
+      "path": "/course/question",
+      "width": 700,
+      "selection": 3
+    },
+    {
+      "path": "/course/question",
+      "width": 360,
+      "selection": 3
+    },
+    {
+      "path": "/course/content",
+      "width": 1440,
+      "selection": 3
+    },
+    {
+      "path": "/course/content",
+      "width": 700,
+      "selection": 3
+    },
+    {
+      "path": "/course/content",
+      "width": 360,
+      "selection": 3
+    },
+    {
+      "path": "/course/video",
+      "width": 1440,
+      "selection": 3
+    },
+    {
+      "path": "/course/video",
+      "width": 700,
+      "selection": 3
+    },
+    {
+      "path": "/course/video",
+      "width": 360,
+      "selection": 3
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 1440,
+      "selection": 3
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 700,
+      "selection": 3
+    },
+    {
+      "path": "/system/msg/info",
+      "width": 360,
+      "selection": 3
+    },
+    {
+      "name": "无删除权限仍可清空选择"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/content/page",
+      "params": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/video/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_msg/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_msg/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    }
+  ],
+  "errors": [],
+  "writes": []
+}

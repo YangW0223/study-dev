@@ -1,0 +1,347 @@
+{
+  "name": "tags-close",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:36:29.759Z",
+  "checks": [
+    {
+      "id": "tags-close-tags-style-one-light",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-tags-style-one-dark",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-tags-style-four-light",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-tags-style-four-dark",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-tags-style-five-light",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-tags-style-five-dark",
+      "status": "passed",
+      "details": {
+        "geometry": [
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          },
+          {
+            "w": 14,
+            "h": 14,
+            "dx": 0,
+            "dy": 0,
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tags-close-keyboard-once",
+      "status": "passed",
+      "details": {
+        "enter": true,
+        "space": true,
+        "adjacentPreserved": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990322,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990324,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990595,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990595,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990645,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793154990710,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991689,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991689,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991689,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991690,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991690,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991690,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793154991690,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991771,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991771,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991772,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793154991772,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793154992179,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793154992179,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793154992179,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793154994667,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:36:35.432Z"
+}

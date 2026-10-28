@@ -1,0 +1,58 @@
+$ node scripts/ensure-workspace-docs.mjs && vitest run tests/views/course/question/form.spec.ts
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+stderr | tests/views/course/question/form.spec.ts > 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误
+async-validator: [ 'questionContent is required' ]
+
+ ❯ tests/views/course/question/form.spec.ts (5 tests | 1 failed) 958ms
+   × 题目编辑表单 > 连续点击保存只提交一次并只刷新一次 193ms
+     → expected "spy" to be called 1 times, but got 2 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 连续点击保存只提交一次并只刷新一次
+AssertionError: expected "spy" to be called 1 times, but got 2 times
+ ❯ tests/views/course/question/form.spec.ts:203:38
+    201|       await vi.waitFor(() => expect(api.updateQuestionInfo).toHaveBeen…
+    202|       await new Promise((resolve) => setTimeout(resolve, 50));
+    203|       expect(api.updateQuestionInfo).toHaveBeenCalledTimes(1);
+       |                                      ^
+    204|       finish({ code: 0, data: true });
+    205|       await vi.waitFor(() => expect(wrapper.emitted("refresh")).toHave…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  19:37:20
+   Duration  2.68s (transform 877ms, setup 31ms, collect 1.33s, tests 958ms, environment 134ms, prepare 36ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

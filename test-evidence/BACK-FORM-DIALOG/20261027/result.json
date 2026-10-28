@@ -1,0 +1,1077 @@
+{
+  "steps": [
+    {
+      "name": "角色",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 214.51116943359375,
+        "bottom": 683.5111694335938,
+        "width": 560,
+        "footer": {
+          "y": 614.5111694335938,
+          "bottom": 663.5111694335938
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "角色",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 63.99870681762695,
+        "bottom": 532.998706817627,
+        "width": 560,
+        "footer": {
+          "y": 463.99871826171875,
+          "bottom": 512.9987182617188
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "角色",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 67.94471740722656,
+        "bottom": 528.9447174072266,
+        "width": 328,
+        "footer": {
+          "y": 463.9447021484375,
+          "bottom": 512.9447021484375
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "菜单",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 22.977144241333008,
+        "bottom": 874.977144241333,
+        "width": 560,
+        "footer": {
+          "y": 805.9771728515625,
+          "bottom": 854.9771728515625
+        },
+        "body": {
+          "height": 722,
+          "scrollHeight": 772
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "菜单",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 23.003517150878906,
+        "bottom": 575.0035171508789,
+        "width": 560,
+        "footer": {
+          "y": 506.0035095214844,
+          "bottom": 555.0035400390625
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 772
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "菜单",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 23.0014705657959,
+        "bottom": 575.0014705657959,
+        "width": 328,
+        "footer": {
+          "y": 510.00146484375,
+          "bottom": 559.00146484375
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 772
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "用户",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 340,
+        "right": 1100,
+        "y": 130.96592712402344,
+        "bottom": 766.9659271240234,
+        "width": 760,
+        "footer": {
+          "y": 697.9659423828125,
+          "bottom": 746.9659423828125
+        },
+        "body": {
+          "height": 506,
+          "scrollHeight": 506
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "用户",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 684,
+        "y": 23.00335693359375,
+        "bottom": 575.0033569335938,
+        "width": 668,
+        "footer": {
+          "y": 506.00335693359375,
+          "bottom": 555.0033569335938
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 638
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "用户",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 22.95989227294922,
+        "bottom": 574.9598922729492,
+        "width": 328,
+        "footer": {
+          "y": 509.95989990234375,
+          "bottom": 558.9598999023438
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 710
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "访问有效期",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 321.00433349609375,
+        "bottom": 577.0043334960938,
+        "width": 560,
+        "footer": {
+          "y": 508.00433349609375,
+          "bottom": 557.0043334960938
+        },
+        "body": {
+          "height": 126,
+          "scrollHeight": 126
+        },
+        "top": true,
+        "labels": [
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "访问有效期",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 171.01434326171875,
+        "bottom": 427.01434326171875,
+        "width": 560,
+        "footer": {
+          "y": 358.01434326171875,
+          "bottom": 407.01434326171875
+        },
+        "body": {
+          "height": 126,
+          "scrollHeight": 126
+        },
+        "top": true,
+        "labels": [
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "访问有效期",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 174.98599243164062,
+        "bottom": 422.9859924316406,
+        "width": 328,
+        "footer": {
+          "y": 357.9859924316406,
+          "bottom": 406.9859924316406
+        },
+        "body": {
+          "height": 126,
+          "scrollHeight": 126
+        },
+        "top": true,
+        "labels": [
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "参数",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 128.45977783203125,
+        "bottom": 769.4597778320312,
+        "width": 560,
+        "footer": {
+          "y": 700.4597778320312,
+          "bottom": 749.4597778320312
+        },
+        "body": {
+          "height": 511,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "参数",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 23.02071762084961,
+        "bottom": 575.0207176208496,
+        "width": 560,
+        "footer": {
+          "y": 506.0207214355469,
+          "bottom": 555.0206909179688
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "参数",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 22.496206283569336,
+        "bottom": 574.4962062835693,
+        "width": 328,
+        "footer": {
+          "y": 509.4962158203125,
+          "bottom": 558.4962158203125
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 213.99551391601562,
+        "bottom": 682.9955444335938,
+        "width": 560,
+        "footer": {
+          "y": 613.9955444335938,
+          "bottom": 662.9955444335938
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 63.93122100830078,
+        "bottom": 532.9312210083008,
+        "width": 560,
+        "footer": {
+          "y": 463.93121337890625,
+          "bottom": 512.9312133789062
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 67.9947280883789,
+        "bottom": 528.994758605957,
+        "width": 328,
+        "footer": {
+          "y": 463.9947204589844,
+          "bottom": 512.9947509765625
+        },
+        "body": {
+          "height": 339,
+          "scrollHeight": 339
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典项",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 191.50985717773438,
+        "bottom": 705.5098571777344,
+        "width": 560,
+        "footer": {
+          "y": 636.5098266601562,
+          "bottom": 685.5098266601562
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典项",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 41.47584533691406,
+        "bottom": 555.4758453369141,
+        "width": 560,
+        "footer": {
+          "y": 486.4758605957031,
+          "bottom": 535.475830078125
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "字典项",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 44.854129791259766,
+        "bottom": 550.8541297912598,
+        "width": 328,
+        "footer": {
+          "y": 485.8541259765625,
+          "bottom": 534.8541259765625
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "消息模板",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 21.853046417236328,
+        "bottom": 873.8530464172363,
+        "width": 560,
+        "footer": {
+          "y": 804.85302734375,
+          "bottom": 853.85302734375
+        },
+        "body": {
+          "height": 722,
+          "scrollHeight": 769
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "消息模板",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 22.49589729309082,
+        "bottom": 574.4958972930908,
+        "width": 560,
+        "footer": {
+          "y": 505.49591064453125,
+          "bottom": 554.4959106445312
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 769
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "消息模板",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 22.558883666992188,
+        "bottom": 574.5588836669922,
+        "width": 328,
+        "footer": {
+          "y": 509.5588684082031,
+          "bottom": 558.5588989257812
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 769
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置导航",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 192.0011444091797,
+        "bottom": 706.0011444091797,
+        "width": 560,
+        "footer": {
+          "y": 637.0011596679688,
+          "bottom": 686.0011596679688
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置导航",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 42.00404739379883,
+        "bottom": 556.0040473937988,
+        "width": 560,
+        "footer": {
+          "y": 487.0040588378906,
+          "bottom": 536.0040283203125
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置导航",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 45.95295333862305,
+        "bottom": 551.952953338623,
+        "width": 328,
+        "footer": {
+          "y": 486.95294189453125,
+          "bottom": 535.9529418945312
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置项",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 192.04490661621094,
+        "bottom": 706.0449066162109,
+        "width": 560,
+        "footer": {
+          "y": 637.044921875,
+          "bottom": 686.044921875
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置项",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 42.004234313964844,
+        "bottom": 556.0042343139648,
+        "width": 560,
+        "footer": {
+          "y": 487.0042419433594,
+          "bottom": 536.0042114257812
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置项",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 46.001365661621094,
+        "bottom": 552.001335144043,
+        "width": 328,
+        "footer": {
+          "y": 487.0013732910156,
+          "bottom": 536.0013427734375
+        },
+        "body": {
+          "height": 384,
+          "scrollHeight": 384
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 127.9980239868164,
+        "bottom": 768.9980239868164,
+        "width": 560,
+        "footer": {
+          "y": 699.998046875,
+          "bottom": 748.998046875
+        },
+        "body": {
+          "height": 511,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 22.496959686279297,
+        "bottom": 574.4969596862793,
+        "width": 560,
+        "footer": {
+          "y": 505.4969482421875,
+          "bottom": 554.4969482421875
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 22.498571395874023,
+        "bottom": 574.498571395874,
+        "width": 328,
+        "footer": {
+          "y": 509.4985656738281,
+          "bottom": 558.4985961914062
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典项",
+      "width": 1440,
+      "height": 900,
+      "layout": {
+        "x": 440,
+        "right": 1000,
+        "y": 127.35430145263672,
+        "bottom": 768.3543014526367,
+        "width": 560,
+        "footer": {
+          "y": 699.3543090820312,
+          "bottom": 748.3543090820312
+        },
+        "body": {
+          "height": 511,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典项",
+      "width": 700,
+      "height": 600,
+      "layout": {
+        "x": 70,
+        "right": 630,
+        "y": 22.49970245361328,
+        "bottom": 574.4997024536133,
+        "width": 560,
+        "footer": {
+          "y": 505.49969482421875,
+          "bottom": 554.4996948242188
+        },
+        "body": {
+          "height": 422,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    },
+    {
+      "name": "配置字典项",
+      "width": 360,
+      "height": 600,
+      "layout": {
+        "x": 16,
+        "right": 344,
+        "y": 22.56478500366211,
+        "bottom": 574.5647850036621,
+        "width": 328,
+        "footer": {
+          "y": 509.5647888183594,
+          "bottom": 558.5647583007812
+        },
+        "body": {
+          "height": 430,
+          "scrollHeight": 511
+        },
+        "top": true,
+        "labels": [
+          "6px",
+          "6px",
+          "6px",
+          "6px",
+          "6px"
+        ]
+      },
+      "validation": true,
+      "cancel": true
+    }
+  ],
+  "errors": [],
+  "writes": []
+}

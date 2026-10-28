@@ -1,0 +1,116 @@
+{
+  "name": "login-favorite-final",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T02:51:00.048Z",
+  "checks": [
+    {
+      "id": "UI34-01-required-toggle-repeat",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI34-02-resource-failure-and-stale",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI34-03-login-error-retry-menu-wait",
+      "status": "passed",
+      "details": {
+        "loginErrorRetainsInput": true,
+        "onlyOneLogin": true,
+        "menuWaitLocks": true,
+        "noMenusClearsSession": true
+      }
+    },
+    {
+      "id": "UI34-02-unmount-late-success",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI41-01-layout-colors-keyboard",
+      "status": "passed",
+      "details": {
+        "breakpoints": 3,
+        "colorsStable": true,
+        "removeDoesNotNavigate": true,
+        "keyboardNavigate": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155861458,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155861557,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793155861569,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155861571,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/username_login",
+      "method": "POST",
+      "query": {},
+      "time": 1793155862608,
+      "bodyKeys": [
+        "username",
+        "password",
+        "captchaVerificationCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793155862683,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793155862686,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T02:51:03.844Z"
+}

@@ -1,0 +1,77 @@
+{
+  "steps": [
+    {
+      "name": "default",
+      "brand": {
+        "globalTitle": "同研人AI-后台管理系统",
+        "globalViceTitle": "同研人 AI 学习平台",
+        "globalViceTitleMsg": "课程、题库与学员管理",
+        "watermarkText": "同研人",
+        "footerAuthor": "同研人 · 后台管理系统"
+      },
+      "title": "题目管理 - 同研人AI-后台管理系统"
+    },
+    {
+      "name": "legacy",
+      "brand": {
+        "globalTitle": "同研人AI-后台管理系统",
+        "globalViceTitle": "同研人 AI 学习平台",
+        "globalViceTitleMsg": "课程、题库与学员管理",
+        "watermarkText": "同研人",
+        "footerAuthor": "同研人 · 后台管理系统"
+      },
+      "title": "题目管理 - 同研人AI-后台管理系统"
+    },
+    {
+      "name": "custom",
+      "brand": {
+        "globalTitle": "自定义测试后台",
+        "globalViceTitle": "自定义平台",
+        "globalViceTitleMsg": "自定义说明",
+        "watermarkText": "自定义水印",
+        "footerAuthor": "自定义页脚"
+      },
+      "title": "题目管理 - 自定义测试后台"
+    },
+    {
+      "name": "login",
+      "width": 1440
+    },
+    {
+      "name": "login",
+      "width": 360
+    }
+  ],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    }
+  ],
+  "errors": [],
+  "writes": []
+}
