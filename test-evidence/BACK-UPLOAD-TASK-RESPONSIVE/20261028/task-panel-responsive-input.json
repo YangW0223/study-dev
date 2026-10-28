@@ -1,0 +1,102 @@
+{
+  "name": "task-panel-responsive-input",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:58:46.880Z",
+  "checks": [
+    {
+      "id": "UI44-width-1440",
+      "status": "passed",
+      "details": {
+        "width": 1440,
+        "drawerWidth": 864
+      }
+    },
+    {
+      "id": "UI44-width-700",
+      "status": "passed",
+      "details": {
+        "width": 700,
+        "drawerWidth": 684
+      }
+    },
+    {
+      "id": "UI44-width-360",
+      "status": "passed",
+      "details": {
+        "width": 360,
+        "drawerWidth": 344
+      }
+    },
+    {
+      "id": "UI44-keyboard-refresh-reset-once",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159927959,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159927997,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159929523,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159929740,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "输入查询",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159929954,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:58:50.234Z"
+}

@@ -1,0 +1,174 @@
+{
+  "name": "upload-entry",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:48:37.058Z",
+  "checks": [
+    {
+      "id": "UI43-01-keyboard-enter-space",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: '上传任务进度', exact: true }) to be visible\u001b[22m\n",
+      "screenshot": "UI43-01-keyboard-enter-space.png"
+    },
+    {
+      "id": "UI43-02-badge-theme",
+      "status": "failed",
+      "error": "Error: 深色仍使用固定浅色",
+      "screenshot": "UI43-02-badge-theme.png"
+    },
+    {
+      "id": "UI43-03-mobile-and-reduced-motion",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI43-04-cache-leave-hides",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317711,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317715,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317875,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317875,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159317875,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317923,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317942,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317960,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159317961,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159318523,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159319261,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159319261,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793159326689,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793159326690,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793159326708,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159327345,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:48:47.449Z"
+}

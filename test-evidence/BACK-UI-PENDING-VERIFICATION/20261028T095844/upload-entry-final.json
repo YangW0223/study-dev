@@ -1,0 +1,183 @@
+{
+  "name": "upload-entry-final",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:53:07.262Z",
+  "checks": [
+    {
+      "id": "UI43-01-keyboard-enter-space",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-drawer:visible').getByText('上传任务进度', { exact: true }) to be visible\u001b[22m\n",
+      "screenshot": "UI43-01-keyboard-enter-space.png"
+    },
+    {
+      "id": "UI43-02-badge-theme",
+      "status": "passed",
+      "details": {
+        "light": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(48, 49, 51)"
+        },
+        "dark": {
+          "background": "rgb(60, 60, 60)",
+          "color": "rgb(218, 218, 218)",
+          "outline": "none"
+        }
+      }
+    },
+    {
+      "id": "UI43-03-mobile-and-reduced-motion",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "UI43-04-cache-leave-hides",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793159587799,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793159587803,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159587952,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793159587952,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159587952,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159587995,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159588005,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793159588022,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159588037,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159589263,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159590001,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159590002,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793159597545,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793159597545,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793159597572,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793159598220,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:53:18.306Z"
+}

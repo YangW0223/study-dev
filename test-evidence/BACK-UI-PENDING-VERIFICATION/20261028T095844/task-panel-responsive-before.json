@@ -1,0 +1,86 @@
+{
+  "name": "task-panel-responsive-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:55:28.097Z",
+  "checks": [
+    {
+      "id": "UI44-width-1440",
+      "status": "passed",
+      "details": {
+        "width": 1440,
+        "drawerWidth": 864
+      }
+    },
+    {
+      "id": "UI44-width-700",
+      "status": "failed",
+      "error": "Error: 窄屏抽屉只占 420px",
+      "screenshot": "UI44-width-700.png"
+    },
+    {
+      "id": "UI44-width-360",
+      "status": "failed",
+      "error": "Error: 窄屏抽屉只占 216px",
+      "screenshot": "UI44-width-360.png"
+    },
+    {
+      "id": "UI44-keyboard-refresh-reset-once",
+      "status": "failed",
+      "error": "Error: 刷新 Enter 重复查询",
+      "screenshot": "UI44-keyboard-refresh-reset-once.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793159729266,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159729305,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159730776,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793159730780,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:55:31.111Z"
+}

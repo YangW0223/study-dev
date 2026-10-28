@@ -1,0 +1,673 @@
+{
+  "name": "list-query-keyboard-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T04:01:11.875Z",
+  "checks": [
+    {
+      "id": "-admin-role-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-admin-user-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-student-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-system-token-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-system-config-info-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-system-config-nav-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "-system-file-keyboard",
+      "status": "passed",
+      "details": {
+        "queryOnce": true,
+        "resetOnce": true,
+        "inputStillQueries": true
+      }
+    },
+    {
+      "id": "menu-local-filter-keyboard",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160072694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160072696,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160072828,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160072893,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160073433,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160073597,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "roleName": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160073762,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160074072,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160074074,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160074217,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793160074260,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793160074260,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160074279,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160074813,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160074975,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "name": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160075136,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160075357,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160075359,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160075472,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160075474,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160075606,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160075665,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160076196,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160076355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "mobile": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160076515,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160076744,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160076750,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160076857,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160076859,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/token_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160076991,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_token/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160076991,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160077046,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_token/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160077616,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_token/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160077779,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_token/page",
+      "method": "GET",
+      "query": {
+        "username": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160077945,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160078317,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160078319,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160078462,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160078532,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160078538,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160078569,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160079110,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160079270,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "configName": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160079433,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160079733,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160079735,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160079868,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160079924,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160080465,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160080628,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {
+        "configNavName": "输入查询"
+      },
+      "time": 1793160080791,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160081177,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160081180,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160081424,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160081490,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160082031,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160082194,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/page",
+      "method": "GET",
+      "query": {
+        "originFilename": "输入查询",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793160082362,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082744,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082747,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082918,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082918,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082985,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793160082999,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T04:01:23.621Z"
+}

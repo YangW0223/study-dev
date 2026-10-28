@@ -1,0 +1,40 @@
+{
+  "name": "task-actions-baseline",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T03:40:46.493Z",
+  "checks": [
+    {
+      "id": "cancel-confirm-lock",
+      "status": "failed",
+      "error": "Error: 同一任务出现 2 个取消确认框",
+      "screenshot": "cancel-confirm-lock.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793158847755,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793158847793,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T03:40:48.136Z"
+}

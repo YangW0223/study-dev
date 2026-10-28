@@ -1,0 +1,41 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/views/course/video/upload-tasks.spec.ts (8 tests | 1 failed | 7 skipped) 89ms
+   × 上传任务操作 > 首次即以打开状态挂载时读取任务且只读取一次 89ms
+     → expected "spy" to be called 1 times, but got 0 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 首次即以打开状态挂载时读取任务且只读取一次
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ tests/views/course/video/upload-tasks.spec.ts:96:24
+     94|   it("首次即以打开状态挂载时读取任务且只读取一次", async () => {
+     95|     await panel(true);
+     96|     expect(mocks.page).toHaveBeenCalledTimes(1);
+       |                        ^
+     97|   });
+     98| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  12:09:44
+   Duration  1.68s (transform 848ms, setup 37ms, collect 1.25s, tests 89ms, environment 123ms, prepare 27ms)
+

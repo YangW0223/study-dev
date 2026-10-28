@@ -1,7 +1,7 @@
 {
   "name": "deletes-stable",
   "mode": "isolated-real-components",
-  "startedAt": "2026-10-28T02:46:36.453Z",
+  "startedAt": "2026-10-28T04:04:46.789Z",
   "checks": [
     {
       "id": "UI39-DeleteQuestion-cancel-lock",
@@ -375,7 +375,7 @@
       "path": "/sys_dict_item/label/question_type",
       "method": "GET",
       "query": {},
-      "time": 1793155597695,
+      "time": 1793160287906,
       "bodyKeys": [],
       "fixture": true
     },
@@ -383,7 +383,7 @@
       "path": "/sys_dict_item/label/question_difficulty",
       "method": "GET",
       "query": {},
-      "time": 1793155597695,
+      "time": 1793160287906,
       "bodyKeys": [],
       "fixture": true
     },
@@ -391,7 +391,7 @@
       "path": "/sys_dict_item/label/question_classify",
       "method": "GET",
       "query": {},
-      "time": 1793155597695,
+      "time": 1793160287906,
       "bodyKeys": [],
       "fixture": true
     },
@@ -399,7 +399,7 @@
       "path": "/sys_dict_item/label/publish_status",
       "method": "GET",
       "query": {},
-      "time": 1793155597695,
+      "time": 1793160287906,
       "bodyKeys": [],
       "fixture": true
     },
@@ -407,7 +407,7 @@
       "path": "/question/chapter_names",
       "method": "GET",
       "query": {},
-      "time": 1793155597696,
+      "time": 1793160287906,
       "bodyKeys": [],
       "fixture": true
     },
@@ -415,7 +415,7 @@
       "path": "/question/node_names",
       "method": "GET",
       "query": {},
-      "time": 1793155597697,
+      "time": 1793160287907,
       "bodyKeys": [],
       "fixture": true
     },
@@ -426,7 +426,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155597697,
+      "time": 1793160287907,
       "bodyKeys": [],
       "fixture": true
     },
@@ -434,7 +434,7 @@
       "path": "/sys_dict_item/label/simulation_difficulty_type",
       "method": "GET",
       "query": {},
-      "time": 1793155597742,
+      "time": 1793160287957,
       "bodyKeys": [],
       "fixture": true
     },
@@ -442,7 +442,7 @@
       "path": "/course/navs",
       "method": "GET",
       "query": {},
-      "time": 1793155597742,
+      "time": 1793160287957,
       "bodyKeys": [],
       "fixture": true
     },
@@ -450,7 +450,7 @@
       "path": "/specialty_question/names",
       "method": "GET",
       "query": {},
-      "time": 1793155597742,
+      "time": 1793160287957,
       "bodyKeys": [],
       "fixture": true
     },
@@ -458,7 +458,7 @@
       "path": "/real_question/years",
       "method": "GET",
       "query": {},
-      "time": 1793155597742,
+      "time": 1793160287957,
       "bodyKeys": [],
       "fixture": true
     },
@@ -466,7 +466,7 @@
       "path": "/question/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155598118,
+      "time": 1793160288326,
       "bodyKeys": [],
       "fixture": true
     },
@@ -474,7 +474,7 @@
       "path": "/question/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155598349,
+      "time": 1793160288458,
       "bodyKeys": [],
       "fixture": true
     },
@@ -485,7 +485,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155598535,
+      "time": 1793160288642,
       "bodyKeys": [],
       "fixture": true
     },
@@ -493,7 +493,7 @@
       "path": "/sys_dict_item/label/content_type",
       "method": "GET",
       "query": {},
-      "time": 1793155599697,
+      "time": 1793160289826,
       "bodyKeys": [],
       "fixture": true
     },
@@ -501,7 +501,7 @@
       "path": "/sys_dict_item/label/publish_status",
       "method": "GET",
       "query": {},
-      "time": 1793155599697,
+      "time": 1793160289826,
       "bodyKeys": [],
       "fixture": true
     },
@@ -509,7 +509,7 @@
       "path": "/sys_dict_item/label/display_end",
       "method": "GET",
       "query": {},
-      "time": 1793155599697,
+      "time": 1793160289827,
       "bodyKeys": [],
       "fixture": true
     },
@@ -521,7 +521,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155599697,
+      "time": 1793160289827,
       "bodyKeys": [],
       "fixture": true
     },
@@ -529,7 +529,7 @@
       "path": "/content/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155600016,
+      "time": 1793160290242,
       "bodyKeys": [],
       "fixture": true
     },
@@ -537,7 +537,7 @@
       "path": "/content/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155600250,
+      "time": 1793160290358,
       "bodyKeys": [],
       "fixture": true
     },
@@ -549,7 +549,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155600437,
+      "time": 1793160290438,
       "bodyKeys": [],
       "fixture": true
     },
@@ -557,7 +557,7 @@
       "path": "/sys_dict_item/label/publish_status",
       "method": "GET",
       "query": {},
-      "time": 1793155601554,
+      "time": 1793160291438,
       "bodyKeys": [],
       "fixture": true
     },
@@ -565,7 +565,7 @@
       "path": "/course/navs",
       "method": "GET",
       "query": {},
-      "time": 1793155601554,
+      "time": 1793160291438,
       "bodyKeys": [],
       "fixture": true
     },
@@ -576,7 +576,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155601554,
+      "time": 1793160291438,
       "bodyKeys": [],
       "fixture": true
     },
@@ -584,7 +584,7 @@
       "path": "/course/navs",
       "method": "GET",
       "query": {},
-      "time": 1793155601573,
+      "time": 1793160291456,
       "bodyKeys": [],
       "fixture": true
     },
@@ -592,7 +592,7 @@
       "path": "/video_upload_task/uploading_count",
       "method": "GET",
       "query": {},
-      "time": 1793155601573,
+      "time": 1793160291457,
       "bodyKeys": [],
       "fixture": true
     },
@@ -600,7 +600,7 @@
       "path": "/sys_dict_item/label/task_status",
       "method": "GET",
       "query": {},
-      "time": 1793155601575,
+      "time": 1793160291459,
       "bodyKeys": [],
       "fixture": true
     },
@@ -608,7 +608,7 @@
       "path": "/video/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155601867,
+      "time": 1793160291759,
       "bodyKeys": [],
       "fixture": true
     },
@@ -616,7 +616,7 @@
       "path": "/video/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155601983,
+      "time": 1793160291926,
       "bodyKeys": [],
       "fixture": true
     },
@@ -627,7 +627,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155602064,
+      "time": 1793160292011,
       "bodyKeys": [],
       "fixture": true
     },
@@ -635,7 +635,7 @@
       "path": "/video_upload_task/uploading_count",
       "method": "GET",
       "query": {},
-      "time": 1793155602305,
+      "time": 1793160292375,
       "bodyKeys": [],
       "fixture": true
     },
@@ -643,7 +643,39 @@
       "path": "/course/select",
       "method": "GET",
       "query": {},
-      "time": 1793155603065,
+      "time": 1793160293137,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160293139,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793160293140,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160293141,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793160293141,
       "bodyKeys": [],
       "fixture": true
     },
@@ -651,39 +683,7 @@
       "path": "/knowledge/tree/A/false",
       "method": "GET",
       "query": {},
-      "time": 1793155603088,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_type",
-      "method": "GET",
-      "query": {},
-      "time": 1793155603104,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_point_difficulty",
-      "method": "GET",
-      "query": {},
-      "time": 1793155603104,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_type",
-      "method": "GET",
-      "query": {},
-      "time": 1793155603105,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_point_difficulty",
-      "method": "GET",
-      "query": {},
-      "time": 1793155603105,
+      "time": 1793160293167,
       "bodyKeys": [],
       "fixture": true
     },
@@ -691,7 +691,7 @@
       "path": "/sys_dict_item/label/course_status",
       "method": "GET",
       "query": {},
-      "time": 1793155603106,
+      "time": 1793160293187,
       "bodyKeys": [],
       "fixture": true
     },
@@ -699,7 +699,7 @@
       "path": "/course/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155603383,
+      "time": 1793160293457,
       "bodyKeys": [],
       "fixture": true
     },
@@ -707,7 +707,7 @@
       "path": "/course/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155603500,
+      "time": 1793160293574,
       "bodyKeys": [],
       "fixture": true
     },
@@ -715,7 +715,7 @@
       "path": "/course/select",
       "method": "GET",
       "query": {},
-      "time": 1793155603585,
+      "time": 1793160293758,
       "bodyKeys": [],
       "fixture": true
     },
@@ -723,7 +723,7 @@
       "path": "/sys_dict_item/label/knowledge_type",
       "method": "GET",
       "query": {},
-      "time": 1793155604596,
+      "time": 1793160294784,
       "bodyKeys": [],
       "fixture": true
     },
@@ -731,7 +731,7 @@
       "path": "/sys_dict_item/label/knowledge_point_difficulty",
       "method": "GET",
       "query": {},
-      "time": 1793155604596,
+      "time": 1793160294784,
       "bodyKeys": [],
       "fixture": true
     },
@@ -739,7 +739,7 @@
       "path": "/knowledge/tree/A/false",
       "method": "GET",
       "query": {},
-      "time": 1793155604600,
+      "time": 1793160294788,
       "bodyKeys": [],
       "fixture": true
     },
@@ -747,7 +747,7 @@
       "path": "/knowledge/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155605018,
+      "time": 1793160295216,
       "bodyKeys": [],
       "fixture": true
     },
@@ -755,7 +755,7 @@
       "path": "/knowledge/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155605251,
+      "time": 1793160295343,
       "bodyKeys": [],
       "fixture": true
     },
@@ -763,7 +763,23 @@
       "path": "/knowledge/tree/A/false",
       "method": "GET",
       "query": {},
-      "time": 1793155605433,
+      "time": 1793160295425,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793160296649,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793160296649,
       "bodyKeys": [],
       "fixture": true
     },
@@ -775,23 +791,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155606550,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_type",
-      "method": "GET",
-      "query": {},
-      "time": 1793155606559,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/knowledge_point_difficulty",
-      "method": "GET",
-      "query": {},
-      "time": 1793155606559,
+      "time": 1793160296652,
       "bodyKeys": [],
       "fixture": true
     },
@@ -799,7 +799,7 @@
       "path": "/knowledge/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155606985,
+      "time": 1793160297093,
       "bodyKeys": [],
       "fixture": true
     },
@@ -807,7 +807,7 @@
       "path": "/knowledge/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155607201,
+      "time": 1793160297310,
       "bodyKeys": [],
       "fixture": true
     },
@@ -819,7 +819,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155607389,
+      "time": 1793160297492,
       "bodyKeys": [],
       "fixture": true
     },
@@ -830,7 +830,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155608493,
+      "time": 1793160298579,
       "bodyKeys": [],
       "fixture": true
     },
@@ -838,7 +838,7 @@
       "path": "/sys_dict_item/label/gender",
       "method": "GET",
       "query": {},
-      "time": 1793155608505,
+      "time": 1793160298592,
       "bodyKeys": [],
       "fixture": true
     },
@@ -846,7 +846,7 @@
       "path": "/sys_dict_item/label/status",
       "method": "GET",
       "query": {},
-      "time": 1793155608505,
+      "time": 1793160298592,
       "bodyKeys": [],
       "fixture": true
     },
@@ -854,7 +854,7 @@
       "path": "/sys_user/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155608921,
+      "time": 1793160299028,
       "bodyKeys": [],
       "fixture": true
     },
@@ -862,7 +862,7 @@
       "path": "/sys_user/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155609151,
+      "time": 1793160299161,
       "bodyKeys": [],
       "fixture": true
     },
@@ -873,7 +873,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155609336,
+      "time": 1793160299356,
       "bodyKeys": [],
       "fixture": true
     },
@@ -884,7 +884,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155610465,
+      "time": 1793160300482,
       "bodyKeys": [],
       "fixture": true
     },
@@ -892,7 +892,7 @@
       "path": "/sys_role/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155610887,
+      "time": 1793160300929,
       "bodyKeys": [],
       "fixture": true
     },
@@ -900,7 +900,7 @@
       "path": "/sys_role/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155611002,
+      "time": 1793160301179,
       "bodyKeys": [],
       "fixture": true
     },
@@ -911,7 +911,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155611082,
+      "time": 1793160301375,
       "bodyKeys": [],
       "fixture": true
     },
@@ -919,7 +919,7 @@
       "path": "/sys_dict_item/label/yes_or_no",
       "method": "GET",
       "query": {},
-      "time": 1793155612180,
+      "time": 1793160302509,
       "bodyKeys": [],
       "fixture": true
     },
@@ -927,7 +927,7 @@
       "path": "/sys_menu/tree",
       "method": "GET",
       "query": {},
-      "time": 1793155612180,
+      "time": 1793160302509,
       "bodyKeys": [],
       "fixture": true
     },
@@ -935,15 +935,7 @@
       "path": "/sys_dict_item/label/menu_type",
       "method": "GET",
       "query": {},
-      "time": 1793155612182,
-      "bodyKeys": [],
-      "fixture": true
-    },
-    {
-      "path": "/sys_dict_item/label/yes_or_no",
-      "method": "GET",
-      "query": {},
-      "time": 1793155612182,
+      "time": 1793160302523,
       "bodyKeys": [],
       "fixture": true
     },
@@ -951,7 +943,7 @@
       "path": "/sys_menu/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155612605,
+      "time": 1793160302963,
       "bodyKeys": [],
       "fixture": true
     },
@@ -959,7 +951,7 @@
       "path": "/sys_menu/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155612836,
+      "time": 1793160303211,
       "bodyKeys": [],
       "fixture": true
     },
@@ -967,7 +959,7 @@
       "path": "/sys_menu/tree",
       "method": "GET",
       "query": {},
-      "time": 1793155613022,
+      "time": 1793160303406,
       "bodyKeys": [],
       "fixture": true
     },
@@ -975,7 +967,7 @@
       "path": "/sys_dict_item/label/param_type",
       "method": "GET",
       "query": {},
-      "time": 1793155614138,
+      "time": 1793160304546,
       "bodyKeys": [],
       "fixture": true
     },
@@ -986,7 +978,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155614138,
+      "time": 1793160304546,
       "bodyKeys": [],
       "fixture": true
     },
@@ -994,7 +986,7 @@
       "path": "/sys_param/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155614555,
+      "time": 1793160304998,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1002,7 +994,7 @@
       "path": "/sys_param/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155614670,
+      "time": 1793160305130,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1013,7 +1005,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155614855,
+      "time": 1793160305217,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1024,7 +1016,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155615981,
+      "time": 1793160306348,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1032,7 +1024,7 @@
       "path": "/sys_file/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155616406,
+      "time": 1793160306800,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1040,7 +1032,7 @@
       "path": "/sys_file/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155616621,
+      "time": 1793160306930,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1051,7 +1043,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155616807,
+      "time": 1793160307018,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1059,7 +1051,7 @@
       "path": "/sys_dict_item/label/msg_type",
       "method": "GET",
       "query": {},
-      "time": 1793155617939,
+      "time": 1793160308166,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1067,7 +1059,7 @@
       "path": "/sys_dict_item/label/msg_status",
       "method": "GET",
       "query": {},
-      "time": 1793155617940,
+      "time": 1793160308167,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1078,7 +1070,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155617940,
+      "time": 1793160308167,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1086,7 +1078,7 @@
       "path": "/sys_msg/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155618255,
+      "time": 1793160308614,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1094,7 +1086,7 @@
       "path": "/sys_msg/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155618370,
+      "time": 1793160308864,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1105,7 +1097,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155618450,
+      "time": 1793160309062,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1113,7 +1105,7 @@
       "path": "/sys_dict_item/label/msg_type",
       "method": "GET",
       "query": {},
-      "time": 1793155619585,
+      "time": 1793160310229,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1124,7 +1116,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155619585,
+      "time": 1793160310230,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1132,7 +1124,7 @@
       "path": "/sys_msg_template/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155619905,
+      "time": 1793160310681,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1140,7 +1132,7 @@
       "path": "/sys_msg_template/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155620121,
+      "time": 1793160310914,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1151,7 +1143,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155620202,
+      "time": 1793160311001,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1159,7 +1151,7 @@
       "path": "/sys_dict/list",
       "method": "GET",
       "query": {},
-      "time": 1793155621191,
+      "time": 1793160312008,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1167,7 +1159,7 @@
       "path": "/sys_dict/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155621608,
+      "time": 1793160312332,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1175,7 +1167,7 @@
       "path": "/sys_dict/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155621840,
+      "time": 1793160312465,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1183,7 +1175,7 @@
       "path": "/sys_dict/list",
       "method": "GET",
       "query": {},
-      "time": 1793155622026,
+      "time": 1793160312544,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1196,7 +1188,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155623134,
+      "time": 1793160313551,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1204,7 +1196,7 @@
       "path": "/sys_dict_item/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155623557,
+      "time": 1793160313999,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1212,7 +1204,7 @@
       "path": "/sys_dict_item/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155623790,
+      "time": 1793160314248,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1225,7 +1217,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155623974,
+      "time": 1793160314444,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1233,7 +1225,7 @@
       "path": "/sys_config_dict/list",
       "method": "GET",
       "query": {},
-      "time": 1793155624959,
+      "time": 1793160315578,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1241,7 +1233,7 @@
       "path": "/sys_config_dict/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155625375,
+      "time": 1793160316017,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1249,7 +1241,7 @@
       "path": "/sys_config_dict/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155625606,
+      "time": 1793160316150,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1257,7 +1249,7 @@
       "path": "/sys_config_dict/list",
       "method": "GET",
       "query": {},
-      "time": 1793155625794,
+      "time": 1793160316235,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1270,7 +1262,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155626906,
+      "time": 1793160317253,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1278,7 +1270,7 @@
       "path": "/sys_config_dict_item/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155627326,
+      "time": 1793160317703,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1286,7 +1278,7 @@
       "path": "/sys_config_dict_item/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155627558,
+      "time": 1793160317950,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1299,7 +1291,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155627740,
+      "time": 1793160318038,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1310,7 +1302,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155628835,
+      "time": 1793160319187,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1318,7 +1310,7 @@
       "path": "/sys_config_nav/tree",
       "method": "GET",
       "query": {},
-      "time": 1793155628847,
+      "time": 1793160319198,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1326,7 +1318,7 @@
       "path": "/sys_dict_item/label/set_type",
       "method": "GET",
       "query": {},
-      "time": 1793155628848,
+      "time": 1793160319199,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1334,7 +1326,7 @@
       "path": "/sys_config/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155629158,
+      "time": 1793160319634,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1342,7 +1334,7 @@
       "path": "/sys_config/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155629374,
+      "time": 1793160319884,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1353,7 +1345,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155629557,
+      "time": 1793160319973,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1361,7 +1353,7 @@
       "path": "/sys_config_nav/tree",
       "method": "GET",
       "query": {},
-      "time": 1793155630644,
+      "time": 1793160321090,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1369,7 +1361,7 @@
       "path": "/sys_config_nav/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155631060,
+      "time": 1793160321550,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1377,7 +1369,7 @@
       "path": "/sys_config_nav/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155631274,
+      "time": 1793160321784,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1385,7 +1377,7 @@
       "path": "/sys_config_nav/tree",
       "method": "GET",
       "query": {},
-      "time": 1793155631354,
+      "time": 1793160321979,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1396,7 +1388,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155632455,
+      "time": 1793160323118,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1404,7 +1396,7 @@
       "path": "/sys_role/A",
       "method": "DELETE",
       "query": {},
-      "time": 1793155632507,
+      "time": 1793160323166,
       "bodyKeys": [],
       "fixture": true
     },
@@ -1415,7 +1407,7 @@
         "current": "1",
         "size": "10"
       },
-      "time": 1793155632688,
+      "time": 1793160323355,
       "bodyKeys": [],
       "fixture": true
     }
@@ -1423,5 +1415,5 @@
   "pageErrors": [],
   "blockedExternal": [],
   "actualBusinessWrites": 0,
-  "finishedAt": "2026-10-28T02:47:12.840Z"
+  "finishedAt": "2026-10-28T04:05:23.521Z"
 }

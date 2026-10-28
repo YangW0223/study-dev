@@ -1,0 +1,384 @@
+$ pnpm run lint:eslint && pnpm run format && pnpm run test
+$ eslint --fix --ext .js,.cjs,.mjs,.ts,.vue ./src ./tests --ignore-pattern **/*.mts
+$ prettier --write "src/**/*.{js,cjs,mjs,ts,vue,scss,css,md,json}"
+src/api/admin/menu.ts 21ms (unchanged)
+src/api/admin/role.ts 3ms (unchanged)
+src/api/admin/user.ts 4ms (unchanged)
+src/api/course/content.ts 2ms (unchanged)
+src/api/course/index.ts 2ms (unchanged)
+src/api/course/knowledge.ts 2ms (unchanged)
+src/api/course/question.ts 2ms (unchanged)
+src/api/course/video.ts 5ms (unchanged)
+src/api/login/index.ts 2ms (unchanged)
+src/api/student/index.ts 1ms (unchanged)
+src/api/system/config-dict-item.ts 1ms (unchanged)
+src/api/system/config-dict.ts 1ms (unchanged)
+src/api/system/config-nav.ts 1ms (unchanged)
+src/api/system/config.ts 1ms (unchanged)
+src/api/system/dict-item.ts 1ms (unchanged)
+src/api/system/dict.ts 1ms (unchanged)
+src/api/system/file.ts 1ms (unchanged)
+src/api/system/msg-template.ts 1ms (unchanged)
+src/api/system/msg.ts 1ms (unchanged)
+src/api/system/notice.ts 1ms (unchanged)
+src/api/system/param.ts 1ms (unchanged)
+src/api/system/token.ts 1ms (unchanged)
+src/App.vue 21ms (unchanged)
+src/assets/styles/variables.module.scss 8ms (unchanged)
+src/components/dict-tag/index.vue 8ms (unchanged)
+src/components/form-load-state/index.vue 5ms (unchanged)
+src/components/icon-selector/index.vue 16ms (unchanged)
+src/components/icon-selector/list.vue 7ms (unchanged)
+src/components/list-filter/index.vue 13ms (unchanged)
+src/components/list-filter/layout.ts 1ms (unchanged)
+src/components/list-load-state/index.vue 5ms (unchanged)
+src/components/list-selection/index.vue 2ms (unchanged)
+src/components/pagination/index.vue 4ms (unchanged)
+src/components/query-tree/index.vue 16ms (unchanged)
+src/components/right-toolbar/index.vue 4ms (unchanged)
+src/components/shortcut-card/index.vue 5ms (unchanged)
+src/components/strength-meter/index.vue 8ms (unchanged)
+src/components/svg-icon/index.vue 6ms (unchanged)
+src/components/upload/excel.vue 10ms (unchanged)
+src/components/upload/file.vue 14ms (unchanged)
+src/components/upload/image.vue 26ms (unchanged)
+src/components/upload/response.ts 3ms (unchanged)
+src/components/video-upload-float/index.vue 8ms (unchanged)
+src/constant/brand.ts 2ms (unchanged)
+src/constant/index.ts 1ms (unchanged)
+src/directive/auth-directive.ts 2ms (unchanged)
+src/directive/index.ts 0ms (unchanged)
+src/hooks/confirmed-delete.ts 1ms (unchanged)
+src/hooks/dialog-loader.ts 4ms (unchanged)
+src/hooks/dict.ts 2ms (unchanged)
+src/hooks/message.ts 2ms (unchanged)
+src/hooks/page-activity.ts 1ms (unchanged)
+src/hooks/page-scroll.ts 4ms (unchanged)
+src/hooks/table.ts 9ms (unchanged)
+src/icons/menu-icons.ts 1ms (unchanged)
+src/icons/menu-knowledge-graph.vue 1ms (unchanged)
+src/icons/menu-role-group.vue 0ms (unchanged)
+src/layout/component/aside.vue 8ms (unchanged)
+src/layout/component/columns-aside.vue 19ms (unchanged)
+src/layout/component/header.vue 4ms (unchanged)
+src/layout/component/main.vue 7ms (unchanged)
+src/layout/footer/index.vue 4ms (unchanged)
+src/layout/index.vue 6ms (unchanged)
+src/layout/lock-screen/index.vue 28ms (unchanged)
+src/layout/logo/index.vue 6ms (unchanged)
+src/layout/main/classic.vue 3ms (unchanged)
+src/layout/main/columns.vue 2ms (unchanged)
+src/layout/main/defaults.vue 2ms (unchanged)
+src/layout/main/transverse.vue 2ms (unchanged)
+src/layout/nav-bars/breadcrumb/breadcrumb.vue 12ms (unchanged)
+src/layout/nav-bars/breadcrumb/closeFull.vue 3ms (unchanged)
+src/layout/nav-bars/breadcrumb/index.vue 5ms (unchanged)
+src/layout/nav-bars/breadcrumb/search.vue 5ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/index.vue 2ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/interface-section.vue 16ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/layout-section.vue 45ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/setting-row.scss 1ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/theme-section.vue 10ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/use-settings.ts 9ms (unchanged)
+src/layout/nav-bars/breadcrumb/user-news.vue 15ms (unchanged)
+src/layout/nav-bars/breadcrumb/user.vue 13ms (unchanged)
+src/layout/nav-bars/index.vue 4ms (unchanged)
+src/layout/nav-bars/tags-view/context-menu.vue 17ms (unchanged)
+src/layout/nav-bars/tags-view/context-position.ts 7ms (unchanged)
+src/layout/nav-bars/tags-view/overflow.ts 5ms (unchanged)
+src/layout/nav-bars/tags-view/tags-view.vue 59ms (unchanged)
+src/layout/nav-menu/horizontal.vue 20ms (unchanged)
+src/layout/nav-menu/sub-item.vue 8ms (unchanged)
+src/layout/nav-menu/vertical.vue 18ms (unchanged)
+src/layout/router-view/iframes.vue 13ms (unchanged)
+src/layout/router-view/link.vue 6ms (unchanged)
+src/layout/router-view/parent.vue 13ms (unchanged)
+src/main.ts 3ms (unchanged)
+src/plugins/svg-transform.ts 6ms (unchanged)
+src/router/back-end.ts 4ms (unchanged)
+src/router/index.ts 2ms (unchanged)
+src/router/named-component.ts 1ms (unchanged)
+src/router/route-format.ts 1ms (unchanged)
+src/router/route.ts 2ms (unchanged)
+src/router/view-cache.ts 1ms (unchanged)
+src/stores/dict.ts 1ms (unchanged)
+src/stores/index.ts 0ms (unchanged)
+src/stores/keep-alive-names.ts 1ms (unchanged)
+src/stores/msg.ts 1ms (unchanged)
+src/stores/routes.ts 1ms (unchanged)
+src/stores/tags-view-routes.ts 1ms (unchanged)
+src/stores/theme-config.ts 2ms (unchanged)
+src/stores/user-info.ts 1ms (unchanged)
+src/stores/video-upload.ts 3ms (unchanged)
+src/theme/app.scss 6ms (unchanged)
+src/theme/common/transition.scss 2ms (unchanged)
+src/theme/dark.scss 5ms (unchanged)
+src/theme/detail-view.scss 1ms (unchanged)
+src/theme/element.scss 6ms (unchanged)
+src/theme/form-dialog.scss 2ms (unchanged)
+src/theme/icon-selector.scss 1ms (unchanged)
+src/theme/index.scss 0ms (unchanged)
+src/theme/list-page.scss 2ms (unchanged)
+src/theme/loading.scss 1ms (unchanged)
+src/theme/login.scss 2ms (unchanged)
+src/theme/media/chart.scss 1ms (unchanged)
+src/theme/media/city-link-age.scss 0ms (unchanged)
+src/theme/media/date.scss 1ms (unchanged)
+src/theme/media/dialog.scss 0ms (unchanged)
+src/theme/media/error.scss 1ms (unchanged)
+src/theme/media/form.scss 0ms (unchanged)
+src/theme/media/home.scss 0ms (unchanged)
+src/theme/media/index.scss 0ms (unchanged)
+src/theme/media/layout.scss 1ms (unchanged)
+src/theme/media/login.scss 1ms (unchanged)
+src/theme/media/media.scss 0ms (unchanged)
+src/theme/media/pagination.scss 0ms (unchanged)
+src/theme/media/personal.scss 0ms (unchanged)
+src/theme/media/scrollbar.scss 1ms (unchanged)
+src/theme/media/tags-view.scss 0ms (unchanged)
+src/theme/mixins/index.scss 1ms (unchanged)
+src/theme/other.scss 1ms (unchanged)
+src/theme/split-list.scss 1ms (unchanged)
+src/theme/tailwind.css 0ms (unchanged)
+src/theme/tree-actions.scss 1ms (unchanged)
+src/theme/waves.scss 2ms (unchanged)
+src/types/axios.d.ts 1ms (unchanged)
+src/types/global.d.ts 2ms (unchanged)
+src/types/layout.d.ts 1ms (unchanged)
+src/types/mitt.d.ts 1ms (unchanged)
+src/types/pinia.d.ts 1ms (unchanged)
+src/utils/array-operation.ts 1ms (unchanged)
+src/utils/auth.ts 1ms (unchanged)
+src/utils/common.ts 1ms (unchanged)
+src/utils/crypto.ts 1ms (unchanged)
+src/utils/download.ts 1ms (unchanged)
+src/utils/element-plus-icons.ts 1ms (unchanged)
+src/utils/format-file-size.ts 1ms (unchanged)
+src/utils/format-time.ts 3ms (unchanged)
+src/utils/iconfont.ts 3ms (unchanged)
+src/utils/loading.ts 1ms (unchanged)
+src/utils/mathjax-editor.ts 4ms (unchanged)
+src/utils/menu-icons.ts 1ms (unchanged)
+src/utils/mitt.ts 0ms (unchanged)
+src/utils/other.ts 2ms (unchanged)
+src/utils/request-status.ts 1ms (unchanged)
+src/utils/request.ts 2ms (unchanged)
+src/utils/rich-text.ts 1ms (unchanged)
+src/utils/set-iconfont.ts 1ms (unchanged)
+src/utils/sse.ts 1ms (unchanged)
+src/utils/storage.ts 2ms (unchanged)
+src/utils/theme.ts 2ms (unchanged)
+src/utils/tools-validate.ts 1ms (unchanged)
+src/utils/video-file-sample-hash.ts 1ms (unchanged)
+src/utils/video-presigned-upload.ts 10ms (unchanged)
+src/utils/watermark.ts 1ms (unchanged)
+src/views/admin/menu/form.vue 11ms (unchanged)
+src/views/admin/menu/index.vue 10ms (unchanged)
+src/views/admin/role/form.vue 5ms (unchanged)
+src/views/admin/role/index.vue 7ms (unchanged)
+src/views/admin/role/permission.vue 5ms (unchanged)
+src/views/admin/user/form.vue 9ms (unchanged)
+src/views/admin/user/index.vue 11ms (unchanged)
+src/views/admin/user/personal/basic-info.vue 4ms (unchanged)
+src/views/admin/user/personal/index.vue 4ms (unchanged)
+src/views/admin/user/personal/password-form.vue 4ms (unchanged)
+src/views/course/content/form.vue 10ms (unchanged)
+src/views/course/content/index.vue 13ms (unchanged)
+src/views/course/knowledge/details/form.vue 11ms (unchanged)
+src/views/course/knowledge/details/graph-config.ts 2ms (unchanged)
+src/views/course/knowledge/details/index.vue 7ms (unchanged)
+src/views/course/knowledge/details/knowledge-graph-outline.vue 4ms (unchanged)
+src/views/course/knowledge/details/table.vue 8ms (unchanged)
+src/views/course/knowledge/form.vue 10ms (unchanged)
+src/views/course/knowledge/graph-banner.ts 4ms (unchanged)
+src/views/course/knowledge/index.vue 10ms (unchanged)
+src/views/course/question/form-parts/editors.vue 3ms (unchanged)
+src/views/course/question/form-parts/knowledge.vue 4ms (unchanged)
+src/views/course/question/form-parts/options.vue 6ms (unchanged)
+src/views/course/question/form-parts/use-question-images.ts 3ms (unchanged)
+src/views/course/question/form.vue 16ms (unchanged)
+src/views/course/question/index.vue 15ms (unchanged)
+src/views/course/question/tree.vue 4ms (unchanged)
+src/views/course/video/index.vue 17ms (unchanged)
+src/views/course/video/player/xg-hls.vue 3ms (unchanged)
+src/views/course/video/upload-tasks.vue 15ms (unchanged)
+src/views/course/video/upload.vue 20ms (unchanged)
+src/views/error/401.vue 2ms (unchanged)
+src/views/error/404.vue 2ms (unchanged)
+src/views/home/current-user.vue 3ms (unchanged)
+src/views/home/favorite.vue 3ms (unchanged)
+src/views/home/index.vue 2ms (unchanged)
+src/views/home/schedule.vue 1ms (unchanged)
+src/views/home/work-entries.ts 2ms (unchanged)
+src/views/home/work-entries.vue 3ms (unchanged)
+src/views/login/component/mobile.vue 5ms (unchanged)
+src/views/login/component/password.vue 4ms (unchanged)
+src/views/login/component/register.vue 3ms (unchanged)
+src/views/login/index.vue 4ms (unchanged)
+src/views/student/exam-date-dialog.vue 8ms (unchanged)
+src/views/student/form.vue 5ms (unchanged)
+src/views/student/index.vue 7ms (unchanged)
+src/views/system/config/dict/dict-item/form.vue 6ms (unchanged)
+src/views/system/config/dict/dict-item/index.vue 5ms (unchanged)
+src/views/system/config/dict/form.vue 5ms (unchanged)
+src/views/system/config/dict/index.vue 5ms (unchanged)
+src/views/system/config/index.vue 7ms (unchanged)
+src/views/system/config/info/form.vue 11ms (unchanged)
+src/views/system/config/info/index.vue 7ms (unchanged)
+src/views/system/config/nav/form.vue 5ms (unchanged)
+src/views/system/config/nav/index.vue 7ms (unchanged)
+src/views/system/dict/dict-item/form.vue 5ms (unchanged)
+src/views/system/dict/dict-item/index.vue 5ms (unchanged)
+src/views/system/dict/form.vue 5ms (unchanged)
+src/views/system/dict/index.vue 5ms (unchanged)
+src/views/system/file/index.vue 6ms (unchanged)
+src/views/system/msg/info/detail.vue 3ms (unchanged)
+src/views/system/msg/info/index.vue 8ms (unchanged)
+src/views/system/msg/template/detail.vue 2ms (unchanged)
+src/views/system/msg/template/form.vue 6ms (unchanged)
+src/views/system/msg/template/index.vue 7ms (unchanged)
+src/views/system/param/form.vue 6ms (unchanged)
+src/views/system/param/index.vue 7ms (unchanged)
+src/views/system/token/index.vue 6ms (unchanged)
+$ node scripts/ensure-workspace-docs.mjs && vitest run
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+ ✓ tests/api/contract.spec.ts (6 tests) 23ms
+ ✓ tests/utils/request.spec.ts (15 tests) 41ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/api/request-shape.spec.ts (14 tests) 10ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+stderr | tests/views/login/password.spec.ts > 登录表单 > 两项都空就点登录：被必填校验拦下，不 emit open-captcha，行内错误可见
+async-validator: [ 'username is required' ]
+async-validator: [ 'password is required' ]
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+stderr | tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配结果不唯一时返回 undefined，把裁决权交还上层
+[router] ambiguous component path "dup": [ '../views/dup.vue', '../layout/dup.vue' ]
+
+stderr | tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配不到时返回 undefined
+[router] component not found for path "no/such/view"
+
+stderr | tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 默认图标递归补齐，保留自定义图标、隐藏标记和路由组件
+[router] component not found for path "course"
+
+ ✓ tests/router/routes.spec.ts (14 tests) 11ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+stderr | tests/components/list-filter.spec.ts > 公共列表筛选组件 > 转发表单校验规则及 validate 方法，适用于带校验的筛选控件
+async-validator: [ 'keyword is required' ]
+
+ ✓ tests/components/list-filter.spec.ts (13 tests) 231ms
+ ✓ tests/views/login/password.spec.ts (6 tests) 474ms
+ ✓ tests/hooks/table.spec.ts (5 tests) 47ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/views/course/video/upload-tasks.spec.ts (7 tests) 1275ms
+   ✓ 上传任务操作 > 确认前就阻止同一任务重复取消，驳回确认后可以重试 308ms
+ ✓ tests/views/system/msg/filter.spec.ts (4 tests) 1315ms
+   ✓ 消息内容接入公共筛选 > 保留默认请求并使用独立存储标识和日期计数配置 544ms
+   ✓ 消息内容接入公共筛选 > 收起仍完整提交标题、接收人、类型、状态及日期，范围只计一项 434ms
+ ✓ tests/stores/user-info.spec.ts (5 tests) 18ms
+ ✓ tests/views/course/video/filter.spec.ts (6 tests) 1624ms
+   ✓ 视频列表接入公共筛选 > 未选课程点击知识点只显示校验，仍可查询全部视频 573ms
+   ✓ 视频列表接入公共筛选 > 保留默认请求、校验和节点限制，使用独立状态标识 334ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/utils/menu-icons.spec.ts (6 tests) 28ms
+ ✓ tests/layout/tags-overflow.spec.ts (10 tests) 7ms
+ ✓ tests/views/course/content/filter.spec.ts (4 tests) 1720ms
+   ✓ 内容列表接入公共筛选组件 > 默认全部不算已填条件，日期由页面自行注册及重置 774ms
+   ✓ 内容列表接入公共筛选组件 > 收起后仍提交多选及两个日期范围，按控件计数 411ms
+ ✓ tests/layout/context-position.spec.ts (9 tests) 13ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/router/guard.spec.ts (6 tests) 1499ms
+   ✓ 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 1454ms
+ ✓ tests/views/home/work-entries.spec.ts (4 tests) 19ms
+stderr | tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 必填为空：整表 validate 必须拦下
+async-validator: [ 'title is required' ]
+
+ ✓ tests/components/svg-icon.spec.ts (3 tests) 103ms
+stderr | tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 必填为空：字段级 validate 必须拦下
+async-validator: [ 'title is required' ]
+
+ ✓ tests/stores/dict.spec.ts (3 tests) 18ms
+ ✓ tests/stores/theme-brand.spec.ts (3 tests) 9ms
+ ✓ tests/views/form-validation/el-form-validate.spec.ts (4 tests) 290ms
+ ✓ tests/components/list-filter-layout.spec.ts (13 tests) 6ms
+ ✓ tests/views/login/index.spec.ts (2 tests) 259ms
+ ✓ tests/graph-display-contract.spec.ts (3 tests) 6ms
+ ✓ tests/utils/rich-text.spec.ts (14 tests) 15ms
+ ✓ tests/views/course/question/form.spec.ts (6 tests) 2878ms
+   ✓ 题目编辑表单 > 打开编辑会回填后端返回的题目 820ms
+   ✓ 题目编辑表单 > 改题面走的是表单绑定，不是直接改对象 439ms
+   ✓ 题目编辑表单 > 保存失败时弹窗不关、不发 refresh、输入保留，只提示一次错误 385ms
+   ✓ 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误 660ms
+   ✓ 题目编辑表单 > 连续点击保存只提交一次并只刷新一次 306ms
+
+ Test Files  26 passed (26)
+      Tests  185 passed (185)
+   Start at  12:01:16
+   Duration  6.62s (transform 4.55s, setup 495ms, collect 29.66s, tests 11.94s, environment 8.55s, prepare 1.32s)
+
