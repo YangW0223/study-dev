@@ -1,0 +1,203 @@
+<style>
+#knowledge-layout-plan { color-scheme:light dark; }
+#knowledge-layout-plan .km-shell { --km-bg:light-dark(#f5f6fa,#15171d); --km-panel:light-dark(#fff,#21242b); --km-text:light-dark(#30333b,#e7e9ef); --km-sub:light-dark(#737987,#abb1bf); --km-line:light-dark(#e6e8ef,#3b404b); --km-accent:light-dark(#355cff,#9bafff); --km-soft:light-dark(#edf1ff,#303b62); --km-head:light-dark(#f7f8fc,#2b2f39); color:var(--km-text); background:var(--km-bg); font:14px/1.5 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; border:1px solid var(--km-line); border-radius:10px; overflow:hidden; min-height:620px; position:relative; }
+#knowledge-layout-plan .km-shell * { box-sizing:border-box; }
+#knowledge-layout-plan .km-shell [hidden] { display:none !important; }
+#knowledge-layout-plan .km-shell button,#knowledge-layout-plan .km-shell select,#knowledge-layout-plan .km-shell input { font:inherit; color:inherit; }
+#knowledge-layout-plan .km-head { min-height:46px; display:flex; align-items:center; flex-wrap:wrap; gap:18px; background:var(--km-panel); border-bottom:1px solid var(--km-line); padding:10px 18px; }
+#knowledge-layout-plan .km-brand { color:var(--km-accent); font-weight:600; }
+#knowledge-layout-plan .km-muted { color:var(--km-sub); font-size:12px; }
+#knowledge-layout-plan .km-demo { margin-left:auto; padding-right:72px; }
+#knowledge-layout-plan .km-body { display:flex; min-height:572px; }
+#knowledge-layout-plan .km-rail { flex:0 0 52px; background:var(--km-panel); border-right:1px solid var(--km-line); display:flex; flex-direction:column; gap:20px; align-items:center; padding-top:22px; color:var(--km-sub); }
+#knowledge-layout-plan .km-rail i { width:18px; height:18px; }
+#knowledge-layout-plan .km-rail-active { color:var(--km-accent); background:var(--km-soft); padding:9px; border-radius:6px; }
+#knowledge-layout-plan .km-main { flex:1; min-width:0; padding:18px; container-type:inline-size; }
+#knowledge-layout-plan .km-title { font-size:19px; line-height:1.4; font-weight:600; margin:0 0 14px; }
+#knowledge-layout-plan .km-context { display:flex; align-items:end; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+#knowledge-layout-plan .km-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+#knowledge-layout-plan .km-label { color:var(--km-sub); font-size:12px; }
+#knowledge-layout-plan .km-select { border:1px solid var(--km-line); border-radius:5px; padding:6px 32px 6px 10px; background:var(--km-panel); min-width:200px; max-width:100%; }
+#knowledge-layout-plan .km-button { background:var(--km-panel); border:1px solid var(--km-line); border-radius:5px; padding:6px 11px; min-height:34px; white-space:nowrap; }
+#knowledge-layout-plan .km-button:hover:not(:disabled) { border-color:var(--km-accent); color:var(--km-accent); }
+#knowledge-layout-plan .km-button:disabled { opacity:.65; }
+#knowledge-layout-plan .km-shell .km-primary { background:var(--km-accent); color:light-dark(#fff,#15171d); border-color:var(--km-accent); }
+#knowledge-layout-plan .km-tabs { display:flex; gap:18px; flex-wrap:wrap; padding:0 16px; background:var(--km-panel); border:1px solid var(--km-line); border-bottom:none; border-radius:8px 8px 0 0; }
+#knowledge-layout-plan .km-tab { padding:12px 0 9px; border:0; border-bottom:2px solid transparent; background:none; }
+#knowledge-layout-plan .km-tab[aria-selected=true] { border-color:var(--km-accent); color:var(--km-accent); }
+#knowledge-layout-plan .km-work { --km-tree-width:230px; display:grid; grid-template-columns:var(--km-tree-width) minmax(0,1fr); min-height:418px; background:var(--km-panel); border:1px solid var(--km-line); border-radius:0 0 8px 8px; }
+#knowledge-layout-plan .km-directory { min-width:0; padding:14px 10px; border-right:1px solid var(--km-line); }
+#knowledge-layout-plan .km-section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+#knowledge-layout-plan .km-section-title { font-size:14px; font-weight:600; }
+#knowledge-layout-plan .km-shell .km-link { padding:0; border:none; color:var(--km-accent); background:none; font-size:12px; }
+#knowledge-layout-plan .km-search { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+#knowledge-layout-plan .km-search input { min-width:0; width:100%; padding:6px 9px; border:1px solid var(--km-line); border-radius:5px; background:var(--km-panel); }
+#knowledge-layout-plan .km-tree { display:flex; flex-direction:column; gap:4px; }
+#knowledge-layout-plan .km-tree button { min-height:36px; width:100%; display:flex; align-items:center; gap:7px; text-align:left; border:none; background:none; padding:7px; border-radius:4px; }
+#knowledge-layout-plan .km-tree .km-leaf { padding-left:25px; }
+#knowledge-layout-plan .km-tree .km-leaf[aria-pressed=true] { color:var(--km-accent); background:var(--km-soft); }
+#knowledge-layout-plan .km-tree .km-type { margin-left:auto; font-size:11px; color:var(--km-sub); }
+#knowledge-layout-plan .km-tree .km-node-name { overflow-wrap:anywhere; }
+#knowledge-layout-plan .km-tree-menu { margin-left:auto; }
+#knowledge-layout-plan .km-details { min-width:0; padding:14px 16px; }
+#knowledge-layout-plan .km-crumb { font-size:12px; color:var(--km-sub); margin-bottom:9px; overflow-wrap:anywhere; }
+#knowledge-layout-plan .km-toolrow { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+#knowledge-layout-plan .km-tools { display:flex; align-items:center; gap:7px; }
+#knowledge-layout-plan .km-table-wrap { overflow-x:auto; }
+#knowledge-layout-plan .km-table { border-collapse:collapse; width:100%; min-width:600px; text-align:left; font-size:12px; }
+#knowledge-layout-plan .km-table th { background:var(--km-head); font-weight:500; }
+#knowledge-layout-plan .km-table th,#knowledge-layout-plan .km-table td { border-bottom:1px solid var(--km-line); padding:12px 9px; vertical-align:middle; }
+#knowledge-layout-plan .km-table td:first-child { min-width:125px; }
+#knowledge-layout-plan .km-table .km-summary { min-width:140px; max-width:160px; }
+#knowledge-layout-plan .km-summary button { text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:150px; display:block; }
+#knowledge-layout-plan .km-num { text-align:right; }
+#knowledge-layout-plan .km-center { text-align:center; }
+#knowledge-layout-plan .km-row-actions { white-space:nowrap; }
+#knowledge-layout-plan .km-row-actions button { background:none; border:none; font-size:12px; color:var(--km-accent); padding:0 4px; }
+#knowledge-layout-plan .km-pagination { display:flex; align-items:center; flex-wrap:wrap; justify-content:end; gap:10px; padding-top:15px; font-size:12px; color:var(--km-sub); }
+#knowledge-layout-plan .km-page { padding:3px 9px; border-radius:4px; background:var(--km-accent); color:light-dark(#fff,#15171d); }
+#knowledge-layout-plan .km-courses { display:none; }
+#knowledge-layout-plan .km-triple .km-context { display:none; }
+#knowledge-layout-plan .km-triple .km-courses { display:block; width:145px; min-width:0; padding:14px 9px; border:1px solid var(--km-line); border-radius:8px; background:var(--km-panel); }
+#knowledge-layout-plan .km-triple .km-outer { display:grid; grid-template-columns:145px minmax(0,1fr); gap:12px; }
+#knowledge-layout-plan .km-course { display:block; width:100%; margin-bottom:6px; text-align:left; padding:9px; border:0; background:none; border-radius:4px; }
+#knowledge-layout-plan .km-course[aria-pressed=true] { color:var(--km-accent); background:var(--km-soft); }
+#knowledge-layout-plan .km-triple .km-work { --km-tree-width:200px; }
+#knowledge-layout-plan .km-graph { display:none; grid-column:1 / -1; padding:18px; min-width:0; }
+#knowledge-layout-plan .km-graph-label { margin-bottom:12px; color:var(--km-sub); font-size:12px; }
+#knowledge-layout-plan .km-graph svg { display:block; width:100%; height:300px; }
+#knowledge-layout-plan .km-graph .km-edge { fill:none; stroke:var(--km-line); stroke-width:1.5px; }
+#knowledge-layout-plan .km-graph rect { fill:var(--km-soft); stroke:var(--km-line); }
+#knowledge-layout-plan .km-graph text { fill:var(--km-text); font:12px system-ui,sans-serif; }
+#knowledge-layout-plan .km-graph-mode .km-directory,#knowledge-layout-plan .km-graph-mode .km-details { display:none; }
+#knowledge-layout-plan .km-graph-mode .km-graph { display:block; }
+#knowledge-layout-plan .km-mobile-dir { display:none; }
+#knowledge-layout-plan .km-explanation { position:absolute; inset:15% 9% auto; padding:22px; border:1px solid var(--km-line); border-radius:9px; box-shadow:0 12px 50px light-dark(#0002,#0008); background:var(--km-panel); z-index:3; }
+#knowledge-layout-plan .km-explanation p { line-height:1.9; }
+#knowledge-layout-plan .km-explanation footer { text-align:right; }
+@container (max-width:720px) {
+ #knowledge-layout-plan .km-work { grid-template-columns:minmax(0,1fr); }
+ #knowledge-layout-plan .km-directory { display:none; border-right:none; border-bottom:1px solid var(--km-line); }
+ #knowledge-layout-plan .km-show-directory:not(.km-graph-mode) .km-directory { display:block; }
+ #knowledge-layout-plan .km-mobile-dir { display:inline-flex; }
+ #knowledge-layout-plan .km-triple .km-outer { display:block; }
+ #knowledge-layout-plan .km-triple .km-courses { width:auto; margin-bottom:12px; }
+ #knowledge-layout-plan .km-triple .km-course { display:inline-block; width:auto; margin:0 6px 0 0; }
+}
+@media(max-width:520px) {
+ #knowledge-layout-plan .km-main { padding:12px; }
+ #knowledge-layout-plan .km-rail { display:none; }
+ #knowledge-layout-plan .km-head { gap:8px; padding:10px 12px; }
+ #knowledge-layout-plan .km-demo { margin-left:0; padding-right:0; }
+ #knowledge-layout-plan .km-details { padding:12px; }
+ #knowledge-layout-plan .km-body { min-height:610px; }
+ #knowledge-layout-plan .km-context { align-items:stretch; }
+ #knowledge-layout-plan .km-field { flex:1 1 100%; }
+ #knowledge-layout-plan .km-select { width:100%; }
+}
+@media(pointer:coarse) {
+ #knowledge-layout-plan .km-shell button { min-height:44px; }
+ #knowledge-layout-plan .km-shell input,#knowledge-layout-plan .km-shell select { font-size:16px; min-height:44px; }
+}
+</style>
+<div id="knowledge-layout-plan">
+ <div class="viz-carousel" aria-label="知识管理布局方案" data-previous-label="上一方案" data-next-label="下一方案">
+  <section data-variant="课程置顶 · 双栏工作区（推荐）" aria-label="课程置顶双栏布局">
+   <div class="km-shell" data-layout="double" aria-label="课程置顶方案">
+    <header class="km-head"><span class="km-brand">同研人</span><span class="km-muted">课程 / 知识管理</span><span class="km-muted km-demo">布局草图 · 示例内容</span></header>
+    <div class="km-body">
+     <nav class="km-rail" aria-label="管理导航"><i data-lucide="house" aria-label="首页"></i><i data-lucide="users" aria-label="学员管理"></i><i data-lucide="files" aria-label="内容管理"></i><span class="km-rail-active"><i data-lucide="network" aria-label="知识管理"></i></span><i data-lucide="settings" aria-label="设置"></i></nav>
+     <main class="km-main">
+      <h1 class="km-title">知识管理</h1>
+      <div class="km-context">
+       <label class="km-field"><span class="km-label">当前课程</span><select class="km-select" aria-label="当前课程"><option value="math">数学</option><option value="english">英语</option></select></label>
+       <button class="km-button" disabled data-tooltip="课程更新、重命名及删除入口">课程设置</button>
+       <button class="km-button" disabled>新增课程</button>
+      </div>
+      <div class="km-outer">
+       <aside class="km-courses" aria-label="课程列表"><div class="km-section-head"><span class="km-section-title">课程列表</span><button class="km-link" disabled aria-label="新增课程">＋</button></div><button class="km-course cursor-interaction" data-course="math" aria-pressed="true">数学</button><button class="km-course cursor-interaction" data-course="english" aria-pressed="false">英语</button></aside>
+       <div class="km-work-column">
+        <div class="km-tabs" role="tablist" aria-label="知识管理视图"><button class="km-tab cursor-interaction" role="tab" data-view="list" aria-selected="true">知识维护</button><button class="km-tab cursor-interaction" role="tab" data-view="graph" aria-selected="false">图谱视图</button></div>
+        <div class="km-work">
+         <aside class="km-directory" aria-label="知识目录">
+          <div class="km-section-head"><span class="km-section-title">知识目录</span><button class="km-link" disabled>＋ 新增章</button></div>
+          <label class="km-search"><span class="km-label">目录搜索</span><input placeholder="搜索章、节名称" aria-label="目录搜索"></label>
+          <div class="km-tree">
+           <button class="km-chapter cursor-interaction" aria-expanded="true"><span data-chevron>▾</span><span class="km-node-name" data-chapter>第一章 初等代数</span><span class="km-type">章</span></button>
+           <div class="km-leaves">
+            <button class="km-leaf cursor-interaction" data-node="0" aria-pressed="false"><span class="km-node-name">代数式</span><span class="km-type">节</span></button>
+            <button class="km-leaf cursor-interaction" data-node="1" aria-pressed="true"><span class="km-node-name">一元二次方程</span><span class="km-type">节</span></button>
+            <button class="km-leaf cursor-interaction" data-node="2" aria-pressed="false"><span class="km-node-name">不等式</span><span class="km-type">节</span></button>
+           </div>
+          </div>
+         </aside>
+         <section class="km-details" aria-label="知识点工作区">
+          <div class="km-crumb" aria-live="polite">数学 / 第一章 初等代数 / 一元二次方程</div>
+          <div class="km-toolrow"><span class="km-section-title" data-section-title>一元二次方程</span><div class="km-tools"><button class="km-button km-mobile-dir cursor-interaction" aria-expanded="false">章节目录</button><button class="km-button" disabled aria-label="刷新知识点">刷新</button><button class="km-button km-primary" disabled>＋ 新增知识点</button></div></div>
+          <div class="km-table-wrap"><table class="km-table"><thead><tr><th>知识点名称</th><th>编码</th><th>讲解文案</th><th class="km-center">难度</th><th class="km-num">排序</th><th class="km-center">操作</th></tr></thead><tbody></tbody></table></div>
+          <footer class="km-pagination"><span>共 3 条</span><span>10 条 / 页</span><span class="km-page">1</span></footer>
+         </section>
+         <section class="km-graph" aria-label="课程知识图谱"><div class="km-graph-label"><span data-graph-course>数学</span> · 课程知识图谱</div><svg role="img" aria-label="示例课程、章、节及知识点层级图谱"></svg></section>
+        </div>
+       </div>
+      </div>
+     </main>
+    </div>
+    <section class="km-explanation" role="dialog" aria-modal="true" aria-label="讲解文案" hidden><div class="km-section-title" data-explanation-title>讲解文案</div><p></p><footer><button class="km-button cursor-interaction" data-close>关闭</button></footer></section>
+   </div>
+  </section>
+  <section data-variant="紧凑三栏 · 保留课程侧栏" aria-label="紧凑三栏布局" hidden></section>
+ </div>
+</div>
+<script>
+(() => {
+ const root = document.getElementById('knowledge-layout-plan');
+ const original = root.querySelector('.km-shell');
+ const alternative = original.cloneNode(true);
+ alternative.classList.add('km-triple');
+ alternative.dataset.layout = 'triple';
+ alternative.setAttribute('aria-label','保留课程侧栏方案');
+ root.querySelectorAll('[data-variant]')[1].append(alternative);
+ const data = {
+  math:{name:'数学',chapter:'第一章 初等代数',sections:['代数式','一元二次方程','不等式'],points:[['整式的运算','分式的化简','代数式求值'],['一元二次方程的概念','根的判别式','根与系数的关系'],['不等式的性质','一元一次不等式','不等式组']]},
+  english:{name:'英语',chapter:'第一章 语法基础',sections:['词类','时态','句子结构'],points:[['名词的用法','代词的用法','形容词的用法'],['一般现在时','一般过去时','现在完成时'],['简单句','并列句','复合句']]}
+ };
+ root.querySelectorAll('.km-shell').forEach((shell,index) => {
+  const saved = window.openai?.widgetState?.privateContent?.[shell.dataset.layout];
+  const state = {course:saved?.course in data?saved.course:'math',node:Number.isInteger(saved?.node)&&saved.node>=0&&saved.node<3?saved.node:1,view:saved?.view==='graph'?'graph':'list',treeWidth:index?200:230};
+  const work = shell.querySelector('.km-work');
+  const tabs = shell.querySelectorAll('[data-view]');
+  tabs.forEach((tab,i) => {tab.id=`km-tab-${index}-${i}`;tab.setAttribute('aria-controls',`km-panel-${index}`);});
+  work.id=`km-panel-${index}`;work.setAttribute('role','tabpanel');
+  const save=()=>{if(window.openai?.setWidgetState){const all={};root.querySelectorAll('.km-shell').forEach(s=>{if(s._kmState)all[s.dataset.layout]={course:s._kmState.course,node:s._kmState.node,view:s._kmState.view};});window.openai.setWidgetState({modelContent:{layout:shell.dataset.layout,course:data[state.course].name,view:state.view},privateContent:all}).catch(()=>{});}};
+  shell._kmState=state;
+  function graph(){
+   const svg=shell.querySelector('.km-graph svg');const w=Math.max(250,svg.getBoundingClientRect().width||600);const c=data[state.course];const ys=[46,146,246];const x1=65,x2=Math.round(w*.49),x3=w-70;const ns='http://www.w3.org/2000/svg';
+   svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} 300`);
+   function element(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text)e.textContent=text;svg.append(e);return e;}
+   function node(x,y,label){element('rect',{x:x-56,y:y-18,width:112,height:36,rx:5});element('text',{x,y:y+4,'text-anchor':'middle'},label);}
+   ys.forEach(y=>element('path',{d:`M ${x1+56} 146 Q ${x2-78} 146 ${x2-56} ${y}`,class:'km-edge'}));
+   element('path',{d:`M ${x2+56} 146 L ${x3-56} 146`,class:'km-edge'});
+   node(x1,146,c.name);ys.forEach((y,i)=>node(x2,y,c.sections[i]));node(x3,146,'知识点');
+  }
+  function render(){const c=data[state.course];shell.querySelector('select').value=state.course;shell.querySelector('[data-chapter]').textContent=c.chapter;
+   shell.querySelectorAll('[data-course]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.course===state.course)));
+   shell.querySelectorAll('[data-node]').forEach((b,i)=>{b.querySelector('.km-node-name').textContent=c.sections[i];b.setAttribute('aria-pressed',String(i===state.node));});
+   shell.querySelector('.km-crumb').textContent=`${c.name} / ${c.chapter} / ${c.sections[state.node]}`;shell.querySelector('[data-section-title]').textContent=c.sections[state.node];shell.querySelector('[data-graph-course]').textContent=c.name;
+   const tbody=shell.querySelector('tbody');tbody.replaceChildren();c.points[state.node].forEach((name,i)=>{const tr=document.createElement('tr');const values=[name,`${state.course==='math'?'M':'E'}-${state.node+1}0${i+1}`,'查看讲解文案',['基础','中等','中等'][i],String((i+1)*10),''];values.forEach((val,col)=>{const td=document.createElement('td');if(col===2){td.className='km-summary';const b=document.createElement('button');b.className='km-link cursor-interaction';b.textContent=val;b.setAttribute('aria-label',`查看${name}的讲解`);b.onclick=()=>{const panel=shell.querySelector('.km-explanation');panel.querySelector('[data-explanation-title]').textContent=name+' · 讲解文案';panel.querySelector('p').textContent='此处展示知识点的完整讲解文案。列表只显示摘要，点击后查看全文，避免长文案把表格行撑高。此内容仅为布局示意。';panel.hidden=false;panel.querySelector('[data-close]').focus();panel._kmTrigger=b;};td.append(b);}else if(col===5){td.className='km-row-actions km-center';['编辑','删除'].forEach(label=>{const b=document.createElement('button');b.textContent=label;b.disabled=true;td.append(b);});}else{td.textContent=val;if(col===3)td.className='km-center';if(col===4)td.className='km-num';}tr.append(td);});tbody.append(tr);});
+   work.classList.toggle('km-graph-mode',state.view==='graph');tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===state.view)));work.setAttribute('aria-labelledby',shell.querySelector(`[data-view="${state.view}"]`).id);work.style.setProperty('--km-tree-width',state.treeWidth+'px');if(state.view==='graph')graph();
+  }
+  shell.querySelector('select').onchange=e=>{state.course=e.target.value;state.node=0;render();save();};
+  shell.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>{state.course=b.dataset.course;state.node=0;render();save();});
+  shell.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{state.node=Number(b.dataset.node);render();save();});
+  tabs.forEach(t=>t.onclick=()=>{state.view=t.dataset.view;render();save();});
+  const chapter=shell.querySelector('.km-chapter');chapter.onclick=()=>{const expanded=chapter.getAttribute('aria-expanded')==='true';chapter.setAttribute('aria-expanded',String(!expanded));shell.querySelector('.km-leaves').hidden=expanded;chapter.querySelector('[data-chevron]').textContent=expanded?'▸':'▾';};
+  shell.querySelector('.km-search input').oninput=e=>{const value=e.target.value.trim();shell.querySelector('.km-leaves').hidden=false;chapter.setAttribute('aria-expanded','true');chapter.querySelector('[data-chevron]').textContent='▾';shell.querySelectorAll('[data-node]').forEach(b=>b.hidden=!b.textContent.includes(value));};
+  shell.querySelector('.km-mobile-dir').onclick=e=>{const open=work.classList.toggle('km-show-directory');e.currentTarget.setAttribute('aria-expanded',String(open));};
+  const panel=shell.querySelector('.km-explanation');shell.querySelector('[data-close]').onclick=()=>{panel.hidden=true;panel._kmTrigger?.focus();};shell.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;panel._kmTrigger?.focus();}});
+  render();
+  new ResizeObserver(()=>{if(state.view==='graph')graph();}).observe(work);
+  if(globalThis.Tweak){const tweak=new Tweak({container:shell,onChange:render});tweak.addSlider(state,'treeWidth',{label:'知识目录宽度',min:180,max:300,step:10,unit:'px'});}
+ });
+})();
+</script>
