@@ -1,0 +1,36 @@
+import {browserSuite,createPage,harness,checkCase,waitUntil,assert,dir,origin,fulfill} from '../../BACK-UI-PENDING-VERIFICATION/20261028T095844/base.mjs';
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';const target=path.dirname(fileURLToPath(import.meta.url));
+await browserSuite('video-upload-pipeline',async({browser,report})=>{
+ const {page,control,context}=await createPage(browser,report);await harness(page,'Param');
+ const puts=[];let putMode='success';const heldPuts=[];
+ await context.route(origin+'/fixture-put/**',async route=>{const name=new URL(route.request().url()).pathname.split('/').at(-1);puts.push({name,bytes:route.request().postDataBuffer()?.length??0});if(putMode==='pause'&&name==='2'){heldPuts.push(route);return;}if(putMode==='retry'&&name==='2'&&puts.filter(x=>x.name==='2').length===1)return route.fulfill({status:500,body:'fixture retry'});return route.fulfill({status:200,headers:putMode==='missing-etag'?{}:{ETag:'"etag-'+name+'"'},body:''});});
+ const initPath='/video_upload_task/init',completePath='/video_upload_task/complete';
+ const multipart=(taskId,partUrls=[1,2,3].map(partNumber=>({partNumber,partUploadUrl:origin+'/fixture-put/'+partNumber})))=>({taskId,uploadMode:'multipart',expiresIn:600,partSize:4,partCount:3,recommendedConcurrency:1,partUrls});
+ const start=async extra=>{await page.evaluate(async extra=>{const {createVideoUpload}=await import('/src/utils/video-presigned-upload.ts');window.progress=[];window.phases=[];window.outcome=null;window.handle=createVideoUpload({file:new File(['abcdefghijkl'],'fixture.mp4',{type:'video/mp4'}),videoName:'fixture',courseCode:'fixture',onProgress:n=>window.progress.push(n),onPhaseChange:n=>window.phases.push(n),...extra});window.handle.promise.then(()=>window.outcome={ok:true},error=>window.outcome={ok:false,message:error?.message});},extra??{});};
+ const done=()=>waitUntil(()=>page.evaluate(()=>!!window.outcome),'upload did not settle',15000);
+ const completeHeld=()=>waitUntil(()=>control.held.some(x=>x.path===completePath),'complete not reached',15000);
+ const take=p=>control.held.splice(control.held.findIndex(x=>x.path===p),1)[0];
+ const success=async()=>{await fulfill(take(completePath),true);await done();assert(await page.evaluate(()=>window.outcome.ok&&window.handle.phase==='done'),'upload not done');};
+ await checkCase(report,page,'single-put-and-completion',async()=>{
+  puts.length=0;control.rules=[{path:initPath,data:{taskId:'single',uploadMode:'single',expiresIn:600,minFileUploadUrl:origin+'/fixture-put/single'}},{path:completePath,mode:'hold'}];await start();await completeHeld();assert(puts.length===1&&puts[0].bytes===12,'single PUT differs');const held=control.held.find(x=>x.path===completePath);assert(held.body.taskId==='single'&&!held.body.parts,'single complete shape changed');await success();
+ });
+ await checkCase(report,page,'multipart-retry-etag-order-progress',async()=>{
+  puts.length=0;putMode='retry';control.rules=[{path:initPath,data:multipart('multi')},{path:completePath,mode:'hold'}];await start();await completeHeld();const held=control.held.find(x=>x.path===completePath);assert(JSON.stringify(held.body.parts)==='[{"partNumber":1,"etag":"etag-1"},{"partNumber":2,"etag":"etag-2"},{"partNumber":3,"etag":"etag-3"}]','wrong complete parts');assert(puts.filter(x=>x.name==='2').length===2,'failed part not retried once');assert(await page.evaluate(()=>Math.max(...window.progress)<=99),'multipart shows 100 before complete');await success();assert(await page.evaluate(()=>window.progress.at(-1))===100,'completed progress not 100');putMode='success';
+ });
+ await checkCase(report,page,'pause-resume-retains-confirmed-part-and-refreshes-urls',async()=>{
+  puts.length=0;putMode='pause';control.rules=[{path:initPath,data:multipart('resume')},{path:'/video_upload_task/pause/resume',data:true},{path:'/video_upload_task/resume/resume',data:{...multipart('resume',[2,3].map(partNumber=>({partNumber,partUploadUrl:origin+'/fixture-put/'+partNumber+'-resumed'}))),uploadedParts:[{partNumber:1,etag:'etag-1'}]}},{path:completePath,mode:'hold'}];await start();await waitUntil(()=>heldPuts.length===1,'second PUT not pending');await page.evaluate(()=>window.handle.pause());assert(await page.evaluate(()=>window.handle.phase)==='paused','not paused');assert(!control.held.some(x=>x.path===completePath),'paused task completed');putMode='success';await page.evaluate(()=>window.handle.resume());await completeHeld();assert(puts.filter(x=>x.name==='1').length===1,'confirmed part uploaded twice');assert(puts.some(x=>x.name==='2-resumed')&&puts.some(x=>x.name==='3-resumed'),'resume did not use fresh URLs');await success();for(const route of heldPuts.splice(0))await route.abort().catch(()=>{});
+ });
+ await checkCase(report,page,'cancel-during-init-no-put-or-complete',async()=>{
+  puts.length=0;control.rules=[{path:initPath,mode:'hold'},{path:'/video_upload_task/cancel/cancelled',data:true}];const before=report.requests.filter(x=>x.path===completePath).length;await start();await waitUntil(()=>control.held.some(x=>x.path===initPath),'init not pending');await page.evaluate(()=>window.handle.cancel());await fulfill(take(initPath),multipart('cancelled'));await done();assert(puts.length===0,'cancelled init sent PUT');assert(report.requests.filter(x=>x.path===completePath).length===before,'cancelled init completed');assert(await page.evaluate(()=>!window.outcome.ok&&window.handle.phase==='idle'),'cancel state differs');
+ });
+ await checkCase(report,page,'missing-etag-stops-before-completion',async()=>{
+  puts.length=0;putMode='missing-etag';control.rules=[{path:initPath,data:{...multipart('etag', [{partNumber:1,partUploadUrl:origin+'/fixture-put/1'}]),partCount:1,partSize:12}}];const before=report.requests.filter(x=>x.path===completePath).length;await start();await done();assert(puts.length===3,'ETag retry bound differs');assert(await page.evaluate(()=>window.handle.phase==='error'&&window.outcome.message.includes('ETag')),'missing ETag not reported');assert(report.requests.filter(x=>x.path===completePath).length===before,'incomplete task completed');putMode='success';
+ });
+ await checkCase(report,page,'expired-address-fails-before-put',async()=>{
+  puts.length=0;control.rules=[{path:initPath,data:{...multipart('expired'),expiresIn:0}}];await start();await done();assert(puts.length===0,'expired address was used');assert(await page.evaluate(()=>window.handle.phase==='error'&&window.outcome.message.includes('过期')),'expiration not reported');
+ });
+ await checkCase(report,page,'resume-denied-does-not-reinitialize-or-upload',async()=>{
+  puts.length=0;const before=report.requests.filter(x=>x.path===initPath).length;control.rules=[{path:'/video_upload_task/resume/denied',mode:'forbidden'}];await start({resumeTaskId:'denied'});await done();assert(puts.length===0,'denied resume uploaded');assert(report.requests.filter(x=>x.path===initPath).length===before,'denied resume silently initialized new task');assert(await page.evaluate(()=>window.handle.phase)==='error','denied resume stuck preparing');
+ });
+ report.storagePutsAreFixtures=true;
+});fs.copyFileSync(path.join(dir,'video-upload-pipeline.json'),path.join(target,'result.json'));

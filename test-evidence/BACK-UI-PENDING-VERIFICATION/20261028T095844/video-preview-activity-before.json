@@ -1,0 +1,18 @@
+{
+  "name": "video-preview-activity-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:48:25.077Z",
+  "checks": [
+    {
+      "id": "inactive-url-change-must-not-recreate-player",
+      "status": "failed",
+      "error": "Error: inactive prop update recreated video player",
+      "screenshot": "inactive-url-change-must-not-recreate-player.png"
+    }
+  ],
+  "requests": [],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T06:48:26.658Z"
+}

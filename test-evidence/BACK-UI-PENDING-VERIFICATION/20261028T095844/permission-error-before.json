@@ -1,0 +1,57 @@
+{
+  "name": "permission-error-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T05:58:42.426Z",
+  "checks": [
+    {
+      "id": "error-reason-visible",
+      "status": "failed",
+      "error": "Error: 具体失败原因没有显示",
+      "screenshot": "error-reason-visible.png"
+    },
+    {
+      "id": "forbidden-reason-visible",
+      "status": "failed",
+      "error": "Error: 具体失败原因没有显示",
+      "screenshot": "forbidden-reason-visible.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793167123617,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793167123618,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793167124516,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793167124518,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T05:58:44.639Z"
+}

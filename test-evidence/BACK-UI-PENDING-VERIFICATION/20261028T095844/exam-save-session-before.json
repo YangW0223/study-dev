@@ -1,0 +1,41 @@
+{
+  "name": "exam-save-session-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:41:45.698Z",
+  "checks": [
+    {
+      "id": "Exam-closed-validation-no-write",
+      "status": "failed",
+      "error": "Error: 关闭后仍发起保存 1 次",
+      "screenshot": "Exam-closed-validation-no-write.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169706998,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169707018,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T06:41:47.397Z"
+}

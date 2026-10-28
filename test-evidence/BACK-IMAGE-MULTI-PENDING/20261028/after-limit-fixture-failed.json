@@ -1,0 +1,29 @@
+{
+  "name": "image-multi-pending-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T07:18:08.452Z",
+  "checks": [
+    {
+      "id": "multi-pick-two-files-prepares-two-server-urls",
+      "status": "failed",
+      "error": "Error: not all selected files uploaded: second.png",
+      "screenshot": "multi-pick-two-files-prepares-two-server-urls.png"
+    },
+    {
+      "id": "multi-remove-pending-only-uploads-survivor",
+      "status": "failed",
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'url')\n    at Proxy.onDelete (http://127.0.0.1:8911/src/components/upload/image.vue?t=1793171886914:141:24)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:200)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "screenshot": "multi-remove-pending-only-uploads-survivor.png"
+    },
+    {
+      "id": "single-replacement-only-uploads-latest",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T07:18:10.315Z"
+}

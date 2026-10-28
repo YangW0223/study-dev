@@ -1,0 +1,84 @@
+{
+  "name": "knowledge-picker-responsive-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T07:30:19.214Z",
+  "checks": [
+    {
+      "id": "360px-uses-available-dialog-width",
+      "status": "passed",
+      "details": {
+        "viewport": 360,
+        "width": 324
+      }
+    },
+    {
+      "id": "dense-tree-short-screen-footer-reachable",
+      "status": "passed",
+      "details": {
+        "viewportHeight": 480,
+        "footerBottom": 460
+      }
+    },
+    {
+      "id": "tree-filter-selection-and-confirm-still-work",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "700px-dialog-layout",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "1440px-dialog-layout",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172620387,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172620416,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172620860,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172621346,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172621707,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T07:30:22.113Z"
+}

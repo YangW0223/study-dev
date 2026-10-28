@@ -1,0 +1,18 @@
+{
+  "name": "video-preview-activity-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:47:49.746Z",
+  "checks": [
+    {
+      "id": "inactive-url-change-must-not-recreate-player",
+      "status": "failed",
+      "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading '$')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "screenshot": "inactive-url-change-must-not-recreate-player.png"
+    }
+  ],
+  "requests": [],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T06:47:51.078Z"
+}

@@ -1,0 +1,110 @@
+{
+  "name": "upload-failure-branches",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T07:26:30.444Z",
+  "checks": [
+    {
+      "id": "files-partial-success-aggregates-once-without-auto-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "files-all-fail-unlocks-without-refresh",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "files-unmount-aborts-without-late-refresh-or-notification",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "excel-business-failure-details-and-manual-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "excel-unmount-ignores-late-result",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172391659,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172391659,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172391659,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172392666,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172392666,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_file/upload",
+      "method": "POST",
+      "query": {},
+      "time": 1793172396910,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/fixture-import",
+      "method": "POST",
+      "query": {},
+      "time": 1793172397954,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/fixture-import",
+      "method": "POST",
+      "query": {},
+      "time": 1793172398049,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/fixture-import",
+      "method": "POST",
+      "query": {},
+      "time": 1793172402284,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T07:26:42.624Z"
+}

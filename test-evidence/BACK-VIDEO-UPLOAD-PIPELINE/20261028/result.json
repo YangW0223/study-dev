@@ -1,0 +1,287 @@
+{
+  "name": "video-upload-pipeline",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:55:21.435Z",
+  "checks": [
+    {
+      "id": "single-put-and-completion",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "multipart-retry-etag-order-progress",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "pause-resume-retains-confirmed-part-and-refreshes-urls",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cancel-during-init-no-put-or-complete",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "missing-etag-stops-before-completion",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "expired-address-fails-before-put",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "resume-denied-does-not-reinitialize-or-upload",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793170522628,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522637,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/complete",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522640,
+      "bodyKeys": [
+        "taskId"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522702,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522705,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522711,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522712,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/complete",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522713,
+      "bodyKeys": [
+        "taskId",
+        "parts"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522766,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522769,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/pause/resume",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522829,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/resume/resume",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522833,
+      "bodyKeys": [
+        "fileHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522836,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_chunk",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522837,
+      "bodyKeys": [
+        "taskId",
+        "partNumber",
+        "chunkSize",
+        "chunkHash"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/complete",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522838,
+      "bodyKeys": [
+        "taskId",
+        "parts"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522905,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/cancel/cancelled",
+      "method": "POST",
+      "query": {},
+      "time": 1793170522974,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170523043,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793170523113,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoName",
+        "courseCode"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/resume/denied",
+      "method": "POST",
+      "query": {},
+      "time": 1793170523182,
+      "bodyKeys": [
+        "fileHash"
+      ],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "storagePutsAreFixtures": true,
+  "finishedAt": "2026-10-28T06:55:23.332Z"
+}

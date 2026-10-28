@@ -1,0 +1,196 @@
+{
+  "name": "exam-save-session-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:42:58.270Z",
+  "checks": [
+    {
+      "id": "Exam-closed-session",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Exam-failure-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Exam-inactive-success",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Exam-inactive-failure",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Exam-unmounted-success-no-refresh",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "selected-students-snapshot-and-repeat-lock",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "empty-selection-never-means-all",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "student-list-not-ready-after-validation",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169779482,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169779516,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169779524,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169779595,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169783413,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169783439,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169783515,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169783524,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169783601,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169783610,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169784441,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/exam_date",
+      "method": "PUT",
+      "query": {},
+      "time": 1793169784484,
+      "bodyKeys": [
+        "examDate",
+        "studentIds"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793169784560,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T06:43:04.647Z"
+}

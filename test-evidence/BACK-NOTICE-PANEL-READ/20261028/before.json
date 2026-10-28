@@ -1,0 +1,262 @@
+{
+  "name": "notice-panel-read-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T08:01:40.322Z",
+  "checks": [
+    {
+      "id": "first-open-reads-notices-once",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "failed-initial-read-is-not-empty",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "initial-error-retry-recovers",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "append-error-retries-page-with-existing-notices",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "forbidden-clears-and-retries-from-first-page",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "closed-popover-ignores-late-read-error",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793174500983,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793174500987,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501148,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501148,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501148,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501148,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501148,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501149,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793174501149,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501243,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501243,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501243,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501243,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793174501259,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502185,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793174502185,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502524,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502566,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502598,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502632,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502661,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174502697,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793174506129,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T08:01:47.435Z"
+}

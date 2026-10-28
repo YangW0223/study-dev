@@ -1,0 +1,190 @@
+{
+  "name": "lock-screen-entry-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T07:49:07.162Z",
+  "checks": [
+    {
+      "id": "short-screen-native-enter-reveals-and-focuses-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "wrong-password-repeated-submit-and-network-failure-stay-locked",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "valid-password-unlocks-and-preserves-page-input",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "native-space-reveals-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "old-password-result-cannot-unlock-new-screen",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "desktop-original-swipe-reveals-password",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747832,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747835,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793173747994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793173748079,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793173748079,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793173748079,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793173748079,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793173748090,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793173750109,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793173750357,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793173750458,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793173751938,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T07:49:13.791Z"
+}

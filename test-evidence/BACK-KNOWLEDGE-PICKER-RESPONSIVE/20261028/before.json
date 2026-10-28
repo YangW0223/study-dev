@@ -1,0 +1,45 @@
+{
+  "name": "knowledge-picker-responsive-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T07:29:48.735Z",
+  "checks": [
+    {
+      "id": "360px-uses-available-dialog-width",
+      "status": "passed",
+      "details": {
+        "viewport": 360,
+        "width": 324
+      }
+    },
+    {
+      "id": "dense-tree-short-screen-footer-reachable",
+      "status": "passed",
+      "details": {
+        "viewportHeight": 480,
+        "footerBottom": 460
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172589915,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793172589942,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T07:29:50.428Z"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "image-multi-pending-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T06:57:22.465Z",
+  "checks": [
+    {
+      "id": "multi-pick-two-files-prepares-two-server-urls",
+      "status": "failed",
+      "error": "Error: not all selected files uploaded: second.png",
+      "screenshot": "multi-pick-two-files-prepares-two-server-urls.png"
+    }
+  ],
+  "requests": [],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T06:57:23.765Z"
+}
