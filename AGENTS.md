@@ -7,15 +7,16 @@
 | `../back/` | 管理后台（同研人-后台管理系统） | Vue 3.5 + Vite 5 + TypeScript + Element Plus + Pinia + Tailwind CSS + axios |
 | `../weapp/` | 微信小程序 | Taro 4 + React 18 + TypeScript + Sass + zustand + echarts@5（按需引入） |
 | `../study/` | 后端服务 | Java 21 + Spring Boot 3.2 + Maven 多模块（`study-api` / `study-biz` / `study-common`） |
+| `../docs/` | 工作区文档主目录 | 产品规则、联调、开发、测试、运维、汇报与学习文档 |
 
-本目录（`study-dev/`）：小程序接口联调的开发工作区，存放联调文档（如 `小程序联调差距分析.md`）、产品业务规则文档（`产品业务逻辑与规则.md`）、前端学习笔记（`study前端学习笔记/`）与工作区配置。
+本目录（`study-dev/`）：小程序接口联调的开发工作区，保留工作区配置、联调工具、测试证据、备份产物与尚未迁移的历史文档。文档主目录为同级的 `../docs/`（即工作区根目录下的 `docs/`）。
 
 - **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维；2026-10-24 已沿用本地环境重启 dev 并验证 `/v3/api-docs`；BF-057 功能尝试已按要求回滚，其他 AI 业务仍需专项验证。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
 - **本地 Docker 初始化（2026-10-24）**：见 [后端启动说明.md](后端启动说明.md)「本地 Docker 初始化」。使用 `study/docker-compose.yml`，先创建外部网络 `study-net`，再在 `study/` 执行 `docker compose -p study up -d`；宿主机运行 Java 时需将四个中间件名称映射到 `127.0.0.1`，使用宿主机映射端口。容器创建不包含业务数据导入，日常启停使用 `start` / `stop`，保留数据卷。
-- `back-UI优化验证/`：管理后台 `back/` 的 UI 优化验证文档，集中存放待验证详细步骤、分类验证清单与自动验证进度；链接同步指向该目录，验证证据仍保留在 `test-evidence/`。
+- [docs/back-UI优化验证/](../docs/back-UI优化验证/)：管理后台 `back/` 的 UI 优化计划与验证文档，集中存放 `UI优化TODO.md`、待验证详细步骤、分类验证清单与自动验证进度（2026-10-28 迁入）；验证证据仍保留在 `study-dev/test-evidence/`，链接按新位置维护。
 - `mutation-evidence/`：三端测试反向对照的脱敏归档，按交付项保存基线、变异 diff、失败断言、恢复验证和输入散列；要求与目录格式见 `mutation-evidence/README.md`。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
-- **文档存放约定（2026-10-22，用户明确要求）**：不再向 `study/docs/` 新增或维护文件，现有副本删除后不重建。产品规则、联调、汇报和学习文档统一放在 `study-dev/`；产品规则只维护本目录的一份，取消双位置同步。AI 提示词与输出约束以当前 `study-system-biz` 中的 `AiPrompts`、Service/VO 和开发环境 `/v3/api-docs` 为准。旧文档或 skill 中指向 `study/docs/` 的历史要求不作为重建该目录的依据。
+- **文档存放约定（2026-10-28，用户明确要求）**：以工作区根目录下的 `docs/`（相对本文件为 `../docs/`）作为文档主目录，新增产品规则、联调、开发、测试、运维、汇报和学习文档默认放入该目录，并遵守 [docs/AGENTS.md](../docs/AGENTS.md)。本条替代此前“文档统一放在 `study-dev/`”的约定。已有同主题文档优先在 `docs/` 中维护唯一版本，避免在 `study-dev/` 或代码仓库重复维护；尚未迁移且 `docs/` 中没有对应版本的文档，暂按本文现有路径维护，迁移时同步更新链接与引用并保留历史记录。本次仅调整约定，不搬迁现有文件。`AGENTS.md`、各代码仓库的 README 和项目专属规则仍保留在各自目录，测试证据、备份等执行产物沿用原有位置。不再向后端 `study/docs/` 新增或维护文件，旧文档或 skill 中指向该目录的历史要求不作为重建依据。AI 提示词与输出约束以当前 `study-system-biz` 中的 `AiPrompts`、Service/VO 和开发环境 `/v3/api-docs` 为准。
 
 - **登录签名密钥（2026-10-25，BF-058）**：本地后端每次启动先加载仓库外 `~/.config/study/dev.env`，固定沿用 `TOKEN_SECRET`，不得在新终端启动时临时随机生成。签名密钥变化会使尚未满 7 天的旧 token 失效；当前环境文件已与运行进程对齐，快捷命令见《后端启动说明.md》。已失效会话需重新登录，跨重启页面回归待执行。
 
@@ -29,7 +30,7 @@
 ### 产品业务规则文档维护规则（`产品业务逻辑与规则.md`）
 
 - `产品业务逻辑与规则.md` 是用户流程、页面状态变化、统计口径、发布规则和前后端联动行为的统一记录。
-- 该文档只维护 `study-dev/产品业务逻辑与规则.md` 一份（2026-10-22 起按用户要求取消双位置维护），不再向后端仓库复制。
+- 该文档只维护 [docs/产品业务逻辑与规则.md](../docs/产品业务逻辑与规则.md) 一份（2026-10-28 起以 `docs/` 为文档主目录），不再维护 `study-dev/` 中的同名副本，也不向后端仓库复制。本文其他位置提及该文档时均指此唯一维护版本。
 - 产品逻辑新增、修改或废弃时，必须在同一项工作中同步更新该文档，并记录日期、变更背景、最终规则、影响范围和验证方式。
 - 文档必须明确区分「当前实现」与「待确认/待开发」；讨论中的方案不能直接写成已生效规则。
 - 若产品逻辑变化同时造成接口、字段、权限或页面缺口，继续在 `小程序接口联调差距分析.md` 登记 TODO，并在两份文档之间互相引用。
