@@ -1,0 +1,16 @@
+{
+  "steps": [],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "mockSubmissions": [],
+  "failure": "Error: 重试重置编辑或重读详情"
+}

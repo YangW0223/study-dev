@@ -1,0 +1,84 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/views/course/question/form.spec.ts (12 tests | 2 failed) 2131ms
+   × 题目编辑表单 > 详情失败显示重试，重试仍读取本次题目 108ms
+     → expected '编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题…' to contain '受控详情失败'
+   × 题目编辑表单 > 关联知识点读取失败不得把不完整编辑表单作为就绪 96ms
+     → expected '编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题…' to contain '知识点读取失败'
+   ✓ 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误 329ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 详情失败显示重试，重试仍读取本次题目
+AssertionError: expected '编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题…' to contain '受控详情失败'
+
+Expected: "受控详情失败"
+Received: "编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题目分类请选择题目分类题目类型请选择题目类型题目难度请选择题目难度题干题目内容选项与答案题目选项答案 A错误答案 B错误选项 解析题目解析知识点与适用范围知识点请选择知识点专项名称模拟难度请选择模拟难度真题年份取 消确 认No data模块问题求解L1No dataNo data"
+
+ ❯ tests/views/course/question/form.spec.ts:165:39
+    163|     detail.reject({ msg: "受控详情失败" });
+    164|     await flushPromises();
+    165|     expect(document.body.textContent).toContain("受控详情失败");
+       |                                       ^
+    166|     expect(document.querySelector<HTMLButtonElement>(".question-form-d…
+    167|     api.getQuestionInfo.mockResolvedValueOnce({ code: 0, data: storedF…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 关联知识点读取失败不得把不完整编辑表单作为就绪
+AssertionError: expected '编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题…' to contain '知识点读取失败'
+
+Expected: "知识点读取失败"
+Received: "编辑题目表单加载失败重试基础信息来源或引用文件课程请选择课程所属章所属节题目分类请选择题目分类题目类型请选择题目类型题目难度请选择题目难度题干题目内容选项与答案题目选项答案 A错误答案 B错误选项 解析题目解析知识点与适用范围知识点请选择知识点专项名称模拟难度请选择模拟难度真题年份取 消确 认No data模块问题求解L1No dataNo data"
+
+ ❯ tests/views/course/question/form.spec.ts:204:39
+    202|     knowledge.reject({ msg: "知识点读取失败" });
+    203|     await flushPromises();
+    204|     expect(document.body.textContent).toContain("知识点读取失败");
+       |                                       ^
+    205|     api.getKnowledgeSelect.mockResolvedValueOnce({ code: 0, data: [{ k…
+    206|     document.querySelector<HTMLButtonElement>(".form-load-state button…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  12:55:07
+   Duration  4.30s (transform 1.20s, setup 28ms, collect 1.71s, tests 2.13s, environment 208ms, prepare 41ms)
+

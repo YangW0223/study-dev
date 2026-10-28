@@ -1,0 +1,90 @@
+{
+  "name": "form-error-reason",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T04:58:07.288Z",
+  "checks": [
+    {
+      "id": "Param-reason-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Role-reason-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "Param-403-small-screen",
+      "status": "passed",
+      "details": {
+        "left": 89,
+        "right": 299,
+        "width": 210,
+        "scroll": 210,
+        "client": 210
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793163488619,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793163488640,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793163489045,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793163489828,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793163490237,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793163491040,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793163491052,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T04:58:11.227Z"
+}

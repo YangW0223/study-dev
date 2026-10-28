@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "name": "700和360px错误原因及重试入口不溢出"
+    },
+    {
+      "name": "三类失败分项提示；课程独立重试防重复并保留编辑"
+    },
+    {
+      "name": "专项和年份单独恢复，不改题干、答案和知识点"
+    },
+    {
+      "name": "恢复后课程选择和专项、年份自动完成可用"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/question/page",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "mockSubmissions": [],
+  "editedBaseline": "<p>候选项重试保留的题干</p>"
+}

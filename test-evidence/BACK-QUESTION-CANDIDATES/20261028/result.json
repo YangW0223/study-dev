@@ -1,0 +1,120 @@
+{
+  "steps": [
+    {
+      "name": "700和360px错误原因及重试入口不溢出"
+    },
+    {
+      "name": "三类失败分项提示；课程独立重试防重复并保留编辑"
+    },
+    {
+      "name": "专项和年份单独恢复，不改题干、答案和知识点"
+    },
+    {
+      "name": "恢复后课程选择和专项、年份自动完成可用"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "params": {}
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "mockSubmissions": [],
+  "editedBaseline": "<p>候选项重试保留的题干</p>"
+}

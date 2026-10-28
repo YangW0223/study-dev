@@ -1,0 +1,241 @@
+{
+  "steps": [
+    {
+      "name": "详情等待提示、确认及函数入口保护"
+    },
+    {
+      "name": "详情失败显示原因并重试本题"
+    },
+    {
+      "name": "真实HTTP403反馈与重试"
+    },
+    {
+      "name": "旧题目详情迟到不覆盖当前题目及知识点"
+    },
+    {
+      "name": "知识点依赖失败不就绪且重试恢复"
+    },
+    {
+      "name": "旧知识点响应不覆盖新题目"
+    },
+    {
+      "name": "编辑转新增无旧主键、题面或知识点"
+    },
+    {
+      "name": "关闭后的旧失败不污染重开"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "params": {
+        "current": "1",
+        "size": "10"
+      }
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-2",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-2",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-2",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-2",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-1",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/question/fixture-2",
+      "method": "GET",
+      "params": {}
+    },
+    {
+      "path": "/knowledge/select/math/point-2",
+      "method": "GET",
+      "params": {}
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "mockSubmissions": []
+}

@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+ ❯ tests/hooks/table.spec.ts (6 tests | 1 failed | 5 skipped) 9ms
+   × 列表请求顺序与状态 > 调用方等待刷新完成后才能继续行操作，保留不重置页码的选项 9ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 调用方等待刷新完成后才能继续行操作，保留不重置页码的选项
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/hooks/table.spec.ts:55:23
+     53|     });
+     54|     await flushPromises();
+     55|     expect(completed).toBe(false);
+       |                       ^
+     56|     expect(state.pagination!.current).toBe(3);
+     57|     pending.resolve(rows("刷新完成"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  13:20:30
+   Duration  608ms (transform 77ms, setup 32ms, collect 120ms, tests 9ms, environment 223ms, prepare 49ms)
+

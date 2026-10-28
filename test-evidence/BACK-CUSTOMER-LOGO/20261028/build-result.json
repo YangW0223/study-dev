@@ -1,0 +1,8 @@
+{
+  "artifact": "back/dist.zip",
+  "index": "dist/index.html",
+  "builtHref": "/static/svg/logo-mini-BefB1bOO.svg",
+  "matchesOriginal": true,
+  "expectedSha256": "a165ab072267fed9162b53ad08ac7a716ba7527cc81ed9ecc9312f150115afff",
+  "builtSha256": "a165ab072267fed9162b53ad08ac7a716ba7527cc81ed9ecc9312f150115afff"
+}
