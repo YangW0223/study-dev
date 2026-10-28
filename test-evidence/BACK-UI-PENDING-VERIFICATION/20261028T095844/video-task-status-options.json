@@ -1,0 +1,187 @@
+{
+  "name": "video-task-status-options",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T14:03:22.475Z",
+  "checks": [
+    {
+      "id": "seven-chinese-options-and-query-values-with-empty-dictionary",
+      "status": "passed",
+      "details": {
+        "options": [
+          [
+            "waiting",
+            "待上传"
+          ],
+          [
+            "uploading",
+            "上传中"
+          ],
+          [
+            "paused",
+            "已暂停"
+          ],
+          [
+            "merging",
+            "处理中"
+          ],
+          [
+            "completed",
+            "已完成"
+          ],
+          [
+            "canceled",
+            "已取消"
+          ],
+          [
+            "failed",
+            "失败"
+          ]
+        ],
+        "filteredRequests": 9,
+        "taskDictionaryRequests": 0
+      }
+    },
+    {
+      "id": "mobile-dark-state-options-fit-and-select",
+      "status": "passed",
+      "details": {
+        "dropdown": {
+          "x": 47,
+          "y": 268,
+          "width": 283,
+          "height": 250
+        },
+        "selectedLabel": "已完成"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203128,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203132,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203289,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203289,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793196203289,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203339,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203360,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793196203376,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "taskQueries": [
+    {
+      "videoName": "",
+      "taskStatus": "",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "waiting",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "uploading",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "paused",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "merging",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "completed",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "canceled",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "failed",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "",
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "finishedAt": "2026-10-28T14:03:29.624Z"
+}

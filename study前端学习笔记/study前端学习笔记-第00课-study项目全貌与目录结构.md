@@ -82,6 +82,7 @@ study-biz       实现业务接口，是实际启动的 Spring Boot 应用
 - `study-api` 是服务端源码里的接口数据定义；它不是前端调用地址。URL、HTTP 方法和参数最终以 Controller、开发环境 `/v3/api-docs` 与实际响应为准。
 - `study-biz` 的 Controller 定义接口入口，Service 决定业务规则。看到字段存在于 VO，并不代表当前用户一定有权限拿到它，也不代表数据无需额外计算。
 - MySQL 保存结构化业务数据；Redis 常用于 token、验证码、缓存和临时状态；题目主要来自 Milvus 的 `question` 库、`question_info` 集合；MinIO 存储图片、文件和视频对象。一个页面的数据可能由多个来源组合而成。
+- 2026-10-28 后台视频任务补充：小于32MB仍整文件直传，较大文件仍分片，但两种方式都在MySQL的`video_upload_task_info`保存任务；页面刷新后从`GET /video_upload_task/page`重新读取，不依赖浏览器临时历史。`uploadMode`区分整文件与分片，处理中的`merging`不等于完成；只有后续异步转码／写视频成功才为`completed`。整文件重新选择同一文件从头上传，分片才有断点恢复；MinIO仍保存原片／HLS，任务表不保存视频字节。详见唯一产品规则文档中的“后台视频统一持久任务”。
 - `R<T>` 是服务端统一返回包装，前端请求层可能会进一步解包。排查时要区分 HTTP 状态码、业务 `code`、`msg` 和 `data`。
 - 前端隐藏按钮或路由守卫主要改善体验，真正的接口访问限制仍由后端认证、授权和业务校验决定。
 

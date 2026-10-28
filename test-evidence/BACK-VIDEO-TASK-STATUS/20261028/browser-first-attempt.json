@@ -1,0 +1,106 @@
+{
+  "name": "video-task-status-options",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T13:59:35.325Z",
+  "checks": [
+    {
+      "id": "seven-chinese-options-and-query-values-with-empty-dictionary",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.upload-tasks-drawer').getByPlaceholder('请选择任务状态', { exact: true })\u001b[22m\n",
+      "screenshot": "seven-chinese-options-and-query-values-with-empty-dictionary.png"
+    },
+    {
+      "id": "mobile-dark-state-options-fit-and-select",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.upload-tasks-drawer').getByPlaceholder('请选择任务状态', { exact: true })\u001b[22m\n",
+      "screenshot": "mobile-dark-state-options-fit-and-select.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976046,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976050,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976214,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976214,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793195976214,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976254,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976280,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793195976335,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "taskQueries": [
+    {
+      "videoName": "",
+      "taskStatus": "",
+      "current": "1",
+      "size": "10"
+    },
+    {
+      "videoName": "",
+      "taskStatus": "",
+      "current": "1",
+      "size": "10"
+    }
+  ],
+  "finishedAt": "2026-10-28T13:59:49.233Z"
+}

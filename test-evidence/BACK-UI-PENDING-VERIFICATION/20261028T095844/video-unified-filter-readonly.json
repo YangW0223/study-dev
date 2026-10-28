@@ -1,0 +1,109 @@
+{
+  "name": "video-unified-filter-readonly",
+  "mode": "readonly-real-task-api-with-isolated-ui-bootstrap",
+  "startedAt": "2026-10-28T13:41:38.592Z",
+  "checks": [
+    {
+      "id": "name-filter-and-reset-query-the-persisted-record",
+      "status": "passed",
+      "details": {
+        "query": {
+          "videoName": "UI统一任务浏览器验证_1793194774356",
+          "rows": 1,
+          "total": "1"
+        },
+        "rowsAfterReset": 6
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899215,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899220,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899367,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899367,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793194899367,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899427,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899433,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793194899459,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "querySamples": [
+    {
+      "videoName": "",
+      "rows": 6,
+      "total": "6"
+    },
+    {
+      "videoName": "UI统一任务浏览器验证_1793194774356",
+      "rows": 1,
+      "total": "1"
+    },
+    {
+      "videoName": "",
+      "rows": 6,
+      "total": "6"
+    }
+  ],
+  "finishedAt": "2026-10-28T13:41:41.155Z"
+}

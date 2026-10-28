@@ -1,0 +1,126 @@
+{
+  "name": "small-video-progress",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T12:47:39.368Z",
+  "checks": [
+    {
+      "id": "init-pending-and-empty-server-page-still-show-current-upload",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "single-upload-with-no-persisted-task-shows-live-progress-at-mobile-dark",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "persisted-records-remain-separate-from-current-upload",
+      "status": "failed",
+      "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: /刷\\s*新/ }) resolved to 2 elements:\n    1) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary\">…</button> aka getByRole('button', { name: '刷 新' })\n    2) <button type=\"button\" data-v-094d3fc1=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary is-plain\">…</button> aka getByRole('button', { name: '刷新列表' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /刷\\s*新/ })\u001b[22m\n",
+      "screenshot": "persisted-records-remain-separate-from-current-upload.png"
+    },
+    {
+      "id": "completion-pending-shows-submitting-then-removes-current-upload",
+      "status": "failed",
+      "error": "Error: completion cleared persisted history",
+      "screenshot": "completion-pending-shows-submitting-then-removes-current-upload.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793191664251,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/check_file_hash/872f462fc2fd24ac241c6ec6a428b171a76c41632b516f0a324878bcfd0056be",
+      "method": "GET",
+      "query": {},
+      "time": 1793191664409,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/check_knowledge_point/fixture-point",
+      "method": "GET",
+      "query": {},
+      "time": 1793191664729,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/init",
+      "method": "POST",
+      "query": {},
+      "time": 1793191664787,
+      "bodyKeys": [
+        "extName",
+        "fileSize",
+        "fileHash",
+        "videoId",
+        "videoName",
+        "courseCode",
+        "videoDesc",
+        "videoUrl",
+        "knowledgePointIds",
+        "exclusiveBinding",
+        "knowledgePointId"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/task_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793191664887,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/page",
+      "method": "GET",
+      "query": {
+        "videoName": "",
+        "taskStatus": "",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793191664888,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793191664929,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/complete",
+      "method": "POST",
+      "query": {},
+      "time": 1793191665602,
+      "bodyKeys": [
+        "taskId"
+      ],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793191665678,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T12:47:45.822Z"
+}

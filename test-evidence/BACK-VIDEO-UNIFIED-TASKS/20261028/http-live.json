@@ -1,0 +1,348 @@
+{
+  "environment": "dev / localhost:2097",
+  "identity": "独立合成视频测试身份，不是用户账号",
+  "checks": [
+    {
+      "id": "single-init-persist-complete-requery-and-real-hls",
+      "status": "passed",
+      "observed": {
+        "mode": "single",
+        "status": "completed",
+        "progress": [
+          1,
+          1
+        ],
+        "videoId": "244",
+        "hlsAndSegment": true,
+        "singlePauseRejected": {
+          "http": 500,
+          "code": 1
+        }
+      }
+    },
+    {
+      "id": "single-cancel-persisted-and-owner-isolation",
+      "status": "passed",
+      "observed": {
+        "status": "canceled",
+        "foreignCancelRejected": {
+          "http": 500,
+          "code": 1
+        },
+        "foreignPageEmpty": true
+      }
+    },
+    {
+      "id": "single-complete-failure-remains-queryable",
+      "status": "passed",
+      "observed": {
+        "status": "failed",
+        "completeRejected": {
+          "http": 500,
+          "code": 1
+        }
+      }
+    },
+    {
+      "id": "single-restore-whole-file-reuses-persisted-task",
+      "status": "passed",
+      "observed": {
+        "mode": "single",
+        "status": "completed",
+        "sameTaskId": true
+      }
+    },
+    {
+      "id": "multipart-pause-resume-put-report-complete-regression",
+      "status": "passed",
+      "observed": {
+        "mode": "multipart",
+        "status": "completed",
+        "progress": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "all-results-persisted-after-restart-and-no-single-chunk-rows",
+      "status": "passed",
+      "observed": {
+        "records": 5,
+        "completed": 3,
+        "activeCount": 0,
+        "singleChunkRows": 0,
+        "survivedBackendRestart": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/video_upload_task/init",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/pause/1",
+      "http": 500,
+      "code": 1,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/complete",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video/244",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/init",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/cancel/2",
+      "http": 500,
+      "code": 1,
+      "foreign": true
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/cancel/2",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": true
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": true
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/init",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/complete",
+      "http": 500,
+      "code": 1,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/complete",
+      "http": 500,
+      "code": 1,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/init",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/resume/4",
+      "http": 500,
+      "code": 1,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/resume/4",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/complete",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/init",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/pause/5",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/resume/5",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_chunk",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "POST",
+      "path": "/video_upload_task/complete",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/page",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    },
+    {
+      "method": "GET",
+      "path": "/video_upload_task/uploading_count",
+      "http": 200,
+      "code": 0,
+      "foreign": false
+    }
+  ],
+  "taskIds": {
+    "整文件成功": "1",
+    "整文件取消": "2",
+    "整文件缺失失败": "3",
+    "整文件重新选择": "4",
+    "分片兼容": "5"
+  },
+  "createdVideos": [
+    "244",
+    "245",
+    "246"
+  ],
+  "startedAt": "2026-10-28T21:33:34.134221",
+  "prefix": "UI统一任务验证_213334",
+  "finishedAt": "2026-10-28T21:36:40.815852"
+}
