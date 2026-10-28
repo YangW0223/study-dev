@@ -1,0 +1,244 @@
+$ cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build
+vite v5.4.11 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+node_modules/.pnpm/@vueuse+core@14.3.0_vue@3.5.13_typescript@5.6.3_/node_modules/@vueuse/core/dist/index.js (3362:0): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/.pnpm/@vueuse+core@14.3.0_vue@3.5.13_typescript@5.6.3_/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/@vueuse+core@14.3.0_vue@3.5.13_typescript@5.6.3_/node_modules/@vueuse/core/dist/index.js (5780:22): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/.pnpm/@vueuse+core@14.3.0_vue@3.5.13_typescript@5.6.3_/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 3856 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /Users/yang/Desktop/Projects/emab/back/src/router/index.ts is dynamically imported by /Users/yang/Desktop/Projects/emab/back/src/router/back-end.ts but also statically imported by /Users/yang/Desktop/Projects/emab/back/src/main.ts, /Users/yang/Desktop/Projects/emab/back/src/utils/other.ts, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/static/svg/logo-mini-BefB1bOO.svg                                            1.22 kB │ gzip:   0.69 kB
+dist/index.html                                                                  13.93 kB │ gzip:   4.55 kB
+dist/static/png/bg-oEDCYcDF.png                                                  17.47 kB
+dist/static/svg/login-bg-B1eonQai.svg                                            68.74 kB │ gzip:  17.55 kB
+dist/assets/worker-CwgyDWfG.js                                                  300.41 kB
+dist/static/png/mba-lock-screen-classroom-v2-DZuzJmti.png                     2,101.95 kB
+dist/static/css/index-CDJuVANi.css                                                0.05 kB │ gzip:   0.07 kB
+dist/static/css/index-D1ZoZ6S0.css                                                0.06 kB │ gzip:   0.08 kB
+dist/static/css/index-C9RUNnnB.css                                                0.08 kB │ gzip:   0.09 kB
+dist/static/css/index-D4zPZGrg.css                                                0.08 kB │ gzip:   0.09 kB
+dist/static/css/xg-hls-DP8h6qYu.css                                               0.09 kB │ gzip:   0.10 kB
+dist/static/css/index-CUVDrptw.css                                                0.10 kB │ gzip:   0.11 kB
+dist/static/css/index-DaJji5hq.css                                                0.11 kB │ gzip:   0.12 kB
+dist/static/css/index-RbfioAoS.css                                                0.11 kB │ gzip:   0.12 kB
+dist/static/css/form-Cwcxe0l1.css                                                 0.12 kB │ gzip:   0.13 kB
+dist/static/css/editors-BbFkFNZQ.css                                              0.13 kB │ gzip:   0.13 kB
+dist/static/css/form-DV04i3zm.css                                                 0.14 kB │ gzip:   0.13 kB
+dist/static/css/upload-tasks-Sf4JX7OK.css                                         0.16 kB │ gzip:   0.13 kB
+dist/static/css/index-BqQ152mF.css                                                0.18 kB │ gzip:   0.15 kB
+dist/static/css/index-VOwA0LSs.css                                                0.18 kB │ gzip:   0.16 kB
+dist/static/css/password-D6-BkN9Q.css                                             0.19 kB │ gzip:   0.15 kB
+dist/static/css/index-tH2QsJwa.css                                                0.19 kB │ gzip:   0.16 kB
+dist/static/css/index-D1O186Hh.css                                                0.23 kB │ gzip:   0.15 kB
+dist/static/css/index-DlvVknhs.css                                                0.26 kB │ gzip:   0.18 kB
+dist/static/css/knowledge-graph-outline-CtYDXnH9.css                              0.26 kB │ gzip:   0.20 kB
+dist/static/css/index-DEfOIw9V.css                                                0.27 kB │ gzip:   0.19 kB
+dist/static/css/exam-date-dialog-C_pPKTcl.css                                     0.27 kB │ gzip:   0.20 kB
+dist/static/css/tree-AfZYGxbL.css                                                 0.27 kB │ gzip:   0.18 kB
+dist/static/css/index-BgGNkMcO.css                                                0.27 kB │ gzip:   0.18 kB
+dist/static/css/index-9lLYKX1I.css                                                0.32 kB │ gzip:   0.18 kB
+dist/static/css/horizontal-CTewytkG.css                                           0.35 kB │ gzip:   0.19 kB
+dist/static/css/table-BhupsBK1.css                                                0.39 kB │ gzip:   0.25 kB
+dist/static/css/index-93JUwvnf.css                                                0.42 kB │ gzip:   0.18 kB
+dist/static/css/form-B0c9BnYK.css                                                 0.47 kB │ gzip:   0.25 kB
+dist/static/css/index-DYcE0k6M.css                                                0.51 kB │ gzip:   0.20 kB
+dist/static/css/search-Bnih-G7q.css                                               0.53 kB │ gzip:   0.20 kB
+dist/static/css/closeFull-pijinLOv.css                                            0.63 kB │ gzip:   0.26 kB
+dist/static/css/index-B9s4Ea2a.css                                                0.68 kB │ gzip:   0.28 kB
+dist/static/css/work-entries-fFIAQ6SF.css                                         0.71 kB │ gzip:   0.34 kB
+dist/static/css/current-user-CmwKCecl.css                                         0.73 kB │ gzip:   0.37 kB
+dist/static/css/link-BLdgB1tv.css                                                 0.81 kB │ gzip:   0.36 kB
+dist/static/css/index-BO1RHY-d.css                                                0.82 kB │ gzip:   0.34 kB
+dist/static/css/index-BI8QqILi.css                                                0.85 kB │ gzip:   0.36 kB
+dist/static/css/upload-CCxz-gTT.css                                               0.89 kB │ gzip:   0.42 kB
+dist/static/css/index-WBIUnhA0.css                                                0.89 kB │ gzip:   0.37 kB
+dist/static/css/index-BXM6iq7w.css                                                0.91 kB │ gzip:   0.34 kB
+dist/static/css/vertical-fLZAtYbR.css                                             0.93 kB │ gzip:   0.30 kB
+dist/static/css/index-1Bwjuunh.css                                                0.93 kB │ gzip:   0.38 kB
+dist/static/css/index-BiV2zx8h.css                                                0.97 kB │ gzip:   0.36 kB
+dist/static/css/list-BHE-8DRn.css                                                 1.09 kB │ gzip:   0.33 kB
+dist/static/css/404-B7wbcX9t.css                                                  1.10 kB │ gzip:   0.36 kB
+dist/static/css/401-kIG8soN4.css                                                  1.10 kB │ gzip:   0.36 kB
+dist/static/css/favorite-D0mZ-Eot.css                                             1.12 kB │ gzip:   0.49 kB
+dist/static/css/index-cUQdHOHZ.css                                                1.41 kB │ gzip:   0.48 kB
+dist/static/css/breadcrumb-DVJPKMNi.css                                           1.47 kB │ gzip:   0.39 kB
+dist/static/css/user-Cx6WMRdt.css                                                 1.69 kB │ gzip:   0.52 kB
+dist/static/css/columns-aside-CB_gS9Ae.css                                        1.86 kB │ gzip:   0.50 kB
+dist/static/css/index-edL5VTZj.css                                                2.32 kB │ gzip:   0.83 kB
+dist/static/css/context-menu-D7SqLSab.css                                         2.32 kB │ gzip:   0.70 kB
+dist/static/css/options-wfXcqjjz.css                                              2.38 kB │ gzip:   0.70 kB
+dist/static/css/image-BvF5CsXn.css                                                2.42 kB │ gzip:   0.67 kB
+dist/static/css/index-CZ-QSexD.css                                                3.82 kB │ gzip:   1.17 kB
+dist/static/css/user-news-DdRd6vsX.css                                            3.95 kB │ gzip:   0.91 kB
+dist/static/css/index-N6h4rTKK.css                                                4.07 kB │ gzip:   0.87 kB
+dist/static/css/tags-view-CPylDe_A.css                                            9.18 kB │ gzip:   2.61 kB
+dist/static/css/xgplayer-QX321LM2.css                                            37.01 kB │ gzip:   6.72 kB
+dist/static/css/vue-mathjax-CQ4CnOI3.css                                         60.72 kB │ gzip:   7.76 kB
+dist/static/css/index-C0DxbcS1.css                                               65.87 kB │ gzip:  12.39 kB
+dist/static/css/element-plus-h80APmBc.css                                       281.41 kB │ gzip:  37.39 kB
+dist/static/js/_plugin-vue_export-helper-Dipv5obA.js                              0.09 kB │ gzip:   0.10 kB
+dist/static/js/knowledge-DiYNKU-N.js                                              0.23 kB │ gzip:   0.18 kB
+dist/static/js/page-activity-m5H6441x.js                                          0.25 kB │ gzip:   0.18 kB
+dist/static/js/file-Chs90n0z.js                                                   0.33 kB │ gzip:   0.19 kB
+dist/static/js/index-DnILyelb.js                                                  0.33 kB │ gzip:   0.20 kB
+dist/static/js/password-form-D4tMgZko.js                                          0.36 kB │ gzip:   0.24 kB
+dist/static/js/schedule-CwHbzYxd.js                                               0.38 kB │ gzip:   0.27 kB
+dist/static/js/param-Br7vg31X.js                                                  0.38 kB │ gzip:   0.19 kB
+dist/static/js/config-nav-CaS4pM0v.js                                             0.40 kB │ gzip:   0.20 kB
+dist/static/js/dict-item-C2Ybe8fP.js                                              0.40 kB │ gzip:   0.20 kB
+dist/static/js/msg-template-CkMZvudR.js                                           0.41 kB │ gzip:   0.20 kB
+dist/static/js/dict-BZBwuWAa.js                                                   0.44 kB │ gzip:   0.21 kB
+dist/static/js/config-dict-BP6CJg-C.js                                            0.47 kB │ gzip:   0.21 kB
+dist/static/js/index-_q3zWmFl.js                                                  0.48 kB │ gzip:   0.21 kB
+dist/static/js/config-dict-item-BPP8drja.js                                       0.50 kB │ gzip:   0.21 kB
+dist/static/js/form-session-BwD8KlYn.js                                           0.50 kB │ gzip:   0.32 kB
+dist/static/js/content-CiMZz8vK.js                                                0.50 kB │ gzip:   0.22 kB
+dist/static/js/row-action-9cwtL5A1.js                                             0.50 kB │ gzip:   0.33 kB
+dist/static/js/config-JFNPN8sO.js                                                 0.52 kB │ gzip:   0.22 kB
+dist/static/js/basic-info-CwJ5TVNp.js                                             0.52 kB │ gzip:   0.31 kB
+dist/static/js/role-Da58oemI.js                                                   0.57 kB │ gzip:   0.24 kB
+dist/static/js/knowledge-CRCsIjkK.js                                              0.58 kB │ gzip:   0.24 kB
+dist/static/js/index-DipH0csP.js                                                  0.59 kB │ gzip:   0.39 kB
+dist/static/js/graph-config-B9cSiEUX.js                                           0.65 kB │ gzip:   0.36 kB
+dist/static/js/response-BzN_r07u.js                                               0.67 kB │ gzip:   0.40 kB
+dist/static/js/confirmed-delete-4CbGEGEL.js                                       0.67 kB │ gzip:   0.43 kB
+dist/static/js/question-DpNvfQ9z.js                                               0.70 kB │ gzip:   0.26 kB
+dist/static/js/dict-0dFYEGPH.js                                                   0.72 kB │ gzip:   0.43 kB
+dist/static/js/index-DyBlPg4g.js                                                  0.77 kB │ gzip:   0.52 kB
+dist/static/js/closeFull-CM-dUq9D.js                                              0.77 kB │ gzip:   0.50 kB
+dist/static/js/index-CcyZvnMW.js                                                  0.95 kB │ gzip:   0.54 kB
+dist/static/js/index-D_L2zhNc.js                                                  0.95 kB │ gzip:   0.59 kB
+dist/static/js/index-BdFtB7Yh.js                                                  1.00 kB │ gzip:   0.62 kB
+dist/static/js/dialog-loader-Dcpa_E7S.js                                          1.05 kB │ gzip:   0.62 kB
+dist/static/js/header-CKClFHzP.js                                                 1.11 kB │ gzip:   0.60 kB
+dist/static/js/link-BlobVrC0.js                                                   1.20 kB │ gzip:   0.71 kB
+dist/static/js/index-CfZpDgoK.js                                                  1.24 kB │ gzip:   0.74 kB
+dist/static/js/video-Cn7mprKm.js                                                  1.24 kB │ gzip:   0.39 kB
+dist/static/js/401-CRP-w0zf.js                                                    1.27 kB │ gzip:   0.77 kB
+dist/static/js/index-BtxYUT-B.js                                                  1.28 kB │ gzip:   0.59 kB
+dist/static/js/transverse-CEVLCJLf.js                                             1.30 kB │ gzip:   0.66 kB
+dist/static/js/list-DvsBlYTq.js                                                   1.33 kB │ gzip:   0.79 kB
+dist/static/js/video-upload-CyJsTHhA.js                                           1.37 kB │ gzip:   0.63 kB
+dist/static/js/sub-item-g0VvNIcx.js                                               1.45 kB │ gzip:   0.71 kB
+dist/static/js/404-RdDnPKLo.js                                                    1.48 kB │ gzip:   0.83 kB
+dist/static/js/detail-C2NbSqZk.js                                                 1.55 kB │ gzip:   0.67 kB
+dist/static/js/index-l81qxEcj.js                                                  1.56 kB │ gzip:   0.78 kB
+dist/static/js/current-user-DDEDTIWs.js                                           1.60 kB │ gzip:   0.89 kB
+dist/static/js/defaults-DwSvcw6b.js                                               1.63 kB │ gzip:   0.73 kB
+dist/static/js/xg-hls-Cg6d3hLq.js                                                 1.68 kB │ gzip:   1.01 kB
+dist/static/js/iframes-Q2izC39g.js                                                1.69 kB │ gzip:   0.88 kB
+dist/static/js/detail-BmoPWvNx.js                                                 1.81 kB │ gzip:   0.76 kB
+dist/static/js/index-D2BO3uV9.js                                                  1.82 kB │ gzip:   0.88 kB
+dist/static/js/index-JKQb0hCP.js                                                  1.83 kB │ gzip:   0.82 kB
+dist/static/js/index-l62N70OY.js                                                  1.86 kB │ gzip:   0.79 kB
+dist/static/js/columns-gszL3ovz.js                                                1.91 kB │ gzip:   0.84 kB
+dist/static/js/work-entries-kJWR0U19.js                                           1.92 kB │ gzip:   1.09 kB
+dist/static/js/search-DPRM6g3n.js                                                 2.02 kB │ gzip:   1.11 kB
+dist/static/js/classic-2v52XKxG.js                                                2.03 kB │ gzip:   0.93 kB
+dist/static/js/main-B9kOe5wi.js                                                   2.03 kB │ gzip:   0.99 kB
+dist/static/js/page-scroll-D44sdJ6X.js                                            2.10 kB │ gzip:   1.02 kB
+dist/static/js/mobile-BNOEz6vi.js                                                 2.13 kB │ gzip:   1.02 kB
+dist/static/js/index-Dboxo4Pu.js                                                  2.19 kB │ gzip:   1.11 kB
+dist/static/js/favorite-CY0O9hMQ.js                                               2.34 kB │ gzip:   1.24 kB
+dist/static/js/knowledge.vue_vue_type_script_setup_true_lang-DTZTPVyw.js          2.37 kB │ gzip:   0.86 kB
+dist/static/js/tree-BGhW2ucC.js                                                   2.38 kB │ gzip:   1.26 kB
+dist/static/js/knowledge-graph-outline--KEVSl-z.js                                2.46 kB │ gzip:   1.33 kB
+dist/static/js/editors-FK0k9pRe.js                                                2.72 kB │ gzip:   1.10 kB
+dist/static/js/index-Cuo5CDYF.js                                                  2.76 kB │ gzip:   1.30 kB
+dist/static/js/index-CBXXMVr5.js                                                  2.88 kB │ gzip:   1.27 kB
+dist/static/js/index-CNSYpxhM.js                                                  2.91 kB │ gzip:   1.33 kB
+dist/static/js/table-DQzoQf-G.js                                                  2.93 kB │ gzip:   1.57 kB
+dist/static/js/form-DuVoh8e6.js                                                   2.95 kB │ gzip:   1.52 kB
+dist/static/js/vertical-BaxvuhoG.js                                               3.02 kB │ gzip:   1.39 kB
+dist/static/js/breadcrumb-x3effX1g.js                                             3.24 kB │ gzip:   1.41 kB
+dist/static/js/parent-Cla0OrOr.js                                                 3.29 kB │ gzip:   1.50 kB
+dist/static/js/mathjax-editor-BZblLVFW.js                                         3.32 kB │ gzip:   1.33 kB
+dist/static/js/password-YKtmc0vT.js                                               3.36 kB │ gzip:   1.57 kB
+dist/static/js/index.vue_vue_type_script_setup_true_lang-BWYuVJGp.js              3.36 kB │ gzip:   1.60 kB
+dist/static/js/permission-Ctb9XFNj.js                                             3.40 kB │ gzip:   1.74 kB
+dist/static/js/index-a7yIa1gm.js                                                  3.42 kB │ gzip:   1.75 kB
+dist/static/js/index-B5IFyEEk.js                                                  3.50 kB │ gzip:   1.72 kB
+dist/static/js/form-BMnUmgrZ.js                                                   3.63 kB │ gzip:   1.64 kB
+dist/static/js/basic-info.vue_vue_type_script_setup_true_lang-DLWuMQKy.js         3.67 kB │ gzip:   1.60 kB
+dist/static/js/index-uBEgmMEr.js                                                  3.70 kB │ gzip:   1.28 kB
+dist/static/js/columns-aside-uEVIGM9_.js                                          3.74 kB │ gzip:   1.67 kB
+dist/static/js/form-BHajxjwV.js                                                   3.74 kB │ gzip:   1.69 kB
+dist/static/js/horizontal-BVMUOggg.js                                             3.93 kB │ gzip:   1.81 kB
+dist/static/js/aside-BqDBrM_G.js                                                  4.03 kB │ gzip:   1.81 kB
+dist/static/js/form-feaTJLJf.js                                                   4.05 kB │ gzip:   1.79 kB
+dist/static/js/register-DcF-BFfN.js                                               4.07 kB │ gzip:   1.69 kB
+dist/static/js/password-form.vue_vue_type_script_setup_true_lang-Dm7TYxra.js      4.33 kB │ gzip:   1.74 kB
+dist/static/js/options-D914Fwas.js                                                4.36 kB │ gzip:   1.85 kB
+dist/static/js/index-DH2xKRvz.js                                                  4.38 kB │ gzip:   1.94 kB
+dist/static/js/context-menu-B5as4NN1.js                                           4.38 kB │ gzip:   1.97 kB
+dist/static/js/index-B0ZJaeDy.js                                                  4.43 kB │ gzip:   1.97 kB
+dist/static/js/form-0jBN6VvX.js                                                   4.52 kB │ gzip:   1.88 kB
+dist/static/js/index-BA_wGtT6.js                                                  4.59 kB │ gzip:   1.99 kB
+dist/static/js/form-DlIlhnOL.js                                                   4.63 kB │ gzip:   1.88 kB
+dist/static/js/excel.vue_vue_type_script_setup_true_lang-Cj3mL2i6.js              4.83 kB │ gzip:   2.25 kB
+dist/static/js/index-DnZ-K5i3.js                                                  4.93 kB │ gzip:   2.09 kB
+dist/static/js/index-DCTX8Ugv.js                                                  4.93 kB │ gzip:   2.14 kB
+dist/static/js/index-nGNnteJ-.js                                                  5.17 kB │ gzip:   2.24 kB
+dist/static/js/form-BEIvBYZh.js                                                   5.17 kB │ gzip:   2.24 kB
+dist/static/js/index-iX7yQ1Fr.js                                                  5.27 kB │ gzip:   2.24 kB
+dist/static/js/index-DrGA6Uso.js                                                  5.38 kB │ gzip:   2.23 kB
+dist/static/js/form-C7m1iFJa.js                                                   5.39 kB │ gzip:   2.13 kB
+dist/static/js/index-CfWlZh92.js                                                  5.47 kB │ gzip:   2.28 kB
+dist/static/js/table-CF_3UuH-.js                                                  5.56 kB │ gzip:   2.38 kB
+dist/static/js/index-DYGR4sAU.js                                                  5.63 kB │ gzip:   2.30 kB
+dist/static/js/form-DT38RAjp.js                                                   5.68 kB │ gzip:   2.03 kB
+dist/static/js/index-BmZbrGv8.js                                                  5.70 kB │ gzip:   2.43 kB
+dist/static/js/exam-date-dialog-CAVg-YP2.js                                       5.97 kB │ gzip:   2.68 kB
+dist/static/js/index-BpLTvOtd.js                                                  6.01 kB │ gzip:   2.32 kB
+dist/static/js/index-BjIfOrL7.js                                                  6.13 kB │ gzip:   2.45 kB
+dist/static/js/user-news-DiTLhnUF.js                                              6.22 kB │ gzip:   2.68 kB
+dist/static/js/form-BYHFJrnJ.js                                                   6.35 kB │ gzip:   2.54 kB
+dist/static/js/index-C_86-Q7X.js                                                  6.42 kB │ gzip:   2.70 kB
+dist/static/js/index-BnbmSst0.js                                                  6.60 kB │ gzip:   2.47 kB
+dist/static/js/index-By7cV582.js                                                  6.75 kB │ gzip:   2.42 kB
+dist/static/js/form-CG5Gg6tk.js                                                   6.78 kB │ gzip:   2.49 kB
+dist/static/js/index-BtsNJhv-.js                                                  6.85 kB │ gzip:   2.74 kB
+dist/static/js/form-dwlzKLMk.js                                                   6.90 kB │ gzip:   2.63 kB
+dist/static/js/format-file-size-DCmf25tl.js                                       6.97 kB │ gzip:   2.96 kB
+dist/static/js/index-3KgpZ9IZ.js                                                  7.62 kB │ gzip:   2.99 kB
+dist/static/js/index-BoFh4D7A.js                                                  7.72 kB │ gzip:   3.11 kB
+dist/static/js/form-Cac37GkX.js                                                   7.82 kB │ gzip:   2.77 kB
+dist/static/js/image-C47DPu5Y.js                                                  7.84 kB │ gzip:   3.31 kB
+dist/static/js/index-CM5M5dG-.js                                                  7.92 kB │ gzip:   3.54 kB
+dist/static/js/form-C7tx2KRg.js                                                   8.08 kB │ gzip:   2.84 kB
+dist/static/js/index-D-neYwhX.js                                                  9.76 kB │ gzip:   3.97 kB
+dist/static/js/user-n19hi0GQ.js                                                   9.93 kB │ gzip:   3.96 kB
+dist/static/js/index-Bkt76tf1.js                                                  9.97 kB │ gzip:   3.60 kB
+dist/static/js/form-a3EZmYUY.js                                                  10.59 kB │ gzip:   4.08 kB
+dist/static/js/upload-tasks-BR7Pcfny.js                                          10.68 kB │ gzip:   4.17 kB
+dist/static/js/index-DNjx3WMQ.js                                                 10.99 kB │ gzip:   4.07 kB
+dist/static/js/index-SyeIGYyD.js                                                 11.59 kB │ gzip:   3.85 kB
+dist/static/js/upload-B9gm3OC0.js                                                14.97 kB │ gzip:   5.68 kB
+dist/static/js/tags-view-BuU86A5M.js                                             16.12 kB │ gzip:   5.52 kB
+dist/static/js/form--EBjODsE.js                                                  16.76 kB │ gzip:   5.80 kB
+dist/static/js/sortable.esm-RxdiMRVV.js                                          36.27 kB │ gzip:  12.64 kB
+dist/static/js/index-tmsYREMu.js                                                 37.32 kB │ gzip:   9.97 kB
+dist/static/js/vue-D06N-ZIz.js                                                  107.81 kB │ gzip:  42.88 kB
+dist/static/js/vue-mathjax-BlRSkRUU.js                                          113.32 kB │ gzip:  34.19 kB
+dist/static/js/element-icons-CMoiKBXe.js                                        168.57 kB │ gzip:  43.12 kB
+dist/static/js/index-DhjPNmkz.js                                                197.77 kB │ gzip:  71.80 kB
+dist/static/js/xgplayer-BUMl7M-A.js                                             536.84 kB │ gzip: 147.83 kB
+dist/static/js/element-plus-OrjJ0nE8.js                                         895.85 kB │ gzip: 289.81 kB
+dist/static/js/antv-btqMMNwi.js                                               1,330.12 kB │ gzip: 387.15 kB
+✓ built in 14.15s
+╭──────────────────────────────────────────────────────────╮
+│ 🎉 恭喜打包完成（总用时0分14秒，打包后的大小为8.80 MB）  │
+╰──────────────────────────────────────────────────────────╯

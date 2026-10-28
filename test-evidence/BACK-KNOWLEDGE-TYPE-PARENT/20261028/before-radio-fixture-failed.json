@@ -1,0 +1,35 @@
+{
+  "name": "knowledge-type-parent-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T08:33:57.866Z",
+  "checks": [
+    {
+      "id": "switch-to-chapter-removes-hidden-old-parent",
+      "status": "failed",
+      "error": "TimeoutError: locator.check: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-dialog:visible').last().getByRole('radio', { name: '知识点', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"radio\" name=\"el-id-2919-3\" value=\"knowledge_point\" class=\"el-radio__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    11 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span class=\"el-radio__inner\"></span> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "screenshot": "switch-to-chapter-removes-hidden-old-parent.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793176439201,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793176439202,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T08:34:05.416Z"
+}

@@ -1,0 +1,146 @@
+{
+  "name": "lock-screen-redesign-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T08:44:54.973Z",
+  "checks": [
+    {
+      "id": "global-enter-opens-password",
+      "status": "failed",
+      "error": "Error: Enter outside unlock button did not reveal password",
+      "screenshot": "global-enter-opens-password.png"
+    },
+    {
+      "id": "escape-cancels-password-form",
+      "status": "failed",
+      "error": "Error: Escape did not cancel password form",
+      "screenshot": "escape-cancels-password-form.png"
+    },
+    {
+      "id": "wallpaper-and-inert-controls-removed",
+      "status": "failed",
+      "error": "Error: photographic wallpaper remains",
+      "screenshot": "wallpaper-and-inert-controls-removed.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095649,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095652,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095817,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095818,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095818,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095818,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095818,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095818,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793177095819,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095907,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095907,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095907,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095907,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793177095923,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T08:44:59.014Z"
+}

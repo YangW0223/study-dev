@@ -1,0 +1,1174 @@
+{
+  "name": "lock-screen-instant-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T09:27:52.845Z",
+  "checks": [
+    {
+      "id": "cold-manual-lock-has-no-empty-frame",
+      "status": "failed",
+      "error": "Error: blank after click {\"blankFrames\":206,\"first\":{\"elapsed\":3.899999998509884,\"routeVisible\":false,\"lockVisible\":false},\"last\":{\"elapsed\":3415.5,\"routeVisible\":false,\"lockVisible\":false}}",
+      "screenshot": "cold-manual-lock-has-no-empty-frame.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673551,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673554,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673721,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673722,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673722,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793179673723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673815,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673825,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673825,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673825,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793179673825,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "timing": {
+    "lockModuleRequests": 2,
+    "transitions": [
+      {
+        "elapsed": 3.899999998509884,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 16.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 30.700000002980232,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 47.399999998509884,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 64.20000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 80.70000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 97.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 113.89999999850988,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 130.60000000149012,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 147.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 164,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 180.80000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 197.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 214.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 230.80000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 247.70000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 264.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 280.70000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 297.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 314.30000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 331.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 346.70000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 363.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 380.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 397.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 413.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 430.80000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 447.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 464.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 480.70000000298023,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 497.80000000447035,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 514.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 531.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 547.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 565.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 580.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 597.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 614.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 631.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 648.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 664.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 680.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 697.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 714.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 731.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 747.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 764.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 780.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 797.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 814.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 831.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 848.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 863.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 881.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 897.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 914.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 931.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 947.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 963.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 980.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 997.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1014.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1030.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1047.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1064.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1080.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1097.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1114.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1131.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1148,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1164.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1180.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1197.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1214.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1230.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1247.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1264.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1281.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1297.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1314.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1330.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1347.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1364.6000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1381.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1397.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1414.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1431.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1448.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1464.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1482.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1497.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1514.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1531.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1547.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1564.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1581,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1597.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1614.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1631.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1648.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1665.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1681.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1698.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1715,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1731.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1748,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1763.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1781.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1797.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1814.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1831.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1848.1000000014901,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1864.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1881,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1898.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1914.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1931.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1948.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1965.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1981.3999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 1997.8999999985099,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2014.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2031.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2047.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2064.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2081.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2097.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2114.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2131.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2147.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2164.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2181.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2197.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2214.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2231.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2247.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2264.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2281.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2296.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2314.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2331.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2347.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2365.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2381.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2398.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2414.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2432,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2448,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2464.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2481.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2498,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2514.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2531.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2547.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2564.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2581.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2597.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2614.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2632.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2648.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2664.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2681.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2698,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2715,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2731.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2748.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2764.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2781.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2798.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2815,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2831.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2847.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2864.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2881.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2898.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2915.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2931.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2949.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2965.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2981.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 2998,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3015.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3031.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3048.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3065.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3081.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3098.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3114.7000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3131.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3148.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3164.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3181.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3198.3000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3214.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3232.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3248.2000000029802,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3265,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3281.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3298.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3313.89999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3331.39999999851,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3348.10000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3364.8000000044703,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3381.60000000149,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3398.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3415.5,
+        "routeVisible": false,
+        "lockVisible": false
+      },
+      {
+        "elapsed": 3433.10000000149,
+        "routeVisible": false,
+        "lockVisible": true
+      }
+    ]
+  },
+  "finishedAt": "2026-10-28T09:27:58.540Z"
+}

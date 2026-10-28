@@ -1,0 +1,52 @@
+{
+  "name": "knowledge-tree-bulk",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T08:41:07.418Z",
+  "checks": [
+    {
+      "id": "bulk-select-only-allowed-knowledge-points",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "pending-and-error-disable-tree-bulk-controls",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "retry-restores-bulk-and-confirms-point-ids",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793176868610,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793176869026,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/fixture/true",
+      "method": "GET",
+      "query": {},
+      "time": 1793176869206,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T08:41:09.411Z"
+}

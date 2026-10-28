@@ -1,0 +1,65 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/layout/menu-search.spec.ts (2 tests | 2 failed) 15ms
+   × 菜单搜索候选 > 中文标题、路径和路由名均可匹配，忽略大小写及两端空格，空白显示可见菜单 12ms
+     → expected [] to deeply equal [ '/course/question' ]
+   × 菜单搜索候选 > 重新打开时以当前可见菜单重建候选，移除旧菜单及新隐藏菜单 3ms
+     → expected [ '/old' ] to deeply equal [ '/new' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout/menu-search.spec.ts > 菜单搜索候选 > 中文标题、路径和路由名均可匹配，忽略大小写及两端空格，空白显示可见菜单
+AssertionError: expected [] to deeply equal [ '/course/question' ]
+
+- Expected
++ Received
+
+- Array [
+-   "/course/question",
+- ]
++ Array []
+
+ ❯ tests/layout/menu-search.spec.ts:48:33
+     46|       route("/hidden", "隐藏题目", true),
+     47|     ]);
+     48|     expect(results(vm, " 题目 ")).toEqual(["/course/question"]);
+       |                                 ^
+     49|     expect(results(vm, "COURSE/QUESTION")).toEqual(["/course/question"…
+     50|     expect(results(vm, "NAME.SYSTEM")).toEqual(["/system/user"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/layout/menu-search.spec.ts > 菜单搜索候选 > 重新打开时以当前可见菜单重建候选，移除旧菜单及新隐藏菜单
+AssertionError: expected [ '/old' ] to deeply equal [ '/new' ]
+
+- Expected
++ Received
+
+  Array [
+-   "/new",
++   "/old",
+  ]
+
+ ❯ tests/layout/menu-search.spec.ts:61:29
+     59|     vm.openSearch();
+     60|     expect(vm.state.menuQuery).toBe("");
+     61|     expect(results(vm, "")).toEqual(["/new"]);
+       |                             ^
+     62|     expect(results(vm, "原菜单")).toEqual([]);
+     63|     vm.closeSearch();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:20:47
+   Duration  1.89s (transform 958ms, setup 30ms, collect 1.41s, tests 15ms, environment 222ms, prepare 33ms)
+

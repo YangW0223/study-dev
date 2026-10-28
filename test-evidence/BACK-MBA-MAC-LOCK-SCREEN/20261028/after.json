@@ -1,0 +1,218 @@
+{
+  "name": "mba-mac-lock-screen-after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-28T09:30:01.211Z",
+  "checks": [
+    {
+      "id": "classroom-wallpaper-loaded-and-old-card-controls-swipe-removed",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "global-enter-only-reveals-then-escape-cancels",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cancelled-success-cannot-unlock-or-release-new-check",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cancelled-error-does-not-reopen-or-show-stale-message",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "1440x900-clock-above-profile-and-visible-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "700x600-clock-above-profile-and-visible-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "360x640-clock-above-profile-and-visible-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "640x360-clock-above-profile-and-visible-password",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dark-theme-retains-readable-wallpaper-login-and-failure-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "valid-check-unlocks-and-retains-original-page-state",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793179801929,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793179801935,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802124,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802124,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802124,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802124,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802125,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802126,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793179802126,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802215,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802228,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802229,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802229,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793179802229,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793179803468,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793179803476,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793179803628,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793179805517,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "query": {},
+      "time": 1793179805612,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-28T09:30:05.700Z"
+}
