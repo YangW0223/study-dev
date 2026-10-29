@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-10-29T11:56:05.699Z",
+  "mode": "real-local-dictionary-crud",
+  "run": "ui_accept_1793274965699",
+  "checks": [
+    {
+      "id": "dictionary-create-required-validation-and-single-write",
+      "status": "passed",
+      "details": {
+        "requiredErrorsPreventedWrite": true,
+        "singleRequest": true,
+        "readback": true
+      }
+    },
+    {
+      "id": "dictionary-update-refresh-and-reopen",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '编辑UI验收专用1793274965699', exact: true })\u001b[22m"
+    }
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "resource": "own-dictionary",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "method": "DELETE",
+      "resource": "own-dictionary",
+      "http": 200,
+      "code": 0
+    }
+  ],
+  "blockedWrites": [],
+  "pageErrors": [],
+  "cleanup": {
+    "dictionaryAbsent": true,
+    "itemAbsent": true,
+    "existingDataModified": false,
+    "fallback": true
+  },
+  "failure": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '编辑UI验收专用1793274965699', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-v-5e3cdddf=\"\" aria-disabled=\"false\" title=\"编辑UI验收专用1793274965699\" aria-label=\"编辑UI验收专用1793274965699\" class=\"el-button el-button--small is-text\">…</button>\u001b[22m",
+  "finishedAt": "2026-10-29T11:56:25.139Z"
+}

@@ -3239,6 +3239,22 @@ Bugfix
       - 回归：新增14条，定向47条、check75文件／498条及构建通过；开发11项／构建11项通过，0异常／真实写入，实际账号与保存闭环待回归。
       - 证据：test-evidence/BACK-FORM-OPTION-DEPENDENCIES/20261029/README.md；UI128／原TODO第7节，阶段脚本错误保留并纠正。
 
+    - [ ] BF-192 [待回归] back / 菜单表单：类型切换后不适用字段仍显示
+      - 环境：2026-10-29，本地back 8888、study dev 2097；Chrome；back基线6d93c9c；使用用户提供的管理员登录态，账号记为UI验收管理员，不记录密码或token。
+      - 操作与实际：菜单管理新增，目录→按钮→菜单切换。模型已切为menu，权限标识表单项的行内display为none，但计算样式仍为flex；按钮类型的菜单路径／图标／是非字段也错误显示。390px另有旧响应式display:unset!important覆盖显隐。
+      - 预期与影响：目录显示路径／图标／是非项；菜单隐藏图标和权限；按钮只保留权限，隐藏路径／图标／是非项。隐藏字段不占位；P2，纯前端样式，无后端／权限规则变化。
+      - 修复记录：2026-10-29，form-dialog.scss与media/form.scss去掉公共表单项display的!important，保留纵向排列和Vue行内显隐；UI129。
+      - 回归结果：真实管理员桌面及390px类型切换通过；75文件／498条check通过，构建通过。构建产物的多主题回归结果见本轮README；用户视觉验收尚未反馈，不勾选UI总项。
+      - 证据：test-evidence/BACK-LIVE-ACCEPTANCE/20261029/menu-probe.json、live-menu-final.json为有效失败；live-after-fix.json、live-mobile-final.json为修复后真实页面回归。早期新增按钮定位错误另留日志，不作为产品缺陷依据。
+
+    - [ ] BF-193 [待回归] back / 登录页：窄窗口表单超出右边界且输入行缺少间隔
+      - 环境：2026-10-29，Chrome独立未登录上下文，390×900；旧构建8912和本轮菜单修复构建8913均复现，未发送登录请求。
+      - 操作与实际：打开/login；固定400px表单从x=28延伸至x=428，超出390px窗口。通用窄屏display:unset使登录表单项成为inline，垂直间距失效。
+      - 预期与影响：表单适配可用宽度，账号／密码／登录按钮完整可见且有间隔；P2，样式问题，非登录鉴权或验证码缺陷。
+      - 修复记录：2026-10-29，login.scss给表单max-width:100%、容器min-width:0，窄屏网格minmax(0,1fr)，登录表单项恢复普通flex；UI130。保留密码、验证码与登录接口。
+      - 回归结果：75文件／498条check及构建通过；多尺寸页面结果见本轮README，用户视觉验收另待反馈。旧产物同样复现，非BF-192修复引入。
+      - 证据：test-evidence/BACK-LIVE-ACCEPTANCE/20261029/login-baseline.json、login-mobile-probe.png与login-layout.json。
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 

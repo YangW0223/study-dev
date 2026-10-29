@@ -1,0 +1,548 @@
+{
+  "startedAt": "2026-10-29T11:54:38.305Z",
+  "mode": "real-local-backend-readonly",
+  "backCommit": "6d93c9c74da9d27d5492b198af13fae96e297a15",
+  "checks": [
+    {
+      "id": "user-live-options-and-cancel",
+      "status": "passed",
+      "details": {
+        "optionControlCount": 5,
+        "saved": false
+      }
+    },
+    {
+      "id": "parameter-live-options-and-cancel",
+      "status": "passed",
+      "details": {
+        "optionControlCount": 1,
+        "saved": false
+      }
+    },
+    {
+      "id": "message-template-live-options-and-cancel",
+      "status": "passed",
+      "details": {
+        "optionControlCount": 1,
+        "saved": false
+      }
+    },
+    {
+      "id": "content-live-options-and-cancel",
+      "status": "passed",
+      "details": {
+        "optionControlCount": 4,
+        "saved": false
+      }
+    },
+    {
+      "id": "menu-live-types-and-required-flags",
+      "status": "failed",
+      "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: /^新\\s*增$/ }) resolved to 5 elements:\n    1) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default\">…</button> aka getByRole('button', { name: '新 增' }).first()\n    2) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default is-text\">…</button> aka getByRole('button', { name: '新 增' }).nth(1)"
+    },
+    {
+      "id": "question-live-specialized-options",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-dialog:visible,.el-drawer:visible').last().getByPlaceholder('请选择模拟难度')\u001b[22m"
+    },
+    {
+      "id": "video-live-task-panel-read-and-reopen",
+      "status": "passed",
+      "details": {
+        "rows": 0,
+        "taskMutations": 0
+      }
+    },
+    {
+      "id": "lock-real-password-enter-escape-and-filter-retention",
+      "status": "passed",
+      "details": {
+        "realPasswordValidation": true,
+        "canceledDraftCleared": true,
+        "passwordChanged": false
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/gender",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/status",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_role/select",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/param_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_param/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_msg_template/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/content_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/display_end",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/content/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/content/wx/subjects",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/real_question/years",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/specialty_question/names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/chapter_names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/node_names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video_upload_task/uploading_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video_upload_task/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video_upload_task/uploading_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video_upload_task/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video_upload_task/uploading_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/video/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/current_info",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_menu/user_tree",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_dict_item/label/question_type",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/course/navs",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_notice/unread_count",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/real_question/years",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/specialty_question/names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/chapter_names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/node_names",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/question/page",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "path": "/api/sys_user/check/password/<redacted>",
+      "method": "GET",
+      "http": 200,
+      "code": 0
+    }
+  ],
+  "pageErrors": [],
+  "blockedWrites": [],
+  "actualBusinessWrites": 0,
+  "menuRoutes": [
+    "/course",
+    "/course/knowledge/index",
+    "/course/question/index",
+    "/course/video/index",
+    "/course/content/index",
+    "/student/index",
+    "/admin",
+    "/admin/user/index",
+    "/admin/role/index",
+    "/admin/menu/index",
+    "/system",
+    "/system/param/index",
+    "/system/dict/index",
+    "/system/file/index",
+    "/system/msg",
+    "/system/msg/info/index",
+    "/system/msg/template/index",
+    "/system/token/index"
+  ],
+  "finishedAt": "2026-10-29T11:55:08.140Z"
+}

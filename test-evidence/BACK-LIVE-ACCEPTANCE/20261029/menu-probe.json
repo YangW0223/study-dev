@@ -1,0 +1,134 @@
+[
+  {
+    "clicked": "按钮",
+    "state": {
+      "type": "button",
+      "radios": [
+        {
+          "text": "目录",
+          "checked": false,
+          "value": "directory"
+        },
+        {
+          "text": "菜单",
+          "checked": false,
+          "value": "menu"
+        },
+        {
+          "text": "按钮",
+          "checked": true,
+          "value": "button"
+        }
+      ],
+      "permissionDisplay": "flex"
+    }
+  },
+  {
+    "clicked": "菜单",
+    "state": {
+      "type": "menu",
+      "radios": [
+        {
+          "text": "目录",
+          "checked": false,
+          "value": "directory"
+        },
+        {
+          "text": "菜单",
+          "checked": true,
+          "value": "menu"
+        },
+        {
+          "text": "按钮",
+          "checked": false,
+          "value": "button"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        }
+      ],
+      "permissionDisplay": "flex"
+    }
+  },
+  {
+    "clicked": "目录",
+    "state": {
+      "type": "directory",
+      "radios": [
+        {
+          "text": "目录",
+          "checked": true,
+          "value": "directory"
+        },
+        {
+          "text": "菜单",
+          "checked": false,
+          "value": "menu"
+        },
+        {
+          "text": "按钮",
+          "checked": false,
+          "value": "button"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        },
+        {
+          "text": "是",
+          "checked": false,
+          "value": "yes"
+        },
+        {
+          "text": "否",
+          "checked": true,
+          "value": "no"
+        }
+      ],
+      "permissionDisplay": "flex"
+    }
+  }
+]
