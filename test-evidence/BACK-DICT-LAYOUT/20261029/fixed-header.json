@@ -1,0 +1,123 @@
+{
+  "name": "fixed-header",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:38:24.718Z",
+  "checks": [
+    {
+      "id": "desktop-fixed-directory-header",
+      "status": "passed",
+      "details": {
+        "before": {
+          "header": {
+            "x": 45,
+            "y": 45,
+            "width": 258,
+            "height": 32
+          },
+          "search": {
+            "x": 56,
+            "y": 94,
+            "width": 184,
+            "height": 30
+          }
+        },
+        "after": {
+          "header": {
+            "x": 45,
+            "y": 45,
+            "width": 258,
+            "height": 32
+          },
+          "search": {
+            "x": 56,
+            "y": 94,
+            "width": 184,
+            "height": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "mobile-fixed-directory-header",
+      "status": "passed",
+      "details": {
+        "before": {
+          "header": {
+            "x": 25,
+            "y": 25,
+            "width": 340,
+            "height": 32
+          },
+          "search": {
+            "x": 36,
+            "y": 74,
+            "width": 266,
+            "height": 30
+          }
+        },
+        "after": {
+          "header": {
+            "x": 25,
+            "y": 25,
+            "width": 340,
+            "height": 32
+          },
+          "search": {
+            "x": 36,
+            "y": 74,
+            "width": 266,
+            "height": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "mobile-dark-fixed-directory-header",
+      "status": "passed",
+      "details": {
+        "before": {
+          "header": {
+            "x": 25,
+            "y": 25,
+            "width": 340,
+            "height": 32
+          },
+          "search": {
+            "x": 36,
+            "y": 74,
+            "width": 266,
+            "height": 30
+          }
+        },
+        "after": {
+          "header": {
+            "x": 25,
+            "y": 25,
+            "width": 340,
+            "height": 32
+          },
+          "search": {
+            "x": 36,
+            "y": 74,
+            "width": 266,
+            "height": 30
+          }
+        }
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793241506125,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:38:28.473Z"
+}

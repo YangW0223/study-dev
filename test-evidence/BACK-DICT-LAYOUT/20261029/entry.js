@@ -1,0 +1,11 @@
+import {createApp,h} from 'vue';
+import {ElConfigProvider} from 'element-plus';
+import zhCn from 'element-plus/es/locale/lang/zh-cn';
+import pinia from '/src/stores/index';
+import {useUserInfo} from '/src/stores/user-info';
+import {authDirective} from '/src/directive/auth-directive';
+import Dict from '/src/views/system/dict/index.vue';
+import '/src/theme/index.scss';
+import '/src/theme/tailwind.css';
+const app=createApp({render:()=>h(ElConfigProvider,{locale:zhCn},()=>h('div',{class:'layout-container',style:'height:100vh;position:relative;background:var(--next-bg-main-color)'},[h(Dict)]))});
+app.use(pinia);useUserInfo(pinia).userInfo={userId:'fixture',permissions:['sys_dict_add','sys_dict_edit','sys_dict_del'],roleIds:[]};authDirective(app);app.mount('#app');
