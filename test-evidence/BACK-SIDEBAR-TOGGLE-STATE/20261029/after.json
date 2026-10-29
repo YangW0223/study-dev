@@ -1,0 +1,143 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T05:50:56.097Z",
+  "checks": [
+    {
+      "id": "mobile-labels-follow-open-state",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "desktop-toggle-and-breakpoint",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793253056721,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793253056725,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793253056918,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793253056918,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793253056919,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793253056919,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793253057005,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058525,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058527,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793253058723,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793253058799,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T05:51:00.610Z"
+}

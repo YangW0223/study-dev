@@ -1,0 +1,73 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T05:39:06.647Z",
+  "checks": [
+    {
+      "id": "query-hash-direct-entry",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('iframe[data-url]') to be visible\u001b[22m\n",
+      "screenshot": "query-hash-direct-entry.png"
+    },
+    {
+      "id": "query-page-refresh-finishes-loading",
+      "status": "failed",
+      "error": "Error: locator.click: Error: strict mode violation: locator('.layout-nav-bars-tags-view-ul-li').filter({ hasText: 'MBA案例库' }) resolved to 2 elements:\n    1) <li role=\"tab\" tabindex=\"0\" data-v-fa81c4c1=\"\" aria-hidden=\"false\" aria-selected=\"false\" class=\"layout-nav-bars-tags-view-ul-li\" data-url=\"/iframes/aHR0cDovLzEyNy4wLjAuMTo4OTExL2ZpeHR1cmUtZW1iZWQ=\">…</li> aka getByRole('tab', { name: 'MBA案例库 关闭MBA案例库' }).first()\n    2) <li role=\"tab\" tabindex=\"0\" data-v-fa81c4c1=\"\" aria-hidden=\"false\" aria-selected=\"true\" class=\"layout-nav-bars-tags-view-ul-li is-active\" data-url=\"RouteView_5b_22_66_69_78_74_75_72_65_2e_65_6d_62_65_64_64_65_64_22_2c_5b_5b_22_63_6f_75_72_73_65_22_2c_22_6d_62_61_22_5d_5d_5d\">…</li> aka getByRole('tab', { name: 'MBA案例库 关闭MBA案例库' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('.layout-nav-bars-tags-view-ul-li').filter({ hasText: 'MBA案例库' })\u001b[22m\n",
+      "screenshot": "query-page-refresh-finishes-loading.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793252347505,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793252347508,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793252347681,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793252354541,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793252354544,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793252354759,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T05:39:16.128Z"
+}

@@ -1,0 +1,3 @@
+primary-hover-flag-clears-on-layout-exit FAILED Error: unmounted layout left hover flag {"primary":true,"secondary":false}
+secondary-hover-flag-clears-on-layout-exit FAILED Error: unmounted layout left hover flag {"primary":false,"secondary":true}
+{"name":"before","checks":2,"failed":[{"id":"primary-hover-flag-clears-on-layout-exit","error":"Error: unmounted layout left hover flag {\"primary\":true,\"secondary\":false}"},{"id":"secondary-hover-flag-clears-on-layout-exit","error":"Error: unmounted layout left hover flag {\"primary\":false,\"secondary\":true}"}],"pageErrors":[],"actualBusinessWrites":0}

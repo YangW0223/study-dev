@@ -1,0 +1,73 @@
+{
+  "name": "baseline-corrected",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T05:39:53.461Z",
+  "checks": [
+    {
+      "id": "query-hash-direct-entry",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('iframe[data-url]') to be visible\u001b[22m\n",
+      "screenshot": "query-hash-direct-entry.png"
+    },
+    {
+      "id": "query-page-refresh-finishes-loading",
+      "status": "failed",
+      "error": "Error: refreshed iframe loading did not finish",
+      "screenshot": "query-page-refresh-finishes-loading.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793252394085,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793252394090,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793252394218,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793252401143,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793252401146,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793252401385,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T05:40:03.600Z"
+}

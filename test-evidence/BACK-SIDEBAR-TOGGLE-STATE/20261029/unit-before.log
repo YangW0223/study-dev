@@ -1,0 +1,84 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/layout/sidebar-toggle.spec.ts (3 tests | 3 failed) 29ms
+   × 侧栏开关提示与实际状态 > 窄屏初始收起，打开后提示收起并声明已经展开 20ms
+     → expected '收起侧栏' to be '展开侧栏' // Object.is equality
+   × 侧栏开关提示与实际状态 > 桌面沿用原折叠行为，图标和提示对应下一步操作 7ms
+     → Unable to get svg-icon-stub within: <div data-v-a9a14957="" class="layout-nav-bars-breadcrumb"><button data-v-a9a14957="" type="button" class="layout-nav-bars-breadcrumb-icon" aria-label="展开侧栏" title="展开侧栏" aria-expanded="false">
+    <!-- Element Plus 图标：异步按名解析，图标 chunk 不进首包 -->
+    <!-- 其他图标 --><i data-v-a9a14957="" class="ele-Expand" style="font-size: 16px;" aria-hidden="true"></i>
+  </button>
+  <div data-v-a9a14957="" class="el-breadcrumb layout-nav-bars-breadcrumb-hide" aria-label="Breadcrumb" role="navigation">
+    <transition-group-stub data-v-a9a14957="" name="breadcrumb" appear="false" persisted="false" css="true"></transition-group-stub>
+  </div>
+</div>
+   × 侧栏开关提示与实际状态 > 跨过1000px断点后更新提示，不改菜单开关值 2ms
+     → expected '收起侧栏' to be '展开侧栏' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout/sidebar-toggle.spec.ts > 侧栏开关提示与实际状态 > 窄屏初始收起，打开后提示收起并声明已经展开
+AssertionError: expected '收起侧栏' to be '展开侧栏' // Object.is equality
+
+Expected: "展开侧栏"
+Received: "收起侧栏"
+
+ ❯ tests/layout/sidebar-toggle.spec.ts:23:45
+     21|   it("窄屏初始收起，打开后提示收起并声明已经展开", async () => {
+     22|     const {button,theme,wrapper}=await setup(390);
+     23|     expect(button.attributes("aria-label")).toBe("展开侧栏");
+       |                                             ^
+     24|     expect(button.attributes("aria-expanded")).toBe("false");
+     25|     await button.trigger("click");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/layout/sidebar-toggle.spec.ts > 侧栏开关提示与实际状态 > 桌面沿用原折叠行为，图标和提示对应下一步操作
+Error: Unable to get svg-icon-stub within: <div data-v-a9a14957="" class="layout-nav-bars-breadcrumb"><button data-v-a9a14957="" type="button" class="layout-nav-bars-breadcrumb-icon" aria-label="展开侧栏" title="展开侧栏" aria-expanded="false">
+    <!-- Element Plus 图标：异步按名解析，图标 chunk 不进首包 -->
+    <!-- 其他图标 --><i data-v-a9a14957="" class="ele-Expand" style="font-size: 16px;" aria-hidden="true"></i>
+  </button>
+  <div data-v-a9a14957="" class="el-breadcrumb layout-nav-bars-breadcrumb-hide" aria-label="Breadcrumb" role="navigation">
+    <transition-group-stub data-v-a9a14957="" name="breadcrumb" appear="false" persisted="false" css="true"></transition-group-stub>
+  </div>
+</div>
+ ❯ VueWrapper.get node_modules/.pnpm/@vue+test-utils@2.5.1_@vue+compiler-dom@3.5.13_@vue+server-renderer@3.5.13_vue@3.5.13_t_1f782b6bf933ccce6cf39525fe5aa0ea/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7333:15
+    7331|             return result;
+    7332|         }
+    7333|         throw new Error(`Unable to get ${selector} within: ${this.html…
+       |               ^
+    7334|     }
+    7335|     getComponent(selector) {
+ ❯ tests/layout/sidebar-toggle.spec.ts:40:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/layout/sidebar-toggle.spec.ts > 侧栏开关提示与实际状态 > 跨过1000px断点后更新提示，不改菜单开关值
+AssertionError: expected '收起侧栏' to be '展开侧栏' // Object.is equality
+
+Expected: "展开侧栏"
+Received: "收起侧栏"
+
+ ❯ tests/layout/sidebar-toggle.spec.ts:45:45
+     43|     const {button,theme,resize}=await setup(1440);
+     44|     await resize(390);
+     45|     expect(button.attributes("aria-label")).toBe("展开侧栏");
+       |                                             ^
+     46|     expect(button.attributes("aria-expanded")).toBe("false");
+     47|     expect(theme.isCollapse).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  13:49:36
+   Duration  1.82s (transform 968ms, setup 28ms, collect 1.41s, tests 29ms, environment 189ms, prepare 30ms)
+

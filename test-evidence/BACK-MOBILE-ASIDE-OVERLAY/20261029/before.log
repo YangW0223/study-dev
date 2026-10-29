@@ -1,0 +1,4 @@
+rapid-reopen FAILED Error: old close removed active overlay
+body-class-preserved FAILED Error: body classes were replaced
+desktop-boundary FAILED Error: 1000px wrongly opened mobile overlay
+{"name":"before","checks":3,"failed":[{"id":"rapid-reopen","error":"Error: old close removed active overlay"},{"id":"body-class-preserved","error":"Error: body classes were replaced"},{"id":"desktop-boundary","error":"Error: 1000px wrongly opened mobile overlay"}],"pageErrors":[],"actualBusinessWrites":0}

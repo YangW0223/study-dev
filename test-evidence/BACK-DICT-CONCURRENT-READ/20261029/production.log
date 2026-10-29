@@ -1,0 +1,3 @@
+list-form-share-one-dictionary-read passed
+both-consumers-receive-options passed
+{"name":"production","checks":2,"failed":[],"pageErrors":[],"actualBusinessWrites":0}

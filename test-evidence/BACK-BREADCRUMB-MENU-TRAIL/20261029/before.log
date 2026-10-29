@@ -1,0 +1,4 @@
+different-prefix FAILED Error: incorrect trail ["首页","内容管理"]
+same-prefix FAILED Error: incorrect trail ["首页","课程管理","内容管理","内容管理"]
+parameter-detail FAILED Error: incorrect trail ["首页","内容详情"]
+{"name":"before","checks":3,"failed":[{"id":"different-prefix","error":"Error: incorrect trail [\"首页\",\"内容管理\"]"},{"id":"same-prefix","error":"Error: incorrect trail [\"首页\",\"课程管理\",\"内容管理\",\"内容管理\"]"},{"id":"parameter-detail","error":"Error: incorrect trail [\"首页\",\"内容详情\"]"}],"pageErrors":[],"actualBusinessWrites":0}

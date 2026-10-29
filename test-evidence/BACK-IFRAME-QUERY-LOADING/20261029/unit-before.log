@@ -1,0 +1,115 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+ ❯ tests/layout/iframe-view.spec.ts (6 tests | 5 failed) 67ms
+   × 内嵌页面路由与加载 > 带查询参数和锚点直接进入也能打开并结束加载 14ms
+     → expected [] to have a length of 1 but got +0
+   × 内嵌页面路由与加载 > 菜单列表晚于组件就绪时补开当前页面 4ms
+     → expected [] to have a length of 1 but got +0
+   × 内嵌页面路由与加载 > 带参数页刷新后新页面加载会结束等待，旧页面事件不能提前解除 8ms
+     → Unable to get iframe within: <div class="layout-padding layout-padding-unset layout-iframe">
+  <div class="layout-padding-auto layout-padding-view"></div>
+</div>
+   × 内嵌页面路由与加载 > 卸载后不从旧刷新计时器重新打开页面 6ms
+     → expected true to be false // Object.is equality
+   × 内嵌页面路由与加载 > 切换页面后不再执行旧页面的刷新任务 11ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout/iframe-view.spec.ts > 内嵌页面路由与加载 > 带查询参数和锚点直接进入也能打开并结束加载
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/layout/iframe-view.spec.ts:28:39
+     26|   it("带查询参数和锚点直接进入也能打开并结束加载", async () => {
+     27|     const { wrapper, list } = await setup("/embedded?course=mba#case");
+     28|     expect(wrapper.findAll("iframe")).toHaveLength(1);
+       |                                       ^
+     29|     await wrapper.get("iframe").trigger("load");
+     30|     expect(list[0].meta.loading).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/layout/iframe-view.spec.ts > 内嵌页面路由与加载 > 菜单列表晚于组件就绪时补开当前页面
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/layout/iframe-view.spec.ts:36:39
+     34|     expect(wrapper.findAll("iframe")).toHaveLength(0);
+     35|     await wrapper.setProps({ list }); await flushPromises();
+     36|     expect(wrapper.findAll("iframe")).toHaveLength(1);
+       |                                       ^
+     37|   });
+     38|   it("只改变查询参数时保留既有内嵌页面", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/layout/iframe-view.spec.ts > 内嵌页面路由与加载 > 带参数页刷新后新页面加载会结束等待，旧页面事件不能提前解除
+Error: Unable to get iframe within: <div class="layout-padding layout-padding-unset layout-iframe">
+  <div class="layout-padding-auto layout-padding-view"></div>
+</div>
+ ❯ VueWrapper.get node_modules/.pnpm/@vue+test-utils@2.5.1_@vue+compiler-dom@3.5.13_@vue+server-renderer@3.5.13_vue@3.5.13_t_1f782b6bf933ccce6cf39525fe5aa0ea/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7333:15
+    7331|             return result;
+    7332|         }
+    7333|         throw new Error(`Unable to get ${selector} within: ${this.html…
+       |               ^
+    7334|     }
+    7335|     getComponent(selector) {
+ ❯ tests/layout/iframe-view.spec.ts:52:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/layout/iframe-view.spec.ts > 内嵌页面路由与加载 > 卸载后不从旧刷新计时器重新打开页面
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/layout/iframe-view.spec.ts:64:39
+     62|     expect(list[0].meta.isIframeOpen).toBe(false);
+     63|     wrapper.unmount(); await vi.runOnlyPendingTimersAsync();
+     64|     expect(list[0].meta.isIframeOpen).toBe(false);
+       |                                       ^
+     65|   });
+     66|   it("切换页面后不再执行旧页面的刷新任务", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/layout/iframe-view.spec.ts > 内嵌页面路由与加载 > 切换页面后不再执行旧页面的刷新任务
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/layout/iframe-view.spec.ts:70:39
+     68|     await wrapper.setProps({ refreshKey: "refresh-1" });
+     69|     await router.push("/other-embedded"); await flushPromises(); await…
+     70|     expect(list[0].meta.isIframeOpen).toBe(false);
+       |                                       ^
+     71|     expect(list[1].meta.isIframeOpen).toBe(true);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  13:38:04
+   Duration  2.01s (transform 935ms, setup 29ms, collect 1.48s, tests 67ms, environment 200ms, prepare 42ms)
+
