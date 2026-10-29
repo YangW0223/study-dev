@@ -1,0 +1,158 @@
+{
+  "name": "extra",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T01:29:21.984Z",
+  "checks": [
+    {
+      "id": "360px-open-shift-tab-close-and-return",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "nested-course-dialog-keeps-its-own-focus",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "desktop-collapse-and-explicit-reopen-focus",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '课程目录', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"课程目录\" data-v-e349cb53=\"\" aria-disabled=\"false\" class=\"el-button el-button--default is-circle el-tooltip__trigger\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n",
+      "screenshot": "desktop-collapse-and-explicit-reopen-focus.png"
+    },
+    {
+      "id": "page-switch-does-not-steal-new-page-focus",
+      "status": "failed",
+      "error": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('请输入用户名', { exact: true }) to be visible\u001b[22m\n",
+      "screenshot": "page-switch-does-not-steal-new-page-focus.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362537,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362541,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362693,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362720,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362766,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362768,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362768,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362769,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362793,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793237362822,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793237365973,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793237365994,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793237373217,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793237373232,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793237373233,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T01:29:39.080Z"
+}

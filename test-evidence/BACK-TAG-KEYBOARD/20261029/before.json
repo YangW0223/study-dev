@@ -1,0 +1,109 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T03:16:32.093Z",
+  "checks": [
+    {
+      "id": "keyboard-open-Shift-F10",
+      "status": "failed",
+      "error": "Error: keyboard context menu did not open",
+      "screenshot": "keyboard-open-Shift-F10.png"
+    },
+    {
+      "id": "keyboard-open-ContextMenu",
+      "status": "failed",
+      "error": "Error: keyboard context menu did not open",
+      "screenshot": "keyboard-open-ContextMenu.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792708,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792710,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792892,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792892,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792892,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792892,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792893,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792893,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793243792893,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793243792960,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T03:16:34.306Z"
+}

@@ -1,0 +1,175 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:42:26.527Z",
+  "checks": [
+    {
+      "id": "cold-first-nav-form-opens",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cold-first-config-form-opens",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cold-first-dict-form-opens",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241747504,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241747514,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241752740,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241752833,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241752900,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241753760,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241753768,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759001,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759001,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241759001,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759088,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759157,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759158,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759912,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241759922,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793241765072,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241765125,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793241765276,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:42:45.698Z"
+}

@@ -1,0 +1,326 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:49:45.706Z",
+  "checks": [
+    {
+      "id": "cold-first-question-form-opens",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cold-first-content-form-opens",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "cold-first-video-form-opens",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793242186393,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793242186402,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191622,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191622,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191622,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191622,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191623,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191626,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191627,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191627,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793242191627,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793242191715,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793242192460,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793242192468,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197694,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197696,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793242197696,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/wx/subjects",
+      "method": "GET",
+      "query": {},
+      "time": 1793242197843,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793242198530,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793242198543,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793242203774,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793242203774,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793242203774,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793242203774,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/video_upload_task/uploading_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793242203808,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793242203848,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:50:04.321Z"
+}

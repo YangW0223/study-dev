@@ -1,0 +1,102 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T03:13:33.622Z",
+  "checks": [
+    {
+      "id": "cold-first-tag-context-menu-opens",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614190,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614198,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614398,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614398,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614399,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614399,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614399,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614399,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793243614399,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793243614471,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T03:13:39.954Z"
+}

@@ -1,0 +1,109 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T01:44:14.310Z",
+  "checks": [],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793238254943,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793238254946,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255085,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255112,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255156,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255156,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255156,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255156,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255181,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793238255209,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793238256270,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793238257236,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "failure": "Error: locator.fill: Error: Input of type \"radio\" cannot be filled\nCall log:\n\u001b[2m  - waiting for locator('.el-dialog:visible input').first()\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"radio\" value=\"chapter\" name=\"el-id-7662-64\" class=\"el-radio__original\"/>\u001b[22m\n\u001b[2m    - fill(\"不应丢失的新章草稿\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and editable\u001b[22m\n",
+  "finishedAt": "2026-10-29T01:44:17.340Z"
+}

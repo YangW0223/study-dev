@@ -1,0 +1,93 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T01:59:27.929Z",
+  "checks": [
+    {
+      "id": "long-chapter-title-ellipsis-keeps-type-and-actions-visible",
+      "status": "failed",
+      "error": "Error: more button exceeds tree row {\"contentRight\":549,\"menuRight\":573,\"typeLeft\":527,\"nameRight\":527,\"nameClient\":216,\"nameScroll\":336,\"title\":\"整数、分数、小数、百分数与相关应用的完整章节标题\",\"ellipsis\":\"ellipsis\"}",
+      "screenshot": "long-chapter-title-ellipsis-keeps-type-and-actions-visible.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168565,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168568,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168789,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168790,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168790,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168790,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168814,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793239168869,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "layout": {
+    "contentRight": 549,
+    "menuRight": 573,
+    "typeLeft": 527,
+    "nameRight": 527,
+    "nameClient": 216,
+    "nameScroll": 336,
+    "title": "整数、分数、小数、百分数与相关应用的完整章节标题",
+    "ellipsis": "ellipsis"
+  },
+  "finishedAt": "2026-10-29T01:59:29.508Z"
+}

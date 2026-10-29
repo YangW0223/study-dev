@@ -1,0 +1,153 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T01:56:28.324Z",
+  "checks": [
+    {
+      "id": "cold-first-role-add-opens-form",
+      "status": "failed",
+      "error": "Error: first click did not open form",
+      "screenshot": "cold-first-role-add-opens-form.png"
+    },
+    {
+      "id": "cold-first-menu-add-opens-form",
+      "status": "failed",
+      "error": "Error: first click did not open form",
+      "screenshot": "cold-first-menu-add-opens-form.png"
+    },
+    {
+      "id": "cold-first-param-add-opens-form",
+      "status": "failed",
+      "error": "Error: first click did not open form",
+      "screenshot": "cold-first-param-add-opens-form.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793238989010,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793238989019,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793238989163,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793238989234,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793238989887,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793238989894,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990032,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990032,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990100,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990764,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990771,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990911,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793238990911,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793238990973,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [
+    "Cannot read properties of undefined (reading 'openDialog')",
+    "Cannot read properties of undefined (reading 'openDialog')",
+    "Cannot read properties of undefined (reading 'openDialog')"
+  ],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T01:56:31.413Z"
+}

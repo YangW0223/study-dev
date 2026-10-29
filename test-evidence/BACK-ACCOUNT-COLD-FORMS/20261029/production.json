@@ -1,0 +1,232 @@
+{
+  "name": "production",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:40:45.184Z",
+  "checks": [
+    {
+      "id": "production-first-user-form",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "production-first-student-form",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "production-first-exam-form",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "production-first-template-form",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241645942,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241645947,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793241646094,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793241646095,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241646095,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241646141,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793241646716,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241648064,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241648067,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241648139,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241648168,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793241648752,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241650040,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241650042,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241650109,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241650137,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/student/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "100"
+      },
+      "time": 1793241650699,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241652010,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241652012,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793241652111,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/msg_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793241652111,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_msg_template/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241652112,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241652138,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:40:53.989Z"
+}

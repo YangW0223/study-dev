@@ -1,0 +1,5 @@
+import {browserSuite,createPage,checkCase,assert,harness} from './base.mjs';
+const external={path:'/fixture-external',name:'验证外链',meta:{title:'验证外链',isLink:'https://fixture.invalid/course',isIframe:false,icon:'ele-Link'}};
+await browserSuite('after',async({browser,report})=>{const{page}=await createPage(browser,report);await harness(page,'Vertical',{menus:[external]});await page.evaluate(()=>{window.externalOpens=[];window.open=(url)=>{window.externalOpens.push(url);return null;};});const item=page.getByRole('menuitem',{name:'验证外链',exact:true});
+await checkCase(report,page,'external-menu-has-real-link-target',async()=>{const link=item.locator('a');assert(await link.getAttribute('href')===external.meta.isLink,'external link has no href');});
+await checkCase(report,page,'external-menu-keyboard-opens-once',async()=>{await item.focus();await page.keyboard.press('Enter');await page.waitForTimeout(250);assert(await page.evaluate(()=>window.externalOpens.length)===1,'Enter on external menu did not open destination exactly once');});});

@@ -1,0 +1,7 @@
+{
+  "source": "/Users/yang/Desktop/Projects/emab/back/dist.zip",
+  "sha256": "4f3b97eca7d4cad8f819e2e2475948c22ea54f263f418ce7712aae06b878ba7c",
+  "bytes": 5653228,
+  "files": 369,
+  "mode": "immutable in-memory assets, sequential ZIP decoding before HTTP threads"
+}

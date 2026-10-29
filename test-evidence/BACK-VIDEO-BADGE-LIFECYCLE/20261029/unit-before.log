@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/components/video-upload-float-lifecycle.spec.ts (2 tests | 1 failed) 19ms
+   × 视频上传角标轮询生命周期 > 缓存页面首次挂载与激活合计只读一次，离页停止，返回读取一次并恢复轮询 5ms
+     → expected "spy" to be called 1 times, but got 2 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/video-upload-float-lifecycle.spec.ts > 视频上传角标轮询生命周期 > 缓存页面首次挂载与激活合计只读一次，离页停止，返回读取一次并恢复轮询
+AssertionError: expected "spy" to be called 1 times, but got 2 times
+ ❯ tests/components/video-upload-float-lifecycle.spec.ts:30:23
+     28|     const wrapper = mount(defineComponent({ setup: () => () => h(KeepA…
+     29|     wrappers.push(wrapper);
+     30|     expect(api.count).toHaveBeenCalledTimes(1);
+       |                       ^
+     31|     active.value = false; await nextTick();
+     32|     await vi.advanceTimersByTimeAsync(60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  09:39:06
+   Duration  673ms (transform 263ms, setup 38ms, collect 198ms, tests 19ms, environment 123ms, prepare 41ms)
+

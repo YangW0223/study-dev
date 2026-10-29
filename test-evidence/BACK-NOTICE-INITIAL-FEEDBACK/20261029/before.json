@@ -1,0 +1,150 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T03:41:56.391Z",
+  "checks": [
+    {
+      "id": "notice-never-shows-empty-before-first-response",
+      "status": "failed",
+      "error": "Error: empty state flashed before first response",
+      "screenshot": "notice-never-shows-empty-before-first-response.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317015,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317019,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317197,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317197,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317197,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317198,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317198,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317198,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793245317198,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793245317269,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "readFlag": "no"
+      },
+      "time": 1793245318197,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793245318197,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "initialSamples": [
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读暂无通知",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…",
+    "系统通知全部已读全部未读已读正在加载…"
+  ],
+  "finishedAt": "2026-10-29T03:41:58.452Z"
+}

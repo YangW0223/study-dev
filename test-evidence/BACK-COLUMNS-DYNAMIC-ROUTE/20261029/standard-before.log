@@ -1,0 +1,44 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/layout/columns-dynamic-route.spec.ts (4 tests | 1 failed) 33ms
+   × 分栏菜单父级匹配 > 标准动态路由不提供额外动态标记时也匹配所属菜单 21ms
+     → expected undefined to be 'true' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout/columns-dynamic-route.spec.ts > 分栏菜单父级匹配 > 标准动态路由不提供额外动态标记时也匹配所属菜单
+AssertionError: expected undefined to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+undefined
+
+ ❯ tests/layout/columns-dynamic-route.spec.ts:38:77
+     36|   it("标准动态路由不提供额外动态标记时也匹配所属菜单", async () => {
+     37|     const { wrapper, updates } = await setup("/course/content/42", fal…
+     38|     expect(wrapper.get(".columns-menu-trigger").attributes("aria-curre…
+       |                                                                             ^
+     39|     expect(updates.at(-1).item.path).toBe("/course");
+     40|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  12:52:55
+   Duration  1.99s (transform 1.02s, setup 30ms, collect 1.50s, tests 33ms, environment 215ms, prepare 33ms)
+

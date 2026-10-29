@@ -1,0 +1,160 @@
+{
+  "name": "diagnostic",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:55:09.635Z",
+  "checks": [],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510223,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510227,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510354,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/chapter_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/node_names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510355,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/simulation_difficulty_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/specialty_question/names",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/real_question/years",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/question/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793242510356,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793242510414,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "console": [],
+  "failed": [],
+  "badResponses": [],
+  "dom": {
+    "url": "http://127.0.0.1:8912/course/question",
+    "text": "同研人AI-后台管理系统\n首页\n菜单管理\n角色管理\n用户管理\n学员管理\n题目管理\n内容管理\n视频管理\n知识管理\n参数管理\n文件管理\n消息内容\n消息模板\n字典管理\n配置字典\n配置项\n配置导航\n首页\n/\n题目管理\nuser\n姓名fixture\n首页\n题目管理\n题目管理\n题目内容\n所属章\n请选择所属章\n发布状态\n请选择发布状态\n来源或引用文件\n查 询\n重 置\n更多筛选\n新 增\n导 入\n删 除\n\t\n来源或引用文件\n\t\n题目分类\n\t\n题目类型\n\t\n题目难度\n\t\n所属章\n\t\n所属节\n\t\n发布状态\n\t\n更新时间\n\t\n操 作\n\t\n来源A\n\t\n模块\n\t\n单选\n\t\n\t\n章A\n\t\n节A\n\t\n已发布\n\t\n\t\n更 新\n取消发布\n删 除\n\n\n\t\n来源B\n\t\n模块\n\t\n单选\n\t\n\t\n章A\n\t\n节A\n\t\n已发布\n\t\n\t\n更 新\n取消发布\n删 除\n\n\n\t\n来源C\n\t\n模块\n\t\n单选\n\t\n\t\n章A\n\t\n节A\n\t\n已发布\n\t\n\t\n更 新\n取消发布\n删 除\n共 3 条\n10条/页\n1\n前往\n页",
+    "route": "/course/question",
+    "html": "<section class=\"el-container layout-container\"><div class=\"h100\"><aside class=\"el-aside layout-aside layout-el-aside-br-color layout-aside-pc-220\" style=\"\"><div data-v-ef0109da=\"\" class=\"layout-logo\" title=\"同研人AI-后台管理系统\"><span data-v-ef0109da=\"\">同研人AI-后台管理系统</span></div><div class=\"el-scrollbar flex-auto\"><div class=\"el-scrollbar__wrap el-scrollbar__wrap--hidden-default\"><div class=\"el-scrollbar__view\" style=\"\"><ul data-v-d6226dd2=\"\" role=\"menubar\" class=\"el-menu el-menu--vertical layout-side-menu\" style=\"--el-menu-bg-color: transparent; --el-menu-hover-bg-color: rgba(0, 0, 0, 0.2); --el-menu-level: 0;\"><li data-v-d6226dd2=\"\" class=\"el-menu-item\" role=\"menuitem\" tabindex=\"-1\"><i data-v-d6226dd2=\"\" class=\"el-icon\" style=\"font-size: 18px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><path fill=\"currentColor\" d=\"M192 413.952V896h640V413.952L512 147.328zM139.52 374.4l352-293.312a32 32 0 0 1 40.96 0l352 293.312A32 32 0 0 1 896 398.976V928a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V398.976a32 32 0 0 1 11.52-24.576\"></path></svg></i><span data-v-d6226dd2=\"\">首页</span></li><li data-v-d6226dd2=\"\" class=\"el-menu-item\" role=\"menuitem\" tabindex=\"-1\"><i data-v-d6226dd2=\"\" class=\"el-icon\" style=\"font-size: 18px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><path fill=\"currentColor\" d=\"M160 448a32 32 0 0 1-32-32V160.064a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V416a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V160.064a32 32 0 0 1 32-32h255.936a32 32 0 0 1 32 32V416a32 32 0 0 1-32 32zM160 896a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h255.936a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32z\"></path></svg></i><span data-v-d6226dd2=\"\">菜单管理</span></li><li data-v-d6226dd2=\"\" class"
+  },
+  "finishedAt": "2026-10-29T02:55:12.053Z"
+}

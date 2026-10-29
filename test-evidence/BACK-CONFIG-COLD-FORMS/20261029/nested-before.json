@@ -1,0 +1,105 @@
+{
+  "name": "nested-before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:40:13.759Z",
+  "checks": [
+    {
+      "id": "cold-first-config-dict-item-list",
+      "status": "failed",
+      "error": "Error: first selection did not load current items",
+      "screenshot": "cold-first-config-dict-item-list.png"
+    },
+    {
+      "id": "cold-first-config-dict-item-form",
+      "status": "failed",
+      "error": "Error: first item add did not open",
+      "screenshot": "cold-first-config-dict-item-form.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241614315,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241614324,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793241614458,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241614500,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793241615512,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793241615519,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793241615720,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793241615766,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict_item/page",
+      "method": "GET",
+      "query": {
+        "configDictId": "A",
+        "configDictType": "verifyA",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793241616085,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [
+    "Cannot read properties of undefined (reading 'open')",
+    "Cannot read properties of undefined (reading 'openDialog')"
+  ],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:40:16.569Z"
+}

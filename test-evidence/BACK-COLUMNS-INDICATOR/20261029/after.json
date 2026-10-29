@@ -1,0 +1,174 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T04:21:08.023Z",
+  "checks": [
+    {
+      "id": "initial-round",
+      "status": "passed",
+      "details": {
+        "item": {
+          "x": 0,
+          "y": 300,
+          "width": 70,
+          "height": 50
+        },
+        "indicator": {
+          "x": 2.5,
+          "y": 303,
+          "width": 65,
+          "height": 44
+        },
+        "offset": 0
+      }
+    },
+    {
+      "id": "switch-card",
+      "status": "passed",
+      "details": {
+        "item": {
+          "x": 0,
+          "y": 300,
+          "width": 70,
+          "height": 50
+        },
+        "indicator": {
+          "x": 0,
+          "y": 300,
+          "width": 70,
+          "height": 50
+        },
+        "offset": 0
+      }
+    },
+    {
+      "id": "switch-back-round",
+      "status": "passed",
+      "details": {
+        "item": {
+          "x": 0,
+          "y": 300,
+          "width": 70,
+          "height": 50
+        },
+        "indicator": {
+          "x": 2.5,
+          "y": 303,
+          "width": 65,
+          "height": 44
+        },
+        "offset": 0
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793247668926,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793247668930,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669187,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669188,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669188,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669188,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669189,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669189,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793247669189,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669290,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793247669848,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793247669898,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T04:21:11.815Z"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "permission-before-corrected",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T02:08:24.103Z",
+  "checks": [
+    {
+      "id": "cold-first-permission-opens-dialog",
+      "status": "failed",
+      "error": "Error: first permission click silently did nothing",
+      "screenshot": "cold-first-permission-opens-dialog.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793239704743,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793239704751,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793239704881,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793239704946,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T02:08:25.453Z"
+}
