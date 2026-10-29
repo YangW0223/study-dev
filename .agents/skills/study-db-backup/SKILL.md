@@ -81,9 +81,9 @@ Redis 本身不作为备份对象。2026-09-28 实测 `redis-cli DBSIZE` = 36，
 
 pymilvus 环境：所有 python 脚本统一走 `${KIMI_SKILL_DIR}/py.sh` 入口，它会自动检测并创建 `${KIMI_SKILL_DIR}/.venv`（含 pymilvus），无需手工准备；`.venv/` 已加入 `.gitignore`，不要提交。
 
-`../study/sql/` 下还有原维护者留下的三份初始备份（full/schema/data），全新搭建环境时导那份，见 `../study/docs/环境搭建.md` 第三节。
+`../study/sql/` 下还有原维护者留下的三份初始备份（full/schema/data），全新搭建环境时导那份，见 `../docs/环境与发布/环境搭建.md` 第三节。
 
-日常新增题目的正式途径是管理后台「题目导入」（Excel → Milvus），不是本备份流程，详见 `../study/docs/环境搭建.md` 的「导入题目（Excel → Milvus）」。
+日常新增题目的正式途径是管理后台「题目导入」（Excel → Milvus），不是本备份流程，详见 `../docs/环境与发布/环境搭建.md` 的「导入题目（Excel → Milvus）」。
 
 ## 环境事实（本地开发环境）
 

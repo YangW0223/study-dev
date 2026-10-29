@@ -2,7 +2,7 @@
 """把 export-milvus.py 导出的 jsonl.gz 题库备份恢复到 Milvus（question.question_info）。
 
 前提: question 库和 question_info 集合已建好并 load
-（初始化步骤见 ../study/docs/环境搭建.md 的「初始化 Milvus 题库」）。
+（初始化步骤见 ../docs/环境与发布/环境搭建.md 的「初始化 Milvus 题库」）。
 
 用法:
   python3 import-milvus.py                 # 恢复 sql-backup/ 里最新的备份
