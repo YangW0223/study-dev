@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-29",
+  "scope": "study commit 0e57863 implementation compatibility review; front identified by user as PC client",
+  "commit": "0e578636d5f7f69505e2022db907899b771458cc",
+  "commitDate": "2026-10-28 22:08:21 +0800",
+  "branch": "master",
+  "todayBackendChanges": false,
+  "workingTreeClean": true,
+  "changedFiles": [
+    "study-system-api/src/main/java/com/zongdiao/api/study/video/entity/VideoUploadTaskInfo.java",
+    "study-system-api/src/main/java/com/zongdiao/api/study/video/mapstruct/VideoUploadTaskMapstruct.java",
+    "study-system-api/src/main/java/com/zongdiao/api/study/video/vo/VideoUploadRestoreVo.java",
+    "study-system-api/src/main/java/com/zongdiao/api/study/video/vo/VideoUploadTaskVo.java",
+    "study-system-biz/src/main/java/com/zongdiao/biz/study/video/listener/VideoUploadAsyncProcessor.java",
+    "study-system-biz/src/main/java/com/zongdiao/biz/study/video/service/VideoUploadTaskServiceImpl.java",
+    "study-system-biz/src/test/java/com/zongdiao/biz/study/video/service/VideoUploadTaskPersistenceTest.java"
+  ],
+  "fileCount": 7,
+  "endpointsOrAuthOrRequestDtoOrSqlModified": false,
+  "openapi": {
+    "HTTP": 200,
+    "legacyPathsPresent": {
+      "/video/upload/init": true,
+      "/video/upload/complete": true,
+      "/video/upload/progress": true
+    },
+    "playbackPathsPresent": {
+      "/video/urls/{knowledgePointId}": true,
+      "/knowledge/video_url/{knowledgePointId}": true,
+      "/video/page": true
+    },
+    "taskVoProperties": [
+      "uploadMode",
+      "taskId",
+      "videoId",
+      "videoName",
+      "fileSize",
+      "uploadedChunks",
+      "partCount",
+      "taskStatus",
+      "createBy",
+      "createTime",
+      "updateTime"
+    ],
+    "restoreVoProperties": [
+      "taskId",
+      "uploadMode",
+      "minFileUploadUrl",
+      "partSize",
+      "partCount",
+      "recommendedConcurrency",
+      "expiresIn",
+      "uploadedParts",
+      "partUrls"
+    ]
+  },
+  "compatibility": {
+    "unchanged": [
+      "existing HTTP paths and authorization",
+      "VideoUploadInitVo and its string uploadId alias",
+      "VideoUploadCompleteDto uploadId JSON alias",
+      "video playback/read service",
+      "course, exercise and login business code",
+      "database schema"
+    ],
+    "changed": [
+      "single-file uploads now persist in existing task table",
+      "task page/count now include new single-file tasks",
+      "task response adds uploadMode",
+      "restore response adds minFileUploadUrl",
+      "single mode restarts whole-file upload and has no multipart pause/resume semantics",
+      "completion failure is persisted as failed; original source retained for processing retry"
+    ],
+    "PC_learning_playback": "No directly changed endpoint or request/response contract found in this commit",
+    "PC_upload_task_management": "A consumer assuming every listed task is multipart must distinguish uploadMode; legacy upload entry points remain"
+  },
+  "verification": {
+    "command": "mvn -pl study-system-biz -am -Dtest=VideoUploadTaskPersistenceTest,VideoRelationshipCompatibilityTest,VideoInfoServiceImplTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "build": "SUCCESS",
+    "businessWrites": 0,
+    "notExecuted": [
+      "front actual pages",
+      "production deployment verification",
+      "new real video upload or deletion"
+    ]
+  },
+  "environmentNote": "20261028 existing upload evidence records old local JWT invalidation after restart due to pre-existing process/env signing key mismatch; separate from commit code, no signing or auth file is changed here"
+}
