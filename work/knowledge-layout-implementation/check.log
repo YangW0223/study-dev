@@ -1,0 +1,1447 @@
+$ pnpm run lint:eslint && pnpm run format && pnpm run test
+$ eslint --fix --ext .js,.cjs,.mjs,.ts,.vue ./src ./tests --ignore-pattern **/*.mts
+$ prettier --write "src/**/*.{js,cjs,mjs,ts,vue,scss,css,md,json}"
+src/api/admin/menu.ts 22ms (unchanged)
+src/api/admin/role.ts 4ms (unchanged)
+src/api/admin/user.ts 4ms (unchanged)
+src/api/course/content.ts 2ms (unchanged)
+src/api/course/index.ts 2ms (unchanged)
+src/api/course/knowledge.ts 2ms (unchanged)
+src/api/course/question.ts 2ms (unchanged)
+src/api/course/video.ts 5ms (unchanged)
+src/api/login/index.ts 2ms (unchanged)
+src/api/student/index.ts 1ms (unchanged)
+src/api/system/config-dict-item.ts 1ms (unchanged)
+src/api/system/config-dict.ts 1ms (unchanged)
+src/api/system/config-nav.ts 1ms (unchanged)
+src/api/system/config.ts 1ms (unchanged)
+src/api/system/dict-item.ts 1ms (unchanged)
+src/api/system/dict.ts 1ms (unchanged)
+src/api/system/file.ts 1ms (unchanged)
+src/api/system/msg-template.ts 1ms (unchanged)
+src/api/system/msg.ts 1ms (unchanged)
+src/api/system/notice.ts 1ms (unchanged)
+src/api/system/param.ts 1ms (unchanged)
+src/api/system/token.ts 0ms (unchanged)
+src/App.vue 34ms (unchanged)
+src/assets/styles/variables.module.scss 9ms (unchanged)
+src/components/dict-tag/index.vue 9ms (unchanged)
+src/components/form-load-state/index.vue 5ms (unchanged)
+src/components/icon-selector/index.vue 15ms (unchanged)
+src/components/icon-selector/list.vue 6ms (unchanged)
+src/components/list-filter/index.vue 12ms (unchanged)
+src/components/list-filter/layout.ts 2ms (unchanged)
+src/components/list-load-state/index.vue 5ms (unchanged)
+src/components/list-selection/index.vue 2ms (unchanged)
+src/components/pagination/index.vue 3ms (unchanged)
+src/components/query-tree/index.vue 19ms (unchanged)
+src/components/right-toolbar/index.vue 7ms (unchanged)
+src/components/shortcut-card/index.vue 4ms (unchanged)
+src/components/strength-meter/index.vue 6ms (unchanged)
+src/components/svg-icon/index.vue 5ms (unchanged)
+src/components/upload/excel.vue 10ms (unchanged)
+src/components/upload/file.vue 12ms (unchanged)
+src/components/upload/image.vue 24ms (unchanged)
+src/components/upload/response.ts 2ms (unchanged)
+src/components/video-upload-float/index.vue 8ms (unchanged)
+src/constant/brand.ts 1ms (unchanged)
+src/constant/index.ts 1ms (unchanged)
+src/directive/auth-directive.ts 2ms (unchanged)
+src/directive/index.ts 0ms (unchanged)
+src/hooks/confirmed-delete.ts 1ms (unchanged)
+src/hooks/dialog-loader.ts 2ms (unchanged)
+src/hooks/dict.ts 1ms (unchanged)
+src/hooks/form-session.ts 1ms (unchanged)
+src/hooks/message.ts 2ms (unchanged)
+src/hooks/page-activity.ts 1ms (unchanged)
+src/hooks/page-scroll.ts 3ms (unchanged)
+src/hooks/row-action.ts 1ms (unchanged)
+src/hooks/table.ts 4ms (unchanged)
+src/icons/menu-icons.ts 1ms (unchanged)
+src/icons/menu-knowledge-graph.vue 1ms (unchanged)
+src/icons/menu-role-group.vue 1ms (unchanged)
+src/layout/component/aside.vue 6ms (unchanged)
+src/layout/component/columns-aside.vue 12ms (unchanged)
+src/layout/component/header.vue 1ms (unchanged)
+src/layout/component/main.vue 3ms (unchanged)
+src/layout/footer/index.vue 2ms (unchanged)
+src/layout/index.vue 2ms (unchanged)
+src/layout/lock-screen/index.vue 13ms (unchanged)
+src/layout/logo/index.vue 4ms (unchanged)
+src/layout/main/classic.vue 2ms (unchanged)
+src/layout/main/columns.vue 1ms (unchanged)
+src/layout/main/defaults.vue 2ms (unchanged)
+src/layout/main/transverse.vue 1ms (unchanged)
+src/layout/nav-bars/breadcrumb/breadcrumb.vue 8ms (unchanged)
+src/layout/nav-bars/breadcrumb/closeFull.vue 2ms (unchanged)
+src/layout/nav-bars/breadcrumb/index.vue 4ms (unchanged)
+src/layout/nav-bars/breadcrumb/search.vue 4ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/index.vue 1ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/interface-section.vue 9ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/layout-section.vue 13ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/setting-row.scss 0ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/theme-section.vue 8ms (unchanged)
+src/layout/nav-bars/breadcrumb/settings/use-settings.ts 6ms (unchanged)
+src/layout/nav-bars/breadcrumb/user-news.vue 16ms (unchanged)
+src/layout/nav-bars/breadcrumb/user.vue 10ms (unchanged)
+src/layout/nav-bars/index.vue 2ms (unchanged)
+src/layout/nav-bars/tags-view/context-menu.vue 8ms (unchanged)
+src/layout/nav-bars/tags-view/context-position.ts 3ms (unchanged)
+src/layout/nav-bars/tags-view/overflow.ts 2ms (unchanged)
+src/layout/nav-bars/tags-view/tags-view.vue 36ms (unchanged)
+src/layout/nav-menu/horizontal.vue 8ms (unchanged)
+src/layout/nav-menu/sub-item.vue 4ms (unchanged)
+src/layout/nav-menu/vertical.vue 7ms (unchanged)
+src/layout/router-view/iframes.vue 4ms (unchanged)
+src/layout/router-view/link.vue 3ms (unchanged)
+src/layout/router-view/parent.vue 6ms (unchanged)
+src/main.ts 1ms (unchanged)
+src/plugins/svg-transform.ts 2ms (unchanged)
+src/router/back-end.ts 3ms (unchanged)
+src/router/index.ts 1ms (unchanged)
+src/router/named-component.ts 1ms (unchanged)
+src/router/route-format.ts 1ms (unchanged)
+src/router/route.ts 2ms (unchanged)
+src/router/view-cache.ts 1ms (unchanged)
+src/stores/dict.ts 1ms (unchanged)
+src/stores/index.ts 0ms (unchanged)
+src/stores/keep-alive-names.ts 1ms (unchanged)
+src/stores/msg.ts 1ms (unchanged)
+src/stores/routes.ts 1ms (unchanged)
+src/stores/tags-view-routes.ts 1ms (unchanged)
+src/stores/theme-config.ts 2ms (unchanged)
+src/stores/user-info.ts 1ms (unchanged)
+src/stores/video-upload.ts 3ms (unchanged)
+src/theme/app.scss 6ms (unchanged)
+src/theme/common/transition.scss 2ms (unchanged)
+src/theme/dark.scss 5ms (unchanged)
+src/theme/detail-view.scss 1ms (unchanged)
+src/theme/element.scss 6ms (unchanged)
+src/theme/form-dialog.scss 2ms (unchanged)
+src/theme/icon-selector.scss 1ms (unchanged)
+src/theme/index.scss 0ms (unchanged)
+src/theme/list-page.scss 2ms (unchanged)
+src/theme/loading.scss 1ms (unchanged)
+src/theme/login.scss 2ms (unchanged)
+src/theme/media/chart.scss 1ms (unchanged)
+src/theme/media/city-link-age.scss 0ms (unchanged)
+src/theme/media/date.scss 0ms (unchanged)
+src/theme/media/dialog.scss 0ms (unchanged)
+src/theme/media/error.scss 1ms (unchanged)
+src/theme/media/form.scss 0ms (unchanged)
+src/theme/media/home.scss 0ms (unchanged)
+src/theme/media/index.scss 0ms (unchanged)
+src/theme/media/layout.scss 1ms (unchanged)
+src/theme/media/login.scss 1ms (unchanged)
+src/theme/media/media.scss 0ms (unchanged)
+src/theme/media/pagination.scss 0ms (unchanged)
+src/theme/media/personal.scss 0ms (unchanged)
+src/theme/media/scrollbar.scss 1ms (unchanged)
+src/theme/media/tags-view.scss 0ms (unchanged)
+src/theme/mixins/index.scss 1ms (unchanged)
+src/theme/other.scss 1ms (unchanged)
+src/theme/split-list.scss 1ms (unchanged)
+src/theme/tailwind.css 0ms (unchanged)
+src/theme/tree-actions.scss 1ms (unchanged)
+src/theme/waves.scss 2ms (unchanged)
+src/types/axios.d.ts 1ms (unchanged)
+src/types/global.d.ts 2ms (unchanged)
+src/types/layout.d.ts 1ms (unchanged)
+src/types/mitt.d.ts 1ms (unchanged)
+src/types/pinia.d.ts 1ms (unchanged)
+src/utils/array-operation.ts 1ms (unchanged)
+src/utils/auth.ts 1ms (unchanged)
+src/utils/common.ts 1ms (unchanged)
+src/utils/crypto.ts 1ms (unchanged)
+src/utils/download.ts 1ms (unchanged)
+src/utils/element-plus-icons.ts 1ms (unchanged)
+src/utils/format-file-size.ts 1ms (unchanged)
+src/utils/format-time.ts 4ms (unchanged)
+src/utils/iconfont.ts 3ms (unchanged)
+src/utils/loading.ts 1ms (unchanged)
+src/utils/mathjax-editor.ts 4ms (unchanged)
+src/utils/menu-icons.ts 1ms (unchanged)
+src/utils/mitt.ts 0ms (unchanged)
+src/utils/other.ts 2ms (unchanged)
+src/utils/request-status.ts 1ms (unchanged)
+src/utils/request.ts 2ms (unchanged)
+src/utils/rich-text.ts 1ms (unchanged)
+src/utils/set-iconfont.ts 1ms (unchanged)
+src/utils/sse.ts 1ms (unchanged)
+src/utils/storage.ts 2ms (unchanged)
+src/utils/theme.ts 2ms (unchanged)
+src/utils/tools-validate.ts 1ms (unchanged)
+src/utils/video-file-sample-hash.ts 1ms (unchanged)
+src/utils/video-presigned-upload.ts 11ms (unchanged)
+src/utils/watermark.ts 2ms (unchanged)
+src/views/admin/menu/form.vue 13ms (unchanged)
+src/views/admin/menu/index.vue 10ms (unchanged)
+src/views/admin/role/form.vue 8ms (unchanged)
+src/views/admin/role/index.vue 8ms (unchanged)
+src/views/admin/role/permission.vue 5ms (unchanged)
+src/views/admin/user/form.vue 11ms (unchanged)
+src/views/admin/user/index.vue 10ms (unchanged)
+src/views/admin/user/personal/basic-info.vue 6ms (unchanged)
+src/views/admin/user/personal/index.vue 5ms (unchanged)
+src/views/admin/user/personal/password-form.vue 5ms (unchanged)
+src/views/course/content/form.vue 12ms (unchanged)
+src/views/course/content/index.vue 14ms (unchanged)
+src/views/course/knowledge/course-list.vue 8ms
+src/views/course/knowledge/details/form.vue 12ms (unchanged)
+src/views/course/knowledge/details/graph-config.ts 1ms (unchanged)
+src/views/course/knowledge/details/index.vue 8ms
+src/views/course/knowledge/details/knowledge-graph-outline.vue 4ms (unchanged)
+src/views/course/knowledge/details/table.vue 10ms
+src/views/course/knowledge/form.vue 11ms (unchanged)
+src/views/course/knowledge/graph-banner.ts 4ms (unchanged)
+src/views/course/knowledge/index.vue 14ms
+src/views/course/question/form-parts/editors.vue 4ms (unchanged)
+src/views/course/question/form-parts/knowledge.vue 4ms (unchanged)
+src/views/course/question/form-parts/options.vue 7ms (unchanged)
+src/views/course/question/form-parts/use-question-images.ts 3ms (unchanged)
+src/views/course/question/form.vue 20ms (unchanged)
+src/views/course/question/index.vue 18ms (unchanged)
+src/views/course/question/tree.vue 4ms (unchanged)
+src/views/course/video/index.vue 17ms (unchanged)
+src/views/course/video/player/xg-hls.vue 3ms (unchanged)
+src/views/course/video/upload-tasks.vue 18ms (unchanged)
+src/views/course/video/upload.vue 21ms (unchanged)
+src/views/error/401.vue 2ms (unchanged)
+src/views/error/404.vue 2ms (unchanged)
+src/views/home/current-user.vue 3ms (unchanged)
+src/views/home/favorite.vue 4ms (unchanged)
+src/views/home/index.vue 2ms (unchanged)
+src/views/home/schedule.vue 1ms (unchanged)
+src/views/home/work-entries.ts 2ms (unchanged)
+src/views/home/work-entries.vue 3ms (unchanged)
+src/views/login/component/mobile.vue 4ms (unchanged)
+src/views/login/component/password.vue 4ms (unchanged)
+src/views/login/component/register.vue 3ms (unchanged)
+src/views/login/index.vue 4ms (unchanged)
+src/views/student/exam-date-dialog.vue 8ms (unchanged)
+src/views/student/form.vue 4ms (unchanged)
+src/views/student/index.vue 6ms (unchanged)
+src/views/system/config/dict/dict-item/form.vue 5ms (unchanged)
+src/views/system/config/dict/dict-item/index.vue 5ms (unchanged)
+src/views/system/config/dict/form.vue 5ms (unchanged)
+src/views/system/config/dict/index.vue 5ms (unchanged)
+src/views/system/config/index.vue 8ms (unchanged)
+src/views/system/config/info/form.vue 10ms (unchanged)
+src/views/system/config/info/index.vue 10ms (unchanged)
+src/views/system/config/nav/form.vue 7ms (unchanged)
+src/views/system/config/nav/index.vue 19ms (unchanged)
+src/views/system/dict/dict-item/form.vue 10ms (unchanged)
+src/views/system/dict/dict-item/index.vue 6ms (unchanged)
+src/views/system/dict/form.vue 8ms (unchanged)
+src/views/system/dict/index.vue 11ms (unchanged)
+src/views/system/file/index.vue 11ms (unchanged)
+src/views/system/msg/info/detail.vue 7ms (unchanged)
+src/views/system/msg/info/index.vue 15ms (unchanged)
+src/views/system/msg/template/detail.vue 3ms (unchanged)
+src/views/system/msg/template/form.vue 6ms (unchanged)
+src/views/system/msg/template/index.vue 8ms (unchanged)
+src/views/system/param/form.vue 6ms (unchanged)
+src/views/system/param/index.vue 9ms (unchanged)
+src/views/system/token/index.vue 11ms (unchanged)
+$ node scripts/ensure-workspace-docs.mjs && vitest run
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+(node:74145) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/api/contract.spec.ts (6 tests | 6 failed) 19ms
+   × back 接口层与后端契约的对账（BF-046 守卫） > 契约快照在位（不在位就是守卫失效，必须红而不是跳过） 13ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 接口层与后端契约的对账（BF-046 守卫） > src/api 每个文件都至少扫到一条请求（扫漏了就说明抽取正则失效，不能假装全绿） 4ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外） 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 接口层与后端契约的对账（BF-046 守卫） > 已知漂移基线今天必须仍然对不上：修好了就删条目，不许留成永久豁免 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 接口层与后端契约的对账（BF-046 守卫） > 过滤器豁免同理：契约里一旦有了它就删掉豁免 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 接口层与后端契约的对账（BF-046 守卫） > 判据自检：尾斜杠不算命中、字面段不许撞参数段 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74146) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/utils/request.spec.ts (15 tests | 15 failed) 20ms
+   × back 请求层：请求侧 > 有 token 时注入 Bearer 头 8ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：请求侧 > 没有 token 时不带 Authorization，也不报错 4ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：请求侧 > 数组参数按 repeat 序列化（ids=1&ids=2），与后端 @RequestParam List 的接法一致 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：请求侧 > Enc-Flag 分支：请求体被换成 { encryption }，明文不再出现在 body 里 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：请求侧 > Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：请求侧 > 登录用的 encryption() 与 Enc-Flag 走的是同一个约定 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > HTTP 403 保持原响应体和字段，并可单独读取传输状态 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > HTTP 200 业务失败不会被当作 HTTP 权限失败 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 业务码 1 以响应体本身被拒绝（不是 Error 对象） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > responseType=blob 时原样返回整个响应，供下载用 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 非 2xx 以 error.response.data 被拒绝 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 401 直接清会话并跳登录页，后续并发失败不重复跳转 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 网络层失败（无 error.response）把原始网络错误透传给调用方 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 网络层之外的错误载荷仍然只透传 response.data 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × back 请求层：响应侧 > 响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场 1ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74147) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/list-filter.spec.ts (13 tests | 13 failed) 9ms
+   × 公共列表筛选组件 > 收起仅保留容器首行，展开不会查询或卸载表单项 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 隐藏输入保持绑定，页面可通过公开 resetFields 重置所有字段 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 多选和时间范围各计一项，0/false 有效，并支持默认全部的 active 覆盖 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 输入回车与按钮事件各查询一次，操作区回车不冒泡重复查询 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 同页多个实例的展开按钮分别指向自身字段区域 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 转发表单校验规则及 validate 方法，适用于带校验的筛选控件 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 保存展开和收起，新的组件实例恢复各自状态且不发起查询 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 不同列表使用独立的存储标识 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 无效缓存 broken-json 回退默认状态 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 无效缓存 "true" 回退默认状态 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 无效缓存 {"expanded":true} 回退默认状态 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 本地存储读写失败不阻止展开收起 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选组件 > 未配置存储标识的实例保持原有行为，不产生本地记录 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74149) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/query-tree.spec.ts (10 tests | 10 failed) 13ms
+   × 权限树批量操作 > 父子独立回显，部分选择时全选显示半选，手动更改后同步 8ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 搜索仅批量选择名称匹配项，保留隐藏已选权限及未匹配父级的原状态 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 搜索无匹配禁用全选，不清空原有选择 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 展开／折叠按钮随手动展开和收起同步 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 禁用节点的已选状态不受全选或取消影响，外部禁用期间操作锁定 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 其他调用方默认保留整树批量选择范围 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 联动模式勾选父级选中所有子级，子级部分选中父级半选，全部选中父级全选 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 已存半选父级只作为目录关系回显，不把未授权的兄弟节点选中 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 搜索匹配父级时联动子级，取消时保留范围外已选的兄弟权限 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 权限树批量操作 > 整组全选后搜索单个子级并取消，不会被原先全选的父级重新选回 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74163) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74150) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/lock-screen-entry.spec.ts (11 tests | 11 failed) 9ms
+   × 锁屏密码入口与组件会话 > 手动锁屏首次渲染立即可见，不等待首个计时器 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 倒计时到1的同一次更新显示锁屏，不多等一秒，并停止计时 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 已开启倒计时时点击手动锁屏，立即覆盖页面而不等待下一次tick 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 原生按钮显示密码表单并聚焦，macOS布局保留上方时间 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 密码错误与请求失败保持锁屏，等待期间只校验一次且可重试 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 校验成功才解除锁屏并清输入 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 卸载后的旧校验不改变当前全局锁屏状态或持久化 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 全局Enter只显示密码框并聚焦，不在同一次按键提交 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > Esc取消密码区、清本次输入和错误并保持锁定 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 取消后旧成功不解锁，也不释放重新输入后的新请求锁 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 锁屏密码入口与组件会话 > 按键连发与输入法Enter不改变当前锁屏入口 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74151) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/login/password.spec.ts (6 tests | 6 failed) 16ms
+   × 登录表单 > 两项都空就点登录：被必填校验拦下，不 emit open-captcha，行内错误可见 9ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录表单 > 校验通过才 emit open-captcha（验证码是登录的前置门） 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录表单 > 密码显隐按钮的 Enter 不提交表单，输入框 Enter 仍打开验证码 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录表单 > captchaSuccess 成功：带着验证码回调整套表单调登录，token 落地并上抛 sign-success 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录表单 > captchaSuccess 失败：提示一次、loading 复位、不上抛 sign-success 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录表单 > 错误密码的验证码回调不产生拒绝，随后可在同一表单重试成功 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74144) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/course/video/upload-tasks.spec.ts (12 tests | 12 failed) 19ms
+   × 上传任务操作 > 无需系统字典也提供全部状态，选择后按原枚举值查询，重置移除状态条件 14ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 整文件完成记录来自服务端，关闭重开仍可查询，不依赖本次浏览器历史 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 整文件不显示分片暂停，本地句柄更新实际进度，处理中与已完成均为100% 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 初始化取得任务ID及上传结束立即刷新服务器列表，进度变化不重复请求分页 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 首次即以打开状态挂载时读取任务且只读取一次 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 确认前就阻止同一任务重复取消，驳回确认后可以重试 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 两个任务各自锁定，失败后只恢复对应任务，数字 ID 与字符串 ID 一致 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 关闭再打开面板后，旧确认不能开始取消 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 暂停等待期间不能重复暂停或取消，暂停失败保留句柄可重试 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 同页续传只调用一次，失败保留原暂停任务 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 关闭面板会结束未完成的文件选择，不新建上传任务 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传任务操作 > 文件恢复进入上传后允许暂停，旧完成回调不能解除新的暂停锁 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74148) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74161) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/course/content/filter.spec.ts (4 tests | 4 failed) 15ms
+   × 内容列表接入公共筛选组件 > 默认全部不算已填条件，日期由页面自行注册及重置 12ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容列表接入公共筛选组件 > 收起后仍提交多选及两个日期范围，按控件计数 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容列表接入公共筛选组件 > 清空日期同步清除起止参数及提示，不产生自动查询 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容列表接入公共筛选组件 > 收起状态重置日期控件、隐藏多选和拆分参数，恢复默认全部 0ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ tests/views/course/video/filter.spec.ts (6 tests | 6 failed) 9ms
+   × 视频列表接入公共筛选 > 未选课程点击知识点只显示校验，仍可查询全部视频 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频列表接入公共筛选 > 保留默认请求、校验和节点限制，使用独立状态标识 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频列表接入公共筛选 > 收起后仍提交全部条件，多选知识点只计一项 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频列表接入公共筛选 > 选课程后清除知识点校验与旧选择，拒绝过期树响应和错误 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频列表接入公共筛选 > 隐藏状态重置全部输入、树与校验，丢弃重置前在途响应 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频列表接入公共筛选 > 清空课程清理知识点并失效在途树请求 0ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ tests/router/routes.spec.ts (14 tests | 14 failed) 10ms
+   × dynamicImport：按后端下发的 path 匹配懒加载组件 > 唯一命中：返回懒加载函数（views 下的键带 / 前缀） 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × dynamicImport：按后端下发的 path 匹配懒加载组件 > layout 目录的键没有 /views 前缀，同样按裸路径命中 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配结果不唯一时返回 undefined，把裁决权交还上层 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配不到时返回 undefined 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 外链 + isIframe：path 改写为 /iframes/<base64>，component 变成懒加载函数 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 外链不带 isIframe：同样改写 path（走 link 而非 iframe 的分支） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 普通路径：用真实 views glob 映射解析出懒加载组件 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 有子路由：递归转换，且 redirect 指向第一个子路由 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 入参为空时返回空数组，不抛错 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × backEndComponent：后端菜单树转路由配置 > 默认图标递归补齐，保留自定义图标、隐藏标记和路由组件 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 路由扁平化与二级格式化 > formatFlatteningRoutes 把多级嵌套摊平成一维（父在前、子随后） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 路由扁平化与二级格式化 > 空数组返回空数组（调用方以真值判断是否继续） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 路由扁平化与二级格式化 > formatTwoStageRoutes：二级以上全部收进根的 children，动态路径打标 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 路由扁平化与二级格式化 > 根与子路由同时 isKeepAlive 时，name 进 keep-alive 缓存 store（keep-alive include 的来源） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74143) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/views/course/question/form.spec.ts (22 tests | 22 failed) 18ms
+   × 题目编辑表单 > 保存等待时普通字段、富文本与选项答案全部锁定，失败后恢复 11ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 校验等待时关闭会话，不再发出图片或题目写入 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 卸载后的保存成功不刷新、不清理文件、不显示迟到提示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 关闭会话后的保存失败不追加错误提示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 保存失败不删除原题仍引用的服务器图片 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 原图只在题目提交成功后清理，并按提交快照判断 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 旧图清理失败仍按题目保存成功处理，不误导重复提交 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 题干移除的旧图仍用于解析时不删除 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 候选项分别重试，不重读详情、不丢失正在修改的题干 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 同类候选项读取防重复，卸载后的结果不回写 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 详情未就绪时禁用保存且函数入口不提交 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 详情失败显示重试，重试仍读取本次题目 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 旧题目迟到不覆盖新题目 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 编辑等待时转新增，旧详情不回写也不留下主键 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 关联知识点读取失败不得把不完整编辑表单作为就绪 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 关闭后的旧详情失败不弹错误，重开读取新会话 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 打开编辑会回填后端返回的题目 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 改题面走的是表单绑定，不是直接改对象 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 保存失败时弹窗不关、不发 refresh、输入保留，只提示一次错误 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 连续点击保存只提交一次并只刷新一次 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 题目编辑表单 > 富文本空段落不能作为有效题干保存 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74171) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/utils/mathjax-editor.spec.ts (11 tests | 11 failed) 9ms
+   × 公式编辑器选区删除 > 只读编辑器不接管全选或删除，也不改变公式 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > ctrlKey+A 全选同时包含 SVG 公式 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > metaKey+A 全选同时包含 SVG 公式 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > Backspace 清除选区中的文字和公式并同步一次 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > Delete 清除选区中的文字和公式并同步一次 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > 删除部分选区时保留选区外的文字和公式 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > 普通文字选区沿用浏览器原生删除 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > Backspace 仍能删除光标相邻的公式 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > Delete 仍能删除光标相邻的公式 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > 不接管跨越编辑器外部的选区 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公式编辑器选区删除 > 输入法组合及修饰键不触发选区删除 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74172) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/hooks/row-action.spec.ts (8 tests | 8 failed) 18ms
+   × 列表行操作保护 > 三连点只提交一次，重复入口不能释放首个操作的锁 9ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 数值零 ID 同样锁定，等待 ID 用字符串比较 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 失败显示原因、不刷新，释放后允许手动重试 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 异常缺少原因时使用中文兜底提示 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 写入成功后仍等待列表刷新，刷新期间不能再次写入 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 缓存离页后可刷新自身结果但不弹迟到提示，返回后可操作 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 缓存离页后迟到失败不弹到其他页面 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表行操作保护 > 卸载后不刷新、不提示，也不能从旧实例发起操作 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74176) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/hooks/table.spec.ts (6 tests | 6 failed) 13ms
+   × 列表请求顺序与状态 > 调用方等待刷新完成后才能继续行操作，保留不重置页码的选项 8ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表请求顺序与状态 > 加载失败保留上次结果并记录失败，重试成功清除失败 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表请求顺序与状态 > 无权限清空旧结果，自定义默认筛选口径不视为已筛选 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表请求顺序与状态 > 卸载后响应不回写，过期请求错误不提示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表请求顺序与状态 > 较旧查询晚到时不能覆盖最新结果 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 列表请求顺序与状态 > 旧请求先结束不能解除尚在等待的新请求加载状态 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74181) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/stores/user-info.spec.ts (6 tests | 6 failed) 8ms
+   × userInfo store：登录 > 登录成功只把后端返回写进 token，不顺手拉用户详情 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × userInfo store：登录 > 登录失败：原错误透传给调用方、按后端 msg 提示一次、不落 token 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × userInfo store：登录 > 登录失败且后端没给 msg 时兜底提示系统异常 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × userInfo store：用户详情 > setUserInfo 合并后端详情、打时间戳，并广播一次水印刷新 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × userInfo store：用户详情 > setUserInfo 失败：提示一次，state 保持初始壳，不广播水印 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × userInfo store：用户详情 > 调用方接管提示时仍拒绝原错误，保持原用户态且不重复弹错 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74187) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/router/guard.spec.ts (6 tests | 6 failed) 10ms
+   × 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局前置守卫：未登录 > 访问受控路由：拦到登录页、清掉会话残留，且不触发动态路由初始化 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局前置守卫：已登录 > 访问登录页：送去首页，不能停留在登录表单 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局前置守卫：已登录 > 访问根路径：同样送去首页 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局前置守卫：已登录 > 动态路由未初始化：调用恰好一次 initBackEndControlRoutes 后重试原路径 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局前置守卫：已登录 > 动态路由已就绪：直接放行，不再初始化 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74165) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/api/request-shape.spec.ts (14 tests | 14 failed) 9ms
+   × 接口层请求形状（方法与参数落点） > 分页查询：GET + query 参数，body 必须空 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 详情：路径参数插值，且默认方法就是 get（省略 method 不等于没有方法） 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 下划线命名的集合端点原样发出（后端契约里是 chapter_names，改成驼峰就 404） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 新增：POST 且条件放 body，不放 query 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 更新：PUT 到集合路径（不是 /question/{id}） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致（写成 post 就是漂移） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 批量删除：DELETE，id 数组按 JS 规则拼成逗号段（后端 signature 是 {questionIds}） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 文件批量删除：走 /sys_file/batch/{ids}，与按文件名删的 batch_name 不是同一个端点 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 接口层请求形状（方法与参数落点） > 文件分页：GET /sys_file/page + query 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录链路的请求形状与响应拆壳 > 登录：POST /sys_user/username_login，username 透传；password 是否加密取决于 VITE_PWD_ENC_KEY 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录链路的请求形状与响应拆壳 > 当前用户信息：GET /sys_user/current_info 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录链路的请求形状与响应拆壳 > 个人资料使用本人接口，与管理其他用户分开 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录链路的请求形状与响应拆壳 > 退出：GET /logout（该端点由 Spring Security 过滤器处理，见 contract.spec 的 FILTER_SURFACE） 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录链路的请求形状与响应拆壳 > 调用方拿到的是**整个统一响应信封**，不是内层 data —— 少拆一层就会读成 undefined 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74166) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/system/msg/filter.spec.ts (4 tests | 4 failed) 9ms
+   × 消息内容接入公共筛选 > 保留默认请求并使用独立存储标识和日期计数配置 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 消息内容接入公共筛选 > 收起仍完整提交标题、接收人、类型、状态及日期，范围只计一项 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 消息内容接入公共筛选 > 直接清空发送日期同步清除起止参数，不自动查询 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 消息内容接入公共筛选 > 隐藏状态重置全部条件及日期，保持收起偏好 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74167) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/course/save-session.spec.ts (6 tests | 6 failed) 11ms
+   × 内容与课程保存会话 > 内容上传结束时已关闭，不回填也不开始下一阶段 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容与课程保存会话 > 内容迟到失败不提示，重开后仍可保存，提交参数是快照 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容与课程保存会话 > 课程上传结束时已关闭，不回填也不开始下一阶段 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容与课程保存会话 > 课程迟到失败不提示，重开后仍可保存，提交参数是快照 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容与课程保存会话 > Banner 生成完成时会话已关闭，不开始文件上传 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 内容与课程保存会话 > Banner 已发上传结束时会话关闭，不回填或提示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74175) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/admin/role/permission.spec.ts (4 tests | 4 failed) 10ms
+   × 角色授权弹窗 > 搜索批量勾选保留其他已选权限，保存同时包含半选祖先 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 角色授权弹窗 > 权限ID比树晚返回时保持禁用，回显后正确半选；换角色不沿用旧权限 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 角色授权弹窗 > 已有权限读取失败时不可保存，重试恢复真实回显 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 角色授权弹窗 > 菜单树晚返回时也能排除半选祖先，不扩大原有授权 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74174) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/admin/user/personal-session.spec.ts (5 tests | 5 failed) 9ms
+   × 个人信息父容器提交锁与会话 > 头像同步后已关闭则不保存，并释放父锁使抽屉能重开 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 个人信息父容器提交锁与会话 > 已发保存关闭后可完成全局同步，但父锁可释放且无迟到提示 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 个人信息父容器提交锁与会话 > 资料与密码子表单共享原子锁，不能同一时刻开始两个提交 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 个人信息父容器提交锁与会话 > 密码校验等待时关闭，不提交已清空的密码且父锁恢复 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 个人信息父容器提交锁与会话 > 资料已保存而账号同步失败时明确保存成功，保留原抽屉体验 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74183) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74198) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/utils/menu-icons.spec.ts (6 tests | 6 failed) 9ms
+   × 菜单默认图标 > 当前系统可见菜单使用互不重复的默认图标 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单默认图标 > 显式配置的 Element、字体、本地 SVG 和图片图标优先 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单默认图标 > 缺省或空白配置按业务路径补齐，路径格式不影响结果 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单默认图标 > 更具体的业务路径优先于目录默认值，匹配有完整路径边界 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单默认图标 > 未知目录和未知页面都有图标，空输入不会抛异常 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单默认图标 > 当前业务菜单的默认图标均可由图标组件实际解析 0ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ tests/components/upload-image.spec.ts (5 tests | 5 failed) 9ms
+   × 图片草稿不删除持久化文件 > 多图连续选择保留每张本地文件，提交时全部上传而非遗留失效 blob 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 图片草稿不删除持久化文件 > 删除单图只清空草稿，重复准备或父表单失败重试均不删除服务器原图 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 图片草稿不删除持久化文件 > 多图删除无 uid 的第二张仍保留第一张和第三张，不物理删除任何一张 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 图片草稿不删除持久化文件 > 取消草稿后恢复旧引用，再切记录，不携带之前的删除意图 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 图片草稿不删除持久化文件 > 上传失败仍保留可重试的本地草稿与旧服务器文件 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74185) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/admin/user/save-session.spec.ts (4 tests | 4 failed) 10ms
+   × 后台用户保存结果与会话 > 账号刷新失败仍关闭并刷新用户列表，明确用户已保存 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 后台用户保存结果与会话 > 头像同步时关闭，不保存用户也不刷新账号信息 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 后台用户保存结果与会话 > 保存已经发出后关闭，迟到失败不提示 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 后台用户保存结果与会话 > 卸载后已保存成功仍同步全局账号信息，不刷新旧组件或提示 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74188) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/form-validation/el-form-validate.spec.ts (4 tests | 4 failed) 18ms
+   × element-plus 表单校验（jsdom + 内联依赖） > 必填为空：整表 validate 必须拦下 11ms
+     → Cannot read properties of undefined (reading 'clear')
+   × element-plus 表单校验（jsdom + 内联依赖） > 必填为空：字段级 validate 必须拦下 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × element-plus 表单校验（jsdom + 内联依赖） > 填上有效值：整表 validate 必须通过 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × element-plus 表单校验（jsdom + 内联依赖） > 填上有效值：字段级 validate 必须通过 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74205) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/stores/msg.spec.ts (7 tests | 7 failed) 9ms
+   × 全局通知角标请求顺序 > 单条已读已写入，角标刷新失败返回独立结果而非拒绝已读操作 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 删除已写入，角标失败仍返回删除成功的附加结果 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 写入本身失败仍拒绝，不读取角标或伪装已保存 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 较旧读取后返回不能覆盖新读取的数量 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 全部已读成功后，旧轮询不得恢复未读角标 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 全部已读失败不清空未读，正常读取仍能应用 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 全局通知角标请求顺序 > 全部已读之后的新通知读取仍生效，不永久锁为零 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74191) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/login/index.spec.ts (2 tests | 2 failed) 10ms
+   × 登录页 signSuccess > 动态路由初始化判定无权限：提示后清会话，留在登录页不放进系统 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 登录页 signSuccess > 初始化通过：送进首页并问候一次 4ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74209) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/hooks/form-session.spec.ts (5 tests | 5 failed) 13ms
+   × 表单异步阶段会话 > 父容器提交锁在关闭后仍等待原操作结束，完成可恢复 9ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 表单异步阶段会话 > 重复的旧完成回调不能释放后来操作的锁 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 表单异步阶段会话 > 关闭和重开使旧会话永久失效，新会话正常 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 表单异步阶段会话 > 缓存离页后旧会话失效，回来也不恢复旧操作 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 表单异步阶段会话 > 卸载后即使旧可见状态被改回也不能继续 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74194) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/notice-read.spec.ts (4 tests | 4 failed) 9ms
+   × 通知面板读取反馈 > 首次读取失败显示重试，恢复后真实空数据才显示暂无通知 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知面板读取反馈 > 追加页失败保留旧行，重试追加同一页且不清已加载通知 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知面板读取反馈 > 403清空旧通知并显示权限反馈 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知面板读取反馈 > 卸载后旧读取失败不回写、不弹提示、不再读下一页 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74193) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/logout-flow.spec.ts (3 tests | 3 failed) 12ms
+   × 顶栏退出登录会话 > 确认之前锁定，重复命令不叠加确认，取消后恢复入口 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 顶栏退出登录会话 > 退出请求失败不清页签或会话，提示错误并允许重试 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 顶栏退出登录会话 > 确认等待中顶栏卸载，迟到确认不能退出新布局的会话 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74211) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/tags-overflow.spec.ts (10 tests | 10 failed) 9ms
+   × 页签溢出收纳 > 刚好放下全部页签时不占用更多按钮的空间 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 发生溢出时预留更多按钮宽度，不显示半个页签 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 从收纳菜单选中的末尾页签可见，同时保持页签原顺序 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 在能放下当前页后优先保留固定首页 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 极窄窗口中所有页签仍能从更多菜单到达 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 超长当前页签不会遮住更多入口 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 窗口放大或关闭多余页签后恢复全部显示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签溢出收纳 > 可见与收纳项无重复无遗漏，且宽度预算不会超出 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 收纳状态下拖拽排序 > 仅重排可见页签，保留收纳项及完整数量 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 收纳状态下拖拽排序 > 没有可见页签或拖拽顺序含重复／未知项时不会丢失原列表 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74214) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/home/work-entries.spec.ts (5 tests | 5 failed) 13ms
+   × 首页常用入口 > 只使用已授权可见路由，业务入口优先，不补造缺失页面 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 首页常用入口 > 排除隐藏分支、外链、个人页、首页及需要参数的详情页 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 首页常用入口 > 去重、限制最多六项，保留菜单标题及显式图标 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 首页常用入口 > 空菜单和非法项不抛错 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 首页常用入口 > 实际菜单带 index 时仍优先业务入口，并保留授权的真实地址 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74199) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/form-validation/config-save-session.spec.ts (3 tests | 3 failed) 11ms
+   × 配置保存会话 > 新增导航成功后关闭，旧确认入口不能再次新增 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 配置保存会话 > 导航失败保留输入，成功重试后关闭且仅刷新一次 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 配置保存会话 > 配置校验等待期间字典候选失去就绪，不进入保存 1ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74197) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/course/knowledge-parent.spec.ts (3 tests | 3 failed) 12ms
+   × 知识类型切换父级 > 知识点切回章后提交根父级，不携带已隐藏的旧父节点 9ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 知识类型切换父级 > 切为节清掉旧父级，重新选章后才能提交 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 知识类型切换父级 > 编辑后表格新增知识点保留当前父级，清旧主键且必填编码难度仍有效 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74218) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/context-position.spec.ts (9 tests | 9 failed) 9ms
+   × 页签右键菜单定位 > 普通页签从下方打开并在右侧边缘收回 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单定位 > 下方空间不足时放到页签上方 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单定位 > 收纳页签优先放在列表左边，避免遮挡列表 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单定位 > 左侧空间不足时放到列表右边，并限制高度 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单定位 > 空间不足时仍将可滚动菜单限制在视口内 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单定位 > 空间充足时菜单中心对准页签中心 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单箭头 > 菜单在页签下方或上方时箭头指向页签 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单箭头 > 菜单在收纳列表两侧时箭头朝向目标并避开圆角 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 页签右键菜单箭头 > 空间不足导致重叠时不显示误导性箭头 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74223) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/svg-icon.spec.ts (3 tests | 3 failed) 12ms
+   × 菜单图标渲染 > 显示本地知识图谱和角色组线性图标 8ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单图标渲染 > 切换图标后，旧的异步 Element 图标结果不能覆盖当前图标 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单图标渲染 > 切换回字体图标时仍使用原有渲染方式 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74226) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/stores/dict.spec.ts (3 tests | 3 failed) 7ms
+   × dict store > 未命中的 key 返回 null 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × dict store > set 后能取到；同名 key 覆盖旧值且不新增条目 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × dict store > 空 key 直接忽略，不写入缓存 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74203) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/notice-actions.spec.ts (4 tests | 4 failed) 10ms
+   × 通知写操作互斥与结果 > 全部已读与逐条操作互斥，刷新结束前不释放锁 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知写操作互斥与结果 > 已读成功而角标失败明确已读结果，不重复写入 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知写操作互斥与结果 > 写入失败保留通知，释放锁后允许重试且不误刷新 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 通知写操作互斥与结果 > 关闭卸载后的已发写入可结束，但旧组件不查询或提示 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74225) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/stores/theme-brand.spec.ts (3 tests | 3 failed) 10ms
+   × 后台品牌文案与缓存兼容 > 默认采用同研人文案 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 后台品牌文案与缓存兼容 > 读取旧模板缓存只替换已知品牌值，保留布局与颜色 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 后台品牌文案与缓存兼容 > 保留自定义品牌文案及输入对象 0ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74204) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/views/form-validation/exam-save-session.spec.ts (5 tests | 5 failed) 8ms
+   × 批量考试日期保存边界 > 校验等待后关闭，不发起影响全部学员的写入 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 批量考试日期保存边界 > 全部学员沿既有契约传空数组，成功刷新关闭 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 批量考试日期保存边界 > 指定学员只提交勾选ID，重复入口不能改成全部或重复写入 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 批量考试日期保存边界 > 指定学员未勾选时不以空数组退化成全部更新 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 批量考试日期保存边界 > 校验等待期间学员列表失去就绪，不进入写入 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74229) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/list-filter-layout.spec.ts (13 tests | 13 failed) 11ms
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 0 时显示 1 列 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 200 时显示 1 列 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 240 时显示 1 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 495.9 时显示 1 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 496 时显示 2 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 751.9 时显示 2 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 752 时显示 3 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1008 时显示 4 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1264 时显示 5 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1520 时显示 6 列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 超宽容器最多显示实际字段数，避免生成空列 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 支持时间控件等较宽字段使用自定义列宽和间距 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 公共列表筛选按容器宽度确定一行列数 > 零列间距也采用同一套容量规则 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74232) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/utils/rich-text.spec.ts (14 tests | 14 failed) 10ms
+   × 必填富文本内容判断 > null 的必填判定为 false 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "" 的必填判定为 false 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p><br></p>" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<div>&nbsp; <br> </div>" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p>​‍﻿</p>" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<script>alert(1)</script><style>body{color:red}</style>" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<img src=\" \">" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<svg data-latex=\" \"></svg>" 的必填判定为 false 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "文字题干" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p>有效题干</p>" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p>1 &lt; 2</p>" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p><img src=\"blob:fixture\"></p>" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<svg data-latex=\"x^2\"><path /></svg>" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 必填富文本内容判断 > "<p>选项 A</p><br>" 的必填判定为 true 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74231) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/graph-display-contract.spec.ts (3 tests | 3 failed) 8ms
+   × 双源图谱显示协议 > 优先保留 Gitee 显示尺寸，与旧客户端层级尺寸分开 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 双源图谱显示协议 > 兼容只有 size 的原版响应 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 双源图谱显示协议 > 碰撞半径与实际显示大小一致 0ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74213) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/upload-session.spec.ts (2 tests | 2 failed) 7ms
+   × 上传窗口重新打开的异步会话 > 旧文件校验不能在重开后启动，但本次重新确认仍可正常上传 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 上传窗口重新打开的异步会话 > 旧模板下载不在重开后弹窗，新会话重新下载正常打开 2ms
+     → Cannot read properties of undefined (reading 'clear')
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+(node:74219) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/layout/menu-search.spec.ts (2 tests | 2 failed) 7ms
+   × 菜单搜索候选 > 中文标题、路径和路由名均可匹配，忽略大小写及两端空格，空白显示可见菜单 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 菜单搜索候选 > 重新打开时以当前可见菜单重建候选，移除旧菜单及新隐藏菜单 2ms
+     → Cannot read properties of undefined (reading 'clear')
+(node:74217) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/video-preview-activity.spec.ts (2 tests | 2 failed) 7ms
+   × 视频缓存页播放器生命周期 > 离页后地址变化与重试不重建，返回仅使用最新地址初始化一次 5ms
+     → Cannot read properties of undefined (reading 'clear')
+   × 视频缓存页播放器生命周期 > 已排队的地址更新在离页后执行也不能创建隐藏播放器 2ms
+     → Cannot read properties of undefined (reading 'clear')
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 313 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/graph-display-contract.spec.ts > 双源图谱显示协议 > 优先保留 Gitee 显示尺寸，与旧客户端层级尺寸分开
+ FAIL  tests/graph-display-contract.spec.ts > 双源图谱显示协议 > 兼容只有 size 的原版响应
+ FAIL  tests/graph-display-contract.spec.ts > 双源图谱显示协议 > 碰撞半径与实际显示大小一致
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 契约快照在位（不在位就是守卫失效，必须红而不是跳过）
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > src/api 每个文件都至少扫到一条请求（扫漏了就说明抽取正则失效，不能假装全绿）
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外）
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 已知漂移基线今天必须仍然对不上：修好了就删条目，不许留成永久豁免
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 过滤器豁免同理：契约里一旦有了它就删掉豁免
+ FAIL  tests/api/contract.spec.ts > back 接口层与后端契约的对账（BF-046 守卫） > 判据自检：尾斜杠不算命中、字面段不许撞参数段
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 分页查询：GET + query 参数，body 必须空
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 详情：路径参数插值，且默认方法就是 get（省略 method 不等于没有方法）
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 下划线命名的集合端点原样发出（后端契约里是 chapter_names，改成驼峰就 404）
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 新增：POST 且条件放 body，不放 query
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 更新：PUT 到集合路径（不是 /question/{id}）
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致（写成 post 就是漂移）
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 批量删除：DELETE，id 数组按 JS 规则拼成逗号段（后端 signature 是 {questionIds}）
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 文件批量删除：走 /sys_file/batch/{ids}，与按文件名删的 batch_name 不是同一个端点
+ FAIL  tests/api/request-shape.spec.ts > 接口层请求形状（方法与参数落点） > 文件分页：GET /sys_file/page + query
+ FAIL  tests/api/request-shape.spec.ts > 登录链路的请求形状与响应拆壳 > 登录：POST /sys_user/username_login，username 透传；password 是否加密取决于 VITE_PWD_ENC_KEY
+ FAIL  tests/api/request-shape.spec.ts > 登录链路的请求形状与响应拆壳 > 当前用户信息：GET /sys_user/current_info
+ FAIL  tests/api/request-shape.spec.ts > 登录链路的请求形状与响应拆壳 > 个人资料使用本人接口，与管理其他用户分开
+ FAIL  tests/api/request-shape.spec.ts > 登录链路的请求形状与响应拆壳 > 退出：GET /logout（该端点由 Spring Security 过滤器处理，见 contract.spec 的 FILTER_SURFACE）
+ FAIL  tests/api/request-shape.spec.ts > 登录链路的请求形状与响应拆壳 > 调用方拿到的是**整个统一响应信封**，不是内层 data —— 少拆一层就会读成 undefined
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 0 时显示 1 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 200 时显示 1 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 240 时显示 1 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 495.9 时显示 1 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 496 时显示 2 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 751.9 时显示 2 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 752 时显示 3 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1008 时显示 4 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1264 时显示 5 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 可用宽度 1520 时显示 6 列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 超宽容器最多显示实际字段数，避免生成空列
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 支持时间控件等较宽字段使用自定义列宽和间距
+ FAIL  tests/components/list-filter-layout.spec.ts > 公共列表筛选按容器宽度确定一行列数 > 零列间距也采用同一套容量规则
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 收起仅保留容器首行，展开不会查询或卸载表单项
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 隐藏输入保持绑定，页面可通过公开 resetFields 重置所有字段
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 多选和时间范围各计一项，0/false 有效，并支持默认全部的 active 覆盖
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 输入回车与按钮事件各查询一次，操作区回车不冒泡重复查询
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 同页多个实例的展开按钮分别指向自身字段区域
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 转发表单校验规则及 validate 方法，适用于带校验的筛选控件
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 保存展开和收起，新的组件实例恢复各自状态且不发起查询
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 不同列表使用独立的存储标识
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 无效缓存 broken-json 回退默认状态
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 无效缓存 "true" 回退默认状态
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 无效缓存 {"expanded":true} 回退默认状态
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 本地存储读写失败不阻止展开收起
+ FAIL  tests/components/list-filter.spec.ts > 公共列表筛选组件 > 未配置存储标识的实例保持原有行为，不产生本地记录
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 父子独立回显，部分选择时全选显示半选，手动更改后同步
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 搜索仅批量选择名称匹配项，保留隐藏已选权限及未匹配父级的原状态
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 搜索无匹配禁用全选，不清空原有选择
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 展开／折叠按钮随手动展开和收起同步
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 禁用节点的已选状态不受全选或取消影响，外部禁用期间操作锁定
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 其他调用方默认保留整树批量选择范围
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 联动模式勾选父级选中所有子级，子级部分选中父级半选，全部选中父级全选
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 已存半选父级只作为目录关系回显，不把未授权的兄弟节点选中
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 搜索匹配父级时联动子级，取消时保留范围外已选的兄弟权限
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 整组全选后搜索单个子级并取消，不会被原先全选的父级重新选回
+ FAIL  tests/components/svg-icon.spec.ts > 菜单图标渲染 > 显示本地知识图谱和角色组线性图标
+ FAIL  tests/components/svg-icon.spec.ts > 菜单图标渲染 > 切换图标后，旧的异步 Element 图标结果不能覆盖当前图标
+ FAIL  tests/components/svg-icon.spec.ts > 菜单图标渲染 > 切换回字体图标时仍使用原有渲染方式
+ FAIL  tests/components/upload-image.spec.ts > 图片草稿不删除持久化文件 > 多图连续选择保留每张本地文件，提交时全部上传而非遗留失效 blob
+ FAIL  tests/components/upload-image.spec.ts > 图片草稿不删除持久化文件 > 删除单图只清空草稿，重复准备或父表单失败重试均不删除服务器原图
+ FAIL  tests/components/upload-image.spec.ts > 图片草稿不删除持久化文件 > 多图删除无 uid 的第二张仍保留第一张和第三张，不物理删除任何一张
+ FAIL  tests/components/upload-image.spec.ts > 图片草稿不删除持久化文件 > 取消草稿后恢复旧引用，再切记录，不携带之前的删除意图
+ FAIL  tests/components/upload-image.spec.ts > 图片草稿不删除持久化文件 > 上传失败仍保留可重试的本地草稿与旧服务器文件
+ FAIL  tests/components/upload-session.spec.ts > 上传窗口重新打开的异步会话 > 旧文件校验不能在重开后启动，但本次重新确认仍可正常上传
+ FAIL  tests/components/upload-session.spec.ts > 上传窗口重新打开的异步会话 > 旧模板下载不在重开后弹窗，新会话重新下载正常打开
+ FAIL  tests/components/video-preview-activity.spec.ts > 视频缓存页播放器生命周期 > 离页后地址变化与重试不重建，返回仅使用最新地址初始化一次
+ FAIL  tests/components/video-preview-activity.spec.ts > 视频缓存页播放器生命周期 > 已排队的地址更新在离页后执行也不能创建隐藏播放器
+ FAIL  tests/hooks/form-session.spec.ts > 表单异步阶段会话 > 父容器提交锁在关闭后仍等待原操作结束，完成可恢复
+ FAIL  tests/hooks/form-session.spec.ts > 表单异步阶段会话 > 重复的旧完成回调不能释放后来操作的锁
+ FAIL  tests/hooks/form-session.spec.ts > 表单异步阶段会话 > 关闭和重开使旧会话永久失效，新会话正常
+ FAIL  tests/hooks/form-session.spec.ts > 表单异步阶段会话 > 缓存离页后旧会话失效，回来也不恢复旧操作
+ FAIL  tests/hooks/form-session.spec.ts > 表单异步阶段会话 > 卸载后即使旧可见状态被改回也不能继续
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 三连点只提交一次，重复入口不能释放首个操作的锁
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 数值零 ID 同样锁定，等待 ID 用字符串比较
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 失败显示原因、不刷新，释放后允许手动重试
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 异常缺少原因时使用中文兜底提示
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 写入成功后仍等待列表刷新，刷新期间不能再次写入
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 缓存离页后可刷新自身结果但不弹迟到提示，返回后可操作
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 缓存离页后迟到失败不弹到其他页面
+ FAIL  tests/hooks/row-action.spec.ts > 列表行操作保护 > 卸载后不刷新、不提示，也不能从旧实例发起操作
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 调用方等待刷新完成后才能继续行操作，保留不重置页码的选项
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 加载失败保留上次结果并记录失败，重试成功清除失败
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 无权限清空旧结果，自定义默认筛选口径不视为已筛选
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 卸载后响应不回写，过期请求错误不提示
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 较旧查询晚到时不能覆盖最新结果
+ FAIL  tests/hooks/table.spec.ts > 列表请求顺序与状态 > 旧请求先结束不能解除尚在等待的新请求加载状态
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 普通页签从下方打开并在右侧边缘收回
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 下方空间不足时放到页签上方
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 收纳页签优先放在列表左边，避免遮挡列表
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 左侧空间不足时放到列表右边，并限制高度
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 空间不足时仍将可滚动菜单限制在视口内
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单定位 > 空间充足时菜单中心对准页签中心
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单箭头 > 菜单在页签下方或上方时箭头指向页签
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单箭头 > 菜单在收纳列表两侧时箭头朝向目标并避开圆角
+ FAIL  tests/layout/context-position.spec.ts > 页签右键菜单箭头 > 空间不足导致重叠时不显示误导性箭头
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 手动锁屏首次渲染立即可见，不等待首个计时器
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 倒计时到1的同一次更新显示锁屏，不多等一秒，并停止计时
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 已开启倒计时时点击手动锁屏，立即覆盖页面而不等待下一次tick
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 原生按钮显示密码表单并聚焦，macOS布局保留上方时间
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 密码错误与请求失败保持锁屏，等待期间只校验一次且可重试
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 校验成功才解除锁屏并清输入
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 卸载后的旧校验不改变当前全局锁屏状态或持久化
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 全局Enter只显示密码框并聚焦，不在同一次按键提交
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > Esc取消密码区、清本次输入和错误并保持锁定
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 取消后旧成功不解锁，也不释放重新输入后的新请求锁
+ FAIL  tests/layout/lock-screen-entry.spec.ts > 锁屏密码入口与组件会话 > 按键连发与输入法Enter不改变当前锁屏入口
+ FAIL  tests/layout/logout-flow.spec.ts > 顶栏退出登录会话 > 确认之前锁定，重复命令不叠加确认，取消后恢复入口
+ FAIL  tests/layout/logout-flow.spec.ts > 顶栏退出登录会话 > 退出请求失败不清页签或会话，提示错误并允许重试
+ FAIL  tests/layout/logout-flow.spec.ts > 顶栏退出登录会话 > 确认等待中顶栏卸载，迟到确认不能退出新布局的会话
+ FAIL  tests/layout/menu-search.spec.ts > 菜单搜索候选 > 中文标题、路径和路由名均可匹配，忽略大小写及两端空格，空白显示可见菜单
+ FAIL  tests/layout/menu-search.spec.ts > 菜单搜索候选 > 重新打开时以当前可见菜单重建候选，移除旧菜单及新隐藏菜单
+ FAIL  tests/layout/notice-actions.spec.ts > 通知写操作互斥与结果 > 全部已读与逐条操作互斥，刷新结束前不释放锁
+ FAIL  tests/layout/notice-actions.spec.ts > 通知写操作互斥与结果 > 已读成功而角标失败明确已读结果，不重复写入
+ FAIL  tests/layout/notice-actions.spec.ts > 通知写操作互斥与结果 > 写入失败保留通知，释放锁后允许重试且不误刷新
+ FAIL  tests/layout/notice-actions.spec.ts > 通知写操作互斥与结果 > 关闭卸载后的已发写入可结束，但旧组件不查询或提示
+ FAIL  tests/layout/notice-read.spec.ts > 通知面板读取反馈 > 首次读取失败显示重试，恢复后真实空数据才显示暂无通知
+ FAIL  tests/layout/notice-read.spec.ts > 通知面板读取反馈 > 追加页失败保留旧行，重试追加同一页且不清已加载通知
+ FAIL  tests/layout/notice-read.spec.ts > 通知面板读取反馈 > 403清空旧通知并显示权限反馈
+ FAIL  tests/layout/notice-read.spec.ts > 通知面板读取反馈 > 卸载后旧读取失败不回写、不弹提示、不再读下一页
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 刚好放下全部页签时不占用更多按钮的空间
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 发生溢出时预留更多按钮宽度，不显示半个页签
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 从收纳菜单选中的末尾页签可见，同时保持页签原顺序
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 在能放下当前页后优先保留固定首页
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 极窄窗口中所有页签仍能从更多菜单到达
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 超长当前页签不会遮住更多入口
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 窗口放大或关闭多余页签后恢复全部显示
+ FAIL  tests/layout/tags-overflow.spec.ts > 页签溢出收纳 > 可见与收纳项无重复无遗漏，且宽度预算不会超出
+ FAIL  tests/layout/tags-overflow.spec.ts > 收纳状态下拖拽排序 > 仅重排可见页签，保留收纳项及完整数量
+ FAIL  tests/layout/tags-overflow.spec.ts > 收纳状态下拖拽排序 > 没有可见页签或拖拽顺序含重复／未知项时不会丢失原列表
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：未登录 > 访问登录页（显式 isAuth:false 的公共路由）：放行
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：未登录 > 访问受控路由：拦到登录页、清掉会话残留，且不触发动态路由初始化
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：已登录 > 访问登录页：送去首页，不能停留在登录表单
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：已登录 > 访问根路径：同样送去首页
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：已登录 > 动态路由未初始化：调用恰好一次 initBackEndControlRoutes 后重试原路径
+ FAIL  tests/router/guard.spec.ts > 全局前置守卫：已登录 > 动态路由已就绪：直接放行，不再初始化
+ FAIL  tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > 唯一命中：返回懒加载函数（views 下的键带 / 前缀）
+ FAIL  tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > layout 目录的键没有 /views 前缀，同样按裸路径命中
+ FAIL  tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配结果不唯一时返回 undefined，把裁决权交还上层
+ FAIL  tests/router/routes.spec.ts > dynamicImport：按后端下发的 path 匹配懒加载组件 > 匹配不到时返回 undefined
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 外链 + isIframe：path 改写为 /iframes/<base64>，component 变成懒加载函数
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 外链不带 isIframe：同样改写 path（走 link 而非 iframe 的分支）
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 普通路径：用真实 views glob 映射解析出懒加载组件
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 有子路由：递归转换，且 redirect 指向第一个子路由
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 入参为空时返回空数组，不抛错
+ FAIL  tests/router/routes.spec.ts > backEndComponent：后端菜单树转路由配置 > 默认图标递归补齐，保留自定义图标、隐藏标记和路由组件
+ FAIL  tests/router/routes.spec.ts > 路由扁平化与二级格式化 > formatFlatteningRoutes 把多级嵌套摊平成一维（父在前、子随后）
+ FAIL  tests/router/routes.spec.ts > 路由扁平化与二级格式化 > 空数组返回空数组（调用方以真值判断是否继续）
+ FAIL  tests/router/routes.spec.ts > 路由扁平化与二级格式化 > formatTwoStageRoutes：二级以上全部收进根的 children，动态路径打标
+ FAIL  tests/router/routes.spec.ts > 路由扁平化与二级格式化 > 根与子路由同时 isKeepAlive 时，name 进 keep-alive 缓存 store（keep-alive include 的来源）
+ FAIL  tests/stores/dict.spec.ts > dict store > 未命中的 key 返回 null
+ FAIL  tests/stores/dict.spec.ts > dict store > set 后能取到；同名 key 覆盖旧值且不新增条目
+ FAIL  tests/stores/dict.spec.ts > dict store > 空 key 直接忽略，不写入缓存
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 单条已读已写入，角标刷新失败返回独立结果而非拒绝已读操作
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 删除已写入，角标失败仍返回删除成功的附加结果
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 写入本身失败仍拒绝，不读取角标或伪装已保存
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 较旧读取后返回不能覆盖新读取的数量
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 全部已读成功后，旧轮询不得恢复未读角标
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 全部已读失败不清空未读，正常读取仍能应用
+ FAIL  tests/stores/msg.spec.ts > 全局通知角标请求顺序 > 全部已读之后的新通知读取仍生效，不永久锁为零
+ FAIL  tests/stores/theme-brand.spec.ts > 后台品牌文案与缓存兼容 > 默认采用同研人文案
+ FAIL  tests/stores/theme-brand.spec.ts > 后台品牌文案与缓存兼容 > 读取旧模板缓存只替换已知品牌值，保留布局与颜色
+ FAIL  tests/stores/theme-brand.spec.ts > 后台品牌文案与缓存兼容 > 保留自定义品牌文案及输入对象
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：登录 > 登录成功只把后端返回写进 token，不顺手拉用户详情
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：登录 > 登录失败：原错误透传给调用方、按后端 msg 提示一次、不落 token
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：登录 > 登录失败且后端没给 msg 时兜底提示系统异常
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：用户详情 > setUserInfo 合并后端详情、打时间戳，并广播一次水印刷新
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：用户详情 > setUserInfo 失败：提示一次，state 保持初始壳，不广播水印
+ FAIL  tests/stores/user-info.spec.ts > userInfo store：用户详情 > 调用方接管提示时仍拒绝原错误，保持原用户态且不重复弹错
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 只读编辑器不接管全选或删除，也不改变公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > ctrlKey+A 全选同时包含 SVG 公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > metaKey+A 全选同时包含 SVG 公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Backspace 清除选区中的文字和公式并同步一次
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Delete 清除选区中的文字和公式并同步一次
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 删除部分选区时保留选区外的文字和公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 普通文字选区沿用浏览器原生删除
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Backspace 仍能删除光标相邻的公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > Delete 仍能删除光标相邻的公式
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 不接管跨越编辑器外部的选区
+ FAIL  tests/utils/mathjax-editor.spec.ts > 公式编辑器选区删除 > 输入法组合及修饰键不触发选区删除
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 当前系统可见菜单使用互不重复的默认图标
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 显式配置的 Element、字体、本地 SVG 和图片图标优先
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 缺省或空白配置按业务路径补齐，路径格式不影响结果
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 更具体的业务路径优先于目录默认值，匹配有完整路径边界
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 未知目录和未知页面都有图标，空输入不会抛异常
+ FAIL  tests/utils/menu-icons.spec.ts > 菜单默认图标 > 当前业务菜单的默认图标均可由图标组件实际解析
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > 有 token 时注入 Bearer 头
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > 没有 token 时不带 Authorization，也不报错
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > 数组参数按 repeat 序列化（ids=1&ids=2），与后端 @RequestParam List 的接法一致
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > Enc-Flag 分支：请求体被换成 { encryption }，明文不再出现在 body 里
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > Enc-Flag 分支的密文，后端那把钥匙解得回来（跨端约定钉住）
+ FAIL  tests/utils/request.spec.ts > back 请求层：请求侧 > 登录用的 encryption() 与 Enc-Flag 走的是同一个约定
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > HTTP 403 保持原响应体和字段，并可单独读取传输状态
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > HTTP 200 业务失败不会被当作 HTTP 权限失败
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 业务码 1 以响应体本身被拒绝（不是 Error 对象）
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > responseType=blob 时原样返回整个响应，供下载用
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 非 2xx 以 error.response.data 被拒绝
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 401 直接清会话并跳登录页，后续并发失败不重复跳转
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 网络层失败（无 error.response）把原始网络错误透传给调用方
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 网络层之外的错误载荷仍然只透传 response.data
+ FAIL  tests/utils/request.spec.ts > back 请求层：响应侧 > 响应体带 encryption 时当前实现解不开自家密文，请求以解密异常收场
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > null 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p><br></p>" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<div>&nbsp; <br> </div>" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p>​‍﻿</p>" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<script>alert(1)</script><style>body{color:red}</style>" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<img src=\" \">" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<svg data-latex=\" \"></svg>" 的必填判定为 false
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "文字题干" 的必填判定为 true
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p>有效题干</p>" 的必填判定为 true
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p>1 &lt; 2</p>" 的必填判定为 true
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p><img src=\"blob:fixture\"></p>" 的必填判定为 true
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<svg data-latex=\"x^2\"><path /></svg>" 的必填判定为 true
+ FAIL  tests/utils/rich-text.spec.ts > 必填富文本内容判断 > "<p>选项 A</p><br>" 的必填判定为 true
+ FAIL  tests/views/course/knowledge-parent.spec.ts > 知识类型切换父级 > 知识点切回章后提交根父级，不携带已隐藏的旧父节点
+ FAIL  tests/views/course/knowledge-parent.spec.ts > 知识类型切换父级 > 切为节清掉旧父级，重新选章后才能提交
+ FAIL  tests/views/course/knowledge-parent.spec.ts > 知识类型切换父级 > 编辑后表格新增知识点保留当前父级，清旧主键且必填编码难度仍有效
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > 内容上传结束时已关闭，不回填也不开始下一阶段
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > 内容迟到失败不提示，重开后仍可保存，提交参数是快照
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > 课程上传结束时已关闭，不回填也不开始下一阶段
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > 课程迟到失败不提示，重开后仍可保存，提交参数是快照
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > Banner 生成完成时会话已关闭，不开始文件上传
+ FAIL  tests/views/course/save-session.spec.ts > 内容与课程保存会话 > Banner 已发上传结束时会话关闭，不回填或提示
+ FAIL  tests/views/form-validation/config-save-session.spec.ts > 配置保存会话 > 新增导航成功后关闭，旧确认入口不能再次新增
+ FAIL  tests/views/form-validation/config-save-session.spec.ts > 配置保存会话 > 导航失败保留输入，成功重试后关闭且仅刷新一次
+ FAIL  tests/views/form-validation/config-save-session.spec.ts > 配置保存会话 > 配置校验等待期间字典候选失去就绪，不进入保存
+ FAIL  tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 必填为空：整表 validate 必须拦下
+ FAIL  tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 必填为空：字段级 validate 必须拦下
+ FAIL  tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 填上有效值：整表 validate 必须通过
+ FAIL  tests/views/form-validation/el-form-validate.spec.ts > element-plus 表单校验（jsdom + 内联依赖） > 填上有效值：字段级 validate 必须通过
+ FAIL  tests/views/form-validation/exam-save-session.spec.ts > 批量考试日期保存边界 > 校验等待后关闭，不发起影响全部学员的写入
+ FAIL  tests/views/form-validation/exam-save-session.spec.ts > 批量考试日期保存边界 > 全部学员沿既有契约传空数组，成功刷新关闭
+ FAIL  tests/views/form-validation/exam-save-session.spec.ts > 批量考试日期保存边界 > 指定学员只提交勾选ID，重复入口不能改成全部或重复写入
+ FAIL  tests/views/form-validation/exam-save-session.spec.ts > 批量考试日期保存边界 > 指定学员未勾选时不以空数组退化成全部更新
+ FAIL  tests/views/form-validation/exam-save-session.spec.ts > 批量考试日期保存边界 > 校验等待期间学员列表失去就绪，不进入写入
+ FAIL  tests/views/home/work-entries.spec.ts > 首页常用入口 > 只使用已授权可见路由，业务入口优先，不补造缺失页面
+ FAIL  tests/views/home/work-entries.spec.ts > 首页常用入口 > 排除隐藏分支、外链、个人页、首页及需要参数的详情页
+ FAIL  tests/views/home/work-entries.spec.ts > 首页常用入口 > 去重、限制最多六项，保留菜单标题及显式图标
+ FAIL  tests/views/home/work-entries.spec.ts > 首页常用入口 > 空菜单和非法项不抛错
+ FAIL  tests/views/home/work-entries.spec.ts > 首页常用入口 > 实际菜单带 index 时仍优先业务入口，并保留授权的真实地址
+ FAIL  tests/views/login/index.spec.ts > 登录页 signSuccess > 动态路由初始化判定无权限：提示后清会话，留在登录页不放进系统
+ FAIL  tests/views/login/index.spec.ts > 登录页 signSuccess > 初始化通过：送进首页并问候一次
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > 两项都空就点登录：被必填校验拦下，不 emit open-captcha，行内错误可见
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > 校验通过才 emit open-captcha（验证码是登录的前置门）
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > 密码显隐按钮的 Enter 不提交表单，输入框 Enter 仍打开验证码
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > captchaSuccess 成功：带着验证码回调整套表单调登录，token 落地并上抛 sign-success
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > captchaSuccess 失败：提示一次、loading 复位、不上抛 sign-success
+ FAIL  tests/views/login/password.spec.ts > 登录表单 > 错误密码的验证码回调不产生拒绝，随后可在同一表单重试成功
+ FAIL  tests/views/course/content/filter.spec.ts > 内容列表接入公共筛选组件 > 默认全部不算已填条件，日期由页面自行注册及重置
+ FAIL  tests/views/course/content/filter.spec.ts > 内容列表接入公共筛选组件 > 收起后仍提交多选及两个日期范围，按控件计数
+ FAIL  tests/views/course/content/filter.spec.ts > 内容列表接入公共筛选组件 > 清空日期同步清除起止参数及提示，不产生自动查询
+ FAIL  tests/views/course/content/filter.spec.ts > 内容列表接入公共筛选组件 > 收起状态重置日期控件、隐藏多选和拆分参数，恢复默认全部
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 保存等待时普通字段、富文本与选项答案全部锁定，失败后恢复
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 校验等待时关闭会话，不再发出图片或题目写入
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 卸载后的保存成功不刷新、不清理文件、不显示迟到提示
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 关闭会话后的保存失败不追加错误提示
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 保存失败不删除原题仍引用的服务器图片
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 原图只在题目提交成功后清理，并按提交快照判断
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 旧图清理失败仍按题目保存成功处理，不误导重复提交
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 题干移除的旧图仍用于解析时不删除
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 候选项分别重试，不重读详情、不丢失正在修改的题干
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 同类候选项读取防重复，卸载后的结果不回写
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 详情未就绪时禁用保存且函数入口不提交
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 详情失败显示重试，重试仍读取本次题目
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 旧题目迟到不覆盖新题目
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 编辑等待时转新增，旧详情不回写也不留下主键
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 关联知识点读取失败不得把不完整编辑表单作为就绪
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 关闭后的旧详情失败不弹错误，重开读取新会话
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 打开编辑会回填后端返回的题目
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 改题面走的是表单绑定，不是直接改对象
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 保存失败时弹窗不关、不发 refresh、输入保留，只提示一次错误
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 连续点击保存只提交一次并只刷新一次
+ FAIL  tests/views/course/question/form.spec.ts > 题目编辑表单 > 富文本空段落不能作为有效题干保存
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 未选课程点击知识点只显示校验，仍可查询全部视频
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 保留默认请求、校验和节点限制，使用独立状态标识
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 收起后仍提交全部条件，多选知识点只计一项
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 选课程后清除知识点校验与旧选择，拒绝过期树响应和错误
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 隐藏状态重置全部输入、树与校验，丢弃重置前在途响应
+ FAIL  tests/views/course/video/filter.spec.ts > 视频列表接入公共筛选 > 清空课程清理知识点并失效在途树请求
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 无需系统字典也提供全部状态，选择后按原枚举值查询，重置移除状态条件
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 整文件完成记录来自服务端，关闭重开仍可查询，不依赖本次浏览器历史
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 整文件不显示分片暂停，本地句柄更新实际进度，处理中与已完成均为100%
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 初始化取得任务ID及上传结束立即刷新服务器列表，进度变化不重复请求分页
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 首次即以打开状态挂载时读取任务且只读取一次
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 确认前就阻止同一任务重复取消，驳回确认后可以重试
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 两个任务各自锁定，失败后只恢复对应任务，数字 ID 与字符串 ID 一致
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 关闭再打开面板后，旧确认不能开始取消
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 暂停等待期间不能重复暂停或取消，暂停失败保留句柄可重试
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 同页续传只调用一次，失败保留原暂停任务
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 关闭面板会结束未完成的文件选择，不新建上传任务
+ FAIL  tests/views/course/video/upload-tasks.spec.ts > 上传任务操作 > 文件恢复进入上传后允许暂停，旧完成回调不能解除新的暂停锁
+ FAIL  tests/views/admin/user/personal-session.spec.ts > 个人信息父容器提交锁与会话 > 头像同步后已关闭则不保存，并释放父锁使抽屉能重开
+ FAIL  tests/views/admin/user/personal-session.spec.ts > 个人信息父容器提交锁与会话 > 已发保存关闭后可完成全局同步，但父锁可释放且无迟到提示
+ FAIL  tests/views/admin/user/personal-session.spec.ts > 个人信息父容器提交锁与会话 > 资料与密码子表单共享原子锁，不能同一时刻开始两个提交
+ FAIL  tests/views/admin/user/personal-session.spec.ts > 个人信息父容器提交锁与会话 > 密码校验等待时关闭，不提交已清空的密码且父锁恢复
+ FAIL  tests/views/admin/user/personal-session.spec.ts > 个人信息父容器提交锁与会话 > 资料已保存而账号同步失败时明确保存成功，保留原抽屉体验
+ FAIL  tests/views/admin/user/save-session.spec.ts > 后台用户保存结果与会话 > 账号刷新失败仍关闭并刷新用户列表，明确用户已保存
+ FAIL  tests/views/admin/user/save-session.spec.ts > 后台用户保存结果与会话 > 头像同步时关闭，不保存用户也不刷新账号信息
+ FAIL  tests/views/admin/user/save-session.spec.ts > 后台用户保存结果与会话 > 保存已经发出后关闭，迟到失败不提示
+ FAIL  tests/views/admin/user/save-session.spec.ts > 后台用户保存结果与会话 > 卸载后已保存成功仍同步全局账号信息，不刷新旧组件或提示
+ FAIL  tests/views/admin/role/permission.spec.ts > 角色授权弹窗 > 搜索批量勾选保留其他已选权限，保存同时包含半选祖先
+ FAIL  tests/views/admin/role/permission.spec.ts > 角色授权弹窗 > 权限ID比树晚返回时保持禁用，回显后正确半选；换角色不沿用旧权限
+ FAIL  tests/views/admin/role/permission.spec.ts > 角色授权弹窗 > 已有权限读取失败时不可保存，重试恢复真实回显
+ FAIL  tests/views/admin/role/permission.spec.ts > 角色授权弹窗 > 菜单树晚返回时也能排除半选祖先，不扩大原有授权
+ FAIL  tests/views/system/msg/filter.spec.ts > 消息内容接入公共筛选 > 保留默认请求并使用独立存储标识和日期计数配置
+ FAIL  tests/views/system/msg/filter.spec.ts > 消息内容接入公共筛选 > 收起仍完整提交标题、接收人、类型、状态及日期，范围只计一项
+ FAIL  tests/views/system/msg/filter.spec.ts > 消息内容接入公共筛选 > 直接清空发送日期同步清除起止参数，不自动查询
+ FAIL  tests/views/system/msg/filter.spec.ts > 消息内容接入公共筛选 > 隐藏状态重置全部条件及日期，保持收起偏好
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ clearBrowserStorage tests/setup.ts:18:23
+     16|   }
+     17|   window.sessionStorage.clear();
+     18|   window.localStorage.clear();
+       |                       ^
+     19| }
+     20| 
+ ❯ tests/setup.ts:22:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/313]⎯
+
+ Test Files  46 failed (46)
+      Tests  313 failed (313)
+   Start at  22:23:54
+   Duration  7.08s (transform 4.70s, setup 534ms, collect 41.53s, tests 513ms, environment 11.13s, prepare 2.05s)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.
