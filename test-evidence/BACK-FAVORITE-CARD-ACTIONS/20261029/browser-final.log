@@ -1,0 +1,10 @@
+natural-width-1440-light passed
+natural-width-1440-dark passed
+natural-width-700-light passed
+natural-width-700-dark passed
+natural-width-390-light passed
+natural-width-390-dark passed
+mouse-remove-no-navigation-persists-after-reload passed
+keyboard-tab-removal-and-space-navigation passed
+touch-remove-visible-and-single-tap passed
+{"checks":9,"failed":[],"pageErrors":[],"actualBusinessWrites":0}

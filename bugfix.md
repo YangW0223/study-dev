@@ -3255,6 +3255,12 @@ Bugfix
       - 回归结果：75文件／498条check及构建通过；多尺寸页面结果见本轮README，用户视觉验收另待反馈。旧产物同样复现，非BF-192修复引入。
       - 证据：test-evidence/BACK-LIVE-ACCEPTANCE/20261029/login-baseline.json、login-mobile-probe.png与login-layout.json。
 
+    - [ ] BF-194 [待回归] back / 首页收藏：图标缺失时只显示浅色底块
+      - 环境与现象：2026-10-29，用户截图学员／题目管理卡片无图形；原浏览器记录字段未读取。源码收藏入口未复用菜单图标补齐逻辑，旧缺省图标记录未覆盖。
+      - 修复记录：2026-10-29，favorite.vue读取时复用resolveMenuIcon，shortcut-card缺省使用ele-Document；显式配置和原收藏记录保持，UI133，P2，纯前端。
+      - 回归结果：新增3条，76文件／503条check通过；缺省／空／空白与显式图标的1440／390px浅深色4项通过，实际SVG可见且记录不变。待用户原页面刷新视觉复核。
+      - 证据：test-evidence/BACK-FAVORITE-ICON-FALLBACK/20261029/README.md。
+
 真机待验清单（agent 自证不了的部分，2026-09-24 登记）
 ----------------------------------------------------
 

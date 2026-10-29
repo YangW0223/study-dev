@@ -1,0 +1,229 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "status": "passed",
+      "icons": [
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "status": "passed",
+      "icons": [
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "status": "passed",
+      "icons": [
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "status": "passed",
+      "icons": [
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(245, 106, 0)",
+          "viewBox": "0 0 1024 1024"
+        },
+        {
+          "width": 18,
+          "height": 18,
+          "color": "rgb(255, 191, 0)",
+          "viewBox": "0 0 1024 1024"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793277979568,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793277979570,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793277979760,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793277980774,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793277980777,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793277980942,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793277981966,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793277981968,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793277982133,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793277983191,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793277983196,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793277983359,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0
+}
