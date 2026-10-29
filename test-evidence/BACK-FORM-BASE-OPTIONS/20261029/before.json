@@ -1,0 +1,197 @@
+{
+  "name": "before",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T08:47:11.280Z",
+  "checks": [
+    {
+      "id": "menu-error-recovery",
+      "status": "failed",
+      "error": "Error: failed base options left ready",
+      "screenshot": "menu-error-recovery.png"
+    },
+    {
+      "id": "param-error-recovery",
+      "status": "failed",
+      "error": "Error: failed base options left ready",
+      "screenshot": "param-error-recovery.png"
+    },
+    {
+      "id": "config-error-recovery",
+      "status": "failed",
+      "error": "Error: failed base options left ready",
+      "screenshot": "config-error-recovery.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263631901,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263631904,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793263632074,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793263632074,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263632074,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263632155,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263632728,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263633078,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263633081,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/param_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793263633225,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_param/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263633225,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263633294,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634188,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634192,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634328,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634328,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263634328,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634400,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634960,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263634960,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T08:47:15.097Z"
+}

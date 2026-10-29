@@ -1,0 +1,8 @@
+course-error-recovery FAILED Error: failed options left form ready
+knowledge-error-recovery FAILED Error: locator.click: Error: strict mode violation: getByText('新增章', { exact: true }) resolved to 2 elements:
+    1) <li tabindex="-1" role="menuitem" aria-disabled="false" data-el-collection-item="" class="el-dropdown-menu__item">…</li> aka locator('#el-id-6432-28').getByText('新增章')
+    2) <li tabindex="-1" role="menuitem" aria-disabled="false" data-el-collection-item="" class="el-dropdown-menu__item">…</li> aka locator('#el-id-6432-37').getByTe
+content-error-recovery FAILED Error: failed options left form ready
+question-error-recovery FAILED Error: failed options left form ready
+template-error-recovery FAILED Error: failed options left form ready
+{"name":"before","checks":5,"failed":[{"id":"course-error-recovery","error":"Error: failed options left form ready"},{"id":"knowledge-error-recovery","error":"Error: locator.click: Error: strict mode violation: getByText('新增章', { exact: true }) resolved to 2 elements:\n    1) <li tabindex=\"-1\" role=\"menuitem\" aria-disabled=\"false\" data-el-collection-item=\"\" class=\"el-dropdown-menu__item\">…</li> aka locator('#el-id-6432-28').getByText('新增章')\n    2) <li tabindex=\"-1\" role=\"menuitem\" aria-disabled=\"false\" data-el-collection-item=\"\" class=\"el-dropdown-menu__item\">…</li> aka locator('#el-id-6432-37').getByText('新增章')\n\nCall log:\n\u001b[2m  - waiting for getByText('新增章', { exact: true })\u001b[22m\n"},{"id":"content-error-recovery","error":"Error: failed options left form ready"},{"id":"question-error-recovery","error":"Error: failed options left form ready"},{"id":"template-error-recovery","error":"Error: failed options left form ready"}],"pageErrors":[],"actualBusinessWrites":0}

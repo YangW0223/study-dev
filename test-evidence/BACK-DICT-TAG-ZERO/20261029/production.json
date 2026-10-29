@@ -1,0 +1,66 @@
+{
+  "name": "production",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T06:15:42.366Z",
+  "checks": [
+    {
+      "id": "existing-menu-flags-render-yes-no",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793254542974,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793254542977,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/yes_or_no",
+      "method": "GET",
+      "query": {},
+      "time": 1793254543066,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/menu_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793254543066,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793254543066,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793254543109,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T06:15:43.684Z"
+}

@@ -1,0 +1,13 @@
+personal-options-error-retry-security FAILED TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })[22m
+
+personal-options-forbidden-retry-security FAILED TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })[22m
+
+personal-options-hold-retry-security FAILED TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })[22m
+
+{"name":"after","checks":3,"failed":[{"id":"personal-options-error-retry-security","error":"TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })\u001b[22m\n"},{"id":"personal-options-forbidden-retry-security","error":"TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })\u001b[22m\n"},{"id":"personal-options-hold-retry-security","error":"TimeoutError: locator.isEnabled: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).getByRole('button', { name: '更新个人信息', exact: true })\u001b[22m\n"}],"pageErrors":[],"actualBusinessWrites":0}

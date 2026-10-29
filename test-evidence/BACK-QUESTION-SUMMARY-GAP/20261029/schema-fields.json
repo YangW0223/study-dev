@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-29T07:57:03.312042+00:00",
+  "endpoint": "http://localhost:2097/v3/api-docs",
+  "http": 200,
+  "schema": "QuestionPageVo",
+  "properties": [
+    "chapterName",
+    "courseCode",
+    "nodeName",
+    "publishStatus",
+    "questionClassify",
+    "questionDifficulty",
+    "questionId",
+    "questionType",
+    "source",
+    "updateTime"
+  ],
+  "sourceFields": [
+    "questionId",
+    "source",
+    "courseCode",
+    "questionClassify",
+    "questionType",
+    "questionDifficulty",
+    "chapterName",
+    "nodeName",
+    "publishStatus",
+    "updateTime"
+  ],
+  "summaryAvailable": false
+}

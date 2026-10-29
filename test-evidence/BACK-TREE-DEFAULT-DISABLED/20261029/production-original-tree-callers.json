@@ -1,0 +1,475 @@
+{
+  "name": "production-original-tree-callers",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T08:06:52.769Z",
+  "checks": [
+    {
+      "id": "dict-error-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "dict-forbidden-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "config-dict-error-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "config-dict-forbidden-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "config-info-error-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "config-info-forbidden-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "knowledge-error-retry",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "knowledge-forbidden-retry",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261213281,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261213285,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261213407,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261213480,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261214042,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261214346,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261214349,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261214467,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261214512,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261215075,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261215362,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261215365,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261215482,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261215531,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261216092,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261216379,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261216387,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261216489,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261216535,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_dict/list",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217092,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217368,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217371,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217469,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217469,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793261217469,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261217525,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218074,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218341,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218344,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/set_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793261218446,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261218490,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_config_nav/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219041,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219336,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219338,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219452,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219453,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219453,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219453,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219478,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261219511,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220059,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220389,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220392,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220513,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_point_difficulty",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220513,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/course_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220513,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/course/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220514,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220547,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793261220582,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/tree/A/false",
+      "method": "GET",
+      "query": {},
+      "time": 1793261221142,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T08:07:01.249Z"
+}

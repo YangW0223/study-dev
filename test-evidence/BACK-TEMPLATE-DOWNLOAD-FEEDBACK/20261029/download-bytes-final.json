@@ -1,0 +1,14 @@
+[
+  {
+    "name": "after-manual-template.xlsx",
+    "bytes": 1374,
+    "sha256": "2fc21a0aef4dccc8f9c23d3a3926967a4ad064e5e019eb0ee8ade6c16611f3ea",
+    "matchesFixture": true
+  },
+  {
+    "name": "production-manual-template.xlsx",
+    "bytes": 1374,
+    "sha256": "2fc21a0aef4dccc8f9c23d3a3926967a4ad064e5e019eb0ee8ade6c16611f3ea",
+    "matchesFixture": true
+  }
+]

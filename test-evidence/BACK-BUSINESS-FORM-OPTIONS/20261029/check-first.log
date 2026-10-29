@@ -1,0 +1,10 @@
+$ pnpm run lint:eslint && pnpm run format && pnpm run test
+$ eslint --fix --ext .js,.cjs,.mjs,.ts,.vue ./src ./tests --ignore-pattern **/*.mts
+
+/Users/yang/Desktop/Projects/emab/back/tests/views/course/knowledge-parent.spec.ts
+  84:13  error  'wrapper' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.

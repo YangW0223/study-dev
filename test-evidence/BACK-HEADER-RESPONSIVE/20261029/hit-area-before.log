@@ -1,0 +1,5 @@
+message-button-fills-visible-hover-area FAILED TimeoutError: locator.waitFor: Timeout 1500ms exceeded.
+Call log:
+[2m  - waiting for locator('.el-popover:visible') to be visible[22m
+
+{"name":"hit-area-before","checks":1,"failed":[{"id":"message-button-fills-visible-hover-area","error":"TimeoutError: locator.waitFor: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-popover:visible') to be visible\u001b[22m\n"}],"pageErrors":[],"actualBusinessWrites":0}

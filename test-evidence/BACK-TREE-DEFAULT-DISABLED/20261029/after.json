@@ -1,0 +1,125 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T07:46:26.202Z",
+  "checks": [
+    {
+      "id": "default-disabled-selected-preserved",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "default-disabled-unselected-preserved",
+      "status": "passed",
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793259986857,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793259986860,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793259987052,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793259987133,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793259987681,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793259987681,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793259988440,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793259988443,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793259988586,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793259988668,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793259989216,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793259989216,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T07:46:29.755Z"
+}

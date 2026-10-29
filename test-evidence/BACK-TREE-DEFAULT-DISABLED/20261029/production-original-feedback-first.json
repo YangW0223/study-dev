@@ -1,0 +1,255 @@
+{
+  "name": "production-original-feedback",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T08:01:32.741Z",
+  "checks": [
+    {
+      "id": "original-section7-error",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "original-section7-forbidden",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "original-section7-slow-old-first",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '分配权限', exact: true }).getByRole('button', { name: '取消', exact: true })\u001b[22m\n",
+      "screenshot": "original-section7-slow-old-first.png"
+    },
+    {
+      "id": "original-section7-slow-new-first",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '分配权限', exact: true }).getByRole('button', { name: '取消', exact: true })\u001b[22m\n",
+      "screenshot": "original-section7-slow-new-first.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793260893271,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260893275,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793260893374,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793260893418,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793260893983,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260893983,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260894401,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793260894692,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260894695,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793260894822,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793260894863,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793260895415,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260895415,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260895850,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793260896131,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260896134,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793260896227,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793260896290,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793260896872,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260896872,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793260903245,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260903248,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793260903343,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793260903391,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/menu_ids/A",
+      "method": "GET",
+      "query": {},
+      "time": 1793260903973,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793260903973,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T08:01:50.140Z"
+}

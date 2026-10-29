@@ -1,0 +1,4 @@
+user-options-error-recovery FAILED Error: failed required options left form ready
+user-options-forbidden-recovery FAILED Error: failed required options left form ready
+user-options-hold-recovery FAILED Error: form became ready before required options
+{"name":"before","checks":3,"failed":[{"id":"user-options-error-recovery","error":"Error: failed required options left form ready"},{"id":"user-options-forbidden-recovery","error":"Error: failed required options left form ready"},{"id":"user-options-hold-recovery","error":"Error: form became ready before required options"}],"pageErrors":[],"actualBusinessWrites":0}

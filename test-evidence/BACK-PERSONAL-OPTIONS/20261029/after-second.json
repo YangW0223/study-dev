@@ -1,0 +1,151 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T09:03:38.073Z",
+  "checks": [
+    {
+      "id": "personal-options-error-retry-security",
+      "status": "failed",
+      "error": "Error: locator.isEnabled: Error: strict mode violation: getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary') resolved to 2 elements:\n    1) <button disabled type=\"button\" aria-disabled=\"true\" class=\"el-button el-button--primary el-button--default is-disabled\">…</button> aka locator('button').filter({ hasText: '更新个人信息' })\n    2) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default\">…</button> aka locator('button').filter({ hasText: '修改密码' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary')\u001b[22m\n",
+      "screenshot": "personal-options-error-retry-security.png"
+    },
+    {
+      "id": "personal-options-forbidden-retry-security",
+      "status": "failed",
+      "error": "Error: locator.isEnabled: Error: strict mode violation: getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary') resolved to 2 elements:\n    1) <button disabled type=\"button\" aria-disabled=\"true\" class=\"el-button el-button--primary el-button--default is-disabled\">…</button> aka locator('button').filter({ hasText: '更新个人信息' })\n    2) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default\">…</button> aka locator('button').filter({ hasText: '修改密码' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary')\u001b[22m\n",
+      "screenshot": "personal-options-forbidden-retry-security.png"
+    },
+    {
+      "id": "personal-options-hold-retry-security",
+      "status": "failed",
+      "error": "Error: locator.isEnabled: Error: strict mode violation: getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary') resolved to 2 elements:\n    1) <button disabled type=\"button\" aria-disabled=\"true\" class=\"el-button el-button--primary el-button--default is-disabled\">…</button> aka locator('button').filter({ hasText: '更新个人信息' })\n    2) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default\">…</button> aka locator('button').filter({ hasText: '修改密码' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '个人信息', exact: true }).locator('.personal-form .el-button--primary')\u001b[22m\n",
+      "screenshot": "personal-options-hold-retry-security.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264618884,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793264618889,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793264619091,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264620130,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793264620156,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264620660,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793264620664,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793264620827,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264621896,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793264621923,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264622431,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793264622434,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793264622609,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793264623664,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793264623689,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T09:03:43.831Z"
+}

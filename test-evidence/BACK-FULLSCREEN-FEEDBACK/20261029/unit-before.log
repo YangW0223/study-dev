@@ -1,0 +1,61 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/layout/fullscreen-feedback.spec.ts (4 tests | 2 failed) 85ms
+   × 全屏请求反馈 > 拒绝后给出反馈且可重试，不错误标为全屏 52ms
+     → expected "spy" to be called with arguments: [ '无法切换全屏，请检查浏览器设置后重试' ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+   × 全屏请求反馈 > 在途只调用一次，等待时禁用，结束后恢复 15ms
+     → expected "spy" to be called 1 times, but got 2 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout/fullscreen-feedback.spec.ts > 全屏请求反馈 > 拒绝后给出反馈且可重试，不错误标为全屏
+AssertionError: expected "spy" to be called with arguments: [ '无法切换全屏，请检查浏览器设置后重试' ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+ ❯ tests/layout/fullscreen-feedback.spec.ts:26:19
+     24|   const request=pending();full.toggle.mockReturnValueOnce(request.prom…
+     25|   const operation=vm.onScreenFullClick();request.reject(new Error("fix…
+     26|   expect(warning).toHaveBeenCalledWith("无法切换全屏，请检查浏览器设置…
+       |                   ^
+     27|   expect(wrapper.get('button[aria-label="进入全屏"]').attributes("disa…
+     28|   full.toggle.mockImplementationOnce(()=>{full.isFullscreen=true;retur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/layout/fullscreen-feedback.spec.ts > 全屏请求反馈 > 在途只调用一次，等待时禁用，结束后恢复
+AssertionError: expected "spy" to be called 1 times, but got 2 times
+ ❯ tests/layout/fullscreen-feedback.spec.ts:34:23
+     32|   const request=pending();full.toggle.mockReturnValue(request.promise)…
+     33|   const operation=vm.onScreenFullClick();vm.onScreenFullClick();await …
+     34|   expect(full.toggle).toHaveBeenCalledTimes(1);
+       |                       ^
+     35|   expect(wrapper.get('button[aria-label="进入全屏"]').attributes("disa…
+     36|   request.resolve();await operation;await flushPromises();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  14:15:43
+   Duration  1.83s (transform 919ms, setup 28ms, collect 1.37s, tests 85ms, environment 195ms, prepare 35ms)
+

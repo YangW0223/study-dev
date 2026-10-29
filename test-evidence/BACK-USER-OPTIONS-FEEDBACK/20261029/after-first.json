@@ -1,0 +1,302 @@
+{
+  "name": "after",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T08:44:40.311Z",
+  "checks": [
+    {
+      "id": "user-options-error-recovery",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "user-options-forbidden-recovery",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "user-options-hold-recovery",
+      "status": "passed",
+      "details": null
+    },
+    {
+      "id": "user-options-reopen-edit",
+      "status": "failed",
+      "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^编\\s*辑$/ }).first()\u001b[22m\n",
+      "screenshot": "user-options-reopen-edit.png"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263480974,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263480977,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263481144,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263481216,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263481764,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793263481764,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263481764,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263482169,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263482169,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263482545,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263482548,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263482701,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263482771,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263483330,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793263483330,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263483331,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263483736,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263483736,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484097,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484105,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263484256,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484332,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484387,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484387,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484387,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484743,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484745,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793263484898,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793263484974,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_role/select",
+      "method": "GET",
+      "query": {},
+      "time": 1793263485533,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "time": 1793263485533,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/status",
+      "method": "GET",
+      "query": {},
+      "time": 1793263485534,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T08:44:52.904Z"
+}

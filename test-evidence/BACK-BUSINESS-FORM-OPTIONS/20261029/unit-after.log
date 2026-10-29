@@ -1,0 +1,230 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/views/course/knowledge-parent.spec.ts (3 tests) 263ms
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程必需字典 > 新增失败不可确认且重试保持目标
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程必需字典 > 编辑失败不可确认且重试保持目标
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程必需字典 > 慢字典完成前保持加载
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程必需字典 > 关闭重开后旧响应不覆盖新记录
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程必需字典 > 关闭重开后旧响应不覆盖新记录
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 内容必需字典 > 新增失败不可确认且重试保持目标
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 内容必需字典 > 编辑失败不可确认且重试保持目标
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 内容必需字典 > 慢字典完成前保持加载
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 内容必需字典 > 关闭重开后旧响应不覆盖新记录
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 内容必需字典 > 关闭重开后旧响应不覆盖新记录
+Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. {} at <Form>
+at <VTUROOT> [
+  {
+    vnode: {
+      __v_isVNode: true,
+      __v_skip: true,
+      type: [Object],
+      props: [Object],
+      key: null,
+      ref: [Object],
+      scopeId: null,
+      slotScopeIds: null,
+      children: null,
+      component: [Object],
+      suspense: null,
+      ssContent: null,
+      ssFallback: null,
+      dirs: null,
+      transition: null,
+      el: Comment {},
+      anchor: null,
+      target: null,
+      targetStart: null,
+      targetAnchor: null,
+      staticCount: 0,
+      shapeFlag: 4,
+      patchFlag: 0,
+      dynamicProps: null,
+      dynamicChildren: null,
+      appContext: null,
+      ctx: [Object]
+    },
+    recurseCount: 0
+  },
+  {
+    vnode: {
+      __v_isVNode: true,
+      __v_skip: true,
+      type: [Object],
+      props: null,
+      key: null,
+      ref: null,
+      scopeId: null,
+      slotScopeIds: null,
+      children: null,
+      component: [Object],
+      suspense: null,
+      ssContent: null,
+      ssFallback: null,
+      dirs: null,
+      transition: null,
+      el: Comment {},
+      anchor: null,
+      target: null,
+      targetStart: null,
+      targetAnchor: null,
+      staticCount: 0,
+      shapeFlag: 4,
+      patchFlag: 0,
+      dynamicProps: null,
+      dynamicChildren: null,
+      appContext: [Object],
+      ctx: null
+    },
+    recurseCount: 0
+  }
+]
+
+ ✓ tests/views/course/save-session.spec.ts (6 tests) 834ms
+stderr | tests/views/form-validation/business-options.spec.ts > 课程重命名不依赖未显示的课程状态
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/views/form-validation/business-options.spec.ts > 课程重命名不依赖未显示的课程状态
+[Vue warn]: Failed to resolve component: upload-image
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <Form ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ✓ tests/views/form-validation/business-options.spec.ts (21 tests) 947ms
+ ✓ tests/views/course/question/form.spec.ts (22 tests) 4025ms
+   ✓ 题目编辑表单 > 保存等待时普通字段、富文本与选项答案全部锁定，失败后恢复 335ms
+   ✓ 题目编辑表单 > 清掉必填题面后点确定：不发保存请求、不关窗、不刷新，并显示行内错误 324ms
+
+ Test Files  4 passed (4)
+      Tests  52 passed (52)
+   Start at  16:51:52
+   Duration  6.35s (transform 1.73s, setup 131ms, collect 7.14s, tests 6.07s, environment 609ms, prepare 143ms)
+

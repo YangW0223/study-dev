@@ -1,0 +1,421 @@
+{
+  "name": "production",
+  "mode": "isolated-real-components",
+  "startedAt": "2026-10-29T06:32:59.646Z",
+  "checks": [
+    {
+      "id": "header-360-normal-name",
+      "status": "passed",
+      "details": [
+        {
+          "label": "锁屏",
+          "x": 40.3671875,
+          "right": 74.3671875,
+          "width": 34
+        },
+        {
+          "label": "菜单搜索",
+          "x": 74.3671875,
+          "right": 108.3671875,
+          "width": 34
+        },
+        {
+          "label": "布局配置",
+          "x": 108.3671875,
+          "right": 144.3671875,
+          "width": 36
+        },
+        {
+          "label": "消息",
+          "x": 144.3671875,
+          "right": 178.3671875,
+          "width": 34
+        },
+        {
+          "label": "进入全屏",
+          "x": 178.3671875,
+          "right": 214.3671875,
+          "width": 36
+        },
+        {
+          "label": "用户菜单",
+          "x": 224.3671875,
+          "right": 345,
+          "width": 120.6328125
+        }
+      ]
+    },
+    {
+      "id": "header-360-long-name",
+      "status": "passed",
+      "details": [
+        {
+          "label": "锁屏",
+          "x": 40,
+          "right": 74,
+          "width": 34
+        },
+        {
+          "label": "菜单搜索",
+          "x": 74,
+          "right": 108,
+          "width": 34
+        },
+        {
+          "label": "布局配置",
+          "x": 108,
+          "right": 144,
+          "width": 36
+        },
+        {
+          "label": "消息",
+          "x": 144,
+          "right": 178,
+          "width": 34
+        },
+        {
+          "label": "进入全屏",
+          "x": 178,
+          "right": 214,
+          "width": 36
+        },
+        {
+          "label": "用户菜单",
+          "x": 224,
+          "right": 345,
+          "width": 121
+        }
+      ]
+    },
+    {
+      "id": "header-390-normal-name",
+      "status": "passed",
+      "details": [
+        {
+          "label": "锁屏",
+          "x": 70.3671875,
+          "right": 104.3671875,
+          "width": 34
+        },
+        {
+          "label": "菜单搜索",
+          "x": 104.3671875,
+          "right": 138.3671875,
+          "width": 34
+        },
+        {
+          "label": "布局配置",
+          "x": 138.3671875,
+          "right": 174.3671875,
+          "width": 36
+        },
+        {
+          "label": "消息",
+          "x": 174.3671875,
+          "right": 208.3671875,
+          "width": 34
+        },
+        {
+          "label": "进入全屏",
+          "x": 208.3671875,
+          "right": 244.3671875,
+          "width": 36
+        },
+        {
+          "label": "用户菜单",
+          "x": 254.3671875,
+          "right": 375,
+          "width": 120.6328125
+        }
+      ]
+    },
+    {
+      "id": "header-390-long-name",
+      "status": "passed",
+      "details": [
+        {
+          "label": "锁屏",
+          "x": 40,
+          "right": 74,
+          "width": 34
+        },
+        {
+          "label": "菜单搜索",
+          "x": 74,
+          "right": 108,
+          "width": 34
+        },
+        {
+          "label": "布局配置",
+          "x": 108,
+          "right": 144,
+          "width": 36
+        },
+        {
+          "label": "消息",
+          "x": 144,
+          "right": 178,
+          "width": 34
+        },
+        {
+          "label": "进入全屏",
+          "x": 178,
+          "right": 214,
+          "width": 36
+        },
+        {
+          "label": "用户菜单",
+          "x": 224,
+          "right": 375,
+          "width": 151
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580601,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580608,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580806,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580806,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580806,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793255580807,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793255580867,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793255581905,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793255581915,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793255582087,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793255582087,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793255582087,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793255582087,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793255582142,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583173,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583177,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583321,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583321,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583321,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793255583321,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793255583372,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_user/current_info",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584441,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_menu/user_tree",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584445,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/content_type",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584609,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/publish_status",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584609,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/display_end",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584610,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/content/page",
+      "method": "GET",
+      "query": {
+        "contentType": "all",
+        "current": "1",
+        "size": "10"
+      },
+      "time": 1793255584610,
+      "bodyKeys": [],
+      "fixture": true
+    },
+    {
+      "path": "/sys_notice/unread_count",
+      "method": "GET",
+      "query": {},
+      "time": 1793255584664,
+      "bodyKeys": [],
+      "fixture": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedExternal": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-29T06:33:05.527Z"
+}

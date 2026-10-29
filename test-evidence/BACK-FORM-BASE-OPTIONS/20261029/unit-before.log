@@ -1,0 +1,82 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/views/form-validation/base-options.spec.ts (12 tests | 9 failed) 427ms
+   × 菜单表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数 84ms
+     → expected true to be false // Object.is equality
+   × 菜单表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数 37ms
+     → expected true to be false // Object.is equality
+   × 菜单表单基础选项 > 慢字典完成前保持加载 28ms
+     → expected false to be true // Object.is equality
+   × 参数表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数 19ms
+     → expected true to be false // Object.is equality
+   × 参数表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数 24ms
+     → expected true to be false // Object.is equality
+   × 参数表单基础选项 > 慢字典完成前保持加载 16ms
+     → expected false to be true // Object.is equality
+   × 配置项表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数 40ms
+     → expected true to be false // Object.is equality
+   × 配置项表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数 38ms
+     → expected true to be false // Object.is equality
+   × 配置项表单基础选项 > 慢字典完成前保持加载 33ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/form-validation/base-options.spec.ts > 菜单表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数
+ FAIL  tests/views/form-validation/base-options.spec.ts > 菜单表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数
+ FAIL  tests/views/form-validation/base-options.spec.ts > 参数表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数
+ FAIL  tests/views/form-validation/base-options.spec.ts > 参数表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数
+ FAIL  tests/views/form-validation/base-options.spec.ts > 配置项表单基础选项 > 新增字典失败阻止就绪且重试保留本次参数
+ FAIL  tests/views/form-validation/base-options.spec.ts > 配置项表单基础选项 > 编辑字典失败阻止就绪且重试保留本次参数
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/views/form-validation/base-options.spec.ts:25:60
+     23|  for(const id of [undefined,"A"])it((id?"编辑":"新增")+"字典失败阻止就…
+     24|   let fail=true;api.labels.mockImplementation((type:string)=>type===c.…
+     25|   const{wrapper,vm}=await setup(c,id);expect(vm.loadReady).toBe(false)…
+       |                                                            ^
+     26|   fail=false;await vm.retryForm();await flushPromises();expect(vm.load…
+     27|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/views/form-validation/base-options.spec.ts > 菜单表单基础选项 > 慢字典完成前保持加载
+ FAIL  tests/views/form-validation/base-options.spec.ts > 参数表单基础选项 > 慢字典完成前保持加载
+ FAIL  tests/views/form-validation/base-options.spec.ts > 配置项表单基础选项 > 慢字典完成前保持加载
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/views/form-validation/base-options.spec.ts:30:52
+     28|  it("慢字典完成前保持加载",async()=>{
+     29|   let resolve!:(value:any)=>void;const pending=new Promise(yes=>{resol…
+     30|   const{vm}=await setup(c);expect(vm.initializing).toBe(true);expect(v…
+       |                                                    ^
+     31|  });
+     32|  it("关闭重开后旧编辑响应不回写",async()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 3 passed (12)
+   Start at  16:46:41
+   Duration  2.29s (transform 1.02s, setup 28ms, collect 1.47s, tests 427ms, environment 201ms, prepare 31ms)
+

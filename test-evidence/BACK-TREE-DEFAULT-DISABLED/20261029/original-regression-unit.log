@@ -1,0 +1,21 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ✓ tests/components/query-tree.spec.ts (18 tests) 223ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  16:19:12
+   Duration  2.12s (transform 1.07s, setup 28ms, collect 1.49s, tests 223ms, environment 216ms, prepare 38ms)
+

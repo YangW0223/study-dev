@@ -1,0 +1,44 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+ ❯ tests/components/query-tree.spec.ts (15 tests | 1 failed) 200ms
+   × 权限树批量操作 > 未配置字段名时沿用disabled字段，全选不改变禁用节点的已选状态 45ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/query-tree.spec.ts > 权限树批量操作 > 未配置字段名时沿用disabled字段，全选不改变禁用节点的已选状态
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/query-tree.spec.ts:55:45
+     53|       defaultCheckedKeys: ["system"],
+     54|     });
+     55|     expect(tree.getNode("system").disabled).toBe(true);
+       |                                             ^
+     56|     expect(all().props("indeterminate")).toBe(false);
+     57|     await all().find("input").setValue(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:41:21
+   Duration  2.06s (transform 1.05s, setup 28ms, collect 1.48s, tests 200ms, environment 193ms, prepare 31ms)
+

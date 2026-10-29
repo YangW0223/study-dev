@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /Users/yang/Desktop/Projects/emab/back
+
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ tests/components/template-download.spec.ts (4 tests | 1 failed) 61ms
+   × 模板下载反馈 > 关闭重开可立即发起新读取，旧完成不解除新等待或覆盖手动入口 40ms
+     → expected "spy" to be called 2 times, but got 1 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/template-download.spec.ts > 模板下载反馈 > 关闭重开可立即发起新读取，旧完成不解除新等待或覆盖手动入口
+AssertionError: expected "spy" to be called 2 times, but got 1 times
+ ❯ tests/components/template-download.spec.ts:34:58
+     32|     const { wrapper, vm } = await setup();
+     33|     const first = vm.downloadTemplate();vm.visible = false;vm.openDial…
+     34|     const second = vm.downloadTemplate();expect(api.url).toHaveBeenCal…
+       |                                                          ^
+     35|     resolveOld({ data: "https://fixture.invalid/old.xlsx" });await fir…
+     36|     expect(vm.downloading).toBe(true);expect(opened).not.toHaveBeenCal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  15:25:10
+   Duration  1.82s (transform 909ms, setup 29ms, collect 1.34s, tests 61ms, environment 205ms, prepare 56ms)
+

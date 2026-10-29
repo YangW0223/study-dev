@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/assets/logo-mini.svg",
+    "sha256": "a165ab072267fed9162b53ad08ac7a716ba7527cc81ed9ecc9312f150115afff",
+    "unchangedFromHead": true
+  },
+  {
+    "path": "index.html",
+    "sha256": "02baffc83777287bc9a1744a149521a0a07a5d5a77024ed34deb126e07e685c6",
+    "unchangedFromHead": true
+  }
+]

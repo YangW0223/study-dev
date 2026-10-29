@@ -1,0 +1,3 @@
+rejected-fullscreen-feedback-and-real-retry FAILED Error: fullscreen denial has no feedback
+unmounted-fullscreen-rejection-is-silent FAILED Error: 运行时页面异常：fixture fullscreen denied
+{"name":"before","checks":2,"failed":[{"id":"rejected-fullscreen-feedback-and-real-retry","error":"Error: fullscreen denial has no feedback"},{"id":"unmounted-fullscreen-rejection-is-silent","error":"Error: 运行时页面异常：fixture fullscreen denied"}],"pageErrors":["fixture fullscreen denied","fixture fullscreen denied"],"actualBusinessWrites":0}
