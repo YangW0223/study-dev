@@ -1,0 +1,134 @@
+{
+  "recordedAt": "2026-10-30T06:07:24.667806+00:00",
+  "baselineCommit": "da3d75f489c0ded9d1dff938f7402b28b2aa326d",
+  "sourceState": "uncommitted working tree; file digests below",
+  "environment": {
+    "node": "v24.19.0",
+    "pnpm": "12.5.1",
+    "chrome": "136.0.7103.93",
+    "frontend": "http://localhost:5173",
+    "backendDevDocs": "http://localhost:2097/v3/api-docs",
+    "backendDocsHttpStatus": 200
+  },
+  "commands": [
+    {
+      "command": "pnpm exec eslint src",
+      "exitCode": 0,
+      "log": "eslint.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "log": "build.log"
+    },
+    {
+      "command": "pnpm exec vue-tsc --noEmit",
+      "exitCode": 2,
+      "log": "typecheck.log",
+      "limitation": "TS1129 in unchanged vue-mathjax-beautiful@1.4.1/dist/index.d.ts:831; type checking cannot reach source checking"
+    }
+  ],
+  "dependencyFilesUnchanged": true,
+  "suites": {
+    "functional": {
+      "passed": 24,
+      "observed": 0,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 0
+    },
+    "module": {
+      "passed": 9,
+      "observed": 0,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 0
+    },
+    "advanced": {
+      "passed": 8,
+      "observed": 0,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 0
+    },
+    "after": {
+      "passed": 40,
+      "observed": 8,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 0
+    },
+    "visual-final": {
+      "passed": 4,
+      "observed": 0,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 0
+    },
+    "live": {
+      "passed": 0,
+      "observed": 0,
+      "failed": [],
+      "runtimeErrors": [],
+      "failure": null,
+      "pages": 8
+    }
+  },
+  "controlledInteractionCases": 41,
+  "viewportCases": 40,
+  "actualBusinessSubmissions": 0,
+  "changedFrontendFiles": {
+    "components.d.ts": "07d4b80237b9ce123a178880ca1c696b23e3591a16a37f9b8b32fa1bb8c40875",
+    "src/assets/styles/_login-form.scss": "a8db111b9da611fdf8d0c84d9f59c9f1e5e9409ee456dd99139ca73c677f8af6",
+    "src/assets/styles/common.scss": "f30c9e58365aaafb92d0a62c29400091664182c5da0f28d9cc8c188cc0d2f199",
+    "src/components/knowledge-graph/index.vue": "07a77f72c86a31161cb05de27d5142029f9d562bb08e3f6cf2116fe18856839b",
+    "src/components/page-state/index.vue": "04864ab12d8db985caf7b5b30d439887eb474e8675454a582ff57ff4b98ccdd6",
+    "src/components/study-back/index.vue": "ddef94df5dda78433839f0a424095ae691d7254c53eb68430343762e569d476c",
+    "src/hooks/use-chapter-details.ts": "1b9da41545a22c781fc353b8a117348e0f825f45a128b9faa8cab2914de0b724",
+    "src/hooks/use-do-question.ts": "8eb2ef2ba4dbfc510cbdf2e9ad52a6ff22ae5b6d8f763b101b4d40ffbb5bb49c",
+    "src/hooks/use-module-question-sse.ts": "1db4053ad010df0d15af7b1211cd8d09340fce2c125dccf9523c397dea828204",
+    "src/hooks/use-study-analyse-charts.ts": "37a5fcc755796cec40b718d47af9487505a3db4c1f73ba7fcd4b6becce0d7ee9",
+    "src/utils/request.ts": "282891043993c73f0de80583bccb6bd727a5f6a58938d9a0664b2ee7d29b04ab",
+    "src/utils/study-navigation.ts": "0436361d5b8db3e9a5838bb51b09d5b113f1846fa2dffe0450d3a334103f6274",
+    "src/views/chapter/components/chapter-summary.vue": "1b84a3f7b975b13ccba30c23c891f9ecc09eb585284218b13a604dc054b0bc17",
+    "src/views/chapter/components/left-panel.vue": "3380ec83e5344e924a01655d72823d6f3e363e47be24cd654d0147ad66115124",
+    "src/views/chapter/components/point-detail.vue": "d42447fd36568c588dc8f8ae964d727300ad9b0578103c6ffeb19da75d5efbc0",
+    "src/views/chapter/components/tree.vue": "1850584fa51fdd02fd11792dcf179433194916afd063ac07e26221a702c312d7",
+    "src/views/chapter/details.vue": "87e6163f41b7c9564d157c72dec05878c8e1825cad22001be9d422476a1c0930",
+    "src/views/chapter/index.vue": "738ffe779cf4c9a62faf1f575581896c0b1a26754d9f0e06a11aed8f257eb4c9",
+    "src/views/course/video.vue": "0f93f5ae2da5bec7bfeb45dba5ecb228485c1d91d6849145ff42ef61e975d8aa",
+    "src/views/error-book/index.vue": "b2df572ca5ac2c8dbfa0662b96ac5da327a305bd120b4e7a109b3d80247c385e",
+    "src/views/error/401.vue": "fdc5d78df17025cc2acfa24af6066041de5d3a9b6838c47e22af5bbf2d97caa2",
+    "src/views/error/404.vue": "a9bd4459285655b853423cd63051227af06a82d0c5282c2efeb893fd97105fce",
+    "src/views/home/components/knowledge-graph-outline.vue": "8a7436e4eec4cdc84be29a4cca049407707917144ff29d63b5f438bb1f54fa46",
+    "src/views/home/components/my-study.vue": "f6d276737d608c5316897138997293a6e984830f3b3f32f86ceb10aee3481dd2",
+    "src/views/home/index.vue": "b3a102729af494f0aa56583f26911a7d617d2cdfd457444c45fbc5916a595019",
+    "src/views/login/components/agreement-fields.vue": "59c74c8db46b580b82c17cb341d59cb1a73b456e458125486546f620effd0480",
+    "src/views/login/components/mobile.vue": "0624d064b54baef0ae6e938164fd25fbae7ab082eec178a7424df48ebaab91b6",
+    "src/views/login/components/password.vue": "5c0d483ae03d352d39a47cff7073151dc68dc80942f24669e332087a940bde6b",
+    "src/views/login/index.vue": "39900548c20ac6268eaf1442436c2d39eba70b3c69cf3347eaf3057b8551aa16",
+    "src/views/question/components/agent-explain-panel.vue": "b0a883aea7579519fa8e81640d0ae6516cb873240326e80d223189941080e8bb",
+    "src/views/question/components/analysis.vue": "7a0a8a790145a0eea651d613d0b6c17291b927fbc1cf01a8939074bd6418a043",
+    "src/views/question/components/answer.vue": "b36a8e3fb9f1c5798eec5a15d3d1b559a4a8a37f2e73a7f72c163f0a37941e0f",
+    "src/views/question/components/common-report.vue": "baf22103a3f72d714ef4f7643925d6fe3506f7851e992bdd5322330f0f2b95ec",
+    "src/views/question/components/group-report.vue": "55deca8d9c412884e8483ece96fc5c32d8eb745338ef46eae8c200f6fc2d5d2f",
+    "src/views/question/components/header.vue": "040ba8e19d1d81511b7e6a42ee6b17252ca0b8c1803dc5169ffda79d089aa799",
+    "src/views/question/components/question.vue": "1681b8a8824b0e78c35fd2f96d95c198e471f13e02662eaf580a2b3052a23262",
+    "src/views/question/components/report-overlay.vue": "38533c7aacb0afba78f0f1ec371f5732dca1159b6c1d7fb521e7e8ffddaceaf5",
+    "src/views/question/index.vue": "708e37023da762a0c1037da6b60e96912991864e6adf30757c213470103da5f6",
+    "src/views/student/profile-drawer.vue": "d253533d581e52c4dc0d766a89977a5419316b025955df3a71b0dcb6b786beca",
+    "src/views/study-analyse/index.vue": "2d51765a978b9ee41a1723e8c2967775add2bf626abb2a29dca77c68e1b80dd8"
+  },
+  "acceptance": "pending full real submission/data reconciliation, cross-client checks, user visual acceptance, Edge/Safari and actual browser zoom",
+  "deferredDependencies": [
+    "D57 historical records",
+    "D58 server idempotency/result query",
+    "E5/E24 formal privacy/service agreements",
+    "PC favorites scope and cross-client contract decisions"
+  ]
+}
