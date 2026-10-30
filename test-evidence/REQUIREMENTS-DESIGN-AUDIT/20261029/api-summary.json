@@ -1,0 +1,283 @@
+{
+  "url": "http://localhost:2097/v3/api-docs",
+  "http_status": 200,
+  "path_count": 187,
+  "paths": {
+    "/video": [
+      "put"
+    ],
+    "/video/publish": [
+      "put"
+    ],
+    "/student/password": [
+      "put"
+    ],
+    "/student/password/{password}": [
+      "put"
+    ],
+    "/student/nickname": [
+      "put"
+    ],
+    "/student/knowledge_level": [
+      "put"
+    ],
+    "/student/exam_date": [
+      "put"
+    ],
+    "/student/error_remove_mode": [
+      "put"
+    ],
+    "/student/basic_info": [
+      "put"
+    ],
+    "/student/access_validity_period": [
+      "put"
+    ],
+    "/question": [
+      "put",
+      "post"
+    ],
+    "/question/publish": [
+      "put"
+    ],
+    "/knowledge": [
+      "put",
+      "post"
+    ],
+    "/video_upload_task/retry_process/{taskId}": [
+      "post"
+    ],
+    "/video_upload_task/resume/{taskId}": [
+      "post"
+    ],
+    "/video_upload_task/pause/{taskId}": [
+      "post"
+    ],
+    "/video_upload_task/init": [
+      "post"
+    ],
+    "/video_upload_task/complete": [
+      "post"
+    ],
+    "/video_upload_task/cancel/{taskId}": [
+      "post"
+    ],
+    "/video_upload_chunk": [
+      "post"
+    ],
+    "/video/upload/init": [
+      "post"
+    ],
+    "/video/upload/complete": [
+      "post"
+    ],
+    "/student/wx_mobile_login": [
+      "post"
+    ],
+    "/student/pwd_login": [
+      "post"
+    ],
+    "/student/mobile_login": [
+      "post"
+    ],
+    "/student/avatar": [
+      "post"
+    ],
+    "/question_favorite": [
+      "post"
+    ],
+    "/question/import": [
+      "post"
+    ],
+    "/module_question": [
+      "post"
+    ],
+    "/do_question_result": [
+      "post"
+    ],
+    "/do_question_result/ai_advice": [
+      "post"
+    ],
+    "/do_question_correction": [
+      "post"
+    ],
+    "/do_question": [
+      "post"
+    ],
+    "/do_question/list": [
+      "post"
+    ],
+    "/video_upload_task/uploading_count": [
+      "get"
+    ],
+    "/video_upload_task/page": [
+      "get"
+    ],
+    "/video_upload_task/check_knowledge_point/{knowledgePointId}": [
+      "get"
+    ],
+    "/video_upload_task/check_file_hash/{fileHash}": [
+      "get"
+    ],
+    "/video/{videoId}": [
+      "get"
+    ],
+    "/video/urls/{knowledgePointId}": [
+      "get"
+    ],
+    "/video/upload/progress": [
+      "get"
+    ],
+    "/video/page": [
+      "get"
+    ],
+    "/student/{studentId}": [
+      "get"
+    ],
+    "/student/study_stats": [
+      "get"
+    ],
+    "/student/study_stage_notice/{courseCode}": [
+      "get"
+    ],
+    "/student/study_stage/{courseCode}": [
+      "get"
+    ],
+    "/student/study_report_ai_advice": [
+      "get"
+    ],
+    "/student/study_report": [
+      "get"
+    ],
+    "/student/study_knowledge_point/{knowledgePointId}": [
+      "get"
+    ],
+    "/student/study_graph/{knowledgeId}/{knowledgePointFlag}": [
+      "get"
+    ],
+    "/student/study_details/{knowledgeId}": [
+      "get"
+    ],
+    "/student/page": [
+      "get"
+    ],
+    "/student/last_study/{courseCode}": [
+      "get"
+    ],
+    "/student/knowledge_tree/{courseCode}": [
+      "get"
+    ],
+    "/student/knowledge_point_ai_advice/{knowledgePointId}": [
+      "get"
+    ],
+    "/student/error_book_ai_advice": [
+      "get"
+    ],
+    "/student/error_book": [
+      "get"
+    ],
+    "/student/current_info": [
+      "get"
+    ],
+    "/student/check_password": [
+      "get"
+    ],
+    "/student/check_date": [
+      "get"
+    ],
+    "/student/check/password/{password}": [
+      "get"
+    ],
+    "/specialty_question/{specialtyName}": [
+      "get"
+    ],
+    "/specialty_question/names": [
+      "get"
+    ],
+    "/simulation_question/{simulationDifficulty}": [
+      "get"
+    ],
+    "/real_question/{realYear}": [
+      "get"
+    ],
+    "/real_question/years": [
+      "get"
+    ],
+    "/question_favorite/status": [
+      "get"
+    ],
+    "/question_favorite/page": [
+      "get"
+    ],
+    "/question/{questionId}": [
+      "get"
+    ],
+    "/question/similar_questions/{questionId}/{topK}": [
+      "get"
+    ],
+    "/question/practice/{questionId}": [
+      "get"
+    ],
+    "/question/page": [
+      "get"
+    ],
+    "/question/node_names": [
+      "get"
+    ],
+    "/question/list": [
+      "get"
+    ],
+    "/question/chapter_names": [
+      "get"
+    ],
+    "/question/analysis/{questionId}": [
+      "get"
+    ],
+    "/module_question/{chapterId}/{studentId}/{knowledgeLevel}": [
+      "get"
+    ],
+    "/module_question/{chapterId}/{knowledgeLevel}": [
+      "get"
+    ],
+    "/knowledge_point_question/{knowledgePointId}": [
+      "get"
+    ],
+    "/knowledge/{knowledgeId}": [
+      "get",
+      "delete"
+    ],
+    "/knowledge/video_url/{knowledgePointId}": [
+      "get"
+    ],
+    "/knowledge/tree/{courseCode}/{queryknowledgePointFlag}": [
+      "get"
+    ],
+    "/knowledge/select/{courseCode}/{knowledgePointIds}": [
+      "get"
+    ],
+    "/knowledge/page": [
+      "get"
+    ],
+    "/knowledge/graph": [
+      "get"
+    ],
+    "/do_question_result/study_analysis": [
+      "get"
+    ],
+    "/do_question_result/check": [
+      "get"
+    ],
+    "/do_question/ai_explain/{questionId}/{doQuestionId}": [
+      "get"
+    ],
+    "/video/{videoIds}": [
+      "delete"
+    ],
+    "/question_favorite/{questionId}": [
+      "delete"
+    ],
+    "/question/{questionIds}": [
+      "delete"
+    ]
+  }
+}

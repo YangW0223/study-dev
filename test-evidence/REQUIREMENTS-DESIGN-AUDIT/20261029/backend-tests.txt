@@ -1,0 +1,36 @@
+[INFO] Running com.zongdiao.biz.study.video.service.VideoRelationshipCompatibilityTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.658 s -- in com.zongdiao.biz.study.video.service.VideoRelationshipCompatibilityTest
+[INFO] Running com.zongdiao.biz.study.student.service.StudentInfoStudyStageTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.zongdiao.biz.study.student.service.StudentInfoStudyStageTest
+[INFO] Running com.zongdiao.biz.study.question.service.ModuleQuestionEarlyFailureTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in com.zongdiao.biz.study.question.service.ModuleQuestionEarlyFailureTest
+[INFO] Running com.zongdiao.biz.study.question.service.MilvusQuestionFilterShapeTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.zongdiao.biz.study.question.service.MilvusQuestionFilterShapeTest
+[INFO] Running com.zongdiao.biz.study.question.service.ModuleGroupDecisionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.zongdiao.biz.study.question.service.ModuleGroupDecisionTest
+[INFO] Running com.zongdiao.biz.study.question.service.ModuleQuestionGroupFlowTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.zongdiao.biz.study.question.service.ModuleQuestionGroupFlowTest
+[INFO] Running com.zongdiao.biz.study.question.service.ModuleQuestionServiceImplTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.zongdiao.biz.study.question.service.ModuleQuestionServiceImplTest
+[INFO] Running com.zongdiao.biz.study.knowledge.service.KnowledgePointIdsShapeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.zongdiao.biz.study.knowledge.service.KnowledgePointIdsShapeTest
+[INFO] Running com.zongdiao.biz.study.doquestion.util.KnowledgePointMasteryUtilTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.zongdiao.biz.study.doquestion.util.KnowledgePointMasteryUtilTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelModelStrategyServiceImplTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelModelStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelGroupStrategyServiceImplTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelGroupStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.ComputeGroupStrategyServiceImplTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.zongdiao.biz.common.strategy.service.impl.ComputeGroupStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.ComputeSpecialtyStrategyServiceImplTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.zongdiao.biz.common.strategy.service.impl.ComputeSpecialtyStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.ComputePointOrModelStrategyServiceImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.zongdiao.biz.common.strategy.service.impl.ComputePointOrModelStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.ModuleQuestionStrategyServiceImplTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.zongdiao.biz.common.strategy.service.impl.ModuleQuestionStrategyServiceImplTest
+[INFO] Running com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelPointStrategyServiceImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.zongdiao.biz.common.strategy.service.impl.KnowledgeLevelPointStrategyServiceImplTest
+[INFO] Tests run: 107, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  2.483 s
+[INFO] Finished at: 2026-10-29T22:57:08+08:00

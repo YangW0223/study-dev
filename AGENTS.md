@@ -1,15 +1,18 @@
 # 工作区项目规则
 
-本文件位于 `study-dev/`（小程序接口联调开发目录），工作区根目录为其上一级 `../`，即 `emba.code-workspace` 所管理的多项目工作区，包含三端代码。下文中所有项目路径均相对于工作区根目录：
+本文件位于 `study-dev/`（小程序接口联调开发目录），工作区根目录为其上一级 `../`，即 `emba.code-workspace` 所管理的多项目工作区，学习业务包含PC学员端、微信小程序、管理后台三个客户端，以及共享后端。下表路径相对于本文件所在的 `study-dev/`：
 
 | 目录 | 说明 | 技术栈 |
 | --- | --- | --- |
+| `../front/` | PC学员端（同研人-学员端，Web） | Vue 3.5 + Vite 6 + TypeScript + Element Plus + Pinia + axios；模块练习使用SSE |
 | `../back/` | 管理后台（同研人-后台管理系统） | Vue 3.5 + Vite 5 + TypeScript + Element Plus + Pinia + Tailwind CSS + axios |
 | `../weapp/` | 微信小程序 | Taro 4 + React 18 + TypeScript + Sass + zustand + echarts@5（按需引入） |
 | `../study/` | 后端服务 | Java 21 + Spring Boot 3.2 + Maven 多模块（`study-api` / `study-biz` / `study-common`） |
 | `../docs/` | 工作区文档主目录 | 产品规则、联调、开发、测试、运维、汇报与学习文档 |
 
 本目录（`study-dev/`）：小程序接口联调的开发工作区，保留工作区配置、联调工具、测试证据、备份产物与尚未迁移的历史文档。文档主目录为同级的 `../docs/`（即工作区根目录下的 `docs/`）。
+
+- **PC项目范围（2026-10-29，用户补充）**：`front/` 面向学员，负责课程、章节/知识点、五类练习、视频、错题本与学情分析；`back/` 面向管理人员。需求分析、接口变更与学习业务验收应分别检查 `front/`、`weapp/`、`back/`、`study/`，不能把小程序的实现或测试结果直接当作PC的结果。独立的 `h5/` 不等同于 `front/`，涉及时另列范围。
 
 - **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维；2026-10-24 已沿用本地环境重启 dev 并验证 `/v3/api-docs`；BF-057 功能尝试已按要求回滚，其他 AI 业务仍需专项验证。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
 - **本地 Docker 初始化（2026-10-24）**：见 [后端启动说明.md](后端启动说明.md)「本地 Docker 初始化」。使用 `study/docker-compose.yml`，先创建外部网络 `study-net`，再在 `study/` 执行 `docker compose -p study up -d`；宿主机运行 Java 时需将四个中间件名称映射到 `127.0.0.1`，使用宿主机映射端口。容器创建不包含业务数据导入，日常启停使用 `start` / `stop`，保留数据卷。
@@ -43,8 +46,9 @@
 
 1. 重启后端，保证 `http://localhost:2097/v3/api-docs` 可访问。
 2. 在 `weapp/` 执行 `pnpm gen:api`：它会先直连后端 `/v3/api-docs` 拉取最新文档并覆盖本地 `api-docs.json` 快照（后端不在线时才回退用旧快照），无需手动导出；随后根据变更的接口调整受影响的页面/调用处，改完跑 `pnpm lint` / `pnpm typecheck` 验证。
-3. 检查 `back/`（管理后台）是否用到该接口（搜 `back/src/api/` 及页面引用）：back 的接口层是手写 axios，不会自动生成，**需要手动调整** `back/src/api/` 的接口定义和受影响的页面，改完跑 `pnpm run check` 验证。
-4. 若某端本次确实不涉及（如纯 C 端新接口 back 不用），在完成备注中说明原因，不要静默跳过。
+3. 检查 `front/`（PC学员端）的 `src/api/`、`src/hooks/`、`src/views/` 与 `src/utils/sse.ts` 是否消费该接口。PC使用手写axios和SSE，**不会随小程序 `pnpm gen:api` 自动更新**；手动调整调用及页面，执行 `pnpm exec eslint src`，涉及构建链路时执行 `pnpm build`，并回归PC浏览器页面。读取与交卷的客户端契约必须一致，不能只改一处请求头。
+4. 检查 `back/`（管理后台）是否用到该接口（搜 `back/src/api/` 及页面引用）：back 的接口层是手写 axios，不会自动生成，**需要手动调整** `back/src/api/` 的接口定义和受影响的页面，改完跑 `pnpm run check` 验证。
+5. 若某端本次确实不涉及（如纯C端新接口back不用），在完成备注中说明原因，不要静默跳过；PC与小程序共用学习能力的变更还需检查跨端状态与统计一致性。
 
 ### study 前端学习笔记维护规则
 
@@ -66,15 +70,17 @@
    - 需要重置测试数据时先备份；数据库备份和恢复按 `.agents/skills/study-db-backup/` 执行，禁止用未经确认的批量删除作为“清理环境”。
 
 2. **先跑受影响端的自动化检查**
+   - `front/`：接口或页面改动后执行只读检查 `pnpm exec eslint src`；涉及构建链路或发布时执行 `pnpm build`。当前没有 `test` 脚本，不能照搬小程序单测命令或将构建通过写成业务验收通过；仍需PC浏览器页面回归。`pnpm check` 含自动修复和格式化，只读审计不要运行。
    - `weapp/`：涉及纯逻辑、接口映射、状态计算时必须同步测试；至少执行 `pnpm test`、`pnpm lint`、`pnpm typecheck`。涉及打包配置或发布产物时再执行 `pnpm build:weapp`；构建被本机工具链/系统依赖阻断时，要记录完整错误和环境，不把构建失败伪装成测试通过。
    - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案见本目录《三端自动化测试实施方案.md》，以当前脚本、测试源码和接口实现为准。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
    - `back/`：接口或页面有影响时执行 `pnpm run check`，涉及构建链路时补充 `pnpm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
-   - 自动化检查只证明代码和接口的某一层没有明显问题，不能替代微信开发者工具中的真实页面回归。
+   - 自动化检查只证明代码和接口的某一层没有明显问题，不能替代PC浏览器、后台页面或微信开发者工具中的真实页面回归。
 
 3. **接口冒烟和页面回归**
+   - PC学员端在真实浏览器中回归，检查Network/Console、页面刷新、多标签页、SSE断连与恢复、交卷后状态刷新；涉及共享学习状态时补同一账号在PC与小程序交替操作的场景。
    - API 问题按“请求路径/方法 → 请求头和参数 → HTTP 状态 → 统一响应 `code/msg/data` → 前端状态变化”逐项核对；必要时用 curl 或 Swagger 复现，并保存脱敏后的请求/响应片段。
-   - 页面问题使用微信开发者工具先回归，关键链路再用真机验证。开发模式以 `../weapp-dist` 为准，真机/预览使用 `pnpm build:weapp` 生成的 `dist/`，不要因打开了旧产物而误判代码未生效。
-   - 联调排查顺序固定为：小程序请求日志 → HTTP 状态和响应体 → token/参数 → `study-biz` Controller 日志 → Service 规则 → MySQL/Redis/Milvus/MinIO → Profile 和部署配置。
+   - 小程序页面问题使用微信开发者工具先回归，关键链路再用真机验证。开发模式以 `../weapp-dist` 为准，真机/预览使用 `pnpm build:weapp` 生成的 `dist/`，不要因打开了旧产物而误判代码未生效。
+   - 联调排查顺序固定为：当前端请求日志（PC浏览器Network/Console或小程序请求日志）→ HTTP状态和响应体 → token/参数及客户端契约 → 后端Controller日志 → Service 规则 → MySQL/Redis/Milvus/MinIO → Profile 和部署配置。
 
 4. **修复后的回归闭环**
    - 先确认能在修复前稳定复现；修复后使用相同账号、数据和步骤重新执行，确认原现象消失。
@@ -102,7 +108,7 @@ Bugfix
       - 回归结果：执行日期、测试环境、自动化命令、手工场景、结果
 ```
 
-`Bugfix` 一节按仓库分三组：`weapp`、`study`、`back`，新条目挂在对应组下，组内按登记先后排列、不重编号。跨仓库缺陷按**修复落点**归入一组（例如后端组状态机改动 + 前端提示的记在 `study`），标题里的端标记仍写全（如 `weapp / study: …`），便于从任一端追溯。层级必须是列表嵌套：组名行 `  - weapp`（2 空格）、条目 4 空格、字段 6 空格、字段续行 8 空格；组名写成纯文本 `  weapp` 时，4 空格的条目会被 markdown 判成「不能打断段落」的内容，整组会挤成一段、失去换行。
+`Bugfix` 一节按修复仓库分组：`weapp`、`study`、`back`，PC问题增加 `front` 组（沿用相同列表层级，不搬移或重编号已有记录），新条目挂在对应组下，组内按登记先后排列、不重编号。跨仓库缺陷按**修复落点**归入一组（例如后端组状态机改动 + 前端提示的记在 `study`），标题里的端标记仍写全（如 `weapp / study: …`），便于从任一端追溯。层级必须是列表嵌套：组名行 `  - weapp`（2 空格）、条目 4 空格、字段 6 空格、字段续行 8 空格；组名写成纯文本 `  weapp` 时，4 空格的条目会被 markdown 判成「不能打断段落」的内容，整组会挤成一段、失去换行。
 
 状态至少区分：`待复现`、`已复现`、`修复中`、`待回归`、`回归通过`、`暂不处理`。复现步骤必须能让另一位开发者独立重现；token、密码、AppSecret 和真实手机号不得写入文档，使用账号别名或脱敏值。
 
@@ -133,13 +139,37 @@ Bugfix
 
 ## 通用约定
 
-- 各子项目是独立 git 仓库（`back/`、`weapp/`、`study/` 各自有 `.git`），提交、分支操作要进入对应目录，不要在根目录执行 git 操作。
+- 各子项目是独立 git 仓库（`front/`、`back/`、`weapp/`、`study/` 各自有 `.git`），提交、分支操作要进入对应目录，不要在根目录执行 git 操作。
 - 各项目包管理器不同，不要混用：
+  - `front/`：按当前环境指南使用pnpm（已有 `pnpm-lock.yaml`，同时保留既有 `package-lock.json`）；不要交替使用包管理器修改同一份node_modules，依赖调整遵守 [本机开发测试与发布流程](../docs/环境与发布/本机开发测试与发布流程.md)。
   - `back/`：pnpm（`pnpm-lock.yaml`，版本由 `back/package.json` 的 `packageManager` 固定；Node >= 18，测试通过上限为 24）
   - `weapp/`：pnpm（`pnpm-lock.yaml`）
   - `study/`：Maven（Java 21）
 - 密码、密钥、环境配置只写进各项目的本地环境文件（如 `back/.env`），禁止提交真实密钥到仓库。**例外**：`study/` 的微信小程序 AppSecret 经用户确认直接写在 `application-dev.yml` / `application-prod.yml` 并随仓库提交（团队私有 GitLab）。
 - 接口联调时先确认后端环境：`study/` 默认激活 `dev` profile（Maven profile `-Pdev` / `-Pprod`）。
+
+## front/（PC学员端）
+
+2026-10-29核对：`front/package.json` 描述为“同研人-学员端”，技术栈为Vue 3.5、Vite 6、TypeScript、Element Plus、Pinia、axios；模块练习通过 `@microsoft/fetch-event-source` 消费SSE。PC学员端与管理后台是独立项目。
+
+常用命令（在 `front/` 下执行）：
+
+- 安装：`pnpm install --frozen-lockfile`。
+- 开发：`VITE_OPEN=false pnpm dev`，当前环境约定端口5173；API通过 `/api` 代理到后端。
+- 只读静态检查：`pnpm exec eslint src`。
+- 构建：`pnpm build`；生产参数与部署路径见 [本机开发测试与发布流程](../docs/环境与发布/本机开发测试与发布流程.md)。
+- `pnpm check` 会运行ESLint自动修复与Prettier写入；只读审阅时不要执行。当前没有 `test` 脚本，不能声称已有小程序同等测试覆盖。
+
+主要代码入口：
+
+- `src/api/`：手写接口层；`src/utils/request.ts`：Axios请求封装。
+- `src/utils/sse.ts`、`src/hooks/use-module-question-sse.ts`：模块题流。
+- `src/hooks/use-question-session.ts`、`use-do-question.ts`：取题、计时、作答与提交。
+- `src/views/`：课程/章节、视频、练习、错题本、学情与登录；`src/router/route.ts`：学员页面路由。
+
+**当前学习契约边界：**PC请求未发送 `X-Emba-Client-Contract: weapp-v1`，按后端默认契约调用；小程序显式采用 `weapp-v1`。PC已有倒计时及失败检查/补学提示，但掌握度展示仍使用默认契约字段。跨端统一属于需要明确规则和兼容范围的改造，不能只添加请求头，也不能把小程序“五档状态、无倒计时、未接失败检查”等结论直接套给PC。
+
+修改PC前检查仓库是否新增专属 `AGENTS.md`（2026-10-29未发现）；接口变更后按本文件联动规则检查四个项目。PC业务文档统一放在 `../docs/`，当前符合性核对及解决方案位于 `../docs/系统文档/`。
 
 ## back/（管理后台）
 
@@ -185,7 +215,7 @@ Bugfix
 - 本地启动见本目录《后端启动说明.md》，项目结构与前端排查说明见 `study前端学习笔记/`；不再维护后端 `docs/` 目录。
 - **题目数据存在 Milvus**（库 `question`、集合 `question_info`），**不在 MySQL**（MySQL 没有题目表）；初始化和导入以当前后端配置、管理后台题目导入入口及实际数据为准，不依赖已取消的后端 docs 文档
 - 接口文档由 springdoc-openapi 自动生成（`study-biz` 引入 `springdoc-openapi-starter-webmvc-ui`），启动后访问 `/v3/api-docs`（JSON）和 `/swagger-ui.html`（可视化）。文档端点**仅 dev 环境可用**：`application.yml` 默认 `springdoc.api-docs.enabled=false` / `springdoc.swagger-ui.enabled=false`，由 `application-dev.yml` 开启；白名单放行在 `OpenApiConfiguration`（`@Profile("dev")`）中注入，生产环境无文档端点
-- 接口变更后重启后端并执行 weapp 的 `pnpm gen:api`：直连 `/v3/api-docs` 更新 `weapp/api-docs.json`，离线时回退 weapp 自己的快照；不再向 `study/docs/` 导出或复制快照。back 使用独立的契约检查与路由夹具，按其当前脚本更新。
+- 接口变更后重启后端并执行 weapp 的 `pnpm gen:api`：直连 `/v3/api-docs` 更新 `weapp/api-docs.json`，离线时回退 weapp 自己的快照；不再向 `study/docs/` 导出或复制快照。front的手写接口/SSE和PC页面需同步核对与调整；back使用独立的契约检查与路由夹具，按其当前脚本更新。
 
 ## 变更要求
 
