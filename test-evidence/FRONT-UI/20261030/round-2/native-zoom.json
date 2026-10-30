@@ -1,0 +1,201 @@
+{
+  "mode": "Chrome-native-tab-zoom",
+  "startedAt": "2026-10-30T07:06:51.567Z",
+  "checks": [
+    {
+      "id": "login-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "home-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "chapter-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "details-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "video-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "question-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "errorbook-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "analyse-1.25",
+      "status": "passed",
+      "actualZoom": 1.25,
+      "metrics": {
+        "width": 1152,
+        "height": 720,
+        "devicePixelRatio": 1.25,
+        "documentWidth": 1152,
+        "overlay": false
+      }
+    },
+    {
+      "id": "login-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "home-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "chapter-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "details-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "video-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "question-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "errorbook-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    },
+    {
+      "id": "analyse-1.5",
+      "status": "passed",
+      "actualZoom": 1.5,
+      "metrics": {
+        "width": 960,
+        "height": 600,
+        "devicePixelRatio": 1.5,
+        "documentWidth": 960,
+        "overlay": false
+      }
+    }
+  ],
+  "pageErrors": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-30T07:07:06.265Z"
+}
