@@ -10,7 +10,7 @@
 
 一列可读宽度基准为 240px、列间距 16px，最多九列。窗口缩放、侧栏折叠和搜索区重新显示均通过实际容器宽度重新计算。全部字段可放进一行时隐藏更多筛选入口。数量提示对应当前收起时会隐藏的已填条件，随列数变化；隐藏条件仍提交，重置清空全部条件。
 
-修改文件：`back/src/views/course/question/index.vue`、同目录 `filter-layout.ts`、`back/tests/views/course/question/filter-layout.spec.ts`；产品规则同步到 [产品业务逻辑与规则](../../../产品业务逻辑与规则.md) 第 5.1 节。未涉及接口、权限或后端数据规则，其他列表保持评估建议状态。
+修改文件：`back/src/views/course/question/index.vue`、同目录 `filter-layout.ts`、`back/tests/views/course/question/filter-layout.spec.ts`；产品规则同步到 [产品业务逻辑与规则](../../../../docs/产品业务逻辑与规则.md) 第 5.1 节。未涉及接口、权限或后端数据规则，其他列表保持评估建议状态。
 
 所有表单项常驻，按状态隐藏以保留注册。开发验证发现移动端公共样式含 `display: unset !important`，会覆盖逐项 `v-show`；最终采用限定在本筛选区的隐藏类覆盖该规则，保证窄窗口隐藏字段不可见、不可聚焦。开发中失败证据见 `mobile-before.json`，最终结果见 `result.json`。
 
