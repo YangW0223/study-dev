@@ -1,6 +1,0 @@
-java.lang.AssertionError: 查询没带 parent_id 条件，等于全表捞：
-	at com.zongdiao.study.biz.study.knowledge.service.KnowledgePointIdsShapeTest.lambda$setUp$2(KnowledgePointIdsShapeTest.java:126)
-	at com.zongdiao.study.biz.study.knowledge.service.KnowledgePointIdsShapeTest.两层章直挂知识点时同样只发一次查询(KnowledgePointIdsShapeTest.java:156)
-[ERROR]   KnowledgePointIdsShapeTest.两层章直挂知识点时同样只发一次查询:156->lambda$setUp$2:126 查询没带 parent_id 条件，等于全表捞：
-[ERROR]   KnowledgePointIdsShapeTest.节下全是知识点时不再发第二层查询:148->lambda$setUp$2:126 查询没带 parent_id 条件，等于全表捞：
-[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0

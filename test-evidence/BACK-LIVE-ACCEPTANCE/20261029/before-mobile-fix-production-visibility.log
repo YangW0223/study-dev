@@ -1,1 +1,0 @@
-{"checks":8,"failure":"TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-dialog:visible').getByText('菜单路径', { exact: true }) to be hidden\u001b[22m\n\u001b[2m    24 × locator resolved to visible <label id=\"el-id-3520-28\" for=\"el-id-3520-41\" class=\"el-form-item__label\">菜单路径</label>\u001b[22m\n","pageErrors":[]}

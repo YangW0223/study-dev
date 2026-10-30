@@ -1,7 +1,0 @@
-变异后（副本 /private/tmp/sd-mut-c2-generated-content-blind，命令 `node --test scripts/tests/contract-diff.test.mjs`）
-基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
-变异后  ℹ pass 15 ℹ fail 1 ℹ skipped 1
-恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
-红掉的用例：
-  ✖ ② 生成物漂移：三类差异各归一类，相同两棵树报"无漂移" (1.689333ms)
-（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）

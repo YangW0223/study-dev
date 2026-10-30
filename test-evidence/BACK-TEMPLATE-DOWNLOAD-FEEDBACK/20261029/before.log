@@ -1,9 +1,0 @@
-blocked-window-native-download-recovery FAILED TimeoutError: locator.waitFor: Timeout 1500ms exceeded.
-Call log:
-[2m  - waiting for getByRole('dialog', { name: /导\s*入/ }).getByRole('link', { name: '手动下载模板', exact: true }) to be visible[22m
-
-empty-template-address-feedback FAILED TimeoutError: locator.waitFor: Timeout 1500ms exceeded.
-Call log:
-[2m  - waiting for getByText('未获取到模板下载地址，请重试或联系管理员', { exact: true }) to be visible[22m
-
-{"name":"before","checks":2,"failed":[{"id":"blocked-window-native-download-recovery","error":"TimeoutError: locator.waitFor: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /导\\s*入/ }).getByRole('link', { name: '手动下载模板', exact: true }) to be visible\u001b[22m\n"},{"id":"empty-template-address-feedback","error":"TimeoutError: locator.waitFor: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('未获取到模板下载地址，请重试或联系管理员', { exact: true }) to be visible\u001b[22m\n"}],"pageErrors":[],"actualBusinessWrites":0}

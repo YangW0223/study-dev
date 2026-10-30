@@ -1,1 +1,0 @@
-APPLIED drop-notblank-course-code

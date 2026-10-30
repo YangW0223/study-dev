@@ -1,9 +1,0 @@
-# C 修订批次输入散列（c2-opaque-to-guessing）
-# 本批是 2026-09-26 上午修完 4 个漏报/误判 + 1 个崩溃后的运行；23:45 那批 4 份已标 SUPERSEDED
-# 归档时刻 20260926T100459+0800，运行时刻以 logs/*.log 内时间为准
-
-5f9dfcb4dc1fbff9d8ca47d3e5a1fecc91c468a1f30bf552f64489767e42c4c9  study-dev/scripts/contract-diff.mjs
-30cf73d2ed0304968b0428bdf1d5a93d8e2db9aeede219a990dc8351d78b5fbb  study-dev/scripts/tests/contract-diff.test.mjs
-
-# 被变异文件（只在 /private/tmp/sd-mut-* 内改，共享工作树未动）
-5f9dfcb4dc1fbff9d8ca47d3e5a1fecc91c468a1f30bf552f64489767e42c4c9  study-dev/scripts/contract-diff.mjs

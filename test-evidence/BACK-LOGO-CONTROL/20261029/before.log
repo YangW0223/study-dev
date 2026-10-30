@@ -1,3 +1,0 @@
-logo-native-keyboard-and-original-icon FAILED Error: clickable logo has no native keyboard control
-logo-follows-breakpoint-with-unchanged-flag FAILED Error: collapsed desktop retained mobile full title
-{"name":"before","checks":2,"failed":[{"id":"logo-native-keyboard-and-original-icon","error":"Error: clickable logo has no native keyboard control"},{"id":"logo-follows-breakpoint-with-unchanged-flag","error":"Error: collapsed desktop retained mobile full title"}],"pageErrors":[],"actualBusinessWrites":0}

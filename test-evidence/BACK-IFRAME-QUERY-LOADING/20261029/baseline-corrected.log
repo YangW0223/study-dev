@@ -1,6 +1,0 @@
-query-hash-direct-entry FAILED TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
-Call log:
-[2m  - waiting for locator('iframe[data-url]') to be visible[22m
-
-query-page-refresh-finishes-loading FAILED Error: refreshed iframe loading did not finish
-{"name":"baseline-corrected","checks":2,"failed":[{"id":"query-hash-direct-entry","error":"TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('iframe[data-url]') to be visible\u001b[22m\n"},{"id":"query-page-refresh-finishes-loading","error":"Error: refreshed iframe loading did not finish"}],"pageErrors":[],"actualBusinessWrites":0}

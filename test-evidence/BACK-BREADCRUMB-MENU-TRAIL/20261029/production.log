@@ -1,4 +1,0 @@
-different-prefix passed
-same-prefix passed
-parameter-detail passed
-{"name":"production","checks":3,"failed":[],"pageErrors":[],"actualBusinessWrites":0}

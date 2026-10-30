@@ -1,6 +1,0 @@
-list-form-share-one-dictionary-read FAILED Error: one page made 2 concurrent content_type reads
-both-consumers-receive-options FAILED TimeoutError: locator.click: Timeout 6000ms exceeded.
-Call log:
-[2m  - waiting for getByPlaceholder('请选择内容类型').first()[22m
-
-{"name":"before","checks":2,"failed":[{"id":"list-form-share-one-dictionary-read","error":"Error: one page made 2 concurrent content_type reads"},{"id":"both-consumers-receive-options","error":"TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('请选择内容类型').first()\u001b[22m\n"}],"pageErrors":[],"actualBusinessWrites":0}

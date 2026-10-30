@@ -1,4 +1,0 @@
-rc=1
-× back 接口层与后端契约的对账（BF-046 守卫） > 已知漂移基线今天必须仍然对不上：修好了就删条目，不许留成永久豁免 3ms
-✓ tests/api/request-shape.spec.ts (13 tests) 8ms
-Tests  1 failed | 18 passed (19)

@@ -1,8 +1,0 @@
-{
-  "artifact": "dist.zip",
-  "faviconEntry": "dist/favicon.svg",
-  "iconTags": [
-    "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />"
-  ],
-  "faviconMatchesSource": true
-}

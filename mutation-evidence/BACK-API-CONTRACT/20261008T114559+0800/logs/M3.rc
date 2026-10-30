@@ -1,4 +1,0 @@
-rc=1
-× back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外） 5ms
-× 接口层请求形状（方法与参数落点） > 发布：PUT 到 /question/publish —— 与契约里该路径只支持 put 一致（写成 post 就是漂移） 3ms
-Tests  2 failed | 17 passed (19)

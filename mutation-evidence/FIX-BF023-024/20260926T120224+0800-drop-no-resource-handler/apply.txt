@@ -1,1 +1,0 @@
-APPLIED drop-no-resource-handler

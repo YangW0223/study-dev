@@ -1,4 +1,0 @@
-[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.937 s <<< FAILURE! -- in com.zongdiao.study.biz.it.security.SecurityChainRedisIT
-java.lang.AssertionError: Status expected:<403> but was:<200>
-[ERROR]   SecurityChainRedisIT.studentTokenOnAdminEndpointIsForbidden:160 Status expected:<403> but was:<200>
-[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0

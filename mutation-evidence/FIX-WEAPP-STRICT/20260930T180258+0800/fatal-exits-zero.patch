@@ -1,9 +1,0 @@
---- a/scripts/e2e/isolation.mjs
-+++ b/scripts/e2e/isolation.mjs
-@@ -38,5 +38,5 @@
- 
- /** launch 内部未返回的连接无法取得句柄；失败日志输出后兜底退出，避免 CI 一直等。 */
- export function terminateFailedRun() {
--  setTimeout(() => process.exit(1), 1000).unref()
-+  setTimeout(() => process.exit(0), 1000).unref()
- }

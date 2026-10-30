@@ -1,1 +1,0 @@
-APPLIED drop-type-mismatch-handler

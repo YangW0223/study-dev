@@ -1,8 +1,0 @@
-变异后（副本 /private/tmp/sd-mut-c2-field-removal-level，命令 `node --test scripts/tests/contract-diff.test.mjs`）
-基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
-变异后  ℹ pass 14 ℹ fail 2 ℹ skipped 1
-恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
-红掉的用例：
-  ✖ ① 响应字段删除 = 破坏性 (0.971334ms)
-  ✖ ① 嵌套响应字段删除要报破坏性，不许静默 (0.145791ms)
-（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）

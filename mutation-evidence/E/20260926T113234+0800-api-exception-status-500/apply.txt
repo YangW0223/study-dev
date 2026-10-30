@@ -1,1 +1,0 @@
-APPLIED api-exception-status-500

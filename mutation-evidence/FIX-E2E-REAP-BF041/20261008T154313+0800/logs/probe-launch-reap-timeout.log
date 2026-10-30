@@ -1,4 +1,0 @@
-[+0.0s] mode=launch-reap pid=34193 cli=/Applications/wechatwebdevtools.app/Contents/MacOS/cli dist=/Users/yang/Desktop/Projects/emab/weapp-dist
-[+0.0s] 开跑前本进程后代：[]
-[+180.6s] launch 失败：Wait timed out after 180000 ms —— 本模式作废
-[收尾] 已补一次 CLI 关窗，IDE 状态还原

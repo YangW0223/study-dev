@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /private/tmp/weapp-strict-final-mutation-copy
-
-
- Test Files  5 passed (5)
-      Tests  59 passed (59)
-   Start at  18:02:58
-   Duration  1.16s (transform 131ms, setup 0ms, import 227ms, tests 1.06s, environment 0ms)
-

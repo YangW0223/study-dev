@@ -1,3 +1,0 @@
-table-error-unused-type passed
-table-forbidden-unused-type passed
-{"name":"production-table","checks":2,"failed":[],"pageErrors":[],"actualBusinessWrites":0}

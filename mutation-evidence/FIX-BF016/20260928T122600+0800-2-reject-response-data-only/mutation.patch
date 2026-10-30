@@ -1,9 +1,0 @@
---- a/src/utils/request.ts
-+++ b/src/utils/request.ts
-@@ -76,5 +76,5 @@
-       });
-   }
--  return Promise.reject(error.response ? error.response.data : error);
-+  return Promise.reject(error.response.data);
- });
- 

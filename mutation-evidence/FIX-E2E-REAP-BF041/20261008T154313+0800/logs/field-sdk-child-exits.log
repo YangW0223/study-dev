@@ -1,7 +1,0 @@
-[+0.0s] mode=leak-noreap pid=33033 port=9421 cli=/Applications/wechatwebdevtools.app/Contents/MacOS/cli
-[+0.0s] 开跑前本进程后代：[]
-[+0.0s] 已 spawn cli auto（pid 33042），故意不留引用、不关管道
-[+6.0s] 6s 后本进程后代树：
-  （无 —— 子进程已自行退出，本轮形状不成立）
-[+6.0s] mode=leak-noreap 开始等自然退出（看门狗 60s，unref）
-[+6.0s] exit 事件 code=0，距上一步 0ms

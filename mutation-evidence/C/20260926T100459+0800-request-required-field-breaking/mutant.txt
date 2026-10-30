@@ -1,7 +1,0 @@
-变异后（副本 /private/tmp/sd-mut-c2-request-required-field-breaking，命令 `node --test scripts/tests/contract-diff.test.mjs`）
-基线    ℹ pass 16 ℹ fail 0 ℹ skipped 1
-变异后  ℹ pass 15 ℹ fail 1 ℹ skipped 1
-恢复后  ℹ pass 16 ℹ fail 0 ℹ skipped 1
-红掉的用例：
-  ✖ ① 请求体新增必填字段 = 破坏性；新增可选 = 兼容 (0.429167ms)
-（恢复核对见 restore-cmp.txt；完整堆栈见 logs/mutant.log）

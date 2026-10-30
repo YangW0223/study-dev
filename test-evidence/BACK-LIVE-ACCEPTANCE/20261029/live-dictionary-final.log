@@ -1,6 +1,0 @@
-dictionary-create-required-validation-and-single-write passed
-dictionary-update-refresh-and-reopen passed
-dictionary-item-create-edit-and-label-readback passed
-dictionary-item-cancel-delete-then-confirm passed
-dictionary-delete-clears-selected-context-and-cleanup passed
-{"checks":[{"id":"dictionary-create-required-validation-and-single-write","status":"passed","details":{"requiredErrorsPreventedWrite":true,"singleRequest":true,"readback":true}},{"id":"dictionary-update-refresh-and-reopen","status":"passed","details":{"reloadedFromBackend":true}},{"id":"dictionary-item-create-edit-and-label-readback","status":"passed","details":{"refreshedRowAndLabelAPI":true}},{"id":"dictionary-item-cancel-delete-then-confirm","status":"passed","details":{"cancelDidNotWrite":true,"confirmedDeleteReadback":true}},{"id":"dictionary-delete-clears-selected-context-and-cleanup","status":"passed"}],"writeCount":6,"cleanup":{"dictionaryAbsent":true,"itemAbsent":true,"existingDataModified":false},"pageErrors":[]}

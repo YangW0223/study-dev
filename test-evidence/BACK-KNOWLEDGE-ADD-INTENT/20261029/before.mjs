@@ -1,6 +1,0 @@
-import {browserSuite,createPage,checkCase,assert,origin,waitUntil,fulfill,tree} from './base.mjs';await browserSuite('before',async({browser,report})=>{const{page,control}=await createPage(browser,report);await page.goto(origin+'/course/knowledge',{waitUntil:'networkidle'});control.rules=[{path:'/knowledge/tree/A/false',mode:'hold'}];await page.evaluate(()=>{let c=document.querySelector('.knowledge-page').__vueParentComponent;while(c&&!c.type.__file?.endsWith('/knowledge/index.vue'))c=c.parent;window.knowledgeVM=c.setupState;});
-const add=async()=>{await page.getByRole('button',{name:'验证课程A的操作',exact:true}).hover();await page.getByRole('menuitem',{name:'新增章',exact:true}).click();};
-await add();await waitUntil(()=>control.held.length===1,'old preparation not pending');await add();await waitUntil(()=>control.held.length===2,'new preparation not pending');
-await fulfill(control.held[1],tree('A'));await page.locator('.el-dialog:visible').waitFor();const field=page.getByPlaceholder('请输入章名称',{exact:true});await field.fill('不应丢失的新章草稿');await fulfill(control.held[0],tree('A'));await page.waitForTimeout(250);
-await checkCase(report,page,'old-add-preparation-cannot-reset-current-draft',async()=>{assert(await field.inputValue()==='不应丢失的新章草稿','late first add reset current draft');});
-});

@@ -1,9 +1,0 @@
---- a/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
-+++ b/study-common/study-common-core/src/main/java/com/zongdiao/study/common/core/handle/GlobalExceptionHandler.java
-@@ -168,5 +168,5 @@
- 	 */
- 	private String describeFieldError(FieldError fieldError) {
--		if (StrUtil.contains(fieldError.getCode(), "typeMismatch")) {
-+		if (StrUtil.isNotEmpty(fieldError.getField())) {
- 			return "参数 " + fieldError.getField() + " 格式不正确";
- 		}

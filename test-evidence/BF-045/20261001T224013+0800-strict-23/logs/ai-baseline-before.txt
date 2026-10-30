@@ -1,5 +1,0 @@
-student_study_report_advice	2
-student_error_book_ai_advice	3
-do_question_result_ai_advice	338
-student_knowledge_point_ai_advice	25
-student_study_stage_notice	8

@@ -1,9 +1,0 @@
-user-live-options-and-cancel passed
-parameter-live-options-and-cancel passed
-message-template-live-options-and-cancel passed
-content-live-options-and-cancel passed
-menu-live-types-and-required-flags failed Error: locator.click: Error: strict mode violation: getByRole('button', { name: /^新\s*增$/ }) resolved to 5 elements:     1) <button type="button" aria-disabled="false" class="el-button el-button--primary el-button--default">…</button> aka getByRole('button', { name: '新 增' }).first()
-question-live-specialized-options failed TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:
-video-live-task-panel-read-and-reopen passed
-lock-real-password-enter-escape-and-filter-retention passed
-{"checks":8,"failed":[{"id":"menu-live-types-and-required-flags","status":"failed","error":"Error: locator.click: Error: strict mode violation: getByRole('button', { name: /^新\\s*增$/ }) resolved to 5 elements:\n    1) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default\">…</button> aka getByRole('button', { name: '新 增' }).first()\n    2) <button type=\"button\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--default is-text\">…</button> aka getByRole('button', { name: '新 增' }).nth(1)"},{"id":"question-live-specialized-options","status":"failed","error":"TimeoutError: locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.el-dialog:visible,.el-drawer:visible').last().getByPlaceholder('请选择模拟难度')\u001b[22m"}],"pageErrors":[],"blockedWrites":[]}

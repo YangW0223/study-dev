@@ -1,8 +1,0 @@
-入口                    下发     未发布      池内总数     池内已发布  备注
-knowledge_point        3       0        17         3  
-specialty              4       0         4         4  
-real                   0       0         3         0  没拿到题（code=1 msg=暂无题目）
-simulation             6       0         9         6  
-module                 5       0        47        20  
-
-判定：五个入口合计下发 18 题，其中未发布 0 题 ⇒ 闸门生效（未发布题为 0）

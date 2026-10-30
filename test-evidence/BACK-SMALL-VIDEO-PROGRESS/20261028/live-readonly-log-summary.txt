@@ -1,2 +1,0 @@
-2026-10-28 20:39:33.546 INFO  [XNIO-1 task-6] c.z.b.s.v.s.VideoUploadTaskServiceImpl : 视频上传[初始化], 任务ID=2115423222412541952, 文件名=UI视频验证1028.mp4, 模式=single, 大小=10643278 字节, 分片数=null
-2026-10-28 20:39:33.892 INFO  [video-transcode-1] c.z.b.s.v.l.VideoUploadAsyncProcessor : 视频上传[异步处理完成], 任务ID=2115423222412541952, 文件名=UI视频验证1028.mp4, 视频ID=240, 地址=<本地HLS地址>, 总耗时=0时0分0秒

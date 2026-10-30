@@ -1,3 +1,0 @@
-blocked-window-native-download-recovery FAILED Error: download.saveAs: canceled
-empty-template-address-feedback passed
-{"name":"production","checks":2,"failed":[{"id":"blocked-window-native-download-recovery","error":"Error: download.saveAs: canceled"}],"pageErrors":[],"actualBusinessWrites":0}

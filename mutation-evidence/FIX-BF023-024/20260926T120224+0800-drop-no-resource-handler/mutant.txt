@@ -1,2 +1,0 @@
-[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
-WebParamAndEnvelopeTest.unknownPathIsFourOhFourNotFiveHundred:312 未知路径的收场状态码：{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"} ==> expected: <404> but was: <500>

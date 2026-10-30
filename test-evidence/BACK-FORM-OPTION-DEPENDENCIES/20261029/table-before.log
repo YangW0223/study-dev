@@ -1,2 +1,0 @@
-table-error-unused-type FAILED Error: unused knowledge type blocked table form
-{"name":"table-before","checks":1,"failed":[{"id":"table-error-unused-type","error":"Error: unused knowledge type blocked table form"}],"pageErrors":[],"actualBusinessWrites":0}

@@ -10,17 +10,17 @@
 | `../study/` | 后端服务 | Java 21 + Spring Boot 3.2 + Maven 多模块（`study-api` / `study-biz` / `study-common`） |
 | `../docs/` | 工作区文档主目录 | 产品规则、联调、开发、测试、运维、汇报与学习文档 |
 
-本目录（`study-dev/`）：小程序接口联调的开发工作区，保留工作区配置、联调工具、测试证据、备份产物与尚未迁移的历史文档。文档主目录为同级的 `../docs/`（即工作区根目录下的 `docs/`）。
+本目录（`study-dev/`）：小程序接口联调的开发工作区，保留工作区配置、联调工具、备份产物与尚未迁移的历史文档；测试与反向对照证据统一在 `../docs/测试与缺陷/`。文档主目录为同级的 `../docs/`（即工作区根目录下的 `docs/`）。
 
 - **PC项目范围（2026-10-29，用户补充）**：`front/` 面向学员，负责课程、章节/知识点、五类练习、视频、错题本与学情分析；`back/` 面向管理人员。需求分析、接口变更与学习业务验收应分别检查 `front/`、`weapp/`、`back/`、`study/`，不能把小程序的实现或测试结果直接当作PC的结果。独立的 `h5/` 不等同于 `front/`，涉及时另列范围。
 
 - **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维；2026-10-24 已沿用本地环境重启 dev 并验证 `/v3/api-docs`；BF-057 功能尝试已按要求回滚，其他 AI 业务仍需专项验证。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
 - **本地 Docker 初始化（2026-10-24）**：见 [后端启动说明.md](后端启动说明.md)「本地 Docker 初始化」。使用 `study/docker-compose.yml`，先创建外部网络 `study-net`，再在 `study/` 执行 `docker compose -p study up -d`；宿主机运行 Java 时需将四个中间件名称映射到 `127.0.0.1`，使用宿主机映射端口。容器创建不包含业务数据导入，日常启停使用 `start` / `stop`，保留数据卷。
-- [docs/UI优化验证/](../docs/UI优化验证/README.md)：UI 优化文档统一入口（2026-10-30）。下设 [front/（PC 学员端）](../docs/UI优化验证/front/UI优化TODO.md) 与 [back/（管理后台）](../docs/UI优化验证/back/)，分别维护各端计划与验收；管理后台文档于 2026-10-28 迁入，2026-10-30 更名后统一归类。验证证据仍保留在 `study-dev/test-evidence/`，链接按新位置维护。
-- `mutation-evidence/`：三端测试反向对照的脱敏归档，按交付项保存基线、变异 diff、失败断言、恢复验证和输入散列；要求与目录格式见 `mutation-evidence/README.md`。
+- [docs/UI优化验证/](../docs/UI优化验证/README.md)：UI 优化文档统一入口（2026-10-30）。下设 [front/（PC 学员端）](../docs/UI优化验证/front/UI优化TODO.md) 与 [back/（管理后台）](../docs/UI优化验证/back/)，分别维护各端计划与验收；管理后台文档于 2026-10-28 迁入，2026-10-30 更名后统一归类。验证证据统一保存在 `docs/测试与缺陷/test-evidence/`，链接按新位置维护。
+- [反向对照证据](../docs/测试与缺陷/mutation-evidence/README.md)：保存基线、变异 diff、失败断言、恢复验证和输入散列；后续归档统一写入此处。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
 - **上线前待办清单**：原 `study-dev/上线前待办清单.md` 已迁移至 [docs/上线前待办清单.md](../docs/上线前待办清单.md)，在该唯一位置维护上线前待完成事项及状态；不要在 `study-dev/` 保留副本。
-- **文档存放约定（2026-10-28，用户明确要求）**：以工作区根目录下的 `docs/`（相对本文件为 `../docs/`）作为文档主目录，新增产品规则、联调、开发、测试、运维、汇报和学习文档默认放入该目录，并遵守 [docs/AGENTS.md](../docs/AGENTS.md)。本条替代此前“文档统一放在 `study-dev/`”的约定。已有同主题文档优先在 `docs/` 中维护唯一版本，避免在 `study-dev/` 或代码仓库重复维护；尚未迁移且 `docs/` 中没有对应版本的文档，暂按本文现有路径维护，迁移时同步更新链接与引用并保留历史记录。本次仅调整约定，不搬迁现有文件。`AGENTS.md`、各代码仓库的 README 和项目专属规则仍保留在各自目录，测试证据、备份等执行产物沿用原有位置。不再向后端 `study/docs/` 新增或维护文件，旧文档或 skill 中指向该目录的历史要求不作为重建依据。AI 提示词与输出约束以当前 `study-system-biz` 中的 `AiPrompts`、Service/VO 和开发环境 `/v3/api-docs` 为准。
+- **文档存放约定（2026-10-28，用户明确要求）**：以工作区根目录下的 `docs/`（相对本文件为 `../docs/`）作为文档主目录，新增产品规则、联调、开发、测试、运维、汇报和学习文档默认放入该目录，并遵守 [docs/AGENTS.md](../docs/AGENTS.md)。本条替代此前“文档统一放在 `study-dev/`”的约定。已有同主题文档优先在 `docs/` 中维护唯一版本，避免在 `study-dev/` 或代码仓库重复维护；尚未迁移且 `docs/` 中没有对应版本的文档，暂按本文现有路径维护，迁移时同步更新链接与引用并保留历史记录。本次仅调整约定，不搬迁现有文件。`AGENTS.md`、各代码仓库的 README 和项目专属规则仍保留在各自目录，测试与反向对照证据按 2026-10-30 新约定统一放在 `../docs/测试与缺陷/`，备份等其他执行产物沿用原有位置。不再向后端 `study/docs/` 新增或维护文件，旧文档或 skill 中指向该目录的历史要求不作为重建依据。AI 提示词与输出约束以当前 `study-system-biz` 中的 `AiPrompts`、Service/VO 和开发环境 `/v3/api-docs` 为准。
 
 - **登录签名密钥（2026-10-25，BF-058）**：本地后端每次启动先加载仓库外 `~/.config/study/dev.env`，固定沿用 `TOKEN_SECRET`，不得在新终端启动时临时随机生成。签名密钥变化会使尚未满 7 天的旧 token 失效；当前环境文件已与运行进程对齐，快捷命令见《后端启动说明.md》。已失效会话需重新登录，跨重启页面回归待执行。
 
@@ -31,9 +31,9 @@
 - 联调差距与 D/E 登记：[联调缺口与依赖台账](../docs/联调与缺口/联调缺口与依赖台账.md)；错题本问题分析放在同一分类。
 - 缺陷台账：[bugfix.md](../docs/测试与缺陷/bugfix.md)；三端/小程序测试方案、真机回归文档均在 `../docs/测试与缺陷/`。
 - 前端学习材料与分课笔记：`../docs/学习笔记/`；其中课程目录为 `../docs/学习笔记/study前端学习笔记/`。
-- 演示、登录讲解和汇报：`../docs/演示与汇报/`；学习阶段流转说明在 `../docs/需求与业务/现状与方案/`。
+- 演示、登录讲解和汇报：`演示与汇报/`（2026-10-30 按用户要求移回，作为 docs 主目录约定的明确例外）；学习阶段流转说明在 `../docs/需求与业务/现状与方案/`。
 
-不在 `study-dev/` 保留这些文档副本。本地启动说明、工作区规则、脚本、测试证据、变异归档及备份仍保留原位置；历史记录里的旧路径通过迁移映射查阅。
+不在 `study-dev/` 保留这些文档副本。本地启动说明、工作区规则、通用脚本及备份仍保留原位置；测试证据和反向对照归档已迁入 `../docs/测试与缺陷/`；历史记录里的旧路径通过迁移映射查阅。
 
 ### 联调文档维护规则（`联调缺口与依赖台账.md`）
 
@@ -189,7 +189,7 @@ Bugfix
 - 开发：`pnpm run dev`
 - 构建：`pnpm run build`
 - 检查：`pnpm run check`（ESLint --fix + Prettier + `pnpm run test`，2026-09-30 起单测并入 check）
-- 测试：`pnpm run test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（当前实现先读取 `EMBA_DOCS_DIR` 或工作区同级 `docs/` 下的 `api-docs.json`；不存在时使用 back 仓库的 `tests/fixtures/backend-routes.json` 路由夹具，不依赖 `study/docs/`。缺失或漂移按实际测试判定，不得通过重建后端 docs 副本解决）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `mutation-evidence/BACK-PERM-CHAIN/` 与 `mutation-evidence/BACK-API-CONTRACT/`）
+- 测试：`pnpm run test`（Vitest，11 个 spec / 73 条：`tests/utils/` 请求层、`tests/stores/` 与 `tests/router/` 权限链路（守卫、菜单树转路由、用户信息、字典）、`tests/views/` 登录页/登录表单与高风险表单、`tests/api/` **接口层契约对账 + 请求形状**（当前实现先读取 `EMBA_DOCS_DIR` 或工作区同级 `docs/` 下的 `api-docs.json`；不存在时使用 back 仓库的 `tests/fixtures/backend-routes.json` 路由夹具，不依赖 `study/docs/`。缺失或漂移按实际测试判定，不得通过重建后端 docs 副本解决）；源码/测试文件存在不代表已验收，状态见 `三端自动化测试实施方案.md`，反向对照见 `../docs/测试与缺陷/mutation-evidence/BACK-PERM-CHAIN/` 与 `../docs/测试与缺陷/mutation-evidence/BACK-API-CONTRACT/`）
 - **Node 版本是硬约束**：back 套件目前只在 **Node ≤ 24** 下绿。机器默认的 Homebrew Node 26 会让 54/54 全红（Node 实验性 `globalThis.localStorage` 遮蔽 jsdom 的 Storage，炸在 `tests/setup.ts`），报错长得像测试写坏了 —— 遇到整片红先 `node -v`，别先改断言。详见 `bugfix.md` BF-047
 - 覆盖率：`pnpm run test:coverage`（v8；**只作盲区盘点、不设门槛**，2026-09-30 首轮 9.26% stmts / 55.93% branch；`src/api/**` 从 1.39% 提到 12.15%（2026-10-08 契约守卫落地后），剩下的盲区主力是 `src/components/upload/**` 与 `src/api` 里未被形状用例点到的 17 个文件）
 - 门禁：husky `pre-commit` 每次提交跑全量单测（临时跳过本次用 `git commit --no-verify`）；用例是按 BF-015~018 等真实缺陷回归写的，改坏而不发现等于测试白写
@@ -234,3 +234,14 @@ Bugfix
 
 
 - **错题自动移出问题（2026-10-24）**：当前仍为历史记录动态过滤，永久移出实现已全部回滚并暂缓；问题 BF-057、D53/E20 与建议见 [错题本自动移出问题与修改建议.md](../docs/联调与缺口/错题本自动移出问题与修改建议.md)。不得把历史验证日志当作当前实现或重新执行已撤回的迁移。
+
+## 测试资料统一位置（2026-10-30，用户明确要求）
+
+- [docs/测试与缺陷/README.md](../docs/测试与缺陷/README.md) 为测试方案、缺陷、回归与证据的统一入口。
+- 普通功能、UI、接口和回归证据写入 `../docs/测试与缺陷/test-evidence/<事项>/<日期或运行批次>/`；反向对照写入 `../docs/测试与缺陷/mutation-evidence/<交付项>/<运行批次>/`。后续不得在 study-dev 或 docs 根目录重建这两个证据目录。
+- 修改脚本的输出目录或使用显式输出参数指向新位置；新批次单独归档，保留失败尝试和原始日期，完成记录链接到实际证据。历史日志、补丁、输入 SHA 和验收状态保留；旧路径映射见[迁移记录](../docs/reconciliation/2026-10-30/测试证据统一迁移记录.md)。
+- 验证命令仍在相应代码仓库执行，迁移证据不改变业务代码、开发服务或测试夹具；后端备份继续在 `sql-backup/`。
+
+## 演示与汇报（2026-10-30，用户明确要求）
+
+[演示与汇报/](演示与汇报/) 统一保存演示彩排、系统功能／登录讲稿和业务汇报，已由 docs 移回；后续同类资料在此维护唯一版本，不在 docs 重建副本。其业务规则引用仍指向 docs 的唯一规则文档，测试证据仍统一在 `../docs/测试与缺陷/`。本条覆盖前文历史迁移说明中关于演示资料留在 docs 的旧安排。

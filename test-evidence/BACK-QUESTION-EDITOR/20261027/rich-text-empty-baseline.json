@@ -1,7 +1,0 @@
-{
-  "operation": "真实编辑器清空后点击保存",
-  "observedQuestionContent": "<p><br></p>",
-  "mockSaveRequests": 1,
-  "failure": "Error: 必填校验不正确",
-  "realWrites": 0
-}

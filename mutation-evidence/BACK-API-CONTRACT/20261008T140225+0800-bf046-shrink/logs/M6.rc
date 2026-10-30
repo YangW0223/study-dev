@@ -1,3 +1,0 @@
-rc=1
-   × back 接口层与后端契约的对账（BF-046 守卫） > 每条 url+方法都能在后端契约或过滤器面上找到（基线内的除外） 5ms
- ✓ tests/api/request-shape.spec.ts (13 tests) 8ms

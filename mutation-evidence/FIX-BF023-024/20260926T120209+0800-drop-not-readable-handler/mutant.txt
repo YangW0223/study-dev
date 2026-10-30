@@ -1,3 +1,0 @@
-[ERROR] Tests run: 16, Failures: 2, Errors: 0, Skipped: 0
-WebParamAndEnvelopeTest.malformedJsonBody:291 坏 JSON 的收场状态码：{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"} ==> expected: <400> but was: <500>
-WebParamAndEnvelopeTest.missingBodyIsRejectedWithoutLeakingSignature:302 缺请求体的收场状态码：{"code":1,"data":null,"msg":"系统繁忙，请稍后重试"} ==> expected: <400> but was: <500>

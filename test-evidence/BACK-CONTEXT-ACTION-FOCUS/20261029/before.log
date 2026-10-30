@@ -1,3 +1,0 @@
-keyboard-favorite-returns-to-tab FAILED Error: menu action lost original tab focus
-keyboard-refresh-returns-to-tab FAILED Error: menu action lost original tab focus
-{"name":"before","checks":2,"failed":[{"id":"keyboard-favorite-returns-to-tab","error":"Error: menu action lost original tab focus"},{"id":"keyboard-refresh-returns-to-tab","error":"Error: menu action lost original tab focus"}],"pageErrors":[],"actualBusinessWrites":0}

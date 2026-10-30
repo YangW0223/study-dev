@@ -1,4 +1,0 @@
-{"label":"g4-1","scenarios":"22","pass":"22","fail":"0","data":"0","gapScenarios":"0","assertions":"676","family":"0","attributed":0,"unattributed":0,"preGaps":0,"revived":"","evidenceGaps":"","launchHang":0,"verdict":"PASS","failedIds":""}
-{"label":"g4-2","scenarios":"22","pass":"21","fail":"1","data":"0","gapScenarios":"0","assertions":"645","family":"1","attributed":1,"unattributed":0,"preGaps":0,"revived":"","evidenceGaps":"1","launchHang":0,"verdict":"PASS","failedIds":""}
-{"label":"g4-3","scenarios":"22","pass":"22","fail":"0","data":"0","gapScenarios":"0","assertions":"676","family":"0","attributed":0,"unattributed":0,"preGaps":0,"revived":"","evidenceGaps":"","launchHang":0,"verdict":"PASS","failedIds":""}
-{"label":"g4-4","scenarios":"22","pass":"22","fail":"0","data":"0","gapScenarios":"0","assertions":"676","family":"0","attributed":0,"unattributed":0,"preGaps":0,"revived":"","evidenceGaps":"","launchHang":0,"verdict":"PASS","failedIds":""}

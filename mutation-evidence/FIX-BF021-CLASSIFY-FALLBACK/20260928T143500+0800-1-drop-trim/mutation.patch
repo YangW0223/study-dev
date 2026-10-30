@@ -1,9 +1,0 @@
---- a/src/utils/questionClassify.ts
-+++ b/src/utils/questionClassify.ts
-@@ -23,5 +23,5 @@
-   questionId = ''
- ): string {
--  const value = classify?.trim() ?? ''
-+  const value = classify ?? ''
-   if (value) {
-     return value

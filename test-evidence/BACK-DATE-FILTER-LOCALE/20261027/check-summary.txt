@@ -1,8 +1,0 @@
- ✓ tests/views/course/question/form.spec.ts (4 tests) 1342ms
-   ✓ 题目编辑表单 > 打开编辑会回填后端返回的题目 478ms
-
- Test Files  20 passed (20)
-      Tests  141 passed (141)
-   Start at  18:39:10
-   Duration  4.59s (transform 2.94s, setup 354ms, collect 20.31s, tests 6.48s, environment 5.98s, prepare 1.01s)
-

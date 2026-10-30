@@ -1,3 +1,0 @@
-list-form-share-one-dictionary-read FAILED Error: one page made 2 concurrent content_type reads
-both-consumers-receive-options passed
-{"name":"baseline-corrected","checks":2,"failed":[{"id":"list-form-share-one-dictionary-read","error":"Error: one page made 2 concurrent content_type reads"}],"pageErrors":[],"actualBusinessWrites":0}

@@ -1,5 +1,0 @@
-report	2
-error_book	3
-do_question_result	392
-knowledge_point	25
-stage_notice	8

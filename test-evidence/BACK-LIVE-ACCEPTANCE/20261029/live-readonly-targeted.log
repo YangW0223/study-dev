@@ -1,3 +1,0 @@
-menu-live-types-and-required-flags failed Error: Menu type fields incorrect
-question-live-specialized-options passed
-{"checks":2,"failed":[{"id":"menu-live-types-and-required-flags","status":"failed","error":"Error: Menu type fields incorrect"}],"pageErrors":[],"blockedWrites":[]}

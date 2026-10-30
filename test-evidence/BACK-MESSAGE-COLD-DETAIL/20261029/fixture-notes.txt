@@ -1,8 +1,0 @@
-原临时生产服务使用ThreadingHTTPServer并在请求期间共享同一ZipFile读取dist.zip。
-该服务PID18903实际观测到请求线程读取失败：
-  zipfile.py -> ZipExtFile._read1 -> self._decompressor.decompress(data, n)
-  zlib.error: Error -3 while decompressing data: invalid block type
-  zlib.error: Error -3 while decompressing data: invalid code lengths set
-production-fixture-first.json中页面标题未出现与此次资源读取失败同时发生，不能据此判断应用权限故障。
-服务已改为启动时读取归档字节快照，顺序解压为只读内存assets，再启动HTTP线程；请求期间不再读取共享ZIP，也不受其他构建覆盖dist.zip影响。
-当前快照散列见artifact-snapshot.json，生产消息／模板详情2项及第91、92项复核使用此快照。

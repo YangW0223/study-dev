@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /private/var/folders/sl/qszl4pgj7353026mzy4kxyrr0000gn/T/weapp-family-mutations-br2k9soe
-
-
- Test Files  3 passed (3)
-      Tests  94 passed (94)
-   Start at  15:49:01
-   Duration  2.05s (transform 142ms, setup 0ms, import 193ms, tests 1.96s, environment 0ms)
-

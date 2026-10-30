@@ -1,4 +1,0 @@
-b241bed958290517f41f981fd3163f7b97114e65679f83c9d555c6b5282273c5  /Users/yang/Desktop/Projects/emab/study/study-common/study-common-security/src/main/java/com/zongdiao/study/common/security/service/TokenService.java
-b0a38a1079d1fac27c7ed261736e508ee9ae2a0abadf5df0f70ebd2049478335  /Users/yang/Desktop/Projects/emab/study/study-biz/src/main/java/com/zongdiao/study/biz/study/course/controller/CourseInfoController.java
-50d02215583faf40781f0eb94199de9e85f306756ca0bd64f1d97da88719e46d  /Users/yang/Desktop/Projects/emab/study/study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityChainRedisIT.java
-1c6a3b6bfc8e77e93f075d62345162d5ed5893020e8f237b006691fcef1f0a3e  /Users/yang/Desktop/Projects/emab/study/scripts/test-security-redis.sh

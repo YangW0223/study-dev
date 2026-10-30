@@ -1,5 +1,0 @@
-b0a38a1079d1fac27c7ed261736e508ee9ae2a0abadf5df0f70ebd2049478335  study-biz/src/main/java/com/zongdiao/study/biz/study/course/controller/CourseInfoController.java
-825b9bbf8e26c6bbb122107eb9f93b6743145c11d7e201d42a910b2dabe1e447  study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityChainRedisIT.java
-4989ca16733029f60f7e412fedb312a7993cc8a68bcf0d5798dec865320f7e3e  study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItApplication.java
-616ceb6fd5ef065641b1758eac197407beac149fdfcd5eecbb2ac486e2358a35  study-biz/src/test/java/com/zongdiao/study/biz/it/security/SecurityItConfig.java
-1c6a3b6bfc8e77e93f075d62345162d5ed5893020e8f237b006691fcef1f0a3e  scripts/test-security-redis.sh

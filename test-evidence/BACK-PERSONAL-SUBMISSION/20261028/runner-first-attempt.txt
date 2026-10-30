@@ -1,1 +1,0 @@
-First attempt reproduced closed-avatar continuation. The next test accidentally awaited a held browser Promise before fulfilling it. Stopped only its own Node runner and corrected start to return void; no real API writes. Official baseline is rerun in before.json.

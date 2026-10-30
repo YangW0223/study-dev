@@ -1,9 +1,0 @@
---- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/KnowledgePointQuestionServiceImpl.java
-+++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/KnowledgePointQuestionServiceImpl.java
---- a/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/KnowledgePointQuestionServiceImpl.java
-+++ b/study-biz/src/main/java/com/zongdiao/study/biz/study/question/service/KnowledgePointQuestionServiceImpl.java
-@@ -45,3 +45,3 @@
- 		// 是否有知识点题目
--		String sqlTemplate = "knowledge_point_ids == [{}] and " + QuestionUtil.publishedFilter();
-+		String sqlTemplate = "knowledge_point_ids == [{}] and " + "question_id != \"\"";
- 		List<Map<String, Object>> list = milvusService.getQuestions(StrUtil.format(sqlTemplate, knowledgePointId),

@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /private/tmp/weapp-nav-artifact-mutations
-
-
- Test Files  1 passed (1)
-      Tests  13 passed (13)
-   Start at  22:02:45
-   Duration  78ms (transform 13ms, setup 0ms, import 18ms, tests 5ms, environment 0ms)
-
