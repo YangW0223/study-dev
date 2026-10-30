@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-10-30T07:26:55.099Z",
+  "mode": "real-development-backend-favorite-lifecycle",
+  "account": "existing-e2e-student",
+  "checks": [
+    {
+      "id": "favorite UI add HTTP success",
+      "status": "passed"
+    },
+    {
+      "id": "default contract sees created favorite",
+      "status": "passed"
+    },
+    {
+      "id": "weapp contract sees same favorite",
+      "status": "passed"
+    },
+    {
+      "id": "real paginated list contains created favorite",
+      "status": "passed"
+    },
+    {
+      "id": "favorite UI delete HTTP success",
+      "status": "passed"
+    },
+    {
+      "id": "default contract sees cancellation",
+      "status": "passed"
+    },
+    {
+      "id": "weapp contract sees cancellation",
+      "status": "passed"
+    },
+    {
+      "id": "list refresh removed test-created favorite",
+      "status": "passed"
+    },
+    {
+      "id": "favorite actions leave learning statistics unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "one add and one cancel with no duplicate writes",
+      "status": "passed"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/student/current_info",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/student/last_study/math",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/knowledge_point_question/127",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/question_favorite/status?questionIds=ba4a4709-4014-4188-bafc-bcd303514d92&questionIds=ca070fb3-fd13-476d-8caa-5669ecb80ed2&questionIds=eb771193-d1c6-4812-a15c-de78ab9b5f99",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/do_question_result/study_analysis?courseCode=math",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/question_favorite/status?questionIds=ba4a4709-4014-4188-bafc-bcd303514d92",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/question_favorite/status?questionIds=ba4a4709-4014-4188-bafc-bcd303514d92",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "weapp-v1"
+    },
+    {
+      "path": "/question_favorite/status?questionIds=ba4a4709-4014-4188-bafc-bcd303514d92",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    },
+    {
+      "path": "/question_favorite/status?questionIds=ba4a4709-4014-4188-bafc-bcd303514d92",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "weapp-v1"
+    },
+    {
+      "path": "/do_question_result/study_analysis?courseCode=math",
+      "method": "GET",
+      "status": 200,
+      "code": 0,
+      "contract": "default"
+    }
+  ],
+  "pageErrors": [],
+  "actualAnswerSubmissions": 0,
+  "actualFavoriteAdds": 1,
+  "actualFavoriteRemoves": 1,
+  "studentId": "33",
+  "questionId": "ba4a4709-4014-4188-bafc-bcd303514d92",
+  "learningCountsBefore": {
+    "questionCount": 73
+  },
+  "learningCountsAfter": {
+    "questionCount": 73
+  },
+  "finishedAt": "2026-10-30T07:27:08.434Z"
+}

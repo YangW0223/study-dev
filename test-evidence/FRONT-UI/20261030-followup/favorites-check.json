@@ -1,0 +1,560 @@
+{
+  "mode": "round-2-favorites",
+  "backend": "controlled-responses",
+  "origin": "http://localhost:5173",
+  "version": "d58b980 + round-2 working tree",
+  "startedAt": "2026-10-30T07:25:45.560Z",
+  "checks": [
+    {
+      "id": "home-entry-and-empty",
+      "status": "passed"
+    },
+    {
+      "id": "toggle-and-double-click-lock",
+      "status": "passed"
+    },
+    {
+      "id": "rollback-add",
+      "status": "passed"
+    },
+    {
+      "id": "rollback-delete",
+      "status": "passed"
+    },
+    {
+      "id": "status-unknown-retry",
+      "status": "passed"
+    },
+    {
+      "id": "late-A-status-does-not-change-B",
+      "status": "passed"
+    },
+    {
+      "id": "large-id-preserved",
+      "status": "passed"
+    },
+    {
+      "id": "page-error-retry-preserves-query",
+      "status": "passed"
+    },
+    {
+      "id": "missing-resource-and-malformed-page",
+      "status": "passed"
+    },
+    {
+      "id": "cancel-last-item-on-last-page",
+      "status": "passed"
+    },
+    {
+      "id": "late-filter-response-is-ignored",
+      "status": "passed"
+    },
+    {
+      "id": "practice-contract-and-return",
+      "status": "passed"
+    },
+    {
+      "id": "refresh-ignores-other-question-cache",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1920",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1440",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1366",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1024",
+      "status": "passed"
+    },
+    {
+      "id": "layout-768",
+      "status": "passed"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/course/list",
+      "method": "GET",
+      "query": {
+        "courseName": ""
+      },
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_level",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/current_info",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/list",
+      "method": "GET",
+      "query": {
+        "courseName": ""
+      },
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite",
+      "method": "POST",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/question-A",
+      "method": "DELETE",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite",
+      "method": "POST",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/question-A",
+      "method": "DELETE",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/do_question",
+      "method": "POST",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question/analysis/question-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-B"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "9007199254740993"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/9007199254740993",
+      "method": "DELETE",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "courseCode": "math",
+        "startDate": "2026-10-01",
+        "endDate": "2026-10-30",
+        "sortOrder": "asc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "courseCode": "math",
+        "startDate": "2026-10-01",
+        "endDate": "2026-10-30",
+        "sortOrder": "asc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "courseCode": "math",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/question-A",
+      "method": "DELETE",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "courseCode": "math",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "courseCode": "math",
+        "sortOrder": "asc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question/practice/question-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question/practice/question-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question/analysis/question-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "2",
+        "size": "10",
+        "courseCode": "math",
+        "sortOrder": "asc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/question/practice/question-B",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-B"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/page",
+      "method": "GET",
+      "query": {
+        "current": "1",
+        "size": "10",
+        "sortOrder": "desc"
+      },
+      "fixture": true
+    }
+  ],
+  "errors": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-30T07:26:03.163Z"
+}

@@ -1,0 +1,252 @@
+{
+  "mode": "controlled-responses-real-renderers",
+  "backend": "controlled-responses",
+  "origin": "http://localhost:5173",
+  "version": "d58b980 + round-2 working tree",
+  "startedAt": "2026-10-30T07:27:35.800Z",
+  "checks": [
+    {
+      "id": "video-mp4-play-and-dispose",
+      "status": "passed"
+    },
+    {
+      "id": "video-m3u8-play-and-dispose",
+      "status": "passed"
+    },
+    {
+      "id": "video-invalid-resource-retry",
+      "status": "passed"
+    },
+    {
+      "id": "tree-latest-point-wins-and-keeps-video-context",
+      "status": "passed"
+    },
+    {
+      "id": "analysis-out-of-order-course-and-container-resize",
+      "status": "passed"
+    },
+    {
+      "id": "profile-save-failure-retains-values-and-locks",
+      "status": "passed"
+    },
+    {
+      "id": "errorbook-long-list-natural-header-height",
+      "status": "passed"
+    },
+    {
+      "id": "formula-image-long-content-local-scroll",
+      "status": "passed"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/knowledge/video_url/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_details/node-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_graph/node-A/false",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/video_url/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_details/node-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_graph/node-A/false",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/video_url/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/knowledge/video_url/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_details/node-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_graph/node-A/false",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/knowledge_tree/math",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_knowledge_point/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_graph/point-A/true",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_knowledge_point/point-B",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/study_graph/point-B/true",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/course/navs",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/do_question_result/study_analysis",
+      "method": "GET",
+      "query": {
+        "courseCode": "math",
+        "date": "2026-10-30"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/do_question_result/study_analysis",
+      "method": "GET",
+      "query": {
+        "courseCode": "en",
+        "date": "2026-10-30"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/do_question_result/study_analysis",
+      "method": "GET",
+      "query": {
+        "courseCode": "math",
+        "date": "2026-10-30"
+      },
+      "fixture": true
+    },
+    {
+      "path": "/course/list",
+      "method": "GET",
+      "query": {
+        "courseName": ""
+      },
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/gender",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/knowledge_level",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/current_info",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/basic_info",
+      "method": "PUT",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_classify",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_type",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/sys_dict_item/label/question_difficulty",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/knowledge_tree/math",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/student/error_book",
+      "method": "GET",
+      "query": {
+        "courseCode": "math",
+        "questionClassify": "",
+        "questionType": "",
+        "questionDifficulty": "",
+        "questionDate": "",
+        "knowledgePointIds": ""
+      },
+      "fixture": true
+    },
+    {
+      "path": "/knowledge_point_question/point-A",
+      "method": "GET",
+      "query": {},
+      "fixture": true
+    },
+    {
+      "path": "/question_favorite/status",
+      "method": "GET",
+      "query": {
+        "questionIds": "question-A"
+      },
+      "fixture": true
+    }
+  ],
+  "errors": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-30T07:27:48.422Z"
+}

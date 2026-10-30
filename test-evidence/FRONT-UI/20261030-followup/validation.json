@@ -1,0 +1,89 @@
+{
+  "recordedAt": "2026-10-30T07:38:16.852229+00:00",
+  "baseline": "d58b9806b30dfab041e726b181e5c708d3ccb83d",
+  "scope": "PC收藏接入、相似题写入分类一致性、登录结构与细节、原生缩放与键盘",
+  "commands": {
+    "eslint": {
+      "command": "pnpm exec eslint src",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "pnpm build",
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": "pnpm exec vue-tsc --noEmit",
+      "exitCode": 2,
+      "limitation": "unchanged vue-mathjax-beautiful@1.4.1 declaration syntax TS1129 at line 831"
+    }
+  },
+  "suites": {
+    "functional": {
+      "passed": 24,
+      "errors": [],
+      "failure": null
+    },
+    "module": {
+      "passed": 9,
+      "errors": [],
+      "failure": null
+    },
+    "advanced": {
+      "passed": 8,
+      "errors": [],
+      "failure": null
+    },
+    "favorites-check": {
+      "passed": 18,
+      "errors": [],
+      "failure": null
+    },
+    "login-final": {
+      "passed": 16,
+      "errors": [],
+      "failure": null
+    },
+    "native-zoom": {
+      "passed": 18,
+      "errors": [],
+      "failure": null
+    },
+    "favorites-live": {
+      "passed": 10,
+      "errors": [],
+      "failure": null
+    }
+  },
+  "controlledCases": 75,
+  "nativeZoomCases": 18,
+  "realFavoriteAssertions": 10,
+  "actualAnswerSubmissions": 0,
+  "actualFavoriteAddedAndRemoved": 1,
+  "sourceSha256": {
+    "components.d.ts": "cc925827fbb41bbdb55d9e7f41233b86d1894ddcd72d1fb804fa8595790000e7",
+    "src/api/question/favorite.ts": "b17c0a61346f8662baf191cc239f4cbaf5a523a3e50a1316b2e652c3031b8bbb",
+    "src/assets/login/study-professionals-v2.png": "6e7163771b80ae9dca06a628abbf5051759e5505e3eaf789529e6639dcf49da1",
+    "src/assets/login/study-professionals-v2.prompt.txt": "355a5a3831276366a0a2dcec5c43fa6e83ccb56813a578002f50161d32bd7957",
+    "src/assets/styles/_login-form.scss": "68a4bcdbba699637f859483a360c6fd162bb9858f072513320e27d803f324622",
+    "src/components/question-favorite/index.vue": "b905eb51c66b55bdae6a4376d346a8e1e91b159db9f89813bd22f632facc00fd",
+    "src/hooks/use-do-question.ts": "379845d87bbc68649023aac6e3975d036066d7980b281fdabd620a81cca46d37",
+    "src/hooks/use-question-session.ts": "9d2f02f4710eb737636c8622f75e53e2f18e6c25a36adf38ec2eb152f0ec527d",
+    "src/router/route.ts": "559eea0709f74b05e3c81a2ee04a379f359493276743cabc76a5ecf39da3303c",
+    "src/utils/study-navigation.ts": "9ce79abbbdaec62b3ac47c1070baa10974baed14e07ee92a2bd144890c810706",
+    "src/views/favorites/index.vue": "6a6066d7b2ad8381d121923e6cd5eb943bbc6e903e1ea546dabd8f07211e2853",
+    "src/views/home/index.vue": "f839c0e4b8e507bf3759ec46cad3237570d38ac05a495aa51b3d85cc349a383d",
+    "src/views/login/components/mobile.vue": "7aae0e2e6ba06901c093f9d970fd14a3cba186aade3046bb140c17481684091a",
+    "src/views/login/components/password.vue": "3685450bf873aa3a2954e036179aa1b8be5632277d875a70b9791e47ad7f4e78",
+    "src/views/login/index.vue": "77b194113a1929fb25557c21ee5a2901028851336f81bda2fe6a346ede08319b",
+    "src/views/question/components/common-report.vue": "aec33a93abfca708156d830c95802914d11874d8528ded4983416811823b7afa",
+    "src/views/question/components/header.vue": "7625add212628721f6d3cba267edac1a853f2375c83a3823d2c1d2f23fe37c83",
+    "src/views/question/index.vue": "126bfd0e18a91d8b9c77d7e362e7d0518a120fe612d0742beea0dc8fdde2e7db"
+  },
+  "dependenciesUnchanged": true,
+  "pending": [
+    "用户最终视觉确认",
+    "真实完整交卷与跨端学习回归",
+    "Safari远程自动化关闭，Edge未安装",
+    "D57历史记录、D58服务端幂等、正式协议内容"
+  ]
+}

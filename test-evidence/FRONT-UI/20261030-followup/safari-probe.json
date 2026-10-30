@@ -1,0 +1,7 @@
+{
+  "browser": "Safari 27.2",
+  "attempt": "WebDriver new session",
+  "status": "not tested - remote automation disabled",
+  "message": "Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+  "settingsChanged": false
+}

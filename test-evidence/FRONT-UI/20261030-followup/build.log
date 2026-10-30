@@ -1,0 +1,66 @@
+$ cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build
+vite v6.4.1 building for production...
+transforming...
+✓ 4109 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                          0.76 kB │ gzip:   0.41 kB
+dist/assets/worker-CVoKaSCC.js                         300.16 kB
+dist/static/png/bg-C5UbPilG.png                      1,462.29 kB
+dist/static/png/study-professionals-v2-LNWELTUP.png  1,553.14 kB
+dist/static/css/index-1mKMswEy.css                       0.04 kB │ gzip:   0.06 kB
+dist/static/css/index-CPLlrkKl.css                       0.33 kB │ gzip:   0.23 kB
+dist/static/css/form-Cpz182Hg.css                        0.39 kB │ gzip:   0.21 kB
+dist/static/css/401-Dbso0cgn.css                         0.48 kB │ gzip:   0.28 kB
+dist/static/css/404-Dzwmo6np.css                         0.48 kB │ gzip:   0.28 kB
+dist/static/css/index-B4-YPbLf.css                       1.26 kB │ gzip:   0.44 kB
+dist/static/css/index-DXP6PHQ9.css                       1.36 kB │ gzip:   0.51 kB
+dist/static/css/index-CldzwFIs.css                       2.44 kB │ gzip:   0.82 kB
+dist/static/css/details-DaWaqGsl.css                     3.50 kB │ gzip:   1.00 kB
+dist/static/css/alert-DdNDMhGp.css                       3.50 kB │ gzip:   0.77 kB
+dist/static/css/agent-explain-panel-DK74a_XR.css         3.74 kB │ gzip:   1.08 kB
+dist/static/css/radio-group-jl6nB2nH.css                 4.44 kB │ gzip:   1.01 kB
+dist/static/css/form-item-D18xyu6R.css                   5.49 kB │ gzip:   0.93 kB
+dist/static/css/tree-DbZxVrHT.css                        6.01 kB │ gzip:   1.39 kB
+dist/static/css/checkbox-C836svJk.css                    6.58 kB │ gzip:   1.30 kB
+dist/static/css/index-Cn_BZFpN.css                       7.52 kB │ gzip:   1.79 kB
+dist/static/css/index-DjdyzVFc.css                       9.10 kB │ gzip:   1.73 kB
+dist/static/css/index-BCVZP_Z6.css                      12.14 kB │ gzip:   2.38 kB
+dist/static/css/tab-pane-D5PgV1ET.css                   16.85 kB │ gzip:   2.48 kB
+dist/static/css/index-DwRCUkK7.css                      22.78 kB │ gzip:   3.93 kB
+dist/static/css/date-picker-J_Qx1NQQ.css                31.47 kB │ gzip:   4.43 kB
+dist/static/css/video-CisG6jDn.css                      37.65 kB │ gzip:   6.92 kB
+dist/static/css/index-CvN4DXkA.css                      78.38 kB │ gzip:  10.52 kB
+dist/static/css/index-CPtbkWlX.css                     120.02 kB │ gzip:  18.36 kB
+dist/static/js/use-student-init-C-ab6bpD.js              0.23 kB │ gzip:   0.19 kB
+dist/static/js/result-DjST-B1p.js                        0.29 kB │ gzip:   0.18 kB
+dist/static/js/favorite-Bk9l6Xy_.js                      0.43 kB │ gzip:   0.24 kB
+dist/static/js/study-navigation-CCpnVEhz.js              0.47 kB │ gzip:   0.30 kB
+dist/static/js/tools-validate-BSpjiE84.js                0.58 kB │ gzip:   0.33 kB
+dist/static/js/index-B7ZzcslT.js                         0.71 kB │ gzip:   0.48 kB
+dist/static/js/404-1TmWGVo8.js                           0.84 kB │ gzip:   0.54 kB
+dist/static/js/dict-CqDQAATP.js                          0.88 kB │ gzip:   0.50 kB
+dist/static/js/401-CoQR_UqM.js                           1.00 kB │ gzip:   0.62 kB
+dist/static/js/index-BdY2Z-BX.js                         1.07 kB │ gzip:   0.60 kB
+dist/static/js/question-render-Hpyob9vb.js               1.23 kB │ gzip:   0.56 kB
+dist/static/js/agent-explain-panel-mzKks5h_.js           1.49 kB │ gzip:   0.77 kB
+dist/static/js/video-7HlqZ12H.js                         3.03 kB │ gzip:   1.56 kB
+dist/static/js/index-BIbxy5pe.js                         5.06 kB │ gzip:   2.39 kB
+dist/static/js/index-CLATUlTS.js                         6.35 kB │ gzip:   2.39 kB
+dist/static/js/index-BZyHENVL.js                         8.31 kB │ gzip:   3.46 kB
+dist/static/js/details-C-6IdYEW.js                       8.67 kB │ gzip:   3.34 kB
+dist/static/js/index-DnkgeZxb.js                        10.59 kB │ gzip:   3.82 kB
+dist/static/js/index-CP99Kg0f.js                        12.07 kB │ gzip:   4.41 kB
+dist/static/js/index-D1r4twNM.js                        13.14 kB │ gzip:   4.64 kB
+dist/static/js/index-DIgcXxVI.js                        37.64 kB │ gzip:  12.86 kB
+dist/static/js/index-8QGo2Xxk.js                        63.68 kB │ gzip:  22.72 kB
+dist/static/js/vue-0Tzqy1CC.js                         148.22 kB │ gzip:  58.51 kB
+dist/static/js/echarts-DPV0Bsot.js                     396.69 kB │ gzip: 134.94 kB
+dist/static/js/index-yaYxVl4z.js                       434.90 kB │ gzip: 151.62 kB
+dist/static/js/xgplayer-CtvGkXoq.js                    537.32 kB │ gzip: 147.41 kB
+dist/static/js/element-plus-C4d_zu5U.js                934.97 kB │ gzip: 298.83 kB
+dist/static/js/g6-BzL-7Faz.js                        1,336.91 kB │ gzip: 387.27 kB
+✓ built in 16.75s
+╭───────────────────────────────────────────────────────────╮
+│ 🎉 恭喜打包完成（总用时00分16秒，打包后的大小为7.39 MB）  │
+╰───────────────────────────────────────────────────────────╯

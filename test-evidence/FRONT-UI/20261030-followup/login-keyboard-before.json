@@ -1,0 +1,78 @@
+{
+  "mode": "login-layout-detail-final",
+  "backend": "controlled-responses",
+  "origin": "http://localhost:5173",
+  "version": "d58b980 + round-2 working tree",
+  "startedAt": "2026-10-30T07:28:49.129Z",
+  "checks": [
+    {
+      "id": "layout-2048-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-2048-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1920-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1920-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1440-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1440-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1366-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1366-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1024-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-1024-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-768-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-768-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "layout-390-验证码登录/注册",
+      "status": "passed"
+    },
+    {
+      "id": "layout-390-密码登录",
+      "status": "passed"
+    },
+    {
+      "id": "password-reveal-keyboard-does-not-start-login",
+      "status": "failed",
+      "error": "Error: password reveal unexpectedly submitted login"
+    },
+    {
+      "id": "enter-in-password-input-opens-one-captcha",
+      "status": "passed"
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "actualBusinessWrites": 0,
+  "finishedAt": "2026-10-30T07:29:09.242Z"
+}
