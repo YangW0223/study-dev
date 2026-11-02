@@ -57,7 +57,7 @@
 
 1. 重启后端，保证 `http://localhost:2097/v3/api-docs` 可访问。
 2. 在 `weapp/` 执行 `pnpm gen:api`：它会先直连后端 `/v3/api-docs` 拉取最新文档并覆盖本地 `api-docs.json` 快照（后端不在线时才回退用旧快照），无需手动导出；随后根据变更的接口调整受影响的页面/调用处，改完跑 `pnpm lint` / `pnpm typecheck` 验证。
-3. 检查 `front/`（PC学员端）的 `src/api/`、`src/hooks/`、`src/views/` 与 `src/utils/sse.ts` 是否消费该接口。PC使用手写axios和SSE，**不会随小程序 `pnpm gen:api` 自动更新**；手动调整调用及页面，执行 `pnpm exec eslint src`，涉及构建链路时执行 `pnpm build`，并回归PC浏览器页面。读取与交卷的客户端契约必须一致，不能只改一处请求头。
+3. 检查 `front/`（PC学员端）的 `src/api/`、`src/hooks/`、`src/views/` 与 `src/utils/sse.ts` 是否消费该接口。PC使用手写axios和SSE，**不会随小程序 `pnpm gen:api` 自动更新**；手动调整调用及页面，执行 `pnpm exec eslint src` 和 `pnpm typecheck`；涉及构建链路时先执行 `pnpm build`，等待完成后再跑类型检查（构建会更新生成声明，不并行），并回归PC浏览器页面。读取与交卷的客户端契约必须一致，不能只改一处请求头。
 4. 检查 `back/`（管理后台）是否用到该接口（搜 `back/src/api/` 及页面引用）：back 的接口层是手写 axios，不会自动生成，**需要手动调整** `back/src/api/` 的接口定义和受影响的页面，改完跑 `pnpm run check` 验证。
 5. 若某端本次确实不涉及（如纯C端新接口back不用），在完成备注中说明原因，不要静默跳过；PC与小程序共用学习能力的变更还需检查跨端状态与统计一致性。
 
@@ -81,7 +81,7 @@
    - 需要重置测试数据时先备份；数据库备份和恢复按 `.agents/skills/study-db-backup/` 执行，禁止用未经确认的批量删除作为“清理环境”。
 
 2. **先跑受影响端的自动化检查**
-   - `front/`：接口或页面改动后执行只读检查 `pnpm exec eslint src`；涉及构建链路或发布时执行 `pnpm build`。当前没有 `test` 脚本，不能照搬小程序单测命令或将构建通过写成业务验收通过；仍需PC浏览器页面回归。`pnpm check` 含自动修复和格式化，只读审计不要运行。
+   - `front/`：接口或页面改动后执行只读检查 `pnpm exec eslint src` 与 `pnpm typecheck`；涉及构建链路或发布时执行 `pnpm build`，完成后再独立跑类型检查，避免生成声明并发影响结果。当前没有 `test` 脚本，不能照搬小程序单测命令或将构建通过写成业务验收通过；仍需PC浏览器页面回归。`pnpm check` 含自动修复和格式化，只读审计不要运行。
    - `weapp/`：涉及纯逻辑、接口映射、状态计算时必须同步测试；至少执行 `pnpm test`、`pnpm lint`、`pnpm typecheck`。涉及打包配置或发布产物时再执行 `pnpm build:weapp`；构建被本机工具链/系统依赖阻断时，要记录完整错误和环境，不把构建失败伪装成测试通过。
    - `study/`：优先执行受影响类的定向 Maven 测试，再执行模块编译/测试；例如 `mvn -pl study-biz -am -Dtest=类名 -Dsurefire.failIfNoSpecifiedTests=false test`。后端接口变化后必须重启并检查 `/v3/api-docs`，再按本文件的后端接口变更联动规则同步前端。AI 接口的 HTTP 冒烟脚本见 `../study/scripts/ai-smoke.sh`，分层测试方案见 `../docs/测试与缺陷/三端自动化测试实施方案.md`，以当前脚本、测试源码和接口实现为准。`../study/scripts/api-smoke.sh` 为非 AI 的 C 端接口冒烟（只读查询+鉴权/参数负面，秒级），接口改动后建议先跑它做快速回归，AI 接口改动仍需跑 `../study/scripts/ai-smoke.sh`。
    - `back/`：接口或页面有影响时执行 `pnpm run check`，涉及构建链路时补充 `pnpm run build`；同时搜索 `back/src/api/` 和页面引用，不能只看接口文件。
@@ -174,6 +174,7 @@ Bugfix
 - 安装：`pnpm install --frozen-lockfile`。
 - 开发：`VITE_OPEN=false pnpm dev`，当前环境约定端口5173；API通过 `/api` 代理到后端。
 - 只读静态检查：`pnpm exec eslint src`。
+- 类型检查（2026-11-02新增脚本）：`pnpm typecheck`（vue-tsc --noEmit）；若本轮也构建，等 `pnpm build` 完成后独立执行，不能与构建并行。
 - 构建：`pnpm build`；生产参数与部署路径见 [本机开发测试与发布流程](../docs/环境与发布/本机开发测试与发布流程.md)。
 - `pnpm check` 会运行ESLint自动修复与Prettier写入；只读审阅时不要执行。当前没有 `test` 脚本，不能声称已有小程序同等测试覆盖。
 
