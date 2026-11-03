@@ -90,7 +90,7 @@
 3. **接口冒烟和页面回归**
    - PC学员端在真实浏览器中回归，检查Network/Console、页面刷新、多标签页、SSE断连与恢复、交卷后状态刷新；涉及共享学习状态时补同一账号在PC与小程序交替操作的场景。
    - API 问题按“请求路径/方法 → 请求头和参数 → HTTP 状态 → 统一响应 `code/msg/data` → 前端状态变化”逐项核对；必要时用 curl 或 Swagger 复现，并保存脱敏后的请求/响应片段。
-   - 小程序页面问题使用微信开发者工具先回归，关键链路再用真机验证。开发模式以 `../weapp-dist` 为准，真机/预览使用 `pnpm build:weapp` 生成的 `dist/`，不要因打开了旧产物而误判代码未生效。
+   - 小程序页面问题使用微信开发者工具先回归，关键链路再用真机验证。2026-11-03 起按用户要求，`pnpm dev:weapp` 默认将 watch 产物写入 `weapp/dist/`、接口连接 `http://localhost:2097`，微信开发者工具打开该目录；可用 `WEAPP_OUTPUT_ROOT` / `WEAPP_API_BASE` 覆盖。旧的同级 `weapp-dist/` 仅在显式指定时更新；E2E 检查当前产物需设置 `WEAPP_DIST=dist`。真机/预览另用生产构建，并避免与 watch 同时写入 `dist/`。
    - 联调排查顺序固定为：当前端请求日志（PC浏览器Network/Console或小程序请求日志）→ HTTP状态和响应体 → token/参数及客户端契约 → 后端Controller日志 → Service 规则 → MySQL/Redis/Milvus/MinIO → Profile 和部署配置。
 
 4. **修复后的回归闭环**
@@ -211,7 +211,7 @@ Bugfix
 
 详细约定见 `weapp/AGENTS.md`，修改该目录前必须先阅读。要点：
 
-- 开发 `pnpm dev:weapp`，构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck` / `pnpm test`（新增或修改纯逻辑时必须同步新增/更新 `tests/` 下的测试用例，详见 `weapp/AGENTS.md`「测试要求」）
+- 开发 `pnpm dev:weapp`（默认 watch 输出 `weapp/dist/`，API 为 `http://localhost:2097`，支持环境变量覆盖），构建 `pnpm build:weapp`，检查 `pnpm lint` / `pnpm typecheck` / `pnpm test`（新增或修改纯逻辑时必须同步新增/更新 `tests/` 下的测试用例，详见 `weapp/AGENTS.md`「测试要求」）
 - E2E：`pnpm e2e:strict` 默认逐场景重建 IDE 会话、校准与登录；默认 / `--gate` 共享会话，可加 `--isolate`。02/04/07 告警基线已清空，导航族门禁容差仍为每轮 5 条，strict 不豁免导航降级。首页免费导航默认英语（`E2E_NAVIGATION_COURSE_CODE=en`），模块与掌握度默认数学；展示夹具准备与证据见 `../weapp/doc/testing-guide.md`。所有 E2E 关闭入口先断本地传输再由 CLI 关窗；关闭来源写入 `lifecycle.jsonl`，live 失联仍保存失败 JSON 并标记观测不可用，不能把断连加入导航容差。
 - 提交前 husky 自动跑 lint-staged + commitlint（Conventional Commits）
 - 图表走 `src/components/EChart/` 封装，禁止全量 import echarts
