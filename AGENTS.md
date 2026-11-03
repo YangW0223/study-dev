@@ -14,8 +14,9 @@
 
 - **PC项目范围（2026-10-29，用户补充）**：`front/` 面向学员，负责课程、章节/知识点、五类练习、视频、错题本与学情分析；`back/` 面向管理人员。需求分析、接口变更与学习业务验收应分别检查 `front/`、`weapp/`、`back/`、`study/`，不能把小程序的实现或测试结果直接当作PC的结果。独立的 `h5/` 不等同于 `front/`，涉及时另列范围。
 
-- **当前后端启动（2026-10-22）**：见 [后端启动说明.md](后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维；2026-10-24 已沿用本地环境重启 dev 并验证 `/v3/api-docs`；BF-057 功能尝试已按要求回滚，其他 AI 业务仍需专项验证。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
-- **本地 Docker 初始化（2026-10-24）**：见 [后端启动说明.md](后端启动说明.md)「本地 Docker 初始化」。使用 `study/docker-compose.yml`，先创建外部网络 `study-net`，再在 `study/` 执行 `docker compose -p study up -d`；宿主机运行 Java 时需将四个中间件名称映射到 `127.0.0.1`，使用宿主机映射端口。容器创建不包含业务数据导入，日常启停使用 `start` / `stop`，保留数据卷。
+- **当前后端启动（2026-10-22）**：见 [后端启动说明.md](../docs/环境与发布/后端启动说明.md)。当前 `master` 使用 `study-system-api` / `study-system-biz`（Spring Boot 3.5.16），启动命令为 `EXTERNAL_HOST=localhost mvn spring-boot:run -pl study-system-biz`；首次启动先安装 API 模块并加载 `DASHSCOPE_API_KEY`。该说明已补充 Key 创建入口、仓库外环境文件与变量有效期、两套 Key 的区别，以及阿里 `deepseek-v4-flash-0731` 聊天调用 HTTP 200 的实测记录；原业务空间向量请求返回 HTTP 403，改用公共主机 `DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com` 已实测 HTTP 200、1024 维；2026-10-24 已沿用本地环境重启 dev 并验证 `/v3/api-docs`；BF-057 功能尝试已按要求回滚，其他 AI 业务仍需专项验证。启动说明顶部按用户明确要求包含真实 Key 的完整命令，仅保留本地、不提交 Git。本文其余旧模块名和历史记录中的 `study-biz` 命令属于合并前结构，以新启动说明及当前 POM 为准。
+- **本机快捷启动（2026-11-03）**：在 `study/` 执行 `./scripts/dev.sh`，自动加载仓库外 `~/.config/study/dev.env`，安装内部 API 依赖后以 dev 模式前台启动；`./scripts/dev.sh --clean` 在安装与启动前清理产物，`./scripts/dev.sh --check` 只验证配置、不编译或启动。固定沿用环境文件中的 `TOKEN_SECRET`，脚本不生成密钥；端口已占用时默认询问是否停止（回车取消），仅确认后向本项目原进程发送 SIGTERM、等待退出再编译；`--stop` 只停止，`--stop-existing` 明确停止旧后端后继续启动（可与 `--clean` 组合），`--check` 不停止服务。完整说明维护在 [后端启动说明](../docs/环境与发布/后端启动说明.md)；入口回归为 `python3 scripts/test-dev-startup.py`（替身进程，不启动真实服务）。
+- **本地 Docker 初始化（2026-10-24）**：见 [后端启动说明.md](../docs/环境与发布/后端启动说明.md)「本地 Docker 初始化」。使用 `study/docker-compose.yml`，先创建外部网络 `study-net`，再在 `study/` 执行 `docker compose -p study up -d`；宿主机运行 Java 时需将四个中间件名称映射到 `127.0.0.1`，使用宿主机映射端口。容器创建不包含业务数据导入，日常启停使用 `start` / `stop`，保留数据卷。
 - [docs/UI优化验证/](../docs/UI优化验证/README.md)：UI 优化文档统一入口（2026-10-30）。下设 [front/（PC 学员端）](../docs/UI优化验证/front/UI优化TODO.md) 与 [back/（管理后台）](../docs/UI优化验证/back/)，分别维护各端计划与验收；管理后台文档于 2026-10-28 迁入，2026-10-30 更名后统一归类。验证证据统一保存在 `docs/测试与缺陷/test-evidence/`，链接按新位置维护。
 - [反向对照证据](../docs/测试与缺陷/mutation-evidence/README.md)：保存基线、变异 diff、失败断言、恢复验证和输入散列；后续归档统一写入此处。
 - `sql-backup/`：study 后端数据库备份产物（MySQL dump + Milvus 题库导出），备份/恢复方法见 skill `.agents/skills/study-db-backup/`
@@ -230,7 +231,7 @@ Bugfix
 
 - 统一使用 Lombok + MapStruct（注解处理已在父 POM 配置）；版本号用 `${revision}`（CI Friendly Versions），不要手改各模块 version
 - 数据库脚本在 `study/sql/`，部署相关在 `study/docker/` 和 `study/docker-compose.yml`
-- 本地启动见本目录《后端启动说明.md》，项目结构与前端排查说明见 `../docs/学习笔记/study前端学习笔记/`；不再维护后端 `docs/` 目录。
+- 本地启动执行 `./scripts/dev.sh`，详见 [后端启动说明](../docs/环境与发布/后端启动说明.md)，项目结构与前端排查说明见 `../docs/学习笔记/study前端学习笔记/`；不再维护后端 `docs/` 目录。
 - **题目数据存在 Milvus**（库 `question`、集合 `question_info`），**不在 MySQL**（MySQL 没有题目表）；初始化和导入以当前后端配置、管理后台题目导入入口及实际数据为准，不依赖已取消的后端 docs 文档
 - 接口文档由 springdoc-openapi 自动生成（`study-biz` 引入 `springdoc-openapi-starter-webmvc-ui`），启动后访问 `/v3/api-docs`（JSON）和 `/swagger-ui.html`（可视化）。文档端点**仅 dev 环境可用**：`application.yml` 默认 `springdoc.api-docs.enabled=false` / `springdoc.swagger-ui.enabled=false`，由 `application-dev.yml` 开启；白名单放行在 `OpenApiConfiguration`（`@Profile("dev")`）中注入，生产环境无文档端点
 - 接口变更后重启后端并执行 weapp 的 `pnpm gen:api`：直连 `/v3/api-docs` 更新 `weapp/api-docs.json`，离线时回退 weapp 自己的快照；不再向 `study/docs/` 导出或复制快照。front的手写接口/SSE和PC页面需同步核对与调整；back使用独立的契约检查与路由夹具，按其当前脚本更新。
